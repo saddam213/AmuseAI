@@ -227,7 +227,7 @@ namespace Amuse.Host.OnnxRuntime
 
             _executionProvider = interpolateConfig.DeviceType == DeviceType.CPU
                 ? Provider.GetProvider(DeviceType.CPU, GraphOptimizationLevel.ORT_ENABLE_ALL)
-                : Provider.GetProvider(DeviceType.GPU, _pipelineOptions.DeviceId, GraphOptimizationLevel.ORT_ENABLE_ALL);
+                : Provider.GetProvider(DeviceType.GPU, ResolveDeviceId(), GraphOptimizationLevel.ORT_ENABLE_ALL);
 
             return InterpolationPipeline.Create(new ModelConfig
             {
@@ -354,6 +354,49 @@ namespace Amuse.Host.OnnxRuntime
 
 
         /// <summary>
+        /// Resolves the DirectML adapter index for the device selected in the application.
+        /// </summary>
+        /// <remarks>
+        /// The execution provider appends DirectML with <see cref="TensorStack.Common.Device.DeviceId"/>, while
+        /// DirectML reads that number as a DXGI adapter index. Those two numberings do not have to match: on a
+        /// machine with an iGPU and a discrete card the application lists the discrete card as device 0, but
+        /// DXGI enumerates the adapter that owns the display first, so DirectML ends up on the iGPU. The adapter
+        /// is therefore matched by LUID (the only process independent identifier) and its DXGI index is used.
+        /// </remarks>
+        /// <returns>The adapter index used by the DirectML execution provider.</returns>
+        private int ResolveDeviceId()
+        {
+            var deviceId = _pipelineOptions != null ? _pipelineOptions.DeviceId : 0;
+
+            var forcedId = Environment.GetEnvironmentVariable("AMUSE_ONNX_DEVICE_ID");
+            if (!string.IsNullOrWhiteSpace(forcedId) && int.TryParse(forcedId, out var forced))
+            {
+                Logger.LogInformation($"[OnnxRuntime] DirectML adapter index {forced} forced by AMUSE_ONNX_DEVICE_ID");
+                return forced;
+            }
+
+            try
+            {
+                var device = Provider.GetDevice(DeviceType.GPU, deviceId);
+                var adapter = DxgiAdapters.FindByLuid(device.HardwareLUID);
+                if (adapter == null)
+                {
+                    Logger.LogWarning($"[OnnxRuntime] No DXGI adapter matched {device.Name} (luid {device.HardwareLUID:X8}), using device id {deviceId}");
+                    return deviceId;
+                }
+
+                Logger.LogInformation($"[OnnxRuntime] {device.Name} (luid {device.HardwareLUID:X8}) -> DirectML adapter {adapter.Index}: {adapter.Description}");
+                return adapter.Index;
+            }
+            catch (Exception ex)
+            {
+                Logger.LogWarning(ex, $"[OnnxRuntime] Cannot resolve the DirectML adapter for device id {deviceId}, using it as is");
+                return deviceId;
+            }
+        }
+
+
+        /// <summary>
         /// Creates the upscale pipeline.
         /// </summary>
         /// <param name="upscaleConfig">The upscale configuration.</param>
@@ -365,7 +408,7 @@ namespace Amuse.Host.OnnxRuntime
 
             _executionProvider = upscaleConfig.DeviceType == DeviceType.CPU
                 ? Provider.GetProvider(DeviceType.CPU, GraphOptimizationLevel.ORT_ENABLE_ALL)
-                : Provider.GetProvider(DeviceType.GPU, _pipelineOptions.DeviceId, GraphOptimizationLevel.ORT_ENABLE_ALL);
+                : Provider.GetProvider(DeviceType.GPU, ResolveDeviceId(), GraphOptimizationLevel.ORT_ENABLE_ALL);
 
             var upscalerConfig = new UpscalerConfig
             {
@@ -442,7 +485,7 @@ namespace Amuse.Host.OnnxRuntime
 
             _executionProvider = extractConfig.DeviceType == DeviceType.CPU
                 ? Provider.GetProvider(DeviceType.CPU, GraphOptimizationLevel.ORT_DISABLE_ALL)
-                : Provider.GetProvider(DeviceType.GPU, _pipelineOptions.DeviceId, GraphOptimizationLevel.ORT_DISABLE_ALL);
+                : Provider.GetProvider(DeviceType.GPU, ResolveDeviceId(), GraphOptimizationLevel.ORT_DISABLE_ALL);
 
             var extractorConfig = new ExtractorConfig
             {
