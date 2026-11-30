@@ -14,12 +14,11 @@ namespace Amuse.App.Common
         private string _name;
         private PipelineType _pipeline;
         private View[] _viewFilter;
-        private int _channels = 3;
         private int _sampleSize;
-        private Normalization _normalization = Normalization.ZeroToOne;
         private Normalization _outputNormalization = Normalization.OneToOne;
-        private int _outputChannels = 1;
-        private bool _isDynamicOutput;
+        private string _inputName;
+        private float _inputScale = 1f;
+        private float[] _inputMean;
         private float _memorySize = 1;
         private CheckpointComponent _checkpoint;
         private ExtractInputOptions _defaultOptions;
@@ -62,23 +61,11 @@ namespace Amuse.App.Common
             set { SetProperty(ref _type, value); }
         }
 
-        public int Channels
-        {
-            get { return _channels; }
-            set { SetProperty(ref _channels, value); }
-        }
-
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public int SampleSize
         {
             get { return _sampleSize; }
             set { SetProperty(ref _sampleSize, value); }
-        }
-
-        public Normalization Normalization
-        {
-            get { return _normalization; }
-            set { SetProperty(ref _normalization, value); }
         }
 
         public Normalization OutputNormalization
@@ -87,17 +74,24 @@ namespace Amuse.App.Common
             set { SetProperty(ref _outputNormalization, value); }
         }
 
-        public int OutputChannels
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string InputName
         {
-            get { return _outputChannels; }
-            set { SetProperty(ref _outputChannels, value); }
+            get { return _inputName; }
+            set { SetProperty(ref _inputName, value); }
         }
 
-        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
-        public bool IsDynamicOutput
+        public float InputScale
         {
-            get { return _isDynamicOutput; }
-            set { SetProperty(ref _isDynamicOutput, value); }
+            get { return _inputScale; }
+            set { SetProperty(ref _inputScale, value); }
+        }
+
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public float[] InputMean
+        {
+            get { return _inputMean; }
+            set { SetProperty(ref _inputMean, value); }
         }
 
         public float MemorySize
@@ -200,12 +194,11 @@ namespace Amuse.App.Common
                 Name = Name,
                 Pipeline = Pipeline,
                 Type = Type,
-                Channels = Channels,
-                Normalization = Normalization,
                 OutputNormalization = OutputNormalization,
                 SampleSize = SampleSize,
-                OutputChannels = OutputChannels,
-                IsDynamicOutput = IsDynamicOutput,
+                InputName = InputName,
+                InputScale = InputScale,
+                InputMean = InputMean?.ToArray(),
                 ViewFilter = ViewFilter?.ToArray(),
                 Checkpoint = Checkpoint.DeepClone(),
                 DefaultOptions = DefaultOptions.DeepClone(),

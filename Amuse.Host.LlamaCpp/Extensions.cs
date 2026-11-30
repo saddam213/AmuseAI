@@ -1,6 +1,9 @@
 using Amuse.Common;
+using Microsoft.Extensions.Logging;
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using TensorStack.Common.Hardware;
 using TensorStack.LlamaCpp;
 using PipelineCommon = TensorStack.LlamaCpp.Common;
 
@@ -15,8 +18,10 @@ namespace Amuse.Host.LlamaCpp
         /// </summary>
         /// <param name="options">The options.</param>
         /// <param name="pipelineOptions">The pipeline options.</param>
+        /// <param name="devices">The llama.cpp devices.</param>
+        /// <param name="logger">The logger.</param>
         /// <returns>PipelineCommon.LlamaCppOptions.</returns>
-        internal static PipelineCommon.LlamaCppOptions CreateLoadOptions(this PipelineCreateOptions options, PipelineLoadOptions pipelineOptions)
+        internal static PipelineCommon.LlamaCppOptions CreateLoadOptions(this PipelineCreateOptions options, PipelineLoadOptions pipelineOptions, IReadOnlyList<BackendDevice> devices, ILogger logger)
         {
             var backend = GetBackend(options);
             return new PipelineCommon.LlamaCppOptions
@@ -24,7 +29,7 @@ namespace Amuse.Host.LlamaCpp
                 ModelPath = GetModelPath(pipelineOptions),
                 ProjectorPath = GetProjectorPath(pipelineOptions),
                 Template = GetTemplate(pipelineOptions),
-                Device = GetDevice(pipelineOptions, backend),
+                Device = GetDevice(pipelineOptions, backend, devices, logger),
                 GpuLayers = GetGpuLayers(pipelineOptions),
                 Threads = pipelineOptions.ExecutionOptions?.Threads ?? 0,
                 IsCacheOffloadEnabled = GetCacheOffload(pipelineOptions),
@@ -90,13 +95,15 @@ namespace Amuse.Host.LlamaCpp
 
 
         /// <summary>
-        /// Gets the backend device index.
+        /// Gets the index of the selected device within the GPUs llama.cpp lists.
         /// </summary>
         /// <param name="pipelineOptions">The pipeline options.</param>
         /// <param name="backend">The backend.</param>
-        private static int GetDevice(PipelineLoadOptions pipelineOptions, string backend)
+        /// <param name="devices">The llama.cpp devices.</param>
+        /// <param name="logger">The logger.</param>
+        private static int GetDevice(PipelineLoadOptions pipelineOptions, string backend, IReadOnlyList<BackendDevice> devices, ILogger logger)
         {
-            return backend == "vulkan" ? pipelineOptions.DeviceId : pipelineOptions.DeviceVendorIndex;
+            return HostDeviceSelector.SelectIndex(devices, pipelineOptions, backend != "vulkan", logger);
         }
 
 

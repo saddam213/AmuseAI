@@ -8,6 +8,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using TensorStack.Common;
+using TensorStack.Common.Hardware;
 using TensorStack.WPF.Controls;
 
 namespace Amuse.App.Tools
@@ -98,7 +99,6 @@ namespace Amuse.App.Tools
                         return new GpuInfo
                         (
                             device.Name,
-                            device.DeviceType,
                             device.DriverVersion,
                             MegabytesToGB(device.MemoryTotal),
                             MegabytesToGB(Math.Max(0, device.MemoryTotal - status.MemoryUsage)),
@@ -177,7 +177,7 @@ namespace Amuse.App.Tools
         /// <summary>
         /// GpuInfo structure.
         /// </summary>
-        private sealed record GpuInfo(string Name, string DeviceType, string DriverVersion, double VramTotalGB, double VramAvailableGB, double SharedMemoryGB, int UsagePercent);
+        private sealed record GpuInfo(string Name, string DriverVersion, double VramTotalGB, double VramAvailableGB, double SharedMemoryGB, int UsagePercent);
 
 
         /// <summary>

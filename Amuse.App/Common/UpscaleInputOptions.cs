@@ -8,7 +8,6 @@ namespace Amuse.App.Common
     {
         private bool _isTileEnabled;
         private int _tileSize;
-        private int _tileOverlap;
         private long _seed;
         private int _windowSize;
         private int _temporalChunkSize;
@@ -26,14 +25,6 @@ namespace Amuse.App.Common
         {
             get { return _tileSize; }
             set { SetProperty(ref _tileSize, value); }
-        }
-
-
-        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
-        public int TileOverlap
-        {
-            get { return _tileOverlap; }
-            set { SetProperty(ref _tileOverlap, value); }
         }
 
 
@@ -75,7 +66,6 @@ namespace Amuse.App.Common
             return new UpscaleInputOptions
             {
                 IsTileEnabled = IsTileEnabled,
-                TileOverlap = TileOverlap,
                 TileSize = TileSize,
                 Seed = Seed,
                 WindowSize = WindowSize,

@@ -340,9 +340,6 @@ Download again to complete it.</value>
   <data name="ToolTip_MemoryMode_LlamaCpp_Balanced" xml:space="preserve">
     <value>Uses the GPU Layers and Cache Offload values from the execution options.</value>
   </data>
-  <data name="ToolTip_MemoryMode_OnnxRuntime" xml:space="preserve">
-    <value>OnnxRuntime manages its own memory, this setting has no effect.</value>
-  </data>
   <data name="ToolTip_WeightType" xml:space="preserve">
     <value>Converts the model weights to this type when loading. Smaller types use less memory but load slower and lose some quality. Default keeps the model&apos;s own type.</value>
   </data>

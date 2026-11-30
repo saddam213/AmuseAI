@@ -354,9 +354,6 @@
   <data name="FirstFrameLastFrame" xml:space="preserve">
     <value>Erster/letzter Frame</value>
   </data>
-  <data name="DynamicOutputShape" xml:space="preserve">
-    <value>Dynamische Ausgabeform</value>
-  </data>
   <data name="Settings" xml:space="preserve">
     <value>Einstellungen</value>
   </data>
@@ -863,12 +860,6 @@
   </data>
   <data name="SampleSize" xml:space="preserve">
     <value>Sample-Größe</value>
-  </data>
-  <data name="OutputChannels" xml:space="preserve">
-    <value>Ausgabekanäle</value>
-  </data>
-  <data name="InputNormalization" xml:space="preserve">
-    <value>Eingabenormalisierung</value>
   </data>
   <data name="OutputNormalization" xml:space="preserve">
     <value>Ausgabenormalisierung</value>
@@ -2101,9 +2092,6 @@ Jetzt herunterladen?</value>
   <data name="ExtractModelDescription" xml:space="preserve">
     <value>Was der Extraktor erzeugt, sein Name und woher er stammt.</value>
   </data>
-  <data name="ExtractWizardLocalFileDescription" xml:space="preserve">
-    <value>Eine Extraktordatei, die sich bereits auf diesem PC befindet, ein .onnx-Modell.</value>
-  </data>
   <data name="ExtractWizardModelDescription" xml:space="preserve">
     <value>Wählen Sie den integrierten Extraktor, der Ihrem am ähnlichsten ist, seine Einstellungen werden für den neuen übernommen.</value>
   </data>
@@ -2495,7 +2483,7 @@ Benötigte gemeinsame Komponenten werden ebenfalls eingereiht.</value>
     <value>Das Backend und die Pipeline, die den Upscaler ausführen, und woher er stammt.</value>
   </data>
   <data name="UpscaleWizardLocalFileDescription" xml:space="preserve">
-    <value>Eine Upscaler-Datei, die sich bereits auf diesem PC befindet, z. B. .pth, .safetensors oder .onnx.</value>
+    <value>Eine Upscaler-Datei, die sich bereits auf diesem PC befindet, z. B. .pth, .safetensors oder .gguf.</value>
   </data>
   <data name="UpscaleWizardModelDescription" xml:space="preserve">
     <value>Bild-Upscaler wie ESRGAN verwenden die Upscale-Pipeline, SeedVR2 und RelayVSR sind Video-Upscaler.</value>

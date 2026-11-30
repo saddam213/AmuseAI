@@ -61,60 +61,6 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to None.
-        /// </summary>
-        public static string AdapterFlags0 {
-            get {
-                return ResourceManager.GetString("AdapterFlags0", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Remote.
-        /// </summary>
-        public static string AdapterFlags1 {
-            get {
-                return ResourceManager.GetString("AdapterFlags1", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Software.
-        /// </summary>
-        public static string AdapterFlags2 {
-            get {
-                return ResourceManager.GetString("AdapterFlags2", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to GPU.
-        /// </summary>
-        public static string AdapterType0 {
-            get {
-                return ResourceManager.GetString("AdapterType0", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to NPU.
-        /// </summary>
-        public static string AdapterType1 {
-            get {
-                return ResourceManager.GetString("AdapterType1", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Other.
-        /// </summary>
-        public static string AdapterType2 {
-            get {
-                return ResourceManager.GetString("AdapterType2", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Square.
         /// </summary>
         public static string AspectType0 {
@@ -309,6 +255,15 @@ namespace Amuse.App.Resources {
         public static string ExtractorType2 {
             get {
                 return ResourceManager.GetString("ExtractorType2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Interpolation.
+        /// </summary>
+        public static string ExtractorType3 {
+            get {
+                return ResourceManager.GetString("ExtractorType3", resourceCulture);
             }
         }
         

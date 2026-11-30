@@ -28,10 +28,10 @@ namespace Amuse.App.Views
         /// <summary>
         /// Initializes a new instance of the <see cref="VideoInterpolateView"/> class.
         /// </summary>
-        public VideoInterpolateView(Settings settings, NavigationService navigationService, IModelDownloadService downloadService, IModelAccessService modelAccessService, IHistoryService historyService, IInterpolationService interpolationService, ILogger<VideoInterpolateView> logger)
+        public VideoInterpolateView(Settings settings, NavigationService navigationService, IModelDownloadService downloadService, IModelAccessService modelAccessService, IHistoryService historyService, IExtractService extractService, ILogger<VideoInterpolateView> logger)
             : base(settings, navigationService, downloadService, modelAccessService, historyService, logger)
         {
-            InterpolationService = interpolationService;
+            ExtractService = extractService;
             InitializeComponent();
         }
 
@@ -41,9 +41,9 @@ namespace Amuse.App.Views
         public override View View => View.VideoInterpolate;
 
         /// <summary>
-        /// Gets the interpolation service.
+        /// Gets the extract service, it runs the interpolation model.
         /// </summary>
-        public IInterpolationService InterpolationService { get; }
+        public IExtractService ExtractService { get; }
 
         /// <summary>
         /// Gets or sets the result video.
@@ -88,7 +88,8 @@ namespace Amuse.App.Views
         /// <param name="args">The arguments.</param>
         public override Task OpenAsync(OpenViewArgs args = null)
         {
-            IsPipelineLoaded = InterpolationService.IsLoaded;
+            ModelControl.SetPipeline(IsModelOwner() ? ExtractService.Pipeline : null);
+            IsPipelineLoaded = IsModelOwner() && ExtractService.IsLoaded && ExtractService.Pipeline.ExtractModel == CurrentPipeline?.ExtractModel;
             return base.OpenAsync(args);
         }
 
@@ -116,10 +117,9 @@ namespace Amuse.App.Views
             {
                 Progress.Indeterminate($"{AppDefault.LoadingPipeline}...");
 
-                if (!await ModelAccessService.RequestInterpolationAccessAsync(CurrentPipeline))
-                    throw new OperationCanceledException();
+                await RequestModelAccessAsync(CurrentPipeline);
 
-                await InterpolationService.LoadAsync(CurrentPipeline.Device);
+                await ExtractService.LoadAsync(CurrentPipeline);
 
                 Logger.LogInformation("[VideoInterpolate] [LoadPipeline] Pipeline successfully loaded, Elapsed: {Elapsed:c}", Stopwatch.GetElapsedTime(timestamp));
                 return true;
@@ -152,7 +152,8 @@ namespace Amuse.App.Views
 
             try
             {
-                await InterpolationService.UnloadAsync();
+                if (IsModelOwner())
+                    await ExtractService.UnloadAsync();
                 Logger.LogInformation("[VideoInterpolate] [UnloadPipeline] Pipeline unloaded successfully, Elapsed: {Elapsed:c}", Stopwatch.GetElapsedTime(timestamp));
                 return true;
             }
@@ -162,6 +163,15 @@ namespace Amuse.App.Views
                 await DialogService.ShowErrorAsync(AppErrors.UnloadPipelineTitle, ex.Message);
                 return false;
             }
+        }
+
+
+        /// <summary>
+        /// Determines whether the extract service has the interpolation model of this view loaded, another view can have loaded an extractor.
+        /// </summary>
+        private bool IsModelOwner()
+        {
+            return ModelAccessService.IsExtractModelOwner(View);
         }
 
 
@@ -183,7 +193,7 @@ namespace Amuse.App.Views
                 Statistics.Start();
 
                 // Interpolation
-                var resultVideo = await InterpolationService.ExecuteAsync(new InterpolationRequest
+                var resultVideo = await ExtractService.ExecuteAsync(new ExtractInterpolationRequest
                 {
                     VideoStream = _sourceVideo,
                     Frames = _sourceVideo.FrameCount,
@@ -213,7 +223,7 @@ namespace Amuse.App.Views
             catch (Exception ex)
             {
                 Statistics.Clear();
-                IsPipelineLoaded = InterpolationService.IsLoaded;
+                IsPipelineLoaded = ExtractService.IsLoaded && IsModelOwner();
                 Logger.LogError(ex, "[VideoInterpolate] [Execute] An exception occurred executing pipeline, Elapsed: {Elapsed:c}", Stopwatch.GetElapsedTime(timestamp));
                 await DialogService.ShowErrorAsync(AppErrors.ExecutePipelineTitle, ex.Message);
             }
@@ -255,7 +265,7 @@ namespace Amuse.App.Views
                     var options = automationJob.InterpolateOptions;
 
                     // Interpolate
-                    var resultVideo = await InterpolationService.ExecuteAsync(new InterpolationRequest
+                    var resultVideo = await ExtractService.ExecuteAsync(new ExtractInterpolationRequest
                     {
                         VideoStream = _sourceVideo,
                         Frames = _sourceVideo.FrameCount,
@@ -292,7 +302,7 @@ namespace Amuse.App.Views
             catch (Exception ex)
             {
                 Statistics.Clear();
-                IsPipelineLoaded = InterpolationService.IsLoaded;
+                IsPipelineLoaded = ExtractService.IsLoaded && IsModelOwner();
                 Logger.LogError(ex, "[VideoInterpolate] [ExecuteAutomation] An exception occurred executing pipeline, Elapsed: {Elapsed:c}", Stopwatch.GetElapsedTime(timestamp));
                 await DialogService.ShowErrorAsync(AppErrors.ExecuteAutomationTitle, ex.Message);
             }
@@ -312,7 +322,7 @@ namespace Amuse.App.Views
         /// </summary>
         protected override bool CanExecute()
         {
-            return _sourceVideo is not null && InterpolationService.IsLoaded && !InterpolationService.IsExecuting;
+            return _sourceVideo is not null && ExtractService.IsLoaded && IsModelOwner() && !ExtractService.IsExecuting;
         }
 
 
@@ -321,7 +331,7 @@ namespace Amuse.App.Views
         /// </summary>
         protected override bool CanExecuteAutomation()
         {
-            return InterpolationService.IsLoaded && !InterpolationService.IsExecuting && AutomationOptions?.IsValid() == true;
+            return ExtractService.IsLoaded && IsModelOwner() && !ExtractService.IsExecuting && AutomationOptions?.IsValid() == true;
         }
 
 
@@ -331,10 +341,13 @@ namespace Amuse.App.Views
         protected override async Task CancelAsync()
         {
             await base.CancelAsync();
-            if (InterpolationService.IsLoading)
+            if (!IsModelOwner())
+                return;
+
+            if (ExtractService.IsLoading)
                 CurrentPipeline = null;
 
-            await InterpolationService.CancelAsync();
+            await ExtractService.CancelAsync();
         }
 
 
@@ -343,7 +356,7 @@ namespace Amuse.App.Views
         /// </summary>
         protected override bool CanCancel()
         {
-            return base.CanCancel() || InterpolationService.CanCancel;
+            return base.CanCancel() || (IsModelOwner() && ExtractService.CanCancel);
         }
 
 

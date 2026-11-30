@@ -327,6 +327,12 @@
   <data name="IsTransparent" xml:space="preserve">
     <value>透明</value>
   </data>
+  <data name="PoseHands" xml:space="preserve">
+    <value>手</value>
+  </data>
+  <data name="PoseFace" xml:space="preserve">
+    <value>顔</value>
+  </data>
   <data name="SamplingEnabled" xml:space="preserve">
     <value>サンプリングを有効化</value>
   </data>
@@ -356,9 +362,6 @@
   </data>
   <data name="FirstFrameLastFrame" xml:space="preserve">
     <value>先頭フレーム／最終フレーム</value>
-  </data>
-  <data name="DynamicOutputShape" xml:space="preserve">
-    <value>動的出力形状</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>設定</value>
@@ -872,12 +875,6 @@
   </data>
   <data name="SampleSize" xml:space="preserve">
     <value>サンプルサイズ</value>
-  </data>
-  <data name="OutputChannels" xml:space="preserve">
-    <value>出力チャンネル</value>
-  </data>
-  <data name="InputNormalization" xml:space="preserve">
-    <value>入力正規化</value>
   </data>
   <data name="OutputNormalization" xml:space="preserve">
     <value>出力正規化</value>
@@ -1644,6 +1641,9 @@
   <data name="BackendDescriptionLlamaCpp" xml:space="preserve">
     <value>チャットとテキストアシスタント（言語モデル）</value>
   </data>
+  <data name="BackendDescriptionVisionCpp" xml:space="preserve">
+    <value>抽出とビデオフレーム補間</value>
+  </data>
   <data name="Apply" xml:space="preserve">
     <value>適用</value>
   </data>
@@ -2313,7 +2313,7 @@
     <value>ESRGANなどの画像アップスケーラーはUpscaleパイプラインを使用します。SeedVR2とRelayVSRは動画アップスケーラーです。</value>
   </data>
   <data name="UpscaleWizardLocalFileDescription" xml:space="preserve">
-    <value>このPCにあるアップスケーラーファイル(.pth、.safetensors、.onnx など)。</value>
+    <value>このPCにあるアップスケーラーファイル(.pth、.safetensors、.gguf など)。</value>
   </data>
   <data name="UpscaleModelDescription" xml:space="preserve">
     <value>アップスケーラーを実行するバックエンドとパイプライン、および入手元。</value>
@@ -2323,9 +2323,6 @@
   </data>
   <data name="ExtractWizardWorksLike" xml:space="preserve">
     <value>類似モデル</value>
-  </data>
-  <data name="ExtractWizardLocalFileDescription" xml:space="preserve">
-    <value>このPCにある抽出モデルファイル(.onnx)。</value>
   </data>
   <data name="ExtractModelDescription" xml:space="preserve">
     <value>抽出モデルの種類、名前、入手元。</value>

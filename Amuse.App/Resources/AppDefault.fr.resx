@@ -354,9 +354,6 @@
   <data name="FirstFrameLastFrame" xml:space="preserve">
     <value>Première et dernière image</value>
   </data>
-  <data name="DynamicOutputShape" xml:space="preserve">
-    <value>Forme de sortie dynamique</value>
-  </data>
   <data name="Settings" xml:space="preserve">
     <value>Paramètres</value>
   </data>
@@ -863,12 +860,6 @@
   </data>
   <data name="SampleSize" xml:space="preserve">
     <value>Taille d'échantillon</value>
-  </data>
-  <data name="OutputChannels" xml:space="preserve">
-    <value>Canaux de sortie</value>
-  </data>
-  <data name="InputNormalization" xml:space="preserve">
-    <value>Normalisation d'entrée</value>
   </data>
   <data name="OutputNormalization" xml:space="preserve">
     <value>Normalisation de sortie</value>
@@ -2101,9 +2092,6 @@ Les télécharger maintenant ?</value>
   <data name="ExtractModelDescription" xml:space="preserve">
     <value>Ce que produit l'extracteur, son nom et sa provenance.</value>
   </data>
-  <data name="ExtractWizardLocalFileDescription" xml:space="preserve">
-    <value>Un fichier d'extracteur déjà présent sur ce PC, un modèle .onnx.</value>
-  </data>
   <data name="ExtractWizardModelDescription" xml:space="preserve">
     <value>Choisissez l'extracteur intégré le plus proche du vôtre, ses paramètres sont utilisés pour le nouveau.</value>
   </data>
@@ -2495,7 +2483,7 @@ Les composants partagés dont ils ont besoin sont aussi mis en file d'attente.</
     <value>Le backend et le pipeline qui exécutent l'upscaler, et sa provenance.</value>
   </data>
   <data name="UpscaleWizardLocalFileDescription" xml:space="preserve">
-    <value>Un fichier d'upscaler déjà présent sur ce PC, comme .pth, .safetensors ou .onnx.</value>
+    <value>Un fichier d'upscaler déjà présent sur ce PC, comme .pth, .safetensors ou .gguf.</value>
   </data>
   <data name="UpscaleWizardModelDescription" xml:space="preserve">
     <value>Les upscalers d'image comme ESRGAN utilisent le pipeline Upscale, SeedVR2 et RelayVSR sont des upscalers vidéo.</value>

@@ -929,15 +929,6 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to OnnxRuntime manages its own memory, this setting has no effect.
-        /// </summary>
-        public static string ToolTip_MemoryMode_OnnxRuntime {
-            get {
-                return ResourceManager.GetString("ToolTip_MemoryMode_OnnxRuntime", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Converts the model weights to this type when loading. Smaller types use less memory but load slower and lose some quality. Default keeps the model&apos;s own type.
         /// </summary>
         public static string ToolTip_WeightType {

@@ -105,7 +105,7 @@ namespace Amuse.Host.AudioCpp
                 await SendLoadingProgress();
                 _pipelineOptions = request.LoadOptions;
 
-                var loadOptions = _options.CreateLoadOptions(_pipelineOptions);
+                var loadOptions = _options.CreateLoadOptions(_pipelineOptions, Logger);
                 var backendDirectory = Path.Combine(_options.Directory, _options.Environment);
                 _pipeline ??= new AudioCppPipeline(backendDirectory, Logger);
                 await _pipeline.LoadAsync(loadOptions, cancellationToken);

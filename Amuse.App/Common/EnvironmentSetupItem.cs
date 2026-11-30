@@ -98,6 +98,7 @@ namespace Amuse.App.Common
                 BackendType.StableDiffusionCpp => "StableDiffusion.cpp ",
                 BackendType.AudioCpp => "Audio.cpp ",
                 BackendType.LlamaCpp => "Llama.cpp ",
+                BackendType.VisionCpp => "Vision.cpp ",
                 _ => null
             };
 
@@ -142,6 +143,7 @@ namespace Amuse.App.Common
                 BackendType.StableDiffusionCpp => AppDefault.BackendDescriptionStableDiffusionCpp,
                 BackendType.AudioCpp => AppDefault.BackendDescriptionAudioCpp,
                 BackendType.LlamaCpp => AppDefault.BackendDescriptionLlamaCpp,
+                BackendType.VisionCpp => AppDefault.BackendDescriptionVisionCpp,
                 _ => null
             };
         }

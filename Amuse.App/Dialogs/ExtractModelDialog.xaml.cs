@@ -2,13 +2,11 @@
 // Licensed under the Apache 2.0 License.
 using Amuse.App.Common;
 using Amuse.App.Resources;
-using Amuse.Common;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
-using TensorStack.Common;
 using TensorStack.WPF;
 using TensorStack.WPF.Controls;
 using TensorStack.WPF.Resources;
@@ -41,8 +39,7 @@ namespace Amuse.App.Dialogs
         public AsyncRelayCommand SaveCommand { get; }
         public AsyncRelayCommand CancelCommand { get; }
         public ObservableCollection<string> Errors { get; }
-        public CheckpointType[] CheckpointTypes { get; } = [CheckpointType.OnlineFile, CheckpointType.LocalFile];
-        public string FileFilter { get; } = DownloadLink.GetFileFilter(AppDefault.ModelFiles, [".onnx"]);
+        public CheckpointType[] CheckpointTypes { get; } = [CheckpointType.OnlineFolder, CheckpointType.LocalFolder];
         public bool IsUpdateMode => _originalExtractModel is not null;
 
         public ExtractModel ExtractModel
@@ -177,8 +174,6 @@ namespace Amuse.App.Dialogs
                 yield return string.Format(AppErrors.ValidationModelNameExists, ExtractModel.Name.Trim());
 
             // Options
-            if (ExtractModel.Channels <= 0)
-                yield return string.Format(AppErrors.ValidationGreaterThanZero, Default.Channels);
             if (ExtractModel.SampleSize < 0)
                 yield return string.Format(AppErrors.ValidationZeroOrGreater, AppDefault.SampleSize);
             if (ExtractModel.MemorySize < 0)
@@ -193,6 +188,9 @@ namespace Amuse.App.Dialogs
             // Checkpoint
             if (!ExtractModel.Checkpoint.IsValid(out var checkpointValidation))
                 yield return checkpointValidation;
+
+            if (string.IsNullOrEmpty(ExtractModel.Checkpoint.MainFile))
+                yield return AppErrors.ValidationMainFileEmpty;
         }
 
     }

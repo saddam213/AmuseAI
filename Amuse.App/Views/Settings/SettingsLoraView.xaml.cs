@@ -29,7 +29,7 @@ namespace Amuse.App.Views
         public SettingsLoraView(Settings settings, NavigationService navigationService, IModelDownloadService downloadService, IModelAccessService modelAccessService, IHistoryService historyService, ILogger<SettingsLoraView> logger)
             : base(settings, navigationService, downloadService, modelAccessService, historyService, logger)
         {
-            FilterBackends = [FilterOption.ShowAll(), .. Enum.GetValues<BackendType>().Where(x => x != BackendType.HuggingFace).Select(x => FilterOption.FromEnum(x))];
+            FilterBackends = [FilterOption.ShowAll(), .. App.Backends.Select(x => FilterOption.FromEnum(x))];
             FilterStatuses = FilterOption.ModelStatuses();
             FilterPipelines = [FilterOption.ShowAll(), .. settings.GetLoraPipelines().Select(x => FilterOption.FromValue(x.ToString()))];
             FilterBackend = FilterBackends[0];

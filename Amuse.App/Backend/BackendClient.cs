@@ -467,7 +467,6 @@ namespace Amuse.App.Runtime
                 {
                     IsTileEnabled = options?.IsTileEnabled ?? false,
                     TileSize = options?.TileSize ?? 0,
-                    TileOverlap = options?.TileOverlap ?? 0,
                     InputImages = [inputImage]
                 };
 
@@ -499,8 +498,7 @@ namespace Amuse.App.Runtime
                 UpscaleImageOptions = new UpscaleImageRunOptions
                 {
                     IsTileEnabled = options?.IsTileEnabled ?? false,
-                    TileSize = options?.TileSize ?? 0,
-                    TileOverlap = options?.TileOverlap ?? 0
+                    TileSize = options?.TileSize ?? 0
                 }
             };
             return RunVideoStreamAsync(runOptions, inputFrames, cancellationToken);
@@ -532,6 +530,29 @@ namespace Amuse.App.Runtime
         /// <param name="inputFrames">The input frames.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
         /// <exception cref="Exception">Pipeline Closed Unexpectedly</exception>
+        /// <summary>
+        /// Interpolates the video frames, streaming them through the host as they are read.
+        /// </summary>
+        /// <param name="inputFrames">The input frames.</param>
+        /// <param name="multiplier">The frame multiplier.</param>
+        /// <param name="frameCount">The input frame count.</param>
+        /// <param name="frameRate">The input frame rate.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        public IAsyncEnumerable<VideoFrame> InterpolateVideoStreamAsync(IAsyncEnumerable<VideoFrame> inputFrames, int multiplier, int frameCount, float frameRate, CancellationToken cancellationToken = default)
+        {
+            var runOptions = new PipelineRunOptions
+            {
+                InterpolateVideoOptions = new InterpolateVideoRunOptions
+                {
+                    Multiplier = multiplier,
+                    FrameCount = frameCount,
+                    FrameRate = frameRate
+                }
+            };
+            return RunVideoStreamAsync(runOptions, inputFrames, cancellationToken);
+        }
+
+
         private async IAsyncEnumerable<VideoFrame> RunVideoStreamAsync(PipelineRunOptions runOptions, IAsyncEnumerable<VideoFrame> inputFrames, [EnumeratorCancellation] CancellationToken cancellationToken)
         {
             var inputItems = CreateStreamItemsAsync(inputFrames, cancellationToken);
@@ -661,7 +682,9 @@ namespace Amuse.App.Runtime
                 JointRadius = options?.JointRadius ?? 0,
                 BoneRadius = options?.BoneRadius ?? 0,
                 BoneThickness = options?.BoneThickness ?? 0,
-                IsTransparent = options?.IsTransparent ?? false
+                IsTransparent = options?.IsTransparent ?? false,
+                IsHandEnabled = options?.IsHandEnabled ?? true,
+                IsFaceEnabled = options?.IsFaceEnabled ?? true
             };
         }
 
@@ -947,21 +970,30 @@ namespace Amuse.App.Runtime
 
 
         /// <summary>
+        /// Creates the load options with the selected device, the backend host looks the device up by LUID and matches it to its own device list.
+        /// </summary>
+        private PipelineLoadOptions CreatePipelineLoadOptions()
+        {
+            var device = Pipeline.Device;
+            return new PipelineLoadOptions
+            {
+                DeviceName = device.Name,
+                DeviceLuid = device.DeviceLuid,
+                IsLegacyDeviceDetection = Settings.IsLegacyDeviceDetection
+            };
+        }
+
+
+        /// <summary>
         /// Gets the load options for an extract-only pipeline.
         /// </summary>
         /// <param name="model">The extract model.</param>
         private PipelineLoadOptions GetPipelineLoadOptions(ExtractModel model)
         {
-            var device = Pipeline.Device;
-            return new PipelineLoadOptions
+            return CreatePipelineLoadOptions() with
             {
                 Pipeline = model.Pipeline,
                 ProcessType = Pipeline.ProcessType,
-                Device = device.DeviceCode,
-                DeviceId = device.DeviceId,
-                DeviceBusId = device.PCIBusId,
-                DeviceVendor = device.Vendor,
-                DeviceVendorIndex = device.VendorIndex,
                 MemoryMode = GetMemoryMode(model.MemorySize),
                 ExecutionOptions = GetExecutionOptions(),
                 ExtractConfig = GetExtractConfig(model)
@@ -982,13 +1014,12 @@ namespace Amuse.App.Runtime
             {
                 Type = (ExtractType)model.Type,
                 DeviceType = Pipeline.Device.Type,
-                ModelPath = model.Checkpoint?.Resolve(Settings, Settings.DirectoryExtract, ResolveComponentFiles),
-                Channels = model.Channels,
+                ModelPath = model.Checkpoint?.Resolve(Settings, Settings.DirectoryExtract, true),
                 SampleSize = model.SampleSize,
-                Normalization = model.Normalization,
                 OutputNormalization = model.OutputNormalization,
-                OutputChannels = model.OutputChannels,
-                IsDynamicOutput = model.IsDynamicOutput
+                InputName = model.InputName,
+                InputScale = model.InputScale,
+                InputMean = model.InputMean
             };
         }
 
@@ -999,16 +1030,10 @@ namespace Amuse.App.Runtime
         /// <param name="model">The upscale model.</param>
         private PipelineLoadOptions GetPipelineLoadOptions(UpscaleModel model)
         {
-            var device = Pipeline.Device;
-            return new PipelineLoadOptions
+            return CreatePipelineLoadOptions() with
             {
                 Pipeline = model.Pipeline,
                 ProcessType = Pipeline.ProcessType,
-                Device = device.DeviceCode,
-                DeviceId = device.DeviceId,
-                DeviceBusId = device.PCIBusId,
-                DeviceVendor = device.Vendor,
-                DeviceVendorIndex = device.VendorIndex,
                 MemoryMode = GetMemoryMode(model.MemorySize),
                 ExecutionOptions = GetExecutionOptions(),
                 UpscaleConfig = GetUpscaleConfig(model)
@@ -1036,30 +1061,20 @@ namespace Amuse.App.Runtime
                 DiffusionModelPath = model.IsVideoUpscaler ? modelPath : null,
                 VaePath = vaePath,
                 ScaleFactor = model.ScaleFactor,
-                TileSize = model.DefaultOptions?.TileSize ?? 0,
-                Channels = model.Channels,
-                SampleSize = model.SampleSize,
-                Normalization = model.Normalization,
-                OutputNormalization = model.OutputNormalization
+                TileSize = model.DefaultOptions?.TileSize ?? 0
             };
         }
 
 
         private PipelineLoadOptions GetPipelineLoadOptions(DiffusionModel model)
         {
-            var device = Pipeline.Device;
-            return new PipelineLoadOptions
+            return CreatePipelineLoadOptions() with
             {
                 LoraAdapterPath = Path.GetFullPath(Settings.DirectoryLoraAdapter),
                 Template = model.Template,
                 Pipeline = model.Pipeline,
                 ModelType = model.ModelType,
                 ProcessType = Pipeline.ProcessType,
-                Device = device.DeviceCode,
-                DeviceId = device.DeviceId,
-                DeviceBusId = device.PCIBusId,
-                DeviceVendor = device.Vendor,
-                DeviceVendorIndex = device.VendorIndex,
                 MemoryMode = GetMemoryMode(model.GetMemorySize(Pipeline.CheckpointType)),
                 ControlNet = ControlNetConfig(),
                 LoraAdapters = GetLoraAdapters(),
@@ -1071,19 +1086,13 @@ namespace Amuse.App.Runtime
 
         private PipelineLoadOptions GetPipelineLoadOptions(LanguageModel model)
         {
-            var device = Pipeline.Device;
-            return new PipelineLoadOptions
+            return CreatePipelineLoadOptions() with
             {
                 LoraAdapterPath = Path.GetFullPath(Settings.DirectoryLoraAdapter),
                 Template = model.Template,
                 Pipeline = model.Pipeline,
                 ModelType = model.ModelType,
                 ProcessType = Pipeline.ProcessType,
-                Device = device.DeviceCode,
-                DeviceId = device.DeviceId,
-                DeviceBusId = device.PCIBusId,
-                DeviceVendor = device.Vendor,
-                DeviceVendorIndex = device.VendorIndex,
                 MemoryMode = GetMemoryMode(model.GetMemorySize(Pipeline.CheckpointType)),
                 LoraAdapters = GetLoraAdapters(),
                 CheckpointConfig = GetCheckpoint(model.GetCheckpoint(Pipeline.CheckpointType), Settings.DirectoryLangaugeModel),

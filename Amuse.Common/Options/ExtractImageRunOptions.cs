@@ -24,6 +24,8 @@ namespace Amuse.Common
         public float BoneRadius { get; set; }
         public float BoneThickness { get; set; }
         public bool IsTransparent { get; set; }
+        public bool IsHandEnabled { get; set; } = true;
+        public bool IsFaceEnabled { get; set; } = true;
 
         [JsonIgnore]
         public List<ImageTensor> InputImages { get; set; } = [];

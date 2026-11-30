@@ -491,7 +491,6 @@ namespace Amuse.App
                 return true;
 
             return Templates?.DiffusionTemplates?.Any(x => x.Pipeline == pipeline
-                && x.Backend != BackendType.OnnxRuntime
                 && (x.MediaType == MediaType.Image || x.MediaType == MediaType.Video)) == true;
         }
 

@@ -514,7 +514,6 @@ namespace Amuse.App.Services
         {
             return backend switch
             {
-                BackendType.OnnxRuntime => new OnnxBackendClient(_settings, _toolService, _mediaService, _logger, ServerType.OnnxRuntimeUpscale),
                 BackendType.StableDiffusionCpp => new StableDiffusionCppClient(_settings, _toolService, _mediaService, _environmentService, _logger, ServerType.StableDiffusionCppUpscale),
                 _ => throw new NotSupportedException(string.Format(AppErrors.UpscaleBackendNotSupported, backend))
             };

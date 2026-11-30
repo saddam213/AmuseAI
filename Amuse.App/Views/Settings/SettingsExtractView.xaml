@@ -101,23 +101,11 @@
                                 <TextBlock Text="{CommonControls:Localize MemorySize}" Style="{StaticResource FieldTextBlockStyle}" />
                                 <TextBox Text="{Binding SelectedModel.MemorySize, Mode=OneWay, StringFormat={}{0:0.#} GB}" IsReadOnly="True"/>
                             </StackPanel>
-                            <StackPanel Margin="2,0,2,0">
-                                <TextBlock Text="{CommonControls:Localize Channels}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBox Text="{Binding SelectedModel.Channels, Mode=OneWay}" IsReadOnly="True"/>
-                            </StackPanel>
                         </UniformGrid>
                         <UniformGrid Columns="4" Margin="0,6,0,0">
                             <StackPanel Margin="0,0,2,0">
                                 <TextBlock Text="{CommonControls:Localize SampleSize}" Style="{StaticResource FieldTextBlockStyle}" />
                                 <TextBox Text="{Binding SelectedModel.SampleSize, Mode=OneWay}" IsReadOnly="True"/>
-                            </StackPanel>
-                            <StackPanel Margin="2,0,2,0">
-                                <TextBlock Text="{CommonControls:Localize OutputChannels}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBox Text="{Binding SelectedModel.OutputChannels, Mode=OneWay}" IsReadOnly="True"/>
-                            </StackPanel>
-                            <StackPanel Margin="2,0,2,0">
-                                <TextBlock Text="{CommonControls:Localize InputNormalization}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBox Text="{Binding SelectedModel.Normalization, Mode=OneWay}" IsReadOnly="True"/>
                             </StackPanel>
                             <StackPanel Margin="2,0,2,0">
                                 <TextBlock Text="{CommonControls:Localize OutputNormalization}" Style="{StaticResource FieldTextBlockStyle}" />

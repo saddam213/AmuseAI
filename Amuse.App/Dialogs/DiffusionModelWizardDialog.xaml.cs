@@ -331,7 +331,7 @@ namespace Amuse.App.Dialogs
             _selectedBackend = backend;
             CheckpointTypes = [DataType.Default, .. backend.Value.GetDataTypes()];
             SelectedCheckpointType = null;
-            FileFilter = backend == BackendType.OnnxRuntime ? $"{AppDefault.ModelFiles}|*.onnx;" : $"{AppDefault.ModelFiles}|*.safetensors;*.gguf;";
+            FileFilter = $"{AppDefault.ModelFiles}|*.safetensors;*.gguf;";
         }
 
 

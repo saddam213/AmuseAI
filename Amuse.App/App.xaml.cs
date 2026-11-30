@@ -17,6 +17,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Media;
 using System.Windows.Threading;
+using TensorStack.Common;
 using TensorStack.Common.Common;
 using TensorStack.WPF;
 using TensorStack.WPF.Dialogs;
@@ -35,6 +36,7 @@ namespace Amuse.App
         public static readonly string AppVersionTag = GetAppVersionTag();           // v0.3.0
         public static readonly string AppVersionDisplay = GetAppVersionDisplay();   // v0.3.0-dev
         public static readonly string AppDisplayName = GetAppDisplayName();         // Amuse v0.3.0-dev
+        public static readonly BackendType[] Backends = [BackendType.StableDiffusionCpp, BackendType.AudioCpp, BackendType.LlamaCpp, BackendType.VisionCpp];
         private static readonly TimeSpan _shutdownTimeout = TimeSpan.FromSeconds(30);
         private readonly CancellationTokenSource _cancellationTokenSource;
         private readonly Splashscreen _splashscreen = new();
@@ -93,7 +95,6 @@ namespace Amuse.App
             builder.Services.AddSingleton<ILanguageService, LanguageService>();
             builder.Services.AddSingleton<IAudioService, AudioService>();
             builder.Services.AddSingleton<IEnvironmentService, EnvironmentService>();
-            builder.Services.AddSingleton<IInterpolationService, InterpolationService>();
             builder.Services.AddSingleton<IModelDownloadService, ModelDownloadService>();
             builder.Services.AddSingleton<IModelAccessService, ModelAccessService>();
             builder.Services.AddSingleton<IMigrationService, MigrationService>();
@@ -264,7 +265,7 @@ namespace Amuse.App
             _settings.InitializeDevices(devices);
             foreach (var device in devices)
             {
-                Log.Logger.Information($"[AppStartup] Device found, Vendor: {device.Vendor}, Name: {device.Name}, DeviceId: {device.DeviceId}, PCIBusId: {device.PCIBusId}, DeviceType: {device.DeviceType}, HardwareLUID: {device.HardwareLUID}, Memory: {device.Memory}MB");
+                Log.Logger.Information($"[AppStartup] Device found, Vendor: {device.Vendor}, Name: {device.Name}, DeviceId: {device.DeviceId}, PCIBusId: {device.PCIBusId}, HardwareLUID: {device.HardwareLUID}, Memory: {device.Memory}MB");
             }
 
             // Run Migrations, before the main window so the app setup sees the environments already deleted

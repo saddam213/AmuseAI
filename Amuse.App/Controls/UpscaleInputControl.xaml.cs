@@ -17,7 +17,6 @@ namespace Amuse.App.Controls
         private const int DefaultVideoWindowSize = 16;
         private const int DefaultVideoTemporalChunkSize = 1;
         private InputTabOption _selectedOption;
-        private bool _isTileOptionsVisible = true;
         private bool _isVideoOptionsVisible;
         private bool _isTileSizeOptionVisible;
         private bool _isTemporalChunkOptionVisible;
@@ -83,15 +82,6 @@ namespace Amuse.App.Controls
         }
 
         /// <summary>
-        /// Gets or sets a value indicating whether the tile options are visible, OnnxRuntime upscalers.
-        /// </summary>
-        public bool IsTileOptionsVisible
-        {
-            get { return _isTileOptionsVisible; }
-            set { SetProperty(ref _isTileOptionsVisible, value); }
-        }
-
-        /// <summary>
         /// Gets or sets a value indicating whether the video upscale options are visible, video upscalers.
         /// </summary>
         public bool IsVideoOptionsVisible
@@ -145,7 +135,6 @@ namespace Amuse.App.Controls
             if (newModel is not null)
             {
                 IsVideoOptionsVisible = newModel.IsVideoUpscaler;
-                IsTileOptionsVisible = !newModel.IsVideoUpscaler && newModel.Backend == BackendType.OnnxRuntime;
                 IsTileSizeOptionVisible = !newModel.IsVideoUpscaler && newModel.Backend == BackendType.StableDiffusionCpp;
                 IsTemporalChunkOptionVisible = newModel.Pipeline == PipelineType.SeedVR2Pipeline;
                 IsWindowSizeOptionVisible = newModel.Pipeline == PipelineType.RelayVSRPipeline;
@@ -155,7 +144,6 @@ namespace Amuse.App.Controls
                 {
                     IsTileEnabled = isImageUpscaler && (newOptions?.IsTileEnabled ?? false),
                     TileSize = isImageUpscaler ? newOptions?.TileSize ?? 0 : 0,
-                    TileOverlap = isImageUpscaler && newModel.Backend == BackendType.OnnxRuntime ? newOptions?.TileOverlap ?? 0 : 0,
                     Seed = newModel.IsVideoUpscaler ? newOptions?.Seed ?? 0 : 0,
                     WindowSize = IsWindowSizeOptionVisible ? GetDefaultValue(newOptions?.WindowSize, DefaultVideoWindowSize) : 0,
                     TemporalChunkSize = IsTemporalChunkOptionVisible ? GetDefaultValue(newOptions?.TemporalChunkSize, DefaultVideoTemporalChunkSize) : 0,

@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Amuse.App.Dialogs"
         xmlns:CommonControls="clr-namespace:TensorStack.WPF.Controls;assembly=TensorStack.WPF"
+        xmlns:Controls="clr-namespace:Amuse.App.Controls"
         Title="{CommonControls:Localize Title_AddExtractor}"
         MinWidth="800"
         MaxWidth="800"
@@ -51,51 +52,33 @@
                         <TextBlock Text="{CommonControls:Localize Source}" FontWeight="SemiBold" FontSize="13"/>
                         <TextBlock Text="{CommonControls:Localize WizardFileSourceDescription}" FontSize="11" Opacity=".7" TextWrapping="Wrap"/>
                     </StackPanel>
-                    <UniformGrid Rows="1" VerticalAlignment="Top">
-                        <RadioButton IsChecked="{Binding IsLocalFile}" VerticalAlignment="Top" VerticalContentAlignment="Top" Margin="0,2,10,2">
-                            <StackPanel Margin="2,0,0,0">
-                                <TextBlock Text="{CommonControls:Localize LoraWizardLocalFile}" FontWeight="SemiBold"/>
-                                <TextBlock Text="{CommonControls:Localize ExtractWizardLocalFileDescription}" Margin="0,1,0,0" FontSize="10" Opacity=".7" TextWrapping="Wrap"/>
-                            </StackPanel>
-                        </RadioButton>
-                        <RadioButton IsChecked="{Binding IsOnlineFile}" VerticalAlignment="Top" VerticalContentAlignment="Top" Margin="0,2,0,2">
-                            <StackPanel Margin="2,0,0,0">
-                                <TextBlock Text="{CommonControls:Localize LoraWizardOnlineFile}" FontWeight="SemiBold"/>
-                                <TextBlock Text="{CommonControls:Localize WizardOnlineFileDescription}" Margin="0,1,0,0" FontSize="10" Opacity=".7" TextWrapping="Wrap"/>
-                            </StackPanel>
-                        </RadioButton>
-                    </UniformGrid>
+                    <StackPanel>
+                        <Controls:CheckpointControl Margin="-4" Settings="{Binding Settings}" Checkpoint="{Binding Checkpoint}" SupportedTypes="{Binding CheckpointTypes, Mode=OneWay}">
+                            <Controls:CheckpointControl.Style>
+                                <Style TargetType="{x:Type Controls:CheckpointControl}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Checkpoint.Type}" Value="OnlineFolder">
+                                            <Setter Property="Height" Value="195"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Controls:CheckpointControl.Style>
+                        </Controls:CheckpointControl>
+                        <TextBlock Text="{CommonControls:Localize WizardDownloadLinkHint}" Margin="0,2,0,0" FontSize="10" Opacity=".7" TextWrapping="Wrap" Visibility="{Binding Checkpoint.Type, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=OnlineFolder}"/>
+                    </StackPanel>
                 </DockPanel>
             </Border>
 
-            <!--File-->
+            <!--Name-->
             <Border Style="{StaticResource WizardSection}">
                 <DockPanel>
                     <StackPanel Style="{StaticResource WizardSectionHeader}">
                         <TextBlock Text="{CommonControls:Localize Extractor}" FontWeight="SemiBold" FontSize="13"/>
                         <TextBlock Text="{CommonControls:Localize WizardFileNameDescription}" FontSize="11" Opacity=".7" TextWrapping="Wrap"/>
                     </StackPanel>
-                    <StackPanel>
-
-                        <!--Local File-->
-                        <StackPanel Visibility="{Binding IsLocalFile, Converter={StaticResource BooleanToVisibilityConverter}}">
-                            <TextBlock Text="{CommonControls:Localize ModelFile}" Style="{StaticResource FieldTextBlockStyle}"/>
-                            <CommonControls:FilePickerTextBox FileName="{Binding SelectedFile, Mode=TwoWay}" IsFolderPicker="False" IsRequired="True" Filter="{Binding FileFilter}" DefaultExt="onnx"/>
-                        </StackPanel>
-
-                        <!--Online File-->
-                        <StackPanel Visibility="{Binding IsOnlineFile, Converter={StaticResource BooleanToVisibilityConverter}}">
-                            <TextBlock Text="{CommonControls:Localize LoraWizardOnlineFile}" Style="{StaticResource FieldTextBlockStyle}"/>
-                            <TextBox Text="{Binding SelectedLink, UpdateSourceTrigger=PropertyChanged}"/>
-                            <TextBlock Text="{CommonControls:Localize WizardDownloadLinkHint}" Margin="0,2,0,0" FontSize="10" Opacity=".7" TextWrapping="Wrap"/>
-                        </StackPanel>
-
-                        <!--Name-->
-                        <StackPanel Margin="0,6,0,0">
-                            <TextBlock Text="{CommonControls:Localize ModelName}" Style="{StaticResource FieldTextBlockStyle}"/>
-                            <TextBox Text="{Binding SelectedName, UpdateSourceTrigger=PropertyChanged}"/>
-                        </StackPanel>
-
+                    <StackPanel VerticalAlignment="Top">
+                        <TextBlock Text="{CommonControls:Localize ModelName}" Style="{StaticResource FieldTextBlockStyle}"/>
+                        <TextBox Text="{Binding SelectedName, UpdateSourceTrigger=PropertyChanged}"/>
                     </StackPanel>
                 </DockPanel>
             </Border>

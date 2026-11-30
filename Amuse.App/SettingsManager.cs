@@ -139,7 +139,7 @@ namespace Amuse.App
                         {
                             if (environment.Id > 1000)
                             {
-                                if (environment.Id == 2000)
+                                if (environment.Id == 2000 || !App.Backends.Contains(environment.Backend))
                                     continue;
 
                                 // Add back any Environments the user has created
@@ -188,7 +188,7 @@ namespace Amuse.App
                     }
                     if (property.Name == nameof(defaultSettings.UpscaleModels))
                     {
-                        foreach (var upscaleModel in currentSettings.UpscaleModels.Where(x => x.Id > 1000))
+                        foreach (var upscaleModel in currentSettings.UpscaleModels.Where(x => x.Id > 1000 && App.Backends.Contains(x.Backend)))
                         {
                             // Add back any upscale Model the user has created
                             defaultSettings.UpscaleModels.Add(upscaleModel);
@@ -200,7 +200,7 @@ namespace Amuse.App
                         {
                             if (diffusionModel.Id > 1000)
                             {
-                                if (diffusionModel.Backend == TensorStack.Common.BackendType.OnnxRuntime)
+                                if (!App.Backends.Contains(diffusionModel.Backend))
                                     continue;
 
                                 if (!defaultSettings.DiffusionModels.Any(x => x.Id == diffusionModel.Id))
@@ -226,6 +226,9 @@ namespace Amuse.App
                         {
                             if (languageModel.Id > 1000)
                             {
+                                if (!App.Backends.Contains(languageModel.Backend))
+                                    continue;
+
                                 if (!defaultSettings.LanguageModels.Any(x => x.Id == languageModel.Id))
                                     defaultSettings.LanguageModels.Add(languageModel);
                             }
@@ -262,7 +265,7 @@ namespace Amuse.App
                     }
                     if (property.Name == nameof(defaultSettings.ExtractModels))
                     {
-                        foreach (var extractModel in currentSettings.ExtractModels.Where(x => x.Id > 1000))
+                        foreach (var extractModel in currentSettings.ExtractModels.Where(x => x.Id > 1000 && App.Backends.Contains(x.Backend)))
                         {
                             // Add back any extract Model the user has created
                             defaultSettings.ExtractModels.Add(extractModel);

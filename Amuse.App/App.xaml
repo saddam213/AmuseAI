@@ -39,11 +39,7 @@
                 </ObjectDataProvider.MethodParameters>
             </ObjectDataProvider>
 
-            <ObjectDataProvider x:Key="BackendType" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
-                <ObjectDataProvider.MethodParameters>
-                    <x:Type TypeName="CoreCommon:BackendType"/>
-                </ObjectDataProvider.MethodParameters>
-            </ObjectDataProvider>
+            <x:Static x:Key="BackendType" Member="local:App.Backends" />
 
             <ObjectDataProvider x:Key="MediaType" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
                 <ObjectDataProvider.MethodParameters>
@@ -1003,7 +999,7 @@
                                 <TextBlock DockPanel.Dock="Left"  Text="{CommonControls:Localize Model}" Style="{StaticResource FieldTextBlockStyle}" />
                                 <TextBox Text="{Binding ExtractModel}" Style="{StaticResource TextBlockStyle}" IsReadOnly="True" />
                             </StackPanel>
-                            <UniformGrid Columns="3" Visibility="{Binding ExtractorType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Default}">
+                            <UniformGrid Columns="3" Visibility="{Binding ExtractOptions.TileSize, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
                                 <StackPanel>
                                     <TextBlock Text="{CommonControls:Localize Tiled}" Style="{StaticResource FieldTextBlockStyle}" />
                                     <TextBlock Text="{Binding ExtractOptions.IsTileEnabled}" />
@@ -1068,10 +1064,6 @@
                                 <StackPanel>
                                     <TextBlock Text="{CommonControls:Localize TileSize}" Style="{StaticResource FieldTextBlockStyle}" />
                                     <TextBlock Text="{Binding UpscaleOptions.TileSize, StringFormat={}{0} px}" />
-                                </StackPanel>
-                                <StackPanel Visibility="{Binding UpscaleOptions.TileOverlap, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
-                                    <TextBlock Text="{CommonControls:Localize TileOverlap}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding UpscaleOptions.TileOverlap, StringFormat={}{0} px}" />
                                 </StackPanel>
                             </UniformGrid>
 
@@ -1155,7 +1147,7 @@
                         <StackPanel Margin="0,10,0,0">
                             <TextBlock Text="{CommonControls:Localize ExtractOptions}" />
                             <Separator Opacity=".7"/>
-                            <UniformGrid Columns="3" Visibility="{Binding ExtractorType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Default}">
+                            <UniformGrid Columns="3" Visibility="{Binding Options.TileSize, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
                                 <StackPanel>
                                     <TextBlock Text="{CommonControls:Localize Tiled}" Style="{StaticResource FieldTextBlockStyle}" />
                                     <TextBlock Text="{Binding Options.IsTileEnabled}" />
@@ -1287,10 +1279,6 @@
                                 <StackPanel>
                                     <TextBlock Text="{CommonControls:Localize TileSize}" Style="{StaticResource FieldTextBlockStyle}" />
                                     <TextBlock Text="{Binding Options.TileSize, StringFormat={}{0} px}" />
-                                </StackPanel>
-                                <StackPanel Visibility="{Binding Options.TileOverlap, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
-                                    <TextBlock Text="{CommonControls:Localize TileOverlap}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding Options.TileOverlap, StringFormat={}{0} px}" />
                                 </StackPanel>
                             </UniformGrid>
 

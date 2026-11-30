@@ -317,7 +317,6 @@
                                                 <StackPanel Orientation="Horizontal" Opacity=".6">
                                                     <TextBlock Text="{Binding Device.Vendor}" FontSize="11"/>
                                                     <TextBlock Text="{Binding Device.MemoryGB, StringFormat={} · {0} GB}" FontSize="11"/>
-                                                    <TextBlock Text="{Binding Device.DeviceType, StringFormat={} · {0}}" FontSize="11"/>
                                                 </StackPanel>
                                             </StackPanel>
                                         </DockPanel>

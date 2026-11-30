@@ -336,9 +336,6 @@
   <data name="ToolTip_MemoryMode_LlamaCpp_Balanced" xml:space="preserve">
     <value>Использует значения «Слои на GPU» и «Кэш на GPU» из параметров выполнения.</value>
   </data>
-  <data name="ToolTip_MemoryMode_OnnxRuntime" xml:space="preserve">
-    <value>OnnxRuntime управляет памятью самостоятельно, этот параметр ни на что не влияет.</value>
-  </data>
   <data name="ToolTip_WeightType" xml:space="preserve">
     <value>Преобразует веса модели в этот тип при загрузке. Меньшие типы занимают меньше памяти, но загружаются дольше и немного теряют в качестве. «По умолчанию» сохраняет исходный тип модели.</value>
   </data>

@@ -12,6 +12,9 @@ namespace Amuse.App.Common
         Background = 1,
 
         [Display(Name = "ExtractorType2", ResourceType = typeof(AppEnums))]
-        Pose = 2
+        Pose = 2,
+
+        [Display(Name = "ExtractorType3", ResourceType = typeof(AppEnums))]
+        Interpolation = 3
     }
 }

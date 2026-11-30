@@ -2,38 +2,47 @@
 using Amuse.Common.Config;
 using Amuse.Common.Message;
 using Microsoft.Extensions.Logging;
-using Microsoft.ML.OnnxRuntime;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using TensorStack.Common;
 using TensorStack.Common.Pipeline;
 using TensorStack.Common.Tensor;
 using TensorStack.Common.Video;
-using TensorStack.OnnxRuntime;
-using TensorStack.OnnxRuntime.Extract;
-using TensorStack.OnnxRuntime.Upscale;
+using TensorStack.VisionCpp;
+using TensorStack.VisionCpp.Common;
+using TensorStack.VisionCpp.Pipelines;
 using PipelineProgress = Amuse.Common.PipelineProgress;
 
-
-namespace Amuse.Host.OnnxRuntime
+namespace Amuse.Host.VisionCpp
 {
+    /// <summary>
+    /// Host server for the Vision.cpp backend (extractors and frame interpolation on vision.cpp and ncnn).
+    /// </summary>
     public sealed class HostServer : PipelineServer
     {
+        private readonly IProgress<IRunProgress> _progressCallback;
         private readonly IProgress<RunProgress> _progressRelayRunCallback;
-
-        private IPipeline _pipeline;
+        private PipelineCreateOptions _options;
         private PipelineLoadOptions _pipelineOptions;
-        private ExecutionProvider _executionProvider;
+        private VisionCppBackend _backend;
+        private IPipeline _pipeline;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="HostServer"/> class.
+        /// </summary>
+        /// <param name="channelConfig">The channel configuration.</param>
+        /// <param name="logger">The logger.</param>
         public HostServer(ServerConfig channelConfig, ILogger logger)
             : base(channelConfig, logger)
         {
+            _progressCallback = new SyncProgress<IRunProgress>(UpdateProgress);
             _progressRelayRunCallback = new SyncProgress<RunProgress>(UpdateProgress);
         }
 
@@ -58,139 +67,139 @@ namespace Amuse.Host.OnnxRuntime
         }
 
 
+        /// <summary>
+        /// Creates the environment, installing the native libraries if required.
+        /// </summary>
+        /// <param name="request">The request.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
         protected override async Task CreatePipelineAsync(PipelineRequest request, CancellationToken cancellationToken)
         {
             try
             {
+                await SendLoadingProgress("Creating Environment...");
                 var timestamp = Stopwatch.GetTimestamp();
-                var environmentRequest = request.CreateOptions;
+                var configuration = new BackendConfig
+                {
+                    Name = request.CreateOptions.Environment,
+                    Requirements = request.CreateOptions.Requirements,
+                    Directory = request.CreateOptions.Directory
+                };
 
-                Logger.LogInformation($"[PipelineServer] [CreatePipeline] Environment created, Elapsed: {Stopwatch.GetElapsedTime(timestamp)}");
+                _backend = new VisionCppBackend(configuration, _progressCallback, Logger);
+                if (!await _backend.SetupAsync(request.CreateOptions.Status))
+                    throw new Exception($"Failed to Install Vision.cpp {request.CreateOptions.HostVersion}");
+
+                _options = request.CreateOptions;
+                Logger.LogInformation("[AmuseHost] [PipelineServer] [CreatePipeline] Environment created, Elapsed: {Elapsed:c}", Stopwatch.GetElapsedTime(timestamp));
                 await SendResponse(cancellationToken);
             }
             catch (Exception ex)
             {
-                Logger.LogError(ex, "[PipelineServer] [CreatePipeline] An exception occurred creating environment.");
+                Logger.LogError(ex, "[AmuseHost] [PipelineServer] [CreatePipeline] An exception occurred creating environment.");
                 await SendException(ex, cancellationToken);
             }
         }
 
 
+        /// <summary>
+        /// Loads the extract or interpolation pipeline.
+        /// </summary>
+        /// <param name="request">The request.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
         protected override async Task LoadPipelineAsync(PipelineRequest request, CancellationToken cancellationToken)
         {
             try
             {
+                await SendLoadingProgress();
+                var timestamp = Stopwatch.GetTimestamp();
                 _pipelineOptions = request.LoadOptions;
-                if (_pipelineOptions.Pipeline == PipelineType.UpscalePipeline)
-                {
-                    // Upscale
-                    _pipeline = CreateUpscalePipeline(_pipelineOptions.UpscaleConfig);
-                    await _pipeline.LoadAsync(cancellationToken);
-                    await SendResponse(cancellationToken);
-                    return;
-                }
+                if (_backend is null || !await _backend.LoadAsync())
+                    throw new Exception("The Vision.cpp environment is not installed.");
 
-                if (_pipelineOptions.Pipeline == PipelineType.ExtractPipeline)
-                {
-                    // Extract
-                    _pipeline = CreateExtractPipeline(_pipelineOptions.ExtractConfig);
-                    await _pipeline.LoadAsync(cancellationToken);
-                    await SendResponse(cancellationToken);
-                    return;
-                }
-
-                if (_pipelineOptions.Pipeline == PipelineType.InterpolationPipeline)
-                {
-                    _pipeline = CreateInterpolationPipeline(_pipelineOptions.InterpolateConfig);
-                    await _pipeline.LoadAsync(cancellationToken);
-                    await SendResponse(cancellationToken);
-                    return;
-                }
-
-                throw new NotSupportedException($"The {_pipelineOptions.Pipeline} is not supported by OnnxRuntime.");
+                _backend.SetVulkanDevice(HostDeviceSelector.FindIndex(_backend.BackendInfo?.Devices, _pipelineOptions));
+                _pipeline?.Dispose();
+                _pipeline = CreatePipeline(_pipelineOptions.ExtractConfig);
+                await _pipeline.LoadAsync(cancellationToken);
+                Logger.LogInformation("[AmuseHost] [PipelineServer] [LoadPipeline] Pipeline loaded, Type: {Type}, Model: {Model}, Elapsed: {Elapsed:c}", _pipelineOptions.ExtractConfig.Type, _pipelineOptions.ExtractConfig.ModelPath, Stopwatch.GetElapsedTime(timestamp));
+                await SendResponse(cancellationToken);
             }
             catch (Exception ex)
             {
-                Logger.LogError(ex, "[PipelineServer] [LoadPipeline] An exception occurred loading pipeline.");
+                Logger.LogError(ex, "[AmuseHost] [PipelineServer] [LoadPipeline] An exception occurred loading pipeline.");
                 await SendException(ex, cancellationToken);
             }
         }
 
 
+        /// <summary>
+        /// Reloads the pipeline, nothing is reloaded for Vision.cpp pipelines.
+        /// </summary>
+        /// <param name="request">The request.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
         protected override async Task ReloadPipelineAsync(PipelineRequest request, CancellationToken cancellationToken)
         {
             try
             {
-                var reloadOptions = request.ReloadOptions;
-                _pipelineOptions.ProcessType = reloadOptions.ProcessType;
-                _pipelineOptions.ControlNet = reloadOptions.ControlNet;
-                _pipelineOptions.LoraAdapters = reloadOptions.LoraAdapters;
-
-                // TODO: Reload?
-
+                _pipelineOptions.ProcessType = request.ReloadOptions.ProcessType;
                 await SendResponse(cancellationToken);
             }
             catch (Exception ex)
             {
-                Logger.LogError(ex, "[PipelineServer] [ReloadPipeline] An exception occurred reloading pipeline.");
+                Logger.LogError(ex, "[AmuseHost] [PipelineServer] [ReloadPipeline] An exception occurred reloading pipeline.");
                 await SendException(ex, cancellationToken);
             }
         }
 
 
+        /// <summary>
+        /// Unloads the pipeline.
+        /// </summary>
+        /// <param name="request">The request.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
         protected override async Task UnloadPipelineAsync(PipelineRequest request, CancellationToken cancellationToken)
         {
             try
             {
-                await _pipeline.UnloadAsync();
+                if (_pipeline is not null)
+                    await _pipeline.UnloadAsync(cancellationToken);
+
                 await SendResponse(cancellationToken);
             }
             catch (Exception ex)
             {
-                Logger.LogError(ex, "[PipelineServer] [UnloadPipeline] An exception occurred unloading pipeline.");
+                Logger.LogError(ex, "[AmuseHost] [PipelineServer] [UnloadPipeline] An exception occurred unloading pipeline.");
                 await SendException(ex, cancellationToken);
             }
         }
 
 
+        /// <summary>
+        /// Runs an image extract request.
+        /// </summary>
+        /// <param name="request">The request.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
         protected override async Task RunPipelineAsync(PipelineRequest request, CancellationToken cancellationToken)
         {
             try
             {
                 ReadTensorRequest(request);
-                if (request.RunOptions.UpscaleImageOptions != null)
+                if (request.RunOptions.ExtractImageOptions == null)
+                    throw new NotSupportedException("The run request is not supported by Vision.cpp.");
+
+                using (PipelineCancellation = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken))
                 {
-                    using (PipelineCancellation = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken))
-                    {
-                        var resultTensor = await UpscaleImageAsync(request.RunOptions.UpscaleImageOptions, PipelineCancellation.Token);
-                        await SendTensorResponse(cancellationToken, resultTensor);
-                    }
-                }
-                else if (request.RunOptions.UpscaleVideoOptions != null)
-                {
-                    throw new NotSupportedException("Video upscale pipelines are not supported by OnnxRuntime.");
-                }
-                else if (request.RunOptions.ExtractImageOptions != null)
-                {
-                    using (PipelineCancellation = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken))
-                    {
-                        var resultTensor = await ExtractImageAsync(request.RunOptions.ExtractImageOptions, PipelineCancellation.Token);
-                        await SendTensorResponse(cancellationToken, resultTensor);
-                    }
-                }
-                else
-                {
-                    throw new NotSupportedException("The run request is not supported by OnnxRuntime.");
+                    var resultTensor = await ExtractImageAsync(request.RunOptions.ExtractImageOptions, PipelineCancellation.Token);
+                    await SendTensorResponse(cancellationToken, resultTensor);
                 }
             }
             catch (OperationCanceledException ex)
             {
-                Logger.LogError("[PipelineServer] [RunPipeline] {Message}", ex.Message);
+                Logger.LogError("[AmuseHost] [PipelineServer] [RunPipeline] {Message}", ex.Message);
                 await SendException(ex, cancellationToken);
             }
             catch (Exception ex)
             {
-                Logger.LogError(ex, "[PipelineServer] [RunPipeline] An exception occurred running pipeline.");
+                Logger.LogError(ex, "[AmuseHost] [PipelineServer] [RunPipeline] An exception occurred running pipeline.");
                 await SendException(ex, cancellationToken);
             }
         }
@@ -206,34 +215,113 @@ namespace Amuse.Host.OnnxRuntime
         {
             if (request.RunOptions.InterpolateVideoOptions != null)
                 return InterpolateVideoAsync(request.RunOptions.InterpolateVideoOptions, input, cancellationToken);
-            if (request.RunOptions.UpscaleImageOptions != null)
-                return UpscaleStreamAsync(request.RunOptions.UpscaleImageOptions, input, cancellationToken);
             if (request.RunOptions.ExtractImageOptions != null)
                 return ExtractStreamAsync(request.RunOptions.ExtractImageOptions, input, cancellationToken);
 
-            throw new NotSupportedException("The stream request is not supported by OnnxRuntime.");
+            throw new NotSupportedException("The stream request is not supported by Vision.cpp.");
         }
 
 
         /// <summary>
-        /// Creates the interpolation pipeline.
+        /// Creates the pipeline for the extract type.
         /// </summary>
-        /// <param name="interpolateConfig">The interpolate configuration.</param>
-        /// <returns>InterpolationPipeline.</returns>
-        private InterpolationPipeline CreateInterpolationPipeline(InterpolateConfig interpolateConfig)
+        /// <param name="extractConfig">The extract configuration.</param>
+        /// <returns>The pipeline for the extract type.</returns>
+        private IPipeline CreatePipeline(ExtractConfig extractConfig)
         {
-            if (interpolateConfig == null)
-                throw new Exception("Interpolation pipeline requires an interpolate configuration.");
+            if (extractConfig == null)
+                throw new Exception("Vision.cpp pipelines require an extract configuration.");
+            if (string.IsNullOrEmpty(extractConfig.ModelPath))
+                throw new Exception("Vision.cpp pipelines require a model file.");
 
-            _executionProvider = interpolateConfig.DeviceType == DeviceType.CPU
-                ? Provider.GetProvider(DeviceType.CPU, GraphOptimizationLevel.ORT_ENABLE_ALL)
-                : Provider.GetProvider(DeviceType.GPU, _pipelineOptions.DeviceId, GraphOptimizationLevel.ORT_ENABLE_ALL);
-
-            return InterpolationPipeline.Create(new ModelConfig
+            var deviceIndex = GetDeviceIndex(extractConfig);
+            if (extractConfig.Type == ExtractType.Interpolation)
             {
-                ExecutionProvider = _executionProvider,
-                Path = Path.Combine(AppContext.BaseDirectory, "Interpolation.onnx")
-            });
+                return InterpolationPipeline.Create(new InterpolationConfig
+                {
+                    Path = extractConfig.ModelPath,
+                    DeviceIndex = deviceIndex
+                });
+            }
+
+            if (extractConfig.Type == ExtractType.Pose)
+            {
+                return PosePipeline.Create(new PoseConfig
+                {
+                    Path = extractConfig.ModelPath,
+                    DeviceIndex = deviceIndex
+                });
+            }
+
+            var extractorConfig = CreateExtractorConfig(extractConfig, deviceIndex);
+            return extractConfig.Type == ExtractType.Background
+                ? BackgroundPipeline.Create(extractorConfig)
+                : ExtractorPipeline.Create(extractorConfig);
+        }
+
+
+        /// <summary>
+        /// Creates the extractor configuration, the runtime is selected by the model file type.
+        /// </summary>
+        /// <param name="extractConfig">The extract configuration.</param>
+        /// <param name="deviceIndex">Index of the device.</param>
+        /// <returns>ExtractorConfig.</returns>
+        private static ExtractorConfig CreateExtractorConfig(ExtractConfig extractConfig, int deviceIndex)
+        {
+            var extension = Path.GetExtension(extractConfig.ModelPath).ToLowerInvariant();
+            if (extension == ".gguf")
+            {
+                return new ExtractorConfig
+                {
+                    Runtime = VisionCppRuntime.VisionCpp,
+                    Family = extractConfig.Type == ExtractType.Background ? VisionCppModelFamily.BiRefNet : VisionCppModelFamily.DepthAnything,
+                    Path = extractConfig.ModelPath,
+                    DeviceIndex = deviceIndex,
+                    OutputNormalization = extractConfig.OutputNormalization
+                };
+            }
+
+            if (extension == ".json")
+            {
+                var cannyOptions = JsonSerializer.Deserialize<CannyOptions>(File.ReadAllText(extractConfig.ModelPath));
+                return new ExtractorConfig
+                {
+                    Runtime = VisionCppRuntime.OpenCV,
+                    CannyLowThreshold = cannyOptions.LowThreshold,
+                    CannyHighThreshold = cannyOptions.HighThreshold
+                };
+            }
+
+            return new ExtractorConfig
+            {
+                Runtime = VisionCppRuntime.Ncnn,
+                Path = extractConfig.ModelPath,
+                DeviceIndex = deviceIndex,
+                SampleSize = extractConfig.SampleSize,
+                InputName = string.IsNullOrEmpty(extractConfig.InputName) ? "in0" : extractConfig.InputName,
+                InputScale = extractConfig.InputScale,
+                InputMean = extractConfig.InputMean,
+                OutputNormalization = extractConfig.OutputNormalization
+            };
+        }
+
+
+        /// <summary>
+        /// Gets the Vulkan device index for the load request, matched against the GPUs ncnn lists, -1 for CPU.
+        /// </summary>
+        /// <param name="extractConfig">The extract configuration.</param>
+        /// <returns>System.Int32.</returns>
+        private int GetDeviceIndex(ExtractConfig extractConfig)
+        {
+            if (extractConfig.DeviceType == DeviceType.CPU)
+                return -1;
+
+            var devices = _backend.BackendInfo?.Devices ?? [];
+            var deviceIndex = HostDeviceSelector.SelectIndex(devices, _pipelineOptions, false, Logger);
+            if (deviceIndex < 0 || deviceIndex >= devices.Length)
+                throw new Exception($"Vulkan device {_pipelineOptions.DeviceName} was not found, {devices.Length} devices available.");
+
+            return deviceIndex;
         }
 
 
@@ -293,7 +381,9 @@ namespace Amuse.Host.OnnxRuntime
                     JointRadius = options.JointRadius,
                     BoneRadius = options.BoneRadius,
                     BoneThickness = options.BoneThickness,
-                    IsTransparent = options.IsTransparent
+                    IsTransparent = options.IsTransparent,
+                    IsHandEnabled = options.IsHandEnabled,
+                    IsFaceEnabled = options.IsFaceEnabled
                 }, _progressRelayRunCallback, cancellationToken),
                 BackgroundPipeline backgroundPipeline => ExtractBackgroundStreamAsync(backgroundPipeline, options, inputFrames, cancellationToken),
                 _ => throw new Exception("Extract requires an extract pipeline to be loaded.")
@@ -316,10 +406,10 @@ namespace Amuse.Host.OnnxRuntime
                 var backgroundOptions = new BackgroundImageOptions
                 {
                     Image = frame.Frame,
-                    Mode = (TensorStack.OnnxRuntime.Extract.BackgroundMode)options.Mode,
+                    Mode = (TensorStack.VisionCpp.BackgroundMode)options.Mode,
                     IsTransparentSupported = options.IsTransparentSupported
                 };
-                var resultImage = await Task.Run(() => backgroundPipeline.RunAsync(backgroundOptions, _progressRelayRunCallback, cancellationToken), cancellationToken);
+                var resultImage = await backgroundPipeline.RunAsync(backgroundOptions, _progressRelayRunCallback, cancellationToken);
                 yield return new VideoFrame(frame.Index, resultImage, frame.SourceFrameRate);
             }
         }
@@ -354,117 +444,6 @@ namespace Amuse.Host.OnnxRuntime
 
 
         /// <summary>
-        /// Creates the upscale pipeline.
-        /// </summary>
-        /// <param name="upscaleConfig">The upscale configuration.</param>
-        /// <returns>UpscalePipeline.</returns>
-        private UpscalePipeline CreateUpscalePipeline(UpscaleConfig upscaleConfig)
-        {
-            if (upscaleConfig == null)
-                throw new Exception("Upscale pipeline requires an upscale configuration.");
-
-            _executionProvider = upscaleConfig.DeviceType == DeviceType.CPU
-                ? Provider.GetProvider(DeviceType.CPU, GraphOptimizationLevel.ORT_ENABLE_ALL)
-                : Provider.GetProvider(DeviceType.GPU, _pipelineOptions.DeviceId, GraphOptimizationLevel.ORT_ENABLE_ALL);
-
-            var upscalerConfig = new UpscalerConfig
-            {
-                Channels = upscaleConfig.Channels,
-                Normalization = upscaleConfig.Normalization,
-                OutputNormalization = upscaleConfig.OutputNormalization,
-                SampleSize = upscaleConfig.SampleSize,
-                ScaleFactor = upscaleConfig.ScaleFactor,
-                Path = upscaleConfig.ModelPath
-            };
-            upscalerConfig.SetProvider(_executionProvider);
-            return UpscalePipeline.Create(upscalerConfig);
-        }
-
-
-        /// <summary>
-        /// Upscales the image.
-        /// </summary>
-        /// <param name="options">The options.</param>
-        /// <param name="cancellationToken">The cancellation token.</param>
-        /// <returns>The upscaled image.</returns>
-        private async Task<ImageTensor> UpscaleImageAsync(UpscaleImageRunOptions options, CancellationToken cancellationToken)
-        {
-            if (_pipeline is not UpscalePipeline upscalePipeline)
-                throw new Exception("Upscale requires an upscale pipeline to be loaded.");
-
-            var inputImage = options.InputImages.FirstOrDefault() ?? throw new Exception("No input image to upscale.");
-            var upscaleOptions = new UpscaleImageOptions
-            {
-                Image = inputImage,
-                IsTileEnabled = options.IsTileEnabled,
-                MaxTileSize = options.TileSize,
-                TileOverlap = options.TileOverlap
-            };
-            return await Task.Run(() => upscalePipeline.RunAsync(upscaleOptions, _progressRelayRunCallback, cancellationToken), cancellationToken);
-        }
-
-
-        /// <summary>
-        /// Upscales the video frames streamed from the client, returning each frame as it is upscaled.
-        /// </summary>
-        /// <param name="options">The options.</param>
-        /// <param name="input">The frames streamed from the client.</param>
-        /// <param name="cancellationToken">The cancellation token.</param>
-        private async IAsyncEnumerable<PipelineStreamItem> UpscaleStreamAsync(UpscaleImageRunOptions options, IAsyncEnumerable<PipelineStreamItem> input, [EnumeratorCancellation] CancellationToken cancellationToken)
-        {
-            if (_pipeline is not UpscalePipeline upscalePipeline)
-                throw new Exception("Upscale requires an upscale pipeline to be loaded.");
-
-            var upscaleOptions = new UpscaleStreamOptions
-            {
-                IsTileEnabled = options.IsTileEnabled,
-                MaxTileSize = options.TileSize,
-                TileOverlap = options.TileOverlap,
-                Stream = ReadVideoFramesAsync(input, cancellationToken)
-            };
-
-            await foreach (var frame in upscalePipeline.RunAsync(upscaleOptions, _progressRelayRunCallback, cancellationToken))
-            {
-                yield return frame.ToStreamItem();
-            }
-        }
-
-
-        /// <summary>
-        /// Creates the extract pipeline.
-        /// </summary>
-        /// <param name="extractConfig">The extract configuration.</param>
-        /// <returns>The extract pipeline for the extractor type.</returns>
-        private IPipeline CreateExtractPipeline(ExtractConfig extractConfig)
-        {
-            if (extractConfig == null)
-                throw new Exception("Extract pipeline requires an extract configuration.");
-
-            _executionProvider = extractConfig.DeviceType == DeviceType.CPU
-                ? Provider.GetProvider(DeviceType.CPU, GraphOptimizationLevel.ORT_DISABLE_ALL)
-                : Provider.GetProvider(DeviceType.GPU, _pipelineOptions.DeviceId, GraphOptimizationLevel.ORT_DISABLE_ALL);
-
-            var extractorConfig = new ExtractorConfig
-            {
-                Channels = extractConfig.Channels,
-                Normalization = extractConfig.Normalization,
-                OutputChannels = extractConfig.OutputChannels,
-                OutputNormalization = extractConfig.OutputNormalization,
-                IsDynamicOutput = extractConfig.IsDynamicOutput,
-                SampleSize = extractConfig.SampleSize,
-                Path = extractConfig.ModelPath
-            };
-            extractorConfig.SetProvider(_executionProvider);
-            return extractConfig.Type switch
-            {
-                ExtractType.Pose => PosePipeline.Create(extractorConfig),
-                ExtractType.Background => BackgroundPipeline.Create(extractorConfig),
-                _ => ExtractorPipeline.Create(extractorConfig)
-            };
-        }
-
-
-        /// <summary>
         /// Extracts the image.
         /// </summary>
         /// <param name="options">The options.</param>
@@ -475,7 +454,7 @@ namespace Amuse.Host.OnnxRuntime
             var inputImage = options.InputImages.FirstOrDefault() ?? throw new Exception("No input image to extract.");
             return _pipeline switch
             {
-                ExtractorPipeline extractorPipeline => await Task.Run(() => extractorPipeline.RunAsync(new ExtractorImageOptions
+                ExtractorPipeline extractorPipeline => await extractorPipeline.RunAsync(new ExtractorImageOptions
                 {
                     Image = inputImage,
                     IsInverted = options.IsInverted,
@@ -483,14 +462,14 @@ namespace Amuse.Host.OnnxRuntime
                     MaxTileSize = options.TileSize,
                     TileOverlap = options.TileOverlap,
                     MergeInput = options.MergeInput
-                }, _progressRelayRunCallback, cancellationToken), cancellationToken),
-                BackgroundPipeline backgroundPipeline => await Task.Run(() => backgroundPipeline.RunAsync(new BackgroundImageOptions
+                }, _progressRelayRunCallback, cancellationToken),
+                BackgroundPipeline backgroundPipeline => await backgroundPipeline.RunAsync(new BackgroundImageOptions
                 {
                     Image = inputImage,
-                    Mode = (TensorStack.OnnxRuntime.Extract.BackgroundMode)options.Mode,
+                    Mode = (TensorStack.VisionCpp.BackgroundMode)options.Mode,
                     IsTransparentSupported = options.IsTransparentSupported
-                }, _progressRelayRunCallback, cancellationToken), cancellationToken),
-                PosePipeline posePipeline => await Task.Run(() => posePipeline.RunAsync(new PoseImageOptions
+                }, _progressRelayRunCallback, cancellationToken),
+                PosePipeline posePipeline => await posePipeline.RunAsync(new PoseImageOptions
                 {
                     Image = inputImage,
                     Detections = options.Detections,
@@ -500,13 +479,30 @@ namespace Amuse.Host.OnnxRuntime
                     JointRadius = options.JointRadius,
                     BoneRadius = options.BoneRadius,
                     BoneThickness = options.BoneThickness,
-                    IsTransparent = options.IsTransparent
-                }, _progressRelayRunCallback, cancellationToken), cancellationToken),
+                    IsTransparent = options.IsTransparent,
+                    IsHandEnabled = options.IsHandEnabled,
+                    IsFaceEnabled = options.IsFaceEnabled
+                }, _progressRelayRunCallback, cancellationToken),
                 _ => throw new Exception("Extract requires an extract pipeline to be loaded.")
             };
         }
 
 
+        /// <summary>
+        /// Relays environment setup progress to the client.
+        /// </summary>
+        /// <param name="progress">The progress.</param>
+        private void UpdateProgress(IRunProgress progress)
+        {
+            if (progress is TensorStack.Common.Pipeline.PipelineProgress pipelineProgress)
+                EnqueueProgress(pipelineProgress.ToProgress());
+        }
+
+
+        /// <summary>
+        /// Relays run progress to the client.
+        /// </summary>
+        /// <param name="progress">The progress.</param>
         private void UpdateProgress(RunProgress progress)
         {
             EnqueueProgress(new PipelineProgress
@@ -520,5 +516,24 @@ namespace Amuse.Host.OnnxRuntime
             });
         }
 
+
+        /// <summary>
+        /// Sends the loading progress.
+        /// </summary>
+        /// <param name="message">The message.</param>
+        private async Task SendLoadingProgress(string message = null)
+        {
+            await QueueProgress(new PipelineProgress { Key = "Load", Subkey = "Pipeline", Message = message ?? "Loading Pipeline Components..." });
+        }
+
+
+        /// <summary>
+        /// The Canny edge detector thresholds read from the model file.
+        /// </summary>
+        private sealed record CannyOptions
+        {
+            public int LowThreshold { get; init; } = 100;
+            public int HighThreshold { get; init; } = 200;
+        }
     }
 }

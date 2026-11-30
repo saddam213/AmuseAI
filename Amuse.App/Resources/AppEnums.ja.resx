@@ -174,6 +174,9 @@
   <data name="ExtractorType2" xml:space="preserve">
     <value>ポーズ</value>
   </data>
+  <data name="ExtractorType3" xml:space="preserve">
+    <value>フレーム補間</value>
+  </data>
   <data name="MemoryMode0" xml:space="preserve">
     <value>自動</value>
   </data>
@@ -305,24 +308,6 @@
   </data>
   <data name="TimelineSegmentType3" xml:space="preserve">
     <value>オーバーレイ</value>
-  </data>
-  <data name="AdapterFlags0" xml:space="preserve">
-    <value>なし</value>
-  </data>
-  <data name="AdapterFlags1" xml:space="preserve">
-    <value>リモート</value>
-  </data>
-  <data name="AdapterFlags2" xml:space="preserve">
-    <value>ソフトウェア</value>
-  </data>
-  <data name="AdapterType0" xml:space="preserve">
-    <value>GPU</value>
-  </data>
-  <data name="AdapterType1" xml:space="preserve">
-    <value>NPU</value>
-  </data>
-  <data name="AdapterType2" xml:space="preserve">
-    <value>その他</value>
   </data>
   <data name="ModelSourceType4" xml:space="preserve">
     <value>ローカルファイル + ビジョン</value>

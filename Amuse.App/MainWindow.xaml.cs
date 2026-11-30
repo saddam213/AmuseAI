@@ -30,7 +30,7 @@ namespace Amuse.App
         private Dictionary<View, bool> _loadedViews;
         private Dictionary<ViewCategory, bool> _loadedCategories;
 
-        public MainWindow(Settings settings, NavigationService navigation, IHistoryService historyService, IModelDownloadService downloadService, IModelAccessService modelAccessService, IGenerateService generateService, ILanguageService languageService, IAudioService audioService, IUpscaleService upscaleService, IExtractService extractService, IInterpolationService interpolationService)
+        public MainWindow(Settings settings, NavigationService navigation, IHistoryService historyService, IModelDownloadService downloadService, IModelAccessService modelAccessService, IGenerateService generateService, ILanguageService languageService, IAudioService audioService, IUpscaleService upscaleService, IExtractService extractService)
         {
             Settings = settings;
             ModelAccessService = modelAccessService;
@@ -43,7 +43,7 @@ namespace Amuse.App
             NavigateForwardCommand = new AsyncRelayCommand(NavigateForwardAsync, CanNavigateForward);
             RemoveHistoryItemCommand = new AsyncRelayCommand<IHistoryItem>(RemoveHistoryItemAsync, CanRemoveHistoryItem);
             PreviewHistoryItemCommand = new AsyncRelayCommand<IHistoryItem>(PreviewHistoryItemAsync, CanPreviewHistoryItem);
-            SubscribeLoadState(generateService, languageService, audioService, upscaleService, extractService, interpolationService);
+            SubscribeLoadState(generateService, languageService, audioService, upscaleService, extractService);
             if (!Settings.IsFirstRunComplete)
                 Settings.UIScale = GetFitScale();
 

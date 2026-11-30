@@ -412,6 +412,15 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Extractors and video frame interpolation.
+        /// </summary>
+        public static string BackendDescriptionVisionCpp {
+            get {
+                return ResourceManager.GetString("BackendDescriptionVisionCpp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Image and video generation.
         /// </summary>
         public static string BackendDescriptionStableDiffusionCpp {
@@ -1209,15 +1218,6 @@ namespace Amuse.App.Resources {
         public static string DurationSecondsFormat {
             get {
                 return ResourceManager.GetString("DurationSecondsFormat", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Dynamic Output Shape.
-        /// </summary>
-        public static string DynamicOutputShape {
-            get {
-                return ResourceManager.GetString("DynamicOutputShape", resourceCulture);
             }
         }
         
@@ -2338,15 +2338,6 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Input Normalization.
-        /// </summary>
-        public static string InputNormalization {
-            get {
-                return ResourceManager.GetString("InputNormalization", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Input Strength.
         /// </summary>
         public static string InputStrength {
@@ -2424,6 +2415,24 @@ namespace Amuse.App.Resources {
         public static string IsTransparent {
             get {
                 return ResourceManager.GetString("IsTransparent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hands.
+        /// </summary>
+        public static string PoseHands {
+            get {
+                return ResourceManager.GetString("PoseHands", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Face.
+        /// </summary>
+        public static string PoseFace {
+            get {
+                return ResourceManager.GetString("PoseFace", resourceCulture);
             }
         }
         
@@ -3711,15 +3720,6 @@ namespace Amuse.App.Resources {
         public static string Output {
             get {
                 return ResourceManager.GetString("Output", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Output Channels.
-        /// </summary>
-        public static string OutputChannels {
-            get {
-                return ResourceManager.GetString("OutputChannels", resourceCulture);
             }
         }
         
@@ -6678,7 +6678,7 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to An upscaler file already on this PC, such as .pth, .safetensors or .onnx..
+        ///   Looks up a localized string similar to An upscaler file already on this PC, such as .pth, .safetensors or .gguf..
         /// </summary>
         public static string UpscaleWizardLocalFileDescription {
             get {
@@ -6710,15 +6710,6 @@ namespace Amuse.App.Resources {
         public static string ExtractWizardWorksLike {
             get {
                 return ResourceManager.GetString("ExtractWizardWorksLike", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to An extractor file already on this PC, an .onnx model..
-        /// </summary>
-        public static string ExtractWizardLocalFileDescription {
-            get {
-                return ResourceManager.GetString("ExtractWizardLocalFileDescription", resourceCulture);
             }
         }
         

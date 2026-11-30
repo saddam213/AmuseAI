@@ -354,9 +354,6 @@
   <data name="FirstFrameLastFrame" xml:space="preserve">
     <value>Primeiro e último quadro</value>
   </data>
-  <data name="DynamicOutputShape" xml:space="preserve">
-    <value>Formato de saída dinâmico</value>
-  </data>
   <data name="Settings" xml:space="preserve">
     <value>Configurações</value>
   </data>
@@ -863,12 +860,6 @@
   </data>
   <data name="SampleSize" xml:space="preserve">
     <value>Tamanho da amostra</value>
-  </data>
-  <data name="OutputChannels" xml:space="preserve">
-    <value>Canais de saída</value>
-  </data>
-  <data name="InputNormalization" xml:space="preserve">
-    <value>Normalização da entrada</value>
   </data>
   <data name="OutputNormalization" xml:space="preserve">
     <value>Normalização da saída</value>
@@ -2101,9 +2092,6 @@ Baixar agora?</value>
   <data name="ExtractModelDescription" xml:space="preserve">
     <value>O que o extrator produz, seu nome e sua origem.</value>
   </data>
-  <data name="ExtractWizardLocalFileDescription" xml:space="preserve">
-    <value>Um arquivo de extrator que já está neste PC, um modelo .onnx.</value>
-  </data>
   <data name="ExtractWizardModelDescription" xml:space="preserve">
     <value>Escolha o extrator integrado mais parecido com o seu; as configurações dele são usadas no novo.</value>
   </data>
@@ -2495,7 +2483,7 @@ Os componentes compartilhados de que precisam também são enfileirados.</value>
     <value>O backend e o pipeline que executam o upscaler e sua origem.</value>
   </data>
   <data name="UpscaleWizardLocalFileDescription" xml:space="preserve">
-    <value>Um arquivo de upscaler que já está neste PC, como .pth, .safetensors ou .onnx.</value>
+    <value>Um arquivo de upscaler que já está neste PC, como .pth, .safetensors ou .gguf.</value>
   </data>
   <data name="UpscaleWizardModelDescription" xml:space="preserve">
     <value>Upscalers de imagem como o ESRGAN usam o Upscale Pipeline; SeedVR2 e RelayVSR são upscalers de vídeo.</value>

@@ -28,6 +28,7 @@ namespace Amuse.App.Dialogs
         private readonly string[] _stableDiffusionCppVersions = ["Vulkan", "CUDA", "ROCM"];
         private readonly string[] _audioCppVersions = ["Vulkan", "CUDA", "CPU"];
         private readonly string[] _llamaCppVersions = ["Vulkan", "CUDA", "ROCM"];
+        private readonly string[] _visionVersions = ["Vulkan"];
         private List<string> _hostVersions;
         private BackendType _backendType;
         private bool _isCreate;
@@ -99,6 +100,8 @@ namespace Amuse.App.Dialogs
                     HostVersions = [.. _audioCppVersions];
                 else if (_backendType == BackendType.LlamaCpp)
                     HostVersions = [.. _llamaCppVersions];
+                else if (_backendType == BackendType.VisionCpp)
+                    HostVersions = [.. _visionVersions];
                 else
                     HostVersions = [];
 

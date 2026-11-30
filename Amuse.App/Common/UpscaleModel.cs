@@ -14,12 +14,8 @@ namespace Amuse.App.Common
         private string _name;
         private PipelineType _pipeline;
         private View[] _viewFilter;
-        private int _channels = 3;
-        private int _sampleSize;
         private int _scaleFactor = 1;
         private float _memorySize = 2;
-        private Normalization _normalization = Normalization.ZeroToOne;
-        private Normalization _outputNormalization = Normalization.OneToOne;
         private CheckpointComponent _checkpoint;
         private CheckpointComponent _vae;
         private UpscaleInputOptions _defaultOptions;
@@ -56,19 +52,6 @@ namespace Amuse.App.Common
             set { SetProperty(ref _viewFilter, value); }
         }
 
-        public int Channels
-        {
-            get { return _channels; }
-            set { SetProperty(ref _channels, value); }
-        }
-
-        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
-        public int SampleSize
-        {
-            get { return _sampleSize; }
-            set { SetProperty(ref _sampleSize, value); }
-        }
-
         public int ScaleFactor
         {
             get { return _scaleFactor; }
@@ -79,18 +62,6 @@ namespace Amuse.App.Common
         {
             get { return _memorySize; }
             set { SetProperty(ref _memorySize, value); }
-        }
-
-        public Normalization Normalization
-        {
-            get { return _normalization; }
-            set { SetProperty(ref _normalization, value); }
-        }
-
-        public Normalization OutputNormalization
-        {
-            get { return _outputNormalization; }
-            set { SetProperty(ref _outputNormalization, value); }
         }
 
         public CheckpointComponent Checkpoint
@@ -226,10 +197,6 @@ namespace Amuse.App.Common
                 Backend = Backend,
                 Name = Name,
                 Pipeline = Pipeline,
-                Channels = Channels,
-                Normalization = Normalization,
-                OutputNormalization = OutputNormalization,
-                SampleSize = SampleSize,
                 ScaleFactor = ScaleFactor,
                 ViewFilter = ViewFilter?.ToArray(),
                 Checkpoint = Checkpoint.DeepClone(),

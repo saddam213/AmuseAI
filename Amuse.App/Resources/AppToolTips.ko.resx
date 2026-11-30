@@ -336,9 +336,6 @@
   <data name="ToolTip_MemoryMode_LlamaCpp_Balanced" xml:space="preserve">
     <value>실행 옵션의 GPU 레이어 및 GPU 캐시 값을 사용합니다.</value>
   </data>
-  <data name="ToolTip_MemoryMode_OnnxRuntime" xml:space="preserve">
-    <value>ONNX Runtime은 자체적으로 메모리를 관리하므로 이 설정은 적용되지 않습니다.</value>
-  </data>
   <data name="ToolTip_WeightType" xml:space="preserve">
     <value>로드할 때 모델 가중치를 이 유형으로 변환합니다. 작은 유형일수록 메모리를 적게 사용하지만 로드 속도가 느려지고 품질이 다소 저하됩니다. 기본값은 모델의 원래 유형을 유지합니다.</value>
   </data>

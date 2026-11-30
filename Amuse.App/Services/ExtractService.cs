@@ -24,6 +24,7 @@ namespace Amuse.App.Services
         private readonly Settings _settings;
         private readonly IToolService _toolService;
         private readonly IMediaService _mediaService;
+        private readonly IEnvironmentService _environmentService;
         private readonly SemaphoreSlim _operationLock = new SemaphoreSlim(1, 1);
         private PipelineModel _currentPipeline;
         private BackendClient _backendClient;
@@ -40,13 +41,15 @@ namespace Amuse.App.Services
         /// <param name="settings">The settings.</param>
         /// <param name="toolService">The tool service.</param>
         /// <param name="mediaService">The media service.</param>
+        /// <param name="environmentService">The environment service.</param>
         /// <param name="logger">The logger.</param>
-        public ExtractService(Settings settings, IToolService toolService, IMediaService mediaService, ILogger<ExtractService> logger)
+        public ExtractService(Settings settings, IToolService toolService, IMediaService mediaService, IEnvironmentService environmentService, ILogger<ExtractService> logger)
         {
             _logger = logger;
             _settings = settings;
             _toolService = toolService;
             _mediaService = mediaService;
+            _environmentService = environmentService;
         }
 
         /// <summary>
@@ -208,6 +211,50 @@ namespace Amuse.App.Services
 
 
         /// <summary>
+        /// Execute the interpolation model on a video, the frames are streamed through the host.
+        /// </summary>
+        /// <param name="request">The request.</param>
+        /// <param name="progressCallback">The progress callback.</param>
+        public async Task<VideoInputStream> ExecuteAsync(ExtractInterpolationRequest request, IProgress<RunProgress> progressCallback)
+        {
+            await _operationLock.WaitAsync();
+            try
+            {
+                IsExecuting = true;
+                var videoFileName = _mediaService.GetTempFile(MediaType.Video);
+                using (_cancellationTokenSource = new CancellationTokenSource())
+                {
+                    var cancellationToken = _cancellationTokenSource.Token;
+                    var model = EnsureLoaded();
+                    if (model.Type != ExtractorType.Interpolation)
+                        throw new InvalidOperationException(AppErrors.ExtractModelNotLoaded);
+
+                    // Interpolate, the frames are streamed through the host
+                    _executeProgress = progressCallback;
+                    var inputFrames = request.VideoStream.GetAsync(cancellationToken: cancellationToken);
+                    var interpolatedFrames = _backendClient.InterpolateVideoStreamAsync(inputFrames, request.Multiplier, request.Frames, request.FrameRate, cancellationToken);
+                    return await RunOnBackendAsync(async () =>
+                    {
+                        await interpolatedFrames.SaveAsync(videoFileName, audioSourceFile: request.VideoStream.SourceFile, cancellationToken: cancellationToken);
+                        return await VideoInputStream.CreateAsync(videoFileName);
+                    });
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                _logger.LogInformation("[ExtractService] [Execute] Video interpolation cancelled.");
+                throw;
+            }
+            finally
+            {
+                _executeProgress = null;
+                IsExecuting = false;
+                _operationLock.Release();
+            }
+        }
+
+
+        /// <summary>
         /// Cancel the running task (Load or Execute)
         /// </summary>
         public async Task CancelAsync()
@@ -357,7 +404,7 @@ namespace Amuse.App.Services
         {
             return backend switch
             {
-                BackendType.OnnxRuntime => new OnnxBackendClient(_settings, _toolService, _mediaService, _logger, ServerType.OnnxRuntimeExtract),
+                BackendType.VisionCpp => new VisionCppClient(_settings, _toolService, _mediaService, _environmentService, _logger, ServerType.VisionCppExtract),
                 _ => throw new NotSupportedException(string.Format(AppErrors.ExtractBackendNotSupported, backend))
             };
         }
@@ -434,6 +481,7 @@ namespace Amuse.App.Services
         Task CancelAsync();
         Task<ImageTensor> ExecuteAsync(ExtractImageRequest options, IProgress<RunProgress> progressCallback);
         Task<VideoInputStream> ExecuteAsync(ExtractVideoRequest options, IProgress<RunProgress> progressCallback);
+        Task<VideoInputStream> ExecuteAsync(ExtractInterpolationRequest options, IProgress<RunProgress> progressCallback);
     }
 
 
@@ -448,6 +496,15 @@ namespace Amuse.App.Services
     {
         public VideoInputStream VideoStream { get; init; }
         public ExtractInputOptions Options { get; init; }
+    }
+
+
+    public record ExtractInterpolationRequest
+    {
+        public VideoInputStream VideoStream { get; init; }
+        public int Multiplier { get; init; }
+        public int Frames { get; init; }
+        public float FrameRate { get; init; }
     }
 
 }

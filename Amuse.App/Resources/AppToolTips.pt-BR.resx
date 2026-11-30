@@ -336,9 +336,6 @@
   <data name="ToolTip_MemoryMode_LlamaCpp_Balanced" xml:space="preserve">
     <value>Usa os valores de Camadas na GPU e Cache na GPU das opções de execução.</value>
   </data>
-  <data name="ToolTip_MemoryMode_OnnxRuntime" xml:space="preserve">
-    <value>O OnnxRuntime gerencia a própria memória; esta configuração não tem efeito.</value>
-  </data>
   <data name="ToolTip_WeightType" xml:space="preserve">
     <value>Converte os pesos do modelo para este tipo ao carregar. Tipos menores usam menos memória, mas carregam mais devagar e perdem um pouco de qualidade. A opção Padrão mantém o tipo original do modelo.</value>
   </data>

@@ -27,58 +27,6 @@ namespace Amuse.Common.Config
         private readonly static Dictionary<ServerType, ServerConfig> _configurations = new Dictionary<ServerType, ServerConfig>
         {
             {
-                ServerType.OnnxRuntime,  new ServerConfig
-                {
-                    Name = "OnnxRuntime",
-                    Arguments = [nameof(ServerType.OnnxRuntime)],
-                    Executable = "AmuseHost.OnnxRuntime.exe",
-                    ChannelCommand = "AmuseHost.OnnxRuntime.Command",
-                    ChannelPipeName = "AmuseHost.OnnxRuntime.PipeName",
-                    ChannelProgress = "AmuseHost.OnnxRuntime.Progress",
-                    ChannelTensor = "AmuseHost.OnnxRuntime.Tensor",
-                    ChannelStream = "AmuseHost.OnnxRuntime.Stream"
-                }
-            },
-            {
-                ServerType.OnnxRuntimeUpscale,  new ServerConfig
-                {
-                    Name = "OnnxRuntimeUpscale",
-                    Arguments = [nameof(ServerType.OnnxRuntimeUpscale)],
-                    Executable = "AmuseHost.OnnxRuntime.exe",
-                    ChannelCommand = "AmuseHost.OnnxRuntimeUpscale.Command",
-                    ChannelPipeName = "AmuseHost.OnnxRuntimeUpscale.PipeName",
-                    ChannelProgress = "AmuseHost.OnnxRuntimeUpscale.Progress",
-                    ChannelTensor = "AmuseHost.OnnxRuntimeUpscale.Tensor",
-                    ChannelStream = "AmuseHost.OnnxRuntimeUpscale.Stream"
-                }
-            },
-            {
-                ServerType.OnnxRuntimeExtract,  new ServerConfig
-                {
-                    Name = "OnnxRuntimeExtract",
-                    Arguments = [nameof(ServerType.OnnxRuntimeExtract)],
-                    Executable = "AmuseHost.OnnxRuntime.exe",
-                    ChannelCommand = "AmuseHost.OnnxRuntimeExtract.Command",
-                    ChannelPipeName = "AmuseHost.OnnxRuntimeExtract.PipeName",
-                    ChannelProgress = "AmuseHost.OnnxRuntimeExtract.Progress",
-                    ChannelTensor = "AmuseHost.OnnxRuntimeExtract.Tensor",
-                    ChannelStream = "AmuseHost.OnnxRuntimeExtract.Stream"
-                }
-            },
-            {
-                ServerType.OnnxRuntimeInterpolate,  new ServerConfig
-                {
-                    Name = "OnnxRuntimeInterpolate",
-                    Arguments = [nameof(ServerType.OnnxRuntimeInterpolate)],
-                    Executable = "AmuseHost.OnnxRuntime.exe",
-                    ChannelCommand = "AmuseHost.OnnxRuntimeInterpolate.Command",
-                    ChannelPipeName = "AmuseHost.OnnxRuntimeInterpolate.PipeName",
-                    ChannelProgress = "AmuseHost.OnnxRuntimeInterpolate.Progress",
-                    ChannelTensor = "AmuseHost.OnnxRuntimeInterpolate.Tensor",
-                    ChannelStream = "AmuseHost.OnnxRuntimeInterpolate.Stream"
-                }
-            },
-            {
                 ServerType.StableDiffusionCpp,  new ServerConfig
                 {
                     Name = "StableDiffusionCpp",
@@ -128,6 +76,19 @@ namespace Amuse.Common.Config
                     ChannelProgress = "AmuseHost.LlamaCpp.Progress",
                     ChannelTensor = "AmuseHost.LlamaCpp.Tensor",
                     ChannelStream = "AmuseHost.LlamaCpp.Stream"
+                }
+            },
+            {
+                ServerType.VisionCppExtract,  new ServerConfig
+                {
+                    Name = "VisionCppExtract",
+                    Arguments = [nameof(ServerType.VisionCppExtract)],
+                    Executable = "AmuseHost.VisionCpp.exe",
+                    ChannelCommand = "AmuseHost.VisionCppExtract.Command",
+                    ChannelPipeName = "AmuseHost.VisionCppExtract.PipeName",
+                    ChannelProgress = "AmuseHost.VisionCppExtract.Progress",
+                    ChannelTensor = "AmuseHost.VisionCppExtract.Tensor",
+                    ChannelStream = "AmuseHost.VisionCppExtract.Stream"
                 }
             }
         };

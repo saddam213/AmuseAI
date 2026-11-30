@@ -25,6 +25,7 @@ namespace Amuse.Host.StableDiffusionCpp
         private PipelineCreateOptions _options;
         private PipelineLoadOptions _pipelineOptions;
         private StableDiffusionOptions _contextOptions;
+        private int _deviceIndex;
         private StableDiffusionPipeline _pipeline;
 
         /// <summary>
@@ -111,17 +112,18 @@ namespace Amuse.Host.StableDiffusionCpp
 
                 var backendDirectory = Path.Combine(_options.Directory, _options.Environment);
                 _pipeline = new StableDiffusionPipeline(backendDirectory, _progressCallback, Logger);
+                _deviceIndex = _options.GetDeviceIndex(_pipelineOptions, _pipeline.Devices, Logger);
                 if (_pipelineOptions.IsUpscalePipeline())
                 {
                     // Upscale
-                    var upscaleOptions = _options.CreateUpscaleOptions(_pipelineOptions)
+                    var upscaleOptions = _options.CreateUpscaleOptions(_pipelineOptions, _deviceIndex)
                         ?? throw new Exception("Upscale pipeline requires an upscale configuration.");
                     await _pipeline.LoadAsync(upscaleOptions, cancellationToken);
                 }
                 else
                 {
                     // Diffusion
-                    var contextOptions = _options.CreateContextOptions(_pipelineOptions);
+                    var contextOptions = _options.CreateContextOptions(_pipelineOptions, _deviceIndex);
                     await _pipeline.LoadAsync(contextOptions, cancellationToken: cancellationToken);
                     _contextOptions = contextOptions;
                 }
@@ -155,7 +157,7 @@ namespace Amuse.Host.StableDiffusionCpp
                 _pipelineOptions.ControlNet = reloadOptions.ControlNet;
                 if (_contextOptions != null)
                 {
-                    var contextOptions = _options.CreateContextOptions(_pipelineOptions);
+                    var contextOptions = _options.CreateContextOptions(_pipelineOptions, _deviceIndex);
                     if (!contextOptions.Equals(_contextOptions))
                     {
                         await _pipeline.ReloadAsync(contextOptions, cancellationToken);

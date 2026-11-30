@@ -4,14 +4,11 @@ namespace Amuse.Common
 {
     public enum ServerType
     {
-        OnnxRuntime = 0,
-        OnnxRuntimeUpscale = 1,
-        OnnxRuntimeExtract = 2,
-        OnnxRuntimeInterpolate = 3,
         StableDiffusionCpp = 20,
         StableDiffusionCppUpscale = 21,
         AudioCpp = 30,
-        LlamaCpp = 40
+        LlamaCpp = 40,
+        VisionCppExtract = 50
     }
 
     public enum PipelineType
@@ -829,7 +826,8 @@ namespace Amuse.Common
     {
         Default = 0,
         Background = 1,
-        Pose = 2
+        Pose = 2,
+        Interpolation = 3
     }
 
     public enum ControlNetType

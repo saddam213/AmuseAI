@@ -340,9 +340,6 @@
   <data name="ToolTip_MemoryMode_LlamaCpp_Balanced" xml:space="preserve">
     <value>実行オプションの「GPUレイヤー」と「GPUキャッシュ」の値を使用します。</value>
   </data>
-  <data name="ToolTip_MemoryMode_OnnxRuntime" xml:space="preserve">
-    <value>OnnxRuntimeは独自にメモリを管理するため、この設定は効果がありません。</value>
-  </data>
   <data name="ToolTip_WeightType" xml:space="preserve">
     <value>読み込み時にモデルの重みをこの型に変換します。小さい型ほどメモリ使用量は減りますが、読み込みが遅くなり、品質も多少低下します。「デフォルト」を選択すると、モデル本来の型のまま使用します。</value>
   </data>

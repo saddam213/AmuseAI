@@ -24,11 +24,13 @@
                     <DockPanel x:Name="LeftPanelContainer" Margin="4" IsEnabled="{Binding IsViewBusy, Converter={StaticResource InverseBoolConverter}}">
 
                         <!--ModelControl-->
-                        <Grid DockPanel.Dock="Top" IsEnabled="{Binding InterpolationService.IsLoading, Converter={StaticResource InverseBoolConverter}}">
-                            <Grid IsEnabled="{Binding InterpolationService.IsExecuting, Mode=OneWay, Converter={StaticResource InverseBoolConverter}}">
+                        <Grid DockPanel.Dock="Top" IsEnabled="{Binding ExtractService.IsLoading, Converter={StaticResource InverseBoolConverter}}">
+                            <Grid IsEnabled="{Binding ExtractService.IsExecuting, Mode=OneWay, Converter={StaticResource InverseBoolConverter}}">
                                 <Grid IsEnabled="{Binding IsPipelineBusy, Mode=OneWay, Converter={StaticResource InverseBoolConverter}}">
                                     <Controls:ModelControl
                                             x:Name="ModelControl"
+                                            ViewType="VideoInterpolate"
+                                            IsExtractorEnabled="True"
                                             Settings="{Binding Settings, Mode=OneWay}" 
                                             IsPipelineLoaded="{Binding IsPipelineLoaded, Mode=OneWay}"
                                             DownloadService="{Binding DownloadService, Mode=OneTime}"
@@ -66,7 +68,7 @@
                                     Source="{Binding SourceVideo, Mode=TwoWay}"
                                     Volume="{Binding Settings.VolumeInput, Mode=TwoWay}"
                                     IsVolumeMute="{Binding Settings.IsVolumeInputMute, Mode=TwoWay}"
-                                    IsInputEnabled="{Binding InterpolationService.IsLoaded}"
+                                    IsInputEnabled="{Binding IsPipelineLoaded}"
                                     OnMediaImport="OnMediaImport"/>
                             </Grid>
 
@@ -75,12 +77,12 @@
                                 x:Name="InputControl"
                                 ViewType="VideoInterpolate"
                                 Pipeline="{Binding CurrentPipeline, Mode=OneWay}" 
-                                IsExecuting="{Binding InterpolationService.IsExecuting, Mode=OneWay}"
+                                IsExecuting="{Binding ExtractService.IsExecuting, Mode=OneWay}"
                                 IsAutomating="{Binding IsAutomating, Mode=OneWay}"
                                 Options="{Binding Options, Mode=OneWayToSource}"
                                 AutomationOptions="{Binding AutomationOptions, Mode=OneWayToSource}"
                                 AutomationProgress="{Binding AutomationProgress, Mode=OneWay}"
-                                IsEnabled="{Binding InterpolationService.IsLoaded}"/>
+                                IsEnabled="{Binding IsPipelineLoaded}"/>
                         </DockPanel>
                     </DockPanel>
                 </Border>

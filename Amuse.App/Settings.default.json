@@ -51,11 +51,11 @@
       "Backend": "StableDiffusionCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 1132,
+      "Version": 1154,
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1132-5fa203c/sd-master-5fa203c-bin-win-vulkan-x64.zip"
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1154-3d0df00/sd-master-3d0df00-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -68,12 +68,12 @@
       "Backend": "StableDiffusionCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 1132,
+      "Version": 1154,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1132-5fa203c/sd-master-5fa203c-bin-win-vulkan-x64.zip"
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1154-3d0df00/sd-master-3d0df00-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -86,12 +86,12 @@
       "Backend": "StableDiffusionCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 1132,
+      "Version": 1154,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1132-5fa203c/sd-master-5fa203c-bin-win-vulkan-x64.zip"
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1154-3d0df00/sd-master-3d0df00-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -104,13 +104,13 @@
       "Backend": "StableDiffusionCpp",
       "Environment": "cuda",
       "HostVersion": "CUDA",
-      "Version": 1132,
+      "Version": 1154,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1132-5fa203c/cudart-sd-bin-win-cu12-x64.zip",
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1132-5fa203c/sd-master-5fa203c-bin-win-cuda12-x64.zip"
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1154-3d0df00/cudart-sd-bin-win-cu12-x64.zip",
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1154-3d0df00/sd-master-3d0df00-bin-win-cuda12-x64.zip"
       ]
     },
     {
@@ -123,11 +123,11 @@
       "Backend": "StableDiffusionCpp",
       "Environment": "rocm",
       "HostVersion": "ROCM",
-      "Version": 1132,
+      "Version": 1154,
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1132-5fa203c/sd-master-5fa203c-bin-win-rocm-10.1.0-x64.zip",
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1154-3d0df00/sd-master-3d0df00-bin-win-rocm-10.1.0-x64.zip",
         "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-multiarch-10.1.0.tar.gz"
       ]
     },
@@ -160,7 +160,9 @@
       "HostVersion": "CUDA",
       "Version": 96,
       "Status": "Create",
-      "Variables": {},
+      "Variables": {
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID"
+      },
       "Requirements": [
         "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.6/audio-v0.9.6-lib-windows-x64-cuda12.4.zip",
         "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.6/audio-v0.9.6-cudart-windows-x64-cuda12.4.zip"
@@ -179,7 +181,9 @@
       "Version": 96,
       "Status": "Create",
       "IsDefault": true,
-      "Variables": {},
+      "Variables": {
+        "CUDA_DEVICE_ORDER": "PCI_BUS_ID"
+      },
       "Requirements": [
         "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.6/audio-v0.9.6-lib-windows-x64-cuda13.3.zip",
         "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.6/audio-v0.9.6-cudart-windows-x64-cuda13.3.zip"
@@ -231,11 +235,11 @@
       "Backend": "LlamaCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 12728,
+      "Version": 12835,
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12728/llama-b12728-bin-win-vulkan-x64.zip"
+        "https://github.com/ggml-org/llama.cpp/releases/download/b12835/llama-b12835-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -248,12 +252,12 @@
       "Backend": "LlamaCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 12728,
+      "Version": 12835,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12728/llama-b12728-bin-win-vulkan-x64.zip"
+        "https://github.com/ggml-org/llama.cpp/releases/download/b12835/llama-b12835-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -266,12 +270,12 @@
       "Backend": "LlamaCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 12728,
+      "Version": 12835,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12728/llama-b12728-bin-win-vulkan-x64.zip"
+        "https://github.com/ggml-org/llama.cpp/releases/download/b12835/llama-b12835-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -284,12 +288,12 @@
       "Backend": "LlamaCpp",
       "Environment": "cuda-12",
       "HostVersion": "CUDA",
-      "Version": 12728,
+      "Version": 12835,
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12728/cudart-llama-bin-win-cuda-12.4-x64.zip",
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12728/llama-b12728-bin-win-cuda-12.4-x64.zip"
+        "https://github.com/ggml-org/llama.cpp/releases/download/b12835/cudart-llama-bin-win-cuda-12.4-x64.zip",
+        "https://github.com/ggml-org/llama.cpp/releases/download/b12835/llama-b12835-bin-win-cuda-12.4-x64.zip"
       ]
     },
     {
@@ -302,13 +306,13 @@
       "Backend": "LlamaCpp",
       "Environment": "cuda-13",
       "HostVersion": "CUDA",
-      "Version": 12728,
+      "Version": 12835,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12728/cudart-llama-bin-win-cuda-13.5-x64.zip",
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12728/llama-b12728-bin-win-cuda-13.5-x64.zip"
+        "https://github.com/ggml-org/llama.cpp/releases/download/b12835/cudart-llama-bin-win-cuda-13.5-x64.zip",
+        "https://github.com/ggml-org/llama.cpp/releases/download/b12835/llama-b12835-bin-win-cuda-13.5-x64.zip"
       ]
     },
     {
@@ -321,12 +325,69 @@
       "Backend": "LlamaCpp",
       "Environment": "rocm",
       "HostVersion": "ROCM",
-      "Version": 12728,
+      "Version": 12835,
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12728/llama-b12728-bin-win-rocm-10.0-x64.zip",
+        "https://github.com/ggml-org/llama.cpp/releases/download/b12835/llama-b12835-bin-win-rocm-10.0-x64.zip",
         "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-multiarch-10.1.0.tar.gz"
+      ]
+    },
+    {
+      "Id": 400,
+      "Name": "Vision.cpp Vulkan",
+      "Description": "Extractors and frame interpolation, works on almost any graphics card",
+      "DownloadSize": 0.03,
+      "Type": "Vendor",
+      "Vendor": "Nvidia",
+      "Backend": "VisionCpp",
+      "Environment": "vulkan",
+      "HostVersion": "Vulkan",
+      "Version": 1,
+      "Status": "Create",
+      "IsDefault": true,
+      "Variables": {},
+      "Requirements": [
+        "https://github.com/Acly/vision.cpp/releases/download/v0.3.0/visioncpp-windows-x64-0.3.0.zip",
+        "https://github.com/Tencent/ncnn/releases/download/20261020/ncnn-20261020-windows-vs2022-shared.zip"
+      ]
+    },
+    {
+      "Id": 401,
+      "Name": "Vision.cpp Vulkan",
+      "Description": "Extractors and frame interpolation, works on almost any graphics card",
+      "DownloadSize": 0.03,
+      "Type": "Vendor",
+      "Vendor": "AMD",
+      "Backend": "VisionCpp",
+      "Environment": "vulkan",
+      "HostVersion": "Vulkan",
+      "Version": 1,
+      "Status": "Create",
+      "IsDefault": true,
+      "Variables": {},
+      "Requirements": [
+        "https://github.com/Acly/vision.cpp/releases/download/v0.3.0/visioncpp-windows-x64-0.3.0.zip",
+        "https://github.com/Tencent/ncnn/releases/download/20261020/ncnn-20261020-windows-vs2022-shared.zip"
+      ]
+    },
+    {
+      "Id": 402,
+      "Name": "Vision.cpp Vulkan",
+      "Description": "Extractors and frame interpolation, works on almost any graphics card",
+      "DownloadSize": 0.03,
+      "Type": "Vendor",
+      "Vendor": "Intel",
+      "Backend": "VisionCpp",
+      "Environment": "vulkan",
+      "HostVersion": "Vulkan",
+      "Version": 1,
+      "Status": "Create",
+      "IsDefault": true,
+      "Variables": {},
+      "Requirements": [
+        "https://github.com/Acly/vision.cpp/releases/download/v0.3.0/visioncpp-windows-x64-0.3.0.zip",
+        "https://github.com/Tencent/ncnn/releases/download/20261020/ncnn-20261020-windows-vs2022-shared.zip"
       ]
     }
   ],
@@ -40979,539 +41040,10 @@
   ],
   "UpscaleModels": [
     {
-      "Id": 101,
-      "Backend": "OnnxRuntime",
-      "Name": "AnimeSharp V2 ESRGAN Soft 2x",
-      "RepoName": "AnimeSharpV2-ESRGAN-Soft-2x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 2,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "AnimeSharpV2-ESRGAN-Soft-2x",
-        "DownloadFiles": [
-          "https://huggingface.co/saddam213/Amuse/resolve/main/Upscale/AnimeSharpV2-ESRGAN-Soft-2x/model.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 528,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/Kim2091/AnimeSharpV2",
-      "Metadata": {
-        "Publisher": "Kim2091",
-        "License": "CC BY-NC-SA 4.0",
-        "LicenseLink": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Upscale/AnimeSharpV2-ESRGAN-Soft-2x"
-      }
-    },
-    {
-      "Id": 102,
-      "Backend": "OnnxRuntime",
-      "Name": "AnimeSharp V2 MoSR Sharp 2x",
-      "RepoName": "AnimeSharpV2-MoSR-Sharp-2x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 2,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "AnimeSharpV2-MoSR-Sharp-2x",
-        "DownloadFiles": [
-          "https://huggingface.co/saddam213/Amuse/resolve/main/Upscale/AnimeSharpV2-MoSR-Sharp-2x/model.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 528,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/Kim2091/AnimeSharpV2",
-      "Metadata": {
-        "Publisher": "Kim2091",
-        "License": "CC BY-NC-SA 4.0",
-        "LicenseLink": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Upscale/AnimeSharpV2-MoSR-Sharp-2x"
-      }
-    },
-    {
-      "Id": 103,
-      "Backend": "OnnxRuntime",
-      "Name": "AnimeSharp V2 MoSR Soft 2x",
-      "RepoName": "AnimeSharpV2-MoSR-Soft-2x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 2,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "AnimeSharpV2-MoSR-Soft-2x",
-        "DownloadFiles": [
-          "https://huggingface.co/saddam213/Amuse/resolve/main/Upscale/AnimeSharpV2-MoSR-Soft-2x/model.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 528,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/Kim2091/AnimeSharpV2",
-      "Metadata": {
-        "Publisher": "Kim2091",
-        "License": "CC BY-NC-SA 4.0",
-        "LicenseLink": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Upscale/AnimeSharpV2-MoSR-Soft-2x"
-      }
-    },
-    {
-      "Id": 104,
-      "Backend": "OnnxRuntime",
-      "Name": "AnimeSharp V2 RPLKSR Sharp 2x",
-      "RepoName": "AnimeSharpV2-RPLKSR-Sharp-2x",
-      "Pipeline": "UpscalePipeline",
-      "IsDefault": true,
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 2,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "AnimeSharpV2-RPLKSR-Sharp-2x",
-        "DownloadFiles": [
-          "https://huggingface.co/saddam213/Amuse/resolve/main/Upscale/AnimeSharpV2-RPLKSR-Sharp-2x/model.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 528,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/Kim2091/AnimeSharpV2",
-      "Metadata": {
-        "Publisher": "Kim2091",
-        "License": "CC BY-NC-SA 4.0",
-        "LicenseLink": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Upscale/AnimeSharpV2-RPLKSR-Sharp-2x"
-      }
-    },
-    {
-      "Id": 105,
-      "Backend": "OnnxRuntime",
-      "Name": "AnimeSharp V2 RPLKSR Soft 2x",
-      "RepoName": "AnimeSharpV2-RPLKSR-Soft-2x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 2,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "AnimeSharpV2-RPLKSR-Soft-2x",
-        "DownloadFiles": [
-          "https://huggingface.co/saddam213/Amuse/resolve/main/Upscale/AnimeSharpV2-RPLKSR-Soft-2x/model.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 528,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/Kim2091/AnimeSharpV2",
-      "Metadata": {
-        "Publisher": "Kim2091",
-        "License": "CC BY-NC-SA 4.0",
-        "LicenseLink": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Upscale/AnimeSharpV2-RPLKSR-Soft-2x"
-      }
-    },
-    {
-      "Id": 106,
-      "Backend": "OnnxRuntime",
-      "Name": "AnimeSharp V3 2x",
-      "RepoName": "AnimeSharpV3-2x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 2,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "AnimeSharpV3-2x",
-        "DownloadFiles": [
-          "https://huggingface.co/saddam213/Amuse/resolve/main/Upscale/AnimeSharpV3-2x/model.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 528,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/Kim2091/AnimeSharpV3",
-      "Metadata": {
-        "Publisher": "Kim2091",
-        "License": "CC BY-NC-SA 4.0",
-        "LicenseLink": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Upscale/AnimeSharpV3-2x"
-      }
-    },
-    {
-      "Id": 107,
-      "Backend": "OnnxRuntime",
-      "Name": "APISR GRL GAN 4x",
-      "RepoName": "APISR-GRL-GAN-4x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 4,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "APISR-GRL-GAN-4x",
-        "DownloadFiles": [
-          "https://huggingface.co/saddam213/Amuse/resolve/main/Upscale/APISR-GRL-GAN-4x/model.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 272,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/HikariDawn/APISR",
-      "Metadata": {
-        "Publisher": "HikariDawn",
-        "License": "GPL 3.0",
-        "LicenseLink": "https://www.gnu.org/licenses/gpl-3.0.html",
-        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Upscale/APISR-GRL-GAN-4x"
-      }
-    },
-    {
-      "Id": 108,
-      "Backend": "OnnxRuntime",
-      "Name": "APISR RRDB GAN 2x",
-      "RepoName": "APISR-RRDB-GAN-2x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 2,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "APISR-RRDB-GAN-2x",
-        "DownloadFiles": [
-          "https://huggingface.co/saddam213/Amuse/resolve/main/Upscale/APISR-RRDB-GAN-2x/model.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 528,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/HikariDawn/APISR",
-      "Metadata": {
-        "Publisher": "HikariDawn",
-        "License": "GPL 3.0",
-        "LicenseLink": "https://www.gnu.org/licenses/gpl-3.0.html",
-        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Upscale/APISR-RRDB-GAN-2x"
-      }
-    },
-    {
-      "Id": 109,
-      "Backend": "OnnxRuntime",
-      "Name": "BSRGAN 2x",
-      "RepoName": "BSRGAN-2x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 2,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "BSRGAN-2x",
-        "DownloadFiles": [
-          "https://huggingface.co/saddam213/Amuse/resolve/main/Upscale/BSRGAN-2x/model.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 528,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://github.com/cszn/BSRGAN",
-      "Metadata": {
-        "Publisher": "cszn",
-        "License": "Apache 2.0",
-        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
-        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Upscale/BSRGAN-2x"
-      }
-    },
-    {
-      "Id": 110,
-      "Backend": "OnnxRuntime",
-      "Name": "RealESRGAN 2x",
-      "RepoName": "RealESRGAN-2x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 2,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "RealESRGAN-2x",
-        "DownloadFiles": [
-          "https://huggingface.co/saddam213/Amuse/resolve/main/Upscale/RealESRGAN-2x/model.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 528,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://github.com/xinntao/Real-ESRGAN",
-      "Metadata": {
-        "Publisher": "xinntao",
-        "License": "BSD 3-Clause",
-        "LicenseLink": "https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE",
-        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Upscale/RealESRGAN-2x"
-      }
-    },
-    {
-      "Id": 112,
-      "Backend": "OnnxRuntime",
-      "Name": "RealESR General 4x",
-      "RepoName": "RealESR-General-4x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 4,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "RealESR-General-4x",
-        "DownloadFiles": [
-          "https://huggingface.co/saddam213/Amuse/resolve/main/Upscale/RealESR-General-4x/model.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 1040,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://github.com/xinntao/Real-ESRGAN",
-      "Metadata": {
-        "Publisher": "xinntao",
-        "License": "BSD 3-Clause",
-        "LicenseLink": "https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE",
-        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Upscale/RealESR-General-4x"
-      }
-    },
-    {
-      "Id": 113,
-      "Backend": "OnnxRuntime",
-      "Name": "RealWebPhoto RGT 4x",
-      "RepoName": "RealWebPhoto-RGT-4x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 4,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "RealWebPhoto-RGT-4x",
-        "DownloadFiles": [
-          "https://huggingface.co/saddam213/Amuse/resolve/main/Upscale/RealWebPhoto-RGT-4x/model.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 256,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/Phips/4xRealWebPhoto_RGT",
-      "Metadata": {
-        "Publisher": "Phips",
-        "License": "CC BY 4.0",
-        "LicenseLink": "https://creativecommons.org/licenses/by/4.0/",
-        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Upscale/RealWebPhoto-RGT-4x"
-      }
-    },
-    {
-      "Id": 114,
-      "Backend": "OnnxRuntime",
-      "Name": "Swin2SR Classical 2x",
-      "RepoName": "Swin2SR-Classical-2x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 2,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "Swin2SR-Classical-2x",
-        "DownloadFiles": [
-          "https://huggingface.co/saddam213/Amuse/resolve/main/Upscale/Swin2SR-Classical-2x/model.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 208,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/caidas/swin2SR-classical-sr-x2-64",
-      "Metadata": {
-        "Publisher": "caidas",
-        "License": "Apache 2.0",
-        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
-        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Upscale/Swin2SR-Classical-2x"
-      }
-    },
-    {
-      "Id": 115,
-      "Backend": "OnnxRuntime",
-      "Name": "Swin2SR Classical 4x",
-      "RepoName": "Swin2SR-Classical-4x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 4,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "Swin2SR-Classical-4x",
-        "DownloadFiles": [
-          "https://huggingface.co/saddam213/Amuse/resolve/main/Upscale/Swin2SR-Classical-4x/model.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 272,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/caidas/swin2SR-classical-sr-x4-64",
-      "Metadata": {
-        "Publisher": "caidas",
-        "License": "Apache 2.0",
-        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
-        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Upscale/Swin2SR-Classical-4x"
-      }
-    },
-    {
-      "Id": 116,
-      "Backend": "OnnxRuntime",
-      "Name": "Swin2SR RealWorld 4x",
-      "RepoName": "Swin2SR-RealWorld-BSRGAN-PSN-4x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 4,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "Swin2SR-RealWorld-BSRGAN-PSN-4x",
-        "DownloadFiles": [
-          "https://huggingface.co/saddam213/Amuse/resolve/main/Upscale/Swin2SR-RealWorld-BSRGAN-PSN-4x/model.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 208,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/caidas/swin2SR-realworld-sr-x4-64-bsrgan-psnr",
-      "Metadata": {
-        "Publisher": "caidas",
-        "License": "Apache 2.0",
-        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
-        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Upscale/Swin2SR-RealWorld-BSRGAN-PSN-4x"
-      }
-    },
-    {
-      "Id": 117,
-      "Backend": "OnnxRuntime",
-      "Name": "SwinIR BSRGAN 4x",
-      "RepoName": "SwinIR-BSRGAN-4x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 4,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "SwinIR-BSRGAN-4x",
-        "DownloadFiles": [
-          "https://huggingface.co/saddam213/Amuse/resolve/main/Upscale/SwinIR-BSRGAN-4x/model.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 240,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://github.com/JingyunLiang/SwinIR",
-      "Metadata": {
-        "Publisher": "jingyunliang",
-        "License": "Apache 2.0",
-        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
-        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Upscale/SwinIR-BSRGAN-4x"
-      }
-    },
-    {
-      "Id": 118,
-      "Backend": "OnnxRuntime",
-      "Name": "UltraMix Smooth 4x",
-      "RepoName": "UltraMix-Smooth-4x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 4,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "UltraMix-Smooth-4x",
-        "DownloadFiles": [
-          "https://huggingface.co/saddam213/Amuse/resolve/main/Upscale/UltraMix-Smooth-4x/model.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 272,
-        "TileOverlap": 16,
-        "MemorySize": 2
-      },
-      "Link": "https://huggingface.co/Kim2091/UltraSharp",
-      "Metadata": {
-        "Publisher": "Kim2091",
-        "License": "CC BY-NC-SA 4.0",
-        "LicenseLink": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Upscale/UltraMix-Smooth-4x"
-      }
-    },
-    {
       "Id": 201,
       "Backend": "StableDiffusionCpp",
       "Name": "ESRGAN 2x",
       "Pipeline": "UpscalePipeline",
-      "Channels": 3,
       "ScaleFactor": 2,
       "Checkpoint": {
         "Name": "Upscale Model",
@@ -41539,7 +41071,6 @@
       "Backend": "StableDiffusionCpp",
       "Name": "PSNR 2x",
       "Pipeline": "UpscalePipeline",
-      "Channels": 3,
       "ScaleFactor": 2,
       "Checkpoint": {
         "Name": "Upscale Model",
@@ -41567,7 +41098,6 @@
       "Backend": "StableDiffusionCpp",
       "Name": "StarSample V2 2x",
       "Pipeline": "UpscalePipeline",
-      "Channels": 3,
       "ScaleFactor": 2,
       "Checkpoint": {
         "Name": "Upscale Model",
@@ -41595,7 +41125,6 @@
       "Backend": "StableDiffusionCpp",
       "Name": "SMBSS RRDB Animation 2x",
       "Pipeline": "UpscalePipeline",
-      "Channels": 3,
       "ScaleFactor": 2,
       "Checkpoint": {
         "Name": "Upscale Model",
@@ -41623,7 +41152,6 @@
       "Backend": "StableDiffusionCpp",
       "Name": "LSDIRplusC 4x",
       "Pipeline": "UpscalePipeline",
-      "Channels": 3,
       "ScaleFactor": 4,
       "Checkpoint": {
         "Name": "Upscale Model",
@@ -41651,7 +41179,6 @@
       "Backend": "StableDiffusionCpp",
       "Name": "LSDIRplusN 4x",
       "Pipeline": "UpscalePipeline",
-      "Channels": 3,
       "ScaleFactor": 4,
       "Checkpoint": {
         "Name": "Upscale Model",
@@ -41679,7 +41206,6 @@
       "Backend": "StableDiffusionCpp",
       "Name": "LSDIRplusR 4x",
       "Pipeline": "UpscalePipeline",
-      "Channels": 3,
       "ScaleFactor": 4,
       "Checkpoint": {
         "Name": "Upscale Model",
@@ -41707,7 +41233,6 @@
       "Backend": "StableDiffusionCpp",
       "Name": "Nomos2 OTF ESRGAN 4x",
       "Pipeline": "UpscalePipeline",
-      "Channels": 3,
       "ScaleFactor": 4,
       "Checkpoint": {
         "Name": "Upscale Model",
@@ -41735,7 +41260,6 @@
       "Backend": "StableDiffusionCpp",
       "Name": "Nomos8kSC 4x",
       "Pipeline": "UpscalePipeline",
-      "Channels": 3,
       "ScaleFactor": 4,
       "Checkpoint": {
         "Name": "Upscale Model",
@@ -41763,7 +41287,6 @@
       "Backend": "StableDiffusionCpp",
       "Name": "NomosWebPhoto ESRGAN 4x",
       "Pipeline": "UpscalePipeline",
-      "Channels": 3,
       "ScaleFactor": 4,
       "Checkpoint": {
         "Name": "Upscale Model",
@@ -41791,7 +41314,6 @@
       "Backend": "StableDiffusionCpp",
       "Name": "UltraSharp V10 4x",
       "Pipeline": "UpscalePipeline",
-      "Channels": 3,
       "ScaleFactor": 4,
       "Checkpoint": {
         "Name": "Upscale Model",
@@ -41819,7 +41341,6 @@
       "Backend": "StableDiffusionCpp",
       "Name": "NickelbackFS 4x",
       "Pipeline": "UpscalePipeline",
-      "Channels": 3,
       "ScaleFactor": 4,
       "Checkpoint": {
         "Name": "Upscale Model",
@@ -41847,7 +41368,6 @@
       "Backend": "StableDiffusionCpp",
       "Name": "Nickelback 4x",
       "Pipeline": "UpscalePipeline",
-      "Channels": 3,
       "ScaleFactor": 4,
       "Checkpoint": {
         "Name": "Upscale Model",
@@ -41875,7 +41395,6 @@
       "Backend": "StableDiffusionCpp",
       "Name": "Remacri 4x",
       "Pipeline": "UpscalePipeline",
-      "Channels": 3,
       "ScaleFactor": 4,
       "Checkpoint": {
         "Name": "Upscale Model",
@@ -41903,7 +41422,6 @@
       "Backend": "StableDiffusionCpp",
       "Name": "Remacri ExtraSmoother 4x",
       "Pipeline": "UpscalePipeline",
-      "Channels": 3,
       "ScaleFactor": 4,
       "Checkpoint": {
         "Name": "Upscale Model",
@@ -41931,7 +41449,6 @@
       "Backend": "StableDiffusionCpp",
       "Name": "RealESRGAN 4x",
       "Pipeline": "UpscalePipeline",
-      "Channels": 3,
       "ScaleFactor": 4,
       "Checkpoint": {
         "Name": "Upscale Model",
@@ -41959,7 +41476,6 @@
       "Backend": "StableDiffusionCpp",
       "Name": "RealESRGAN Anime 6B 4x",
       "Pipeline": "UpscalePipeline",
-      "Channels": 3,
       "ScaleFactor": 4,
       "Checkpoint": {
         "Name": "Upscale Model",
@@ -41994,7 +41510,6 @@
         "MediaToVideo",
         "VideoUpscale"
       ],
-      "Channels": 3,
       "ScaleFactor": 2,
       "Checkpoint": {
         "Name": "Diffusion Model",
@@ -42034,7 +41549,6 @@
         "MediaToVideo",
         "VideoUpscale"
       ],
-      "Channels": 3,
       "ScaleFactor": 2,
       "Checkpoint": {
         "Name": "Diffusion Model",
@@ -42074,7 +41588,6 @@
         "MediaToVideo",
         "VideoUpscale"
       ],
-      "Channels": 3,
       "ScaleFactor": 2,
       "Checkpoint": {
         "Name": "Diffusion Model",
@@ -42117,7 +41630,6 @@
         "MediaToVideo",
         "VideoUpscale"
       ],
-      "Channels": 3,
       "ScaleFactor": 4,
       "Checkpoint": {
         "Name": "Diffusion Model",
@@ -42149,859 +41661,10 @@
       }
     },
     {
-      "Id": 119,
-      "Backend": "OnnxRuntime",
-      "Name": "UltraSharp V2 DAT2 4x",
-      "RepoName": "UltraSharp-V2-DAT2-4x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 4,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "UltraSharp-V2-DAT2-4x",
-        "DownloadFiles": [
-          "https://huggingface.co/Kim2091/UltraSharpV2/resolve/main/4x-UltraSharpV2_fp32_op17.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 256,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/Kim2091/UltraSharpV2",
-      "Metadata": {
-        "Publisher": "Kim2091",
-        "License": "CC BY-NC-SA 4.0",
-        "LicenseLink": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
-      }
-    },
-    {
-      "Id": 120,
-      "Backend": "OnnxRuntime",
-      "Name": "UltraSharp V2 Lite RealPLKSR 4x",
-      "RepoName": "UltraSharp-V2-Lite-RealPLKSR-4x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 4,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "UltraSharp-V2-Lite-RealPLKSR-4x",
-        "DownloadFiles": [
-          "https://huggingface.co/Kim2091/UltraSharpV2/resolve/main/4x-UltraSharpV2_Lite_fp32_op17.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 272,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/Kim2091/UltraSharpV2",
-      "Metadata": {
-        "Publisher": "Kim2091",
-        "License": "CC BY-NC-SA 4.0",
-        "LicenseLink": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
-      }
-    },
-    {
-      "Id": 121,
-      "Backend": "OnnxRuntime",
-      "Name": "UltraSharp ESRGAN 4x",
-      "RepoName": "UltraSharp-ESRGAN-4x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 4,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "UltraSharp-ESRGAN-4x",
-        "DownloadFiles": [
-          "https://huggingface.co/Kim2091/UltraSharp/resolve/main/ONNX/4x-UltraSharp-fp32-opset17.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 272,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/Kim2091/UltraSharp",
-      "Metadata": {
-        "Publisher": "Kim2091",
-        "License": "CC BY-NC-SA 4.0",
-        "LicenseLink": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
-      }
-    },
-    {
-      "Id": 122,
-      "Backend": "OnnxRuntime",
-      "Name": "ClearReality V1 SPAN 4x",
-      "RepoName": "ClearReality-V1-SPAN-4x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 4,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "ClearReality-V1-SPAN-4x",
-        "DownloadFiles": [
-          "https://huggingface.co/Kim2091/ClearRealityV1/resolve/main/ONNX/fp32/4x-ClearRealityV1-fp32-opset17.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 272,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/Kim2091/ClearRealityV1",
-      "Metadata": {
-        "Publisher": "Kim2091",
-        "License": "Apache 2.0",
-        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0"
-      }
-    },
-    {
-      "Id": 123,
-      "Backend": "OnnxRuntime",
-      "Name": "ClearReality V1 Soft SPAN 4x",
-      "RepoName": "ClearReality-V1-Soft-SPAN-4x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 4,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "ClearReality-V1-Soft-SPAN-4x",
-        "DownloadFiles": [
-          "https://huggingface.co/Kim2091/ClearRealityV1/resolve/main/ONNX/Soft_fp32/4x-ClearRealityV1_Soft-fp32-opset17.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 272,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/Kim2091/ClearRealityV1",
-      "Metadata": {
-        "Publisher": "Kim2091",
-        "License": "Apache 2.0",
-        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0"
-      }
-    },
-    {
-      "Id": 124,
-      "Backend": "OnnxRuntime",
-      "Name": "RealWebPhoto v4 DAT2 4x",
-      "RepoName": "RealWebPhoto-v4-DAT2-4x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 4,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "RealWebPhoto-v4-DAT2-4x",
-        "DownloadFiles": [
-          "https://huggingface.co/Phips/4xRealWebPhoto_v4_dat2/resolve/main/4xRealWebPhoto_v4_fp32_opset17.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 256,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/Phips/4xRealWebPhoto_v4_dat2",
-      "Metadata": {
-        "Publisher": "Phips",
-        "License": "CC BY 4.0",
-        "LicenseLink": "https://creativecommons.org/licenses/by/4.0/"
-      }
-    },
-    {
-      "Id": 125,
-      "Backend": "OnnxRuntime",
-      "Name": "HEART 2x",
-      "RepoName": "HEART-2x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 2,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "HEART-2x",
-        "DownloadFiles": [
-          "https://huggingface.co/Phips/HEART/resolve/main/onnx/heart_2x_fp32_op17.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 256,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/Phips/HEART",
-      "Metadata": {
-        "Publisher": "Phips",
-        "License": "Apache 2.0",
-        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0"
-      }
-    },
-    {
-      "Id": 126,
-      "Backend": "OnnxRuntime",
-      "Name": "HEART 4x OTF v2",
-      "RepoName": "HEART-4x-OTF-v2",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 4,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "HEART-4x-OTF-v2",
-        "DownloadFiles": [
-          "https://huggingface.co/Phips/HEART/resolve/main/onnx/heart_4x_otf_v2_fp32_op17.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 256,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/Phips/HEART",
-      "Metadata": {
-        "Publisher": "Phips",
-        "License": "Apache 2.0",
-        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0"
-      }
-    },
-    {
-      "Id": 127,
-      "Backend": "OnnxRuntime",
-      "Name": "HEART 4x OTF GAN",
-      "RepoName": "HEART-4x-OTF-GAN",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 4,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "HEART-4x-OTF-GAN",
-        "DownloadFiles": [
-          "https://huggingface.co/Phips/HEART/resolve/main/onnx/heart_4x_otf_gan_fp32_op17.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 256,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/Phips/HEART",
-      "Metadata": {
-        "Publisher": "Phips",
-        "License": "Apache 2.0",
-        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0"
-      }
-    },
-    {
-      "Id": 128,
-      "Backend": "OnnxRuntime",
-      "Name": "PULSE 2x",
-      "RepoName": "PULSE-2x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 2,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "PULSE-2x",
-        "DownloadFiles": [
-          "https://huggingface.co/Phips/PULSE/resolve/main/onnx/2x_pulse.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 256,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/Phips/PULSE",
-      "Metadata": {
-        "Publisher": "Phips",
-        "License": "MIT",
-        "LicenseLink": "https://opensource.org/license/mit"
-      }
-    },
-    {
-      "Id": 129,
-      "Backend": "OnnxRuntime",
-      "Name": "PULSE 4x",
-      "RepoName": "PULSE-4x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 4,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "PULSE-4x",
-        "DownloadFiles": [
-          "https://huggingface.co/Phips/PULSE/resolve/main/onnx/4x_pulse.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 256,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/Phips/PULSE",
-      "Metadata": {
-        "Publisher": "Phips",
-        "License": "MIT",
-        "LicenseLink": "https://opensource.org/license/mit"
-      }
-    },
-    {
-      "Id": 130,
-      "Backend": "OnnxRuntime",
-      "Name": "PULSE Fast 2x",
-      "RepoName": "PULSE-Fast-2x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 2,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "PULSE-Fast-2x",
-        "DownloadFiles": [
-          "https://huggingface.co/Phips/PULSE/resolve/main/onnx/2x_pulse_fast.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 256,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/Phips/PULSE",
-      "Metadata": {
-        "Publisher": "Phips",
-        "License": "MIT",
-        "LicenseLink": "https://opensource.org/license/mit"
-      }
-    },
-    {
-      "Id": 131,
-      "Backend": "OnnxRuntime",
-      "Name": "PULSE Fast 4x",
-      "RepoName": "PULSE-Fast-4x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 4,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "PULSE-Fast-4x",
-        "DownloadFiles": [
-          "https://huggingface.co/Phips/PULSE/resolve/main/onnx/4x_pulse_fast.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 256,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/Phips/PULSE",
-      "Metadata": {
-        "Publisher": "Phips",
-        "License": "MIT",
-        "LicenseLink": "https://opensource.org/license/mit"
-      }
-    },
-    {
-      "Id": 132,
-      "Backend": "OnnxRuntime",
-      "Name": "AnimeSharp V4 RCAN 2x",
-      "RepoName": "AnimeSharp-V4-RCAN-2x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 2,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "AnimeSharp-V4-RCAN-2x",
-        "DownloadFiles": [
-          "https://huggingface.co/Kim2091/2x-AnimeSharpV4/resolve/main/2x-AnimeSharpV4_RCAN_fp16_op17.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 528,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/Kim2091/2x-AnimeSharpV4",
-      "Metadata": {
-        "Publisher": "Kim2091",
-        "License": "CC BY-NC-SA 4.0",
-        "LicenseLink": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
-      }
-    },
-    {
-      "Id": 133,
-      "Backend": "OnnxRuntime",
-      "Name": "AnimeSharp V4 Fast RCAN PU 2x",
-      "RepoName": "AnimeSharp-V4-Fast-RCAN-PU-2x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 2,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "AnimeSharp-V4-Fast-RCAN-PU-2x",
-        "DownloadFiles": [
-          "https://huggingface.co/Kim2091/2x-AnimeSharpV4/resolve/main/2x-AnimeSharpV4_Fast_RCAN_PU_fp16_opset17.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 528,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/Kim2091/2x-AnimeSharpV4",
-      "Metadata": {
-        "Publisher": "Kim2091",
-        "License": "CC BY-NC-SA 4.0",
-        "LicenseLink": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
-      }
-    },
-    {
-      "Id": 134,
-      "Backend": "OnnxRuntime",
-      "Name": "AnimeSharp ESRGAN 4x",
-      "RepoName": "AnimeSharp-ESRGAN-4x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 4,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "AnimeSharp-ESRGAN-4x",
-        "DownloadFiles": [
-          "https://huggingface.co/Kim2091/AnimeSharp/resolve/main/ONNX/4x-AnimeSharp-fp32-opset16.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 272,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/Kim2091/AnimeSharp",
-      "Metadata": {
-        "Publisher": "Kim2091",
-        "License": "CC BY-NC-SA 4.0",
-        "LicenseLink": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
-      }
-    },
-    {
-      "Id": 135,
-      "Backend": "OnnxRuntime",
-      "Name": "NMKD Siax 200k 4x",
-      "RepoName": "NMKD-Siax-200k-4x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 4,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "NMKD-Siax-200k-4x",
-        "DownloadFiles": [
-          "https://huggingface.co/yuvraj108c/ComfyUI-Upscaler-Onnx/resolve/main/4x_NMKD-Siax_200k.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 272,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://openmodeldb.info/models/4x-NMKD-Siax-CX",
-      "Metadata": {
-        "Publisher": "n00mkrad",
-        "License": "WTFPL",
-        "LicenseLink": "http://www.wtfpl.net/about/",
-        "SourceLink": "https://huggingface.co/yuvraj108c/ComfyUI-Upscaler-Onnx"
-      }
-    },
-    {
-      "Id": 136,
-      "Backend": "OnnxRuntime",
-      "Name": "Universal Upscaler V2 Neutral 4x",
-      "RepoName": "Universal-Upscaler-V2-Neutral-4x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 4,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "Universal-Upscaler-V2-Neutral-4x",
-        "DownloadFiles": [
-          "https://huggingface.co/yuvraj108c/ComfyUI-Upscaler-Onnx/resolve/main/4x_UniversalUpscalerV2-Neutral_115000_swaG.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 272,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://openmodeldb.info/models/4x-UniversalUpscalerV2-Neutral",
-      "Metadata": {
-        "Publisher": "Mutin Choler",
-        "License": "WTFPL",
-        "LicenseLink": "http://www.wtfpl.net/about/",
-        "SourceLink": "https://huggingface.co/yuvraj108c/ComfyUI-Upscaler-Onnx"
-      }
-    },
-    {
-      "Id": 137,
-      "Backend": "OnnxRuntime",
-      "Name": "Realistic Rescaler 4x",
-      "RepoName": "Realistic-Rescaler-4x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 4,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "Realistic-Rescaler-4x",
-        "DownloadFiles": [
-          "https://huggingface.co/yuvraj108c/ComfyUI-Upscaler-Onnx/resolve/main/4x_RealisticRescaler_100000_G.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 272,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://openmodeldb.info/models/4x-RealisticRescaler",
-      "Metadata": {
-        "Publisher": "Mutin Choler",
-        "License": "WTFPL",
-        "LicenseLink": "http://www.wtfpl.net/about/",
-        "SourceLink": "https://huggingface.co/yuvraj108c/ComfyUI-Upscaler-Onnx"
-      }
-    },
-    {
-      "Id": 138,
-      "Backend": "OnnxRuntime",
-      "Name": "WTP UDS ESRGAN 4x",
-      "RepoName": "WTP-UDS-ESRGAN-4x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 4,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "WTP-UDS-ESRGAN-4x",
-        "DownloadFiles": [
-          "https://huggingface.co/yuvraj108c/ComfyUI-Upscaler-Onnx/resolve/main/4x-WTP-UDS-Esrgan.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 272,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://openmodeldb.info/models/4x-WTP-UDS-Esrgan",
-      "Metadata": {
-        "Publisher": "umzi2",
-        "License": "CC BY 4.0",
-        "LicenseLink": "https://creativecommons.org/licenses/by/4.0/",
-        "SourceLink": "https://huggingface.co/yuvraj108c/ComfyUI-Upscaler-Onnx"
-      }
-    },
-    {
-      "Id": 139,
-      "Backend": "OnnxRuntime",
-      "Name": "Remacri ONNX 4x",
-      "RepoName": "Remacri-ONNX-4x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 4,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "Remacri-ONNX-4x",
-        "DownloadFiles": [
-          "https://huggingface.co/yuvraj108c/ComfyUI-Upscaler-Onnx/resolve/main/4x_foolhardy_Remacri.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 272,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://openmodeldb.info/models/4x-Remacri",
-      "Metadata": {
-        "Publisher": "FoolhardyVEVO",
-        "License": "CC BY-NC-SA 4.0",
-        "LicenseLink": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-        "SourceLink": "https://huggingface.co/yuvraj108c/ComfyUI-Upscaler-Onnx"
-      }
-    },
-    {
-      "Id": 140,
-      "Backend": "OnnxRuntime",
-      "Name": "Skin Detail 1x",
-      "RepoName": "Skin-Detail-1x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 1,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "Skin-Detail-1x",
-        "DownloadFiles": [
-          "https://huggingface.co/yuvraj108c/ComfyUI-Upscaler-Onnx/resolve/main/1x-ITF-SkinDiffDetail-Lite-v1.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 256,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://openmodeldb.info/models/1x-ITF-SkinDiffDetail-Lite-v1",
-      "Metadata": {
-        "Publisher": "intheflesh",
-        "License": "CC BY-NC-SA 4.0",
-        "LicenseLink": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-        "SourceLink": "https://huggingface.co/yuvraj108c/ComfyUI-Upscaler-Onnx"
-      }
-    },
-    {
-      "Id": 141,
-      "Backend": "OnnxRuntime",
-      "Name": "Swin2SR Lightweight 2x",
-      "RepoName": "Swin2SR-Lightweight-2x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 2,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "Swin2SR-Lightweight-2x",
-        "DownloadFiles": [
-          "https://huggingface.co/Xenova/swin2SR-lightweight-x2-64/resolve/main/onnx/model.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 208,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/caidas/swin2SR-lightweight-x2-64",
-      "Metadata": {
-        "Publisher": "caidas",
-        "License": "Apache 2.0",
-        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
-        "SourceLink": "https://huggingface.co/Xenova/swin2SR-lightweight-x2-64"
-      }
-    },
-    {
-      "Id": 142,
-      "Backend": "OnnxRuntime",
-      "Name": "Swin2SR Compressed 4x",
-      "RepoName": "Swin2SR-Compressed-4x",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 4,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "Swin2SR-Compressed-4x",
-        "DownloadFiles": [
-          "https://huggingface.co/Xenova/swin2SR-compressed-sr-x4-48/resolve/main/onnx/model.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 208,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/caidas/swin2SR-compressed-sr-x4-48",
-      "Metadata": {
-        "Publisher": "caidas",
-        "License": "Apache 2.0",
-        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
-        "SourceLink": "https://huggingface.co/Xenova/swin2SR-compressed-sr-x4-48"
-      }
-    },
-    {
-      "Id": 143,
-      "Backend": "OnnxRuntime",
-      "Name": "SCUNet GAN Denoise",
-      "RepoName": "SCUNet-GAN-Denoise",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 1,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "SCUNet-GAN-Denoise",
-        "DownloadFiles": [
-          "https://huggingface.co/deepghs/image_restoration/resolve/main/SCUNet-GAN.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 256,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/deepghs/image_restoration",
-      "Metadata": {
-        "Publisher": "deepghs",
-        "License": "MIT",
-        "LicenseLink": "https://opensource.org/license/mit"
-      }
-    },
-    {
-      "Id": 144,
-      "Backend": "OnnxRuntime",
-      "Name": "SCUNet PSNR Denoise",
-      "RepoName": "SCUNet-PSNR-Denoise",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 1,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "SCUNet-PSNR-Denoise",
-        "DownloadFiles": [
-          "https://huggingface.co/deepghs/image_restoration/resolve/main/SCUNet-PSNR.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 256,
-        "TileOverlap": 16
-      },
-      "MemorySize": 2,
-      "Link": "https://huggingface.co/deepghs/image_restoration",
-      "Metadata": {
-        "Publisher": "deepghs",
-        "License": "MIT",
-        "LicenseLink": "https://opensource.org/license/mit"
-      }
-    },
-    {
-      "Id": 145,
-      "Backend": "OnnxRuntime",
-      "Name": "NAFNet Deblur GoPro",
-      "RepoName": "NAFNet-Deblur-GoPro",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 1,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "NAFNet-Deblur-GoPro",
-        "DownloadFiles": [
-          "https://huggingface.co/deepghs/image_restoration/resolve/main/NAFNet-GoPro-width64.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 256,
-        "TileOverlap": 16
-      },
-      "MemorySize": 4,
-      "Link": "https://huggingface.co/deepghs/image_restoration",
-      "Metadata": {
-        "Publisher": "deepghs",
-        "License": "MIT",
-        "LicenseLink": "https://opensource.org/license/mit"
-      }
-    },
-    {
-      "Id": 146,
-      "Backend": "OnnxRuntime",
-      "Name": "NAFNet Denoise SIDD",
-      "RepoName": "NAFNet-Denoise-SIDD",
-      "Pipeline": "UpscalePipeline",
-      "Channels": 3,
-      "SampleSize": 0,
-      "ScaleFactor": 1,
-      "Checkpoint": {
-        "Name": "Upscale Model",
-        "Type": "OnlineFile",
-        "Folder": "NAFNet-Denoise-SIDD",
-        "DownloadFiles": [
-          "https://huggingface.co/deepghs/image_restoration/resolve/main/NAFNet-SIDD-width64.onnx"
-        ]
-      },
-      "DefaultOptions": {
-        "IsTileEnabled": true,
-        "TileSize": 256,
-        "TileOverlap": 16
-      },
-      "MemorySize": 4,
-      "Link": "https://huggingface.co/deepghs/image_restoration",
-      "Metadata": {
-        "Publisher": "deepghs",
-        "License": "MIT",
-        "LicenseLink": "https://opensource.org/license/mit"
-      }
-    },
-    {
       "Id": 222,
       "Backend": "StableDiffusionCpp",
       "Name": "NMKD Siax 200k ESRGAN 4x",
       "Pipeline": "UpscalePipeline",
-      "Channels": 3,
       "ScaleFactor": 4,
       "Checkpoint": {
         "Name": "Upscale Model",
@@ -43029,7 +41692,6 @@
       "Backend": "StableDiffusionCpp",
       "Name": "NMKD Superscale SP 4x",
       "Pipeline": "UpscalePipeline",
-      "Channels": 3,
       "ScaleFactor": 4,
       "Checkpoint": {
         "Name": "Upscale Model",
@@ -43057,7 +41719,6 @@
       "Backend": "StableDiffusionCpp",
       "Name": "NMKD YandereNeo XL 4x",
       "Pipeline": "UpscalePipeline",
-      "Channels": 3,
       "ScaleFactor": 4,
       "Checkpoint": {
         "Name": "Upscale Model",
@@ -43085,7 +41746,6 @@
       "Backend": "StableDiffusionCpp",
       "Name": "Fatal Anime 4x",
       "Pipeline": "UpscalePipeline",
-      "Channels": 3,
       "ScaleFactor": 4,
       "Checkpoint": {
         "Name": "Upscale Model",
@@ -43113,7 +41773,6 @@
       "Backend": "StableDiffusionCpp",
       "Name": "BooruGan 600k 4x",
       "Pipeline": "UpscalePipeline",
-      "Channels": 3,
       "ScaleFactor": 4,
       "Checkpoint": {
         "Name": "Upscale Model",
@@ -43141,7 +41800,6 @@
       "Backend": "StableDiffusionCpp",
       "Name": "IllustrationJaNai V1 4x",
       "Pipeline": "UpscalePipeline",
-      "Channels": 3,
       "ScaleFactor": 4,
       "Checkpoint": {
         "Name": "Upscale Model",
@@ -43169,7 +41827,6 @@
       "Backend": "StableDiffusionCpp",
       "Name": "AnimeSharp 4x",
       "Pipeline": "UpscalePipeline",
-      "Channels": 3,
       "ScaleFactor": 4,
       "Checkpoint": {
         "Name": "Upscale Model",
@@ -43197,7 +41854,6 @@
       "Backend": "StableDiffusionCpp",
       "Name": "AnimeSharp V3 ESRGAN 2x",
       "Pipeline": "UpscalePipeline",
-      "Channels": 3,
       "ScaleFactor": 2,
       "Checkpoint": {
         "Name": "Upscale Model",
@@ -43225,7 +41881,6 @@
       "Backend": "StableDiffusionCpp",
       "Name": "NomosUni ESRGAN multijpg 2x",
       "Pipeline": "UpscalePipeline",
-      "Channels": 3,
       "ScaleFactor": 2,
       "Checkpoint": {
         "Name": "Upscale Model",
@@ -43252,7 +41907,6 @@
       "Backend": "StableDiffusionCpp",
       "Name": "Lexica RRDBNet 2x",
       "Pipeline": "UpscalePipeline",
-      "Channels": 3,
       "ScaleFactor": 2,
       "Checkpoint": {
         "Name": "Upscale Model",
@@ -43279,7 +41933,6 @@
       "Backend": "StableDiffusionCpp",
       "Name": "Lexica RRDBNet Sharp 2x",
       "Pipeline": "UpscalePipeline",
-      "Channels": 3,
       "ScaleFactor": 2,
       "Checkpoint": {
         "Name": "Upscale Model",
@@ -43306,7 +41959,6 @@
       "Backend": "StableDiffusionCpp",
       "Name": "HFA2k Shallow ESRGAN 2x",
       "Pipeline": "UpscalePipeline",
-      "Channels": 3,
       "ScaleFactor": 2,
       "Checkpoint": {
         "Name": "Upscale Model",
@@ -43334,7 +41986,6 @@
       "Name": "SeedVR2 7B",
       "Pipeline": "SeedVR2Pipeline",
       "ViewFilter": [ "TextToVideo", "ImageToVideo", "VideoToVideo", "MediaToVideo", "VideoUpscale" ],
-      "Channels": 3,
       "ScaleFactor": 2,
       "Checkpoint": {
         "Name": "Diffusion Model",
@@ -43368,7 +42019,6 @@
       "Name": "SeedVR2 3B NVFP4",
       "Pipeline": "SeedVR2Pipeline",
       "ViewFilter": [ "TextToVideo", "ImageToVideo", "VideoToVideo", "MediaToVideo", "VideoUpscale" ],
-      "Channels": 3,
       "ScaleFactor": 2,
       "Checkpoint": {
         "Name": "Diffusion Model",
@@ -43402,7 +42052,6 @@
       "Name": "SeedVR2 7B Sharp NVFP4",
       "Pipeline": "SeedVR2Pipeline",
       "ViewFilter": [ "TextToVideo", "ImageToVideo", "VideoToVideo", "MediaToVideo", "VideoUpscale" ],
-      "Channels": 3,
       "ScaleFactor": 2,
       "Checkpoint": {
         "Name": "Diffusion Model",
@@ -43436,7 +42085,6 @@
       "Name": "SeedVR2 3B FP16",
       "Pipeline": "SeedVR2Pipeline",
       "ViewFilter": [ "TextToVideo", "ImageToVideo", "VideoToVideo", "MediaToVideo", "VideoUpscale" ],
-      "Channels": 3,
       "ScaleFactor": 2,
       "Checkpoint": {
         "Name": "Diffusion Model",
@@ -43470,7 +42118,6 @@
       "Name": "SeedVR2 3B Q4",
       "Pipeline": "SeedVR2Pipeline",
       "ViewFilter": [ "TextToVideo", "ImageToVideo", "VideoToVideo", "MediaToVideo", "VideoUpscale" ],
-      "Channels": 3,
       "ScaleFactor": 2,
       "Checkpoint": {
         "Name": "Diffusion Model",
@@ -43504,7 +42151,6 @@
       "Name": "SeedVR2 7B Sharp Q4",
       "Pipeline": "SeedVR2Pipeline",
       "ViewFilter": [ "TextToVideo", "ImageToVideo", "VideoToVideo", "MediaToVideo", "VideoUpscale" ],
-      "Channels": 3,
       "ScaleFactor": 2,
       "Checkpoint": {
         "Name": "Diffusion Model",
@@ -43538,7 +42184,6 @@
       "Name": "SeedVR2 1.4B Distilled Sharp",
       "Pipeline": "SeedVR2Pipeline",
       "ViewFilter": [ "TextToVideo", "ImageToVideo", "VideoToVideo", "MediaToVideo", "VideoUpscale" ],
-      "Channels": 3,
       "ScaleFactor": 2,
       "Checkpoint": {
         "Name": "Diffusion Model",
@@ -43574,7 +42219,6 @@
       "Name": "RelayVSR 2x Full",
       "Pipeline": "RelayVSRPipeline",
       "ViewFilter": [ "TextToVideo", "ImageToVideo", "VideoToVideo", "MediaToVideo", "VideoUpscale" ],
-      "Channels": 3,
       "ScaleFactor": 2,
       "Checkpoint": {
         "Name": "Diffusion Model",
@@ -43608,20 +42252,18 @@
   "ExtractModels": [
     {
       "Id": 101,
-      "Backend": "OnnxRuntime",
+      "Backend": "VisionCpp",
       "Name": "Canny",
       "RepoName": "Canny",
       "Pipeline": "ExtractPipeline",
       "Type": "Default",
-      "Channels": 3,
-      "SampleSize": 1024,
-      "OutputChannels": 1,
       "Checkpoint": {
         "Name": "Extract Model",
-        "Type": "OnlineFile",
+        "Type": "OnlineFolder",
         "Folder": "Canny",
+        "MainFile": "canny.json",
         "DownloadFiles": [
-          "https://huggingface.co/saddam213/Amuse/resolve/main/Extract/Canny/model.onnx"
+          "https://huggingface.co/saddam213/Amuse/resolve/main/Vision/Canny/canny.json"
         ]
       },
       "DefaultOptions": {
@@ -43634,28 +42276,35 @@
         "IsTileSupported": false
       },
       "MemorySize": 1,
-      "Link": "https://huggingface.co/saddam213/Amuse/tree/main/Extract/Canny",
+      "Link": "https://huggingface.co/saddam213/Amuse/tree/main/Vision/Canny",
       "Metadata": {
         "Publisher": "saddam213"
       }
     },
     {
       "Id": 102,
-      "Backend": "OnnxRuntime",
+      "Backend": "VisionCpp",
       "Name": "SoftEdge",
       "RepoName": "SoftEdge",
       "Pipeline": "ExtractPipeline",
       "Type": "Default",
       "IsDefault": true,
-      "Channels": 3,
       "SampleSize": 1024,
-      "OutputChannels": 1,
+      "InputName": "3",
+      "InputScale": 255,
+      "InputMean": [
+        104.00699,
+        116.66877,
+        122.67892
+      ],
       "Checkpoint": {
         "Name": "Extract Model",
-        "Type": "OnlineFile",
+        "Type": "OnlineFolder",
         "Folder": "SoftEdge",
+        "MainFile": "model.ncnn.param",
         "DownloadFiles": [
-          "https://huggingface.co/saddam213/Amuse/resolve/main/Extract/SoftEdge/model.onnx"
+          "https://huggingface.co/saddam213/Amuse/resolve/main/Vision/SoftEdge/model.ncnn.param",
+          "https://huggingface.co/saddam213/Amuse/resolve/main/Vision/SoftEdge/model.ncnn.bin"
         ]
       },
       "DefaultOptions": {
@@ -43673,25 +42322,25 @@
         "Publisher": "s9xie",
         "License": "BSD 2-Clause",
         "LicenseLink": "https://github.com/s9xie/hed/blob/master/LICENSE",
-        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Extract/SoftEdge"
+        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Vision/SoftEdge"
       }
     },
     {
       "Id": 103,
-      "Backend": "OnnxRuntime",
+      "Backend": "VisionCpp",
       "Name": "LineDrawing",
       "RepoName": "LineDrawing",
       "Pipeline": "ExtractPipeline",
       "Type": "Default",
-      "Channels": 3,
       "SampleSize": 1024,
-      "OutputChannels": 1,
       "Checkpoint": {
         "Name": "Extract Model",
-        "Type": "OnlineFile",
+        "Type": "OnlineFolder",
         "Folder": "LineDrawing",
+        "MainFile": "model.ncnn.param",
         "DownloadFiles": [
-          "https://huggingface.co/saddam213/Amuse/resolve/main/Extract/LineDrawing/model.onnx"
+          "https://huggingface.co/saddam213/Amuse/resolve/main/Vision/LineDrawing/model.ncnn.param",
+          "https://huggingface.co/saddam213/Amuse/resolve/main/Vision/LineDrawing/model.ncnn.bin"
         ]
       },
       "DefaultOptions": {
@@ -43709,32 +42358,28 @@
         "Publisher": "carolineec",
         "License": "MIT",
         "LicenseLink": "https://github.com/carolineec/informative-drawings/blob/main/LICENSE",
-        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Extract/LineDrawing"
+        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Vision/LineDrawing"
       }
     },
     {
-      "Id": 104,
-      "Backend": "OnnxRuntime",
-      "Name": "Depth",
-      "RepoName": "Depth",
+      "Id": 105,
+      "Backend": "VisionCpp",
+      "Name": "Depth Anything V2 Small",
+      "RepoName": "DepthAnythingV2-Small",
       "Pipeline": "ExtractPipeline",
       "Type": "Default",
-      "Channels": 3,
-      "SampleSize": 768,
-      "OutputChannels": 1,
       "Checkpoint": {
         "Name": "Extract Model",
-        "Type": "OnlineFile",
-        "Folder": "Depth",
+        "Type": "OnlineFolder",
+        "Folder": "DepthAnythingV2-Small",
+        "MainFile": "Depth-Anything-V2-Small-F16.gguf",
         "DownloadFiles": [
-          "https://huggingface.co/saddam213/Amuse/resolve/main/Extract/Depth/model.onnx"
+          "https://huggingface.co/Acly/Depth-Anything-V2-GGUF/resolve/main/Depth-Anything-V2-Small-F16.gguf"
         ]
       },
-      "OutputNormalization": "MinMaxOneToOne",
-      "IsDynamicOutput": true,
       "DefaultOptions": {
         "IsTileEnabled": false,
-        "TileSize": 1024,
+        "TileSize": 512,
         "TileOverlap": 16,
         "IsInverted": false,
         "MergeInput": false,
@@ -43745,69 +42390,27 @@
       "Link": "https://huggingface.co/depth-anything/Depth-Anything-V2-Small",
       "Metadata": {
         "Publisher": "depth-anything",
+        "SourceLink": "https://huggingface.co/Acly/Depth-Anything-V2-GGUF",
         "License": "Apache 2.0",
-        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
-        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Extract/Depth"
-      }
-    },
-    {
-      "Id": 105,
-      "Backend": "OnnxRuntime",
-      "Name": "DepthAnything-Small",
-      "RepoName": "DepthAnything-Small",
-      "Pipeline": "ExtractPipeline",
-      "Type": "Default",
-      "Channels": 3,
-      "SampleSize": 1024,
-      "OutputChannels": 1,
-      "Checkpoint": {
-        "Name": "Extract Model",
-        "Type": "OnlineFile",
-        "Folder": "DepthAnything-Small",
-        "DownloadFiles": [
-          "https://huggingface.co/saddam213/Amuse/resolve/main/Extract/DepthAnything-Small/model.onnx"
-        ]
-      },
-      "IsDynamicOutput": true,
-      "OutputNormalization": "MinMaxOneToOne",
-      "DefaultOptions": {
-        "IsTileEnabled": false,
-        "TileSize": 512,
-        "TileOverlap": 16,
-        "IsInverted": false,
-        "MergeInput": false,
-        "IsTransparent": false,
-        "IsTileSupported": false
-      },
-      "MemorySize": 1,
-      "Link": "https://huggingface.co/LiheYoung/depth-anything-small-hf",
-      "Metadata": {
-        "Publisher": "LiheYoung",
-        "License": "Apache 2.0",
-        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
-        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Extract/DepthAnything-Small"
+        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0"
       }
     },
     {
       "Id": 106,
-      "Backend": "OnnxRuntime",
-      "Name": "DepthAnything-Base",
-      "RepoName": "DepthAnything-Base",
+      "Backend": "VisionCpp",
+      "Name": "Depth Anything V2 Base",
+      "RepoName": "DepthAnythingV2-Base",
       "Pipeline": "ExtractPipeline",
       "Type": "Default",
-      "Channels": 3,
-      "SampleSize": 1024,
-      "OutputChannels": 1,
       "Checkpoint": {
         "Name": "Extract Model",
-        "Type": "OnlineFile",
-        "Folder": "DepthAnything-Base",
+        "Type": "OnlineFolder",
+        "Folder": "DepthAnythingV2-Base",
+        "MainFile": "Depth-Anything-V2-Base-F16.gguf",
         "DownloadFiles": [
-          "https://huggingface.co/saddam213/Amuse/resolve/main/Extract/DepthAnything-Base/model.onnx"
+          "https://huggingface.co/Acly/Depth-Anything-V2-GGUF/resolve/main/Depth-Anything-V2-Base-F16.gguf"
         ]
       },
-      "IsDynamicOutput": true,
-      "OutputNormalization": "MinMaxOneToOne",
       "DefaultOptions": {
         "IsTileEnabled": false,
         "TileSize": 512,
@@ -43818,34 +42421,30 @@
         "IsTileSupported": false
       },
       "MemorySize": 1,
-      "Link": "https://huggingface.co/LiheYoung/depth-anything-base-hf",
+      "Link": "https://huggingface.co/depth-anything/Depth-Anything-V2-Base",
       "Metadata": {
-        "Publisher": "LiheYoung",
-        "License": "Apache 2.0",
-        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
-        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Extract/DepthAnything-Base"
+        "Publisher": "depth-anything",
+        "License": "CC BY-NC 4.0",
+        "LicenseLink": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "SourceLink": "https://huggingface.co/Acly/Depth-Anything-V2-GGUF"
       }
     },
     {
       "Id": 108,
-      "Backend": "OnnxRuntime",
-      "Name": "DepthAnything-Large",
-      "RepoName": "DepthAnything-Large",
+      "Backend": "VisionCpp",
+      "Name": "Depth Anything V2 Large",
+      "RepoName": "DepthAnythingV2-Large",
       "Pipeline": "ExtractPipeline",
       "Type": "Default",
-      "Channels": 3,
-      "SampleSize": 1024,
-      "OutputChannels": 1,
       "Checkpoint": {
         "Name": "Extract Model",
-        "Type": "OnlineFile",
-        "Folder": "DepthAnything-Large",
+        "Type": "OnlineFolder",
+        "Folder": "DepthAnythingV2-Large",
+        "MainFile": "Depth-Anything-V2-Large-F16.gguf",
         "DownloadFiles": [
-          "https://huggingface.co/saddam213/Amuse/resolve/main/Extract/DepthAnything-Large/model.onnx"
+          "https://huggingface.co/Acly/Depth-Anything-V2-GGUF/resolve/main/Depth-Anything-V2-Large-F16.gguf"
         ]
       },
-      "IsDynamicOutput": true,
-      "OutputNormalization": "MinMaxOneToOne",
       "DefaultOptions": {
         "IsTileEnabled": false,
         "TileSize": 512,
@@ -43855,62 +42454,88 @@
         "IsTransparent": false,
         "IsTileSupported": false
       },
-      "MemorySize": 1,
-      "Link": "https://huggingface.co/LiheYoung/depth-anything-large-hf",
+      "MemorySize": 2,
+      "Link": "https://huggingface.co/depth-anything/Depth-Anything-V2-Large",
       "Metadata": {
-        "Publisher": "LiheYoung",
-        "License": "Apache 2.0",
-        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
-        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Extract/DepthAnything-Large"
+        "Publisher": "depth-anything",
+        "License": "CC BY-NC 4.0",
+        "LicenseLink": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "SourceLink": "https://huggingface.co/Acly/Depth-Anything-V2-GGUF"
       }
     },
     {
       "Id": 109,
-      "Backend": "OnnxRuntime",
+      "Backend": "VisionCpp",
       "Name": "BiRefNet",
       "RepoName": "BiRefNet",
       "Pipeline": "ExtractPipeline",
       "Type": "Background",
-      "Channels": 3,
-      "SampleSize": 1024,
-      "OutputChannels": 1,
       "Checkpoint": {
         "Name": "Extract Model",
-        "Type": "OnlineFile",
+        "Type": "OnlineFolder",
         "Folder": "BiRefNet",
+        "MainFile": "BiRefNet-F16.gguf",
         "DownloadFiles": [
-          "https://huggingface.co/saddam213/Amuse/resolve/main/Extract/BiRefNet/model.onnx"
+          "https://huggingface.co/Acly/BiRefNet-GGUF/resolve/main/BiRefNet-F16.gguf"
+        ]
+      },
+      "DefaultOptions": {
+        "Mode": "RemoveBackground"
+      },
+      "MemorySize": 2,
+      "Link": "https://huggingface.co/ZhengPeng7/BiRefNet",
+      "Metadata": {
+        "Publisher": "ZhengPeng7",
+        "License": "MIT",
+        "LicenseLink": "https://github.com/ZhengPeng7/BiRefNet/blob/main/LICENSE",
+        "SourceLink": "https://huggingface.co/Acly/BiRefNet-GGUF"
+      }
+    },
+    {
+      "Id": 114,
+      "Backend": "VisionCpp",
+      "Name": "BiRefNet Lite",
+      "RepoName": "BiRefNet-Lite",
+      "Pipeline": "ExtractPipeline",
+      "Type": "Background",
+      "IsDefault": true,
+      "Checkpoint": {
+        "Name": "Extract Model",
+        "Type": "OnlineFolder",
+        "Folder": "BiRefNet-Lite",
+        "MainFile": "BiRefNet-lite-F16.gguf",
+        "DownloadFiles": [
+          "https://huggingface.co/Acly/BiRefNet-GGUF/resolve/main/BiRefNet-lite-F16.gguf"
         ]
       },
       "DefaultOptions": {
         "Mode": "RemoveBackground"
       },
       "MemorySize": 1,
-      "Link": "https://huggingface.co/ZhengPeng7/BiRefNet",
+      "Link": "https://huggingface.co/ZhengPeng7/BiRefNet_lite",
       "Metadata": {
         "Publisher": "ZhengPeng7",
         "License": "MIT",
         "LicenseLink": "https://github.com/ZhengPeng7/BiRefNet/blob/main/LICENSE",
-        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Extract/BiRefNet"
+        "SourceLink": "https://huggingface.co/Acly/BiRefNet-GGUF"
       }
     },
     {
       "Id": 110,
-      "Backend": "OnnxRuntime",
+      "Backend": "VisionCpp",
       "Name": "RMBG 1.4",
       "RepoName": "RMBGv1.4",
       "Pipeline": "ExtractPipeline",
       "Type": "Background",
-      "IsDefault": true,
-      "Channels": 3,
       "SampleSize": 1024,
-      "OutputChannels": 1,
       "Checkpoint": {
         "Name": "Extract Model",
-        "Type": "OnlineFile",
+        "Type": "OnlineFolder",
         "Folder": "RMBGv1.4",
+        "MainFile": "model.ncnn.param",
         "DownloadFiles": [
-          "https://huggingface.co/saddam213/Amuse/resolve/main/Extract/RMBGv1.4/model.onnx"
+          "https://huggingface.co/saddam213/Amuse/resolve/main/Vision/RMBGv1.4/model.ncnn.param",
+          "https://huggingface.co/saddam213/Amuse/resolve/main/Vision/RMBGv1.4/model.ncnn.bin"
         ]
       },
       "DefaultOptions": {
@@ -43922,108 +42547,106 @@
         "Publisher": "briaai",
         "License": "Bria RMBG 1.4 License (non-commercial)",
         "LicenseLink": "https://bria.ai/bria-huggingface-model-license-agreement/",
-        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Extract/RMBGv1.4"
+        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Vision/RMBGv1.4"
       }
     },
     {
       "Id": 111,
-      "Backend": "OnnxRuntime",
+      "Backend": "VisionCpp",
       "Name": "RMBG 2.0",
       "RepoName": "RMBGv2.0",
       "Pipeline": "ExtractPipeline",
       "Type": "Background",
-      "Channels": 3,
-      "SampleSize": 1024,
-      "OutputChannels": 1,
       "Checkpoint": {
         "Name": "Extract Model",
-        "Type": "OnlineFile",
+        "Type": "OnlineFolder",
         "Folder": "RMBGv2.0",
+        "MainFile": "model.gguf",
         "DownloadFiles": [
-          "https://huggingface.co/saddam213/Amuse/resolve/main/Extract/RMBGv2.0/model.onnx"
+          "https://huggingface.co/saddam213/Amuse/resolve/main/Vision/RMBGv2.0/model.gguf"
         ]
       },
       "DefaultOptions": {
         "Mode": "RemoveBackground"
       },
-      "MemorySize": 1,
+      "MemorySize": 2,
       "Link": "https://huggingface.co/briaai/RMBG-2.0",
       "Metadata": {
         "Publisher": "briaai",
         "License": "CC BY-NC 4.0",
         "LicenseLink": "https://creativecommons.org/licenses/by-nc/4.0/",
-        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Extract/RMBGv2.0"
+        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Vision/RMBGv2.0"
       }
     },
     {
       "Id": 112,
-      "Backend": "OnnxRuntime",
-      "Name": "OpenPose - Body7",
-      "RepoName": "Pose-Body7",
+      "Backend": "VisionCpp",
+      "Name": "OpenPose - Whole Body",
+      "RepoName": "Pose-WholeBody",
       "Pipeline": "ExtractPipeline",
       "Type": "Pose",
       "IsDefault": true,
-      "Channels": 3,
-      "SampleSize": 640,
       "Checkpoint": {
         "Name": "Extract Model",
-        "Type": "OnlineFile",
-        "Folder": "Pose-Body7",
+        "Type": "OnlineFolder",
+        "Folder": "Pose-WholeBody",
+        "MainFile": "model.ncnn.param",
         "DownloadFiles": [
-          "https://huggingface.co/saddam213/Amuse/resolve/main/Extract/Pose-Body7/model.onnx"
+          "https://huggingface.co/saddam213/Amuse/resolve/main/Vision/Pose-WholeBody/model.ncnn.param",
+          "https://huggingface.co/saddam213/Amuse/resolve/main/Vision/Pose-WholeBody/model.ncnn.bin",
+          "https://huggingface.co/saddam213/Amuse/resolve/main/Vision/Pose-WholeBody/detector.ncnn.param",
+          "https://huggingface.co/saddam213/Amuse/resolve/main/Vision/Pose-WholeBody/detector.ncnn.bin"
         ]
       },
       "DefaultOptions": {
         "Detections": 0,
         "BodyConfidence": 0.4,
-        "JointConfidence": 0.1,
+        "JointConfidence": 0.3,
         "ColorAlpha": 0.8,
         "JointRadius": 7,
         "BoneRadius": 8,
-        "BoneThickness": 1
+        "BoneThickness": 1,
+        "IsHandEnabled": true,
+        "IsFaceEnabled": true
       },
       "MemorySize": 1,
-      "Link": "https://github.com/open-mmlab/mmpose/tree/main/projects/rtmo",
+      "Link": "https://github.com/IDEA-Research/DWPose",
       "Metadata": {
-        "Publisher": "openmmlab",
+        "Publisher": "IDEA-Research",
+        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Vision/Pose-WholeBody",
         "License": "Apache 2.0",
-        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
-        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Extract/Pose-Body7"
+        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0"
       }
     },
     {
-      "Id": 113,
-      "Backend": "OnnxRuntime",
-      "Name": "OpenPose - Coco",
-      "RepoName": "Pose-Coco",
+      "Id": 115,
+      "Backend": "VisionCpp",
+      "Name": "RIFE v4.6",
+      "RepoName": "Interpolation",
       "Pipeline": "ExtractPipeline",
-      "Type": "Pose",
-      "Channels": 3,
-      "SampleSize": 640,
+      "Type": "Interpolation",
+      "ViewFilter": [
+        "VideoInterpolate"
+      ],
+      "IsDefault": true,
       "Checkpoint": {
         "Name": "Extract Model",
-        "Type": "OnlineFile",
-        "Folder": "Pose-Coco",
+        "Type": "OnlineFolder",
+        "Folder": "Interpolation",
+        "MainFile": "model.ncnn.param",
         "DownloadFiles": [
-          "https://huggingface.co/saddam213/Amuse/resolve/main/Extract/Pose-Coco/model.onnx"
+          "https://huggingface.co/saddam213/Amuse/resolve/main/Vision/Interpolation/model.ncnn.param",
+          "https://huggingface.co/saddam213/Amuse/resolve/main/Vision/Interpolation/model.ncnn.bin"
         ]
       },
-      "DefaultOptions": {
-        "Detections": 0,
-        "BodyConfidence": 0.4,
-        "JointConfidence": 0.1,
-        "ColorAlpha": 0.8,
-        "JointRadius": 7,
-        "BoneRadius": 8,
-        "BoneThickness": 1
-      },
+      "DefaultOptions": {},
       "MemorySize": 1,
-      "Link": "https://github.com/open-mmlab/mmpose/tree/main/projects/rtmo",
+      "Link": "https://github.com/hzwer/Practical-RIFE",
       "Metadata": {
-        "Publisher": "openmmlab",
-        "License": "Apache 2.0",
-        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
-        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Extract/Pose-Coco"
+        "Publisher": "hzwer",
+        "License": "MIT",
+        "LicenseLink": "https://github.com/hzwer/Practical-RIFE/blob/main/LICENSE",
+        "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Vision/Interpolation"
       }
     }
   ],

@@ -32,7 +32,7 @@ namespace Amuse.App.Controls
 
         public static readonly DependencyProperty SettingsProperty = DependencyProperty.Register(nameof(Settings), typeof(Settings), typeof(DiffusionCheckpointControl));
         public static readonly DependencyProperty CheckpointProperty = DependencyProperty.Register(nameof(Checkpoint), typeof(DiffusionCheckpointModel), typeof(DiffusionCheckpointControl), new PropertyMetadata<DiffusionCheckpointControl, DiffusionCheckpointModel>((c, o, n) => c.OnCheckpointChanged(o, n)));
-        public static readonly DependencyProperty BackendProperty = DependencyProperty.Register(nameof(Backend), typeof(BackendType), typeof(DiffusionCheckpointControl), new PropertyMetadata(BackendType.OnnxRuntime, OnBackendPropertyChanged));
+        public static readonly DependencyProperty BackendProperty = DependencyProperty.Register(nameof(Backend), typeof(BackendType), typeof(DiffusionCheckpointControl), new PropertyMetadata(BackendType.StableDiffusionCpp, OnBackendPropertyChanged));
         public ObservableCollection<CheckpointComponent> Components { get; }
         public CheckpointType[] ComputeCheckpointTypes { get; }
 

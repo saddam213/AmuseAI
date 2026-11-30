@@ -32,7 +32,7 @@ namespace Amuse.App.Views
             : base(settings, navigationService, downloadService, modelAccessService, historyService, logger)
         {
             EnvironmentService = environmentService;
-            FilterBackends = [FilterOption.ShowAll(), .. Enum.GetValues<BackendType>().Where(x => x != BackendType.PyTorch && x != BackendType.HuggingFace && x != BackendType.OnnxRuntime).Select(x => FilterOption.FromEnum(x))];
+            FilterBackends = [FilterOption.ShowAll(), .. App.Backends.Select(x => FilterOption.FromEnum(x))];
             FilterVendors = [FilterOption.ShowAll(), .. Enum.GetValues<VendorType>().Where(x => x != VendorType.CPU).Select(x => FilterOption.FromEnum(x))];
             FilterTypes = [FilterOption.ShowAll(), .. Enum.GetValues<EnvironmentType>().Select(x => FilterOption.FromEnum(x))];
             _filterBackend = FilterBackends[0];
@@ -199,7 +199,6 @@ namespace Amuse.App.Views
 
             return (Settings.Devices ?? [])
                 .Where(x => x.Vendor == model.Vendor)
-                .Where(x => x.SupportedBackends is null || x.SupportedBackends.Contains(model.Backend))
                 .Any(x => model.Type != EnvironmentType.Device || x.HardwareID == model.Device);
         }
 

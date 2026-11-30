@@ -21,7 +21,7 @@ namespace Amuse.App.Dialogs
     /// </summary>
     public partial class UpscaleModelWizardDialog : DialogControl
     {
-        private static readonly string[] _imageExtensions = [".pth", ".safetensors", ".gguf", ".onnx"];
+        private static readonly string[] _imageExtensions = [".pth", ".safetensors", ".gguf"];
         private readonly IModelDownloadService _downloadService;
         private static readonly string[] _videoExtensions = [".safetensors", ".gguf"];
 
@@ -220,15 +220,11 @@ namespace Amuse.App.Dialogs
 
 
         /// <summary>
-        /// Gets the backend that loads the selected file, ONNX Runtime for an .onnx image upscaler and StableDiffusion.cpp for the rest.
+        /// Gets the backend that loads the selected file.
         /// </summary>
         private BackendType GetBackend()
         {
-            if (IsVideoUpscaler)
-                return BackendType.StableDiffusionCpp;
-
-            var extension = Path.GetExtension(GetSourceFile() ?? string.Empty);
-            return extension.Equals(".onnx", StringComparison.OrdinalIgnoreCase) ? BackendType.OnnxRuntime : BackendType.StableDiffusionCpp;
+            return BackendType.StableDiffusionCpp;
         }
 
 
@@ -258,7 +254,6 @@ namespace Amuse.App.Dialogs
                 DefaultOptions = new UpscaleInputOptions
                 {
                     IsTileEnabled = true,
-                    TileOverlap = 16,
                     TileSize = 512
                 }
             };

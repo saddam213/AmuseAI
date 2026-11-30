@@ -110,9 +110,10 @@ namespace Amuse.App.Controls
             {
                 Options = new ExtractInputOptions
                 {
-                    IsTileEnabled = newOptions.IsTileEnabled,
-                    TileSize = newOptions.TileSize,
-                    TileOverlap = newOptions.TileOverlap,
+                    IsTileSupported = newOptions.IsTileSupported,
+                    IsTileEnabled = newOptions.IsTileSupported && newOptions.IsTileEnabled,
+                    TileSize = newOptions.IsTileSupported ? newOptions.TileSize : 0,
+                    TileOverlap = newOptions.IsTileSupported ? newOptions.TileOverlap : 0,
                     IsInverted = newOptions.IsInverted,
                     IsTransparent = newOptions.IsTransparent,
                     MergeInput = newOptions.MergeInput,
@@ -123,7 +124,9 @@ namespace Amuse.App.Controls
                     ColorAlpha = newOptions.ColorAlpha,
                     JointRadius = newOptions.JointRadius,
                     BoneRadius = newOptions.BoneRadius,
-                    BoneThickness = newOptions.BoneThickness
+                    BoneThickness = newOptions.BoneThickness,
+                    IsHandEnabled = newOptions.IsHandEnabled,
+                    IsFaceEnabled = newOptions.IsFaceEnabled
                 };
 
                 AutomationOptions = new AutomationOptions

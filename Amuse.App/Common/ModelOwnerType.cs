@@ -10,7 +10,6 @@
         Language = 2,
         Upscale = 3,
         Extract = 4,
-        Interpolation = 5,
         Audio = 6
     }
 }

@@ -306,24 +306,6 @@
   <data name="TimelineSegmentType3" xml:space="preserve">
     <value>Superposición</value>
   </data>
-  <data name="AdapterFlags0" xml:space="preserve">
-    <value>Ninguno</value>
-  </data>
-  <data name="AdapterFlags1" xml:space="preserve">
-    <value>Remoto</value>
-  </data>
-  <data name="AdapterFlags2" xml:space="preserve">
-    <value>Software</value>
-  </data>
-  <data name="AdapterType0" xml:space="preserve">
-    <value>GPU</value>
-  </data>
-  <data name="AdapterType1" xml:space="preserve">
-    <value>NPU</value>
-  </data>
-  <data name="AdapterType2" xml:space="preserve">
-    <value>Otro</value>
-  </data>
   <data name="McpTransportType0" xml:space="preserve">
     <value>Comando local</value>
   </data>

@@ -151,7 +151,7 @@ namespace Amuse.App.Dialogs
                 BackendType.StableDiffusionCpp => "StableDiffusion.cpp",
                 BackendType.AudioCpp => "Audio.cpp",
                 BackendType.LlamaCpp => "Llama.cpp",
-                BackendType.OnnxRuntime => "OnnxRuntime",
+                BackendType.VisionCpp => "Vision.cpp",
                 _ => AppDefault.EnvironmentNameVirtual
             };
         }

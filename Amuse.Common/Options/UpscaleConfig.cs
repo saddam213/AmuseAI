@@ -14,9 +14,5 @@ namespace Amuse.Common
         public string VaePath { get; set; }
         public int ScaleFactor { get; set; }
         public int TileSize { get; set; }
-        public int Channels { get; set; } = 3;
-        public int SampleSize { get; set; }
-        public Normalization Normalization { get; set; } = Normalization.ZeroToOne;
-        public Normalization OutputNormalization { get; set; } = Normalization.OneToOne;
     }
 }

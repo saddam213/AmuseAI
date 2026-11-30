@@ -227,6 +227,9 @@ namespace Amuse.App.Controls
                 if (_selectedDevice is null)
                     return false;
 
+                if ((viewModel.Type == ExtractorType.Interpolation) != (ViewType == View.VideoInterpolate))
+                    return false;
+
                 return true;
             };
 
@@ -245,9 +248,6 @@ namespace Amuse.App.Controls
                     return false;
 
                 if (_selectedDevice is null)
-                    return false;
-
-                if (!_selectedDevice.SupportedBackends.Contains(viewModel.Backend))
                     return false;
 
                 if (!viewModel.ViewFilter.IsNullOrEmpty() && !viewModel.ViewFilter.Contains(ViewType))

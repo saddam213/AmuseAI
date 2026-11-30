@@ -66,31 +66,16 @@
                     </StackPanel>
                     <UniformGrid Columns="3" VerticalAlignment="Top">
                         <StackPanel Margin="0,0,2,0">
-                            <TextBlock Text="{CommonControls:Localize Channels}" Style="{StaticResource FieldTextBlockStyle}"/>
-                            <TextBox Text="{Binding ExtractModel.Channels, UpdateSourceTrigger=PropertyChanged}" />
-                        </StackPanel>
-                        <StackPanel Margin="2,0,2,0">
-                            <TextBlock Text="{CommonControls:Localize OutputChannels}" Style="{StaticResource FieldTextBlockStyle}"/>
-                            <TextBox Text="{Binding ExtractModel.OutputChannels, UpdateSourceTrigger=PropertyChanged}" />
-                        </StackPanel>
-                        <StackPanel Margin="2,0,0,0">
                             <TextBlock Text="{CommonControls:Localize SampleSize}" Style="{StaticResource FieldTextBlockStyle}"/>
                             <TextBox Text="{Binding ExtractModel.SampleSize, UpdateSourceTrigger=PropertyChanged}" />
                         </StackPanel>
-                        <StackPanel Margin="0,4,2,0">
-                            <TextBlock Text="{CommonControls:Localize InputNormalization}" Style="{StaticResource FieldTextBlockStyle}"/>
-                            <ComboBox ItemsSource="{Binding Source={StaticResource NormalizationType}}" SelectedItem="{Binding ExtractModel.Normalization}" SelectedIndex="0" Style="{StaticResource EnumComboBox}"/>
-                        </StackPanel>
-                        <StackPanel Margin="2,4,2,0">
+                        <StackPanel Margin="2,0,2,0">
                             <TextBlock Text="{CommonControls:Localize OutputNormalization}" Style="{StaticResource FieldTextBlockStyle}"/>
                             <ComboBox ItemsSource="{Binding Source={StaticResource NormalizationType}}" SelectedItem="{Binding ExtractModel.OutputNormalization}" SelectedIndex="0" Style="{StaticResource EnumComboBox}"/>
                         </StackPanel>
-                        <StackPanel Margin="2,4,0,0">
+                        <StackPanel Margin="2,0,0,0">
                             <TextBlock Text="{CommonControls:Localize MemorySize}" Style="{StaticResource FieldTextBlockStyle}"/>
                             <TextBox Text="{Binding ExtractModel.MemorySize, UpdateSourceTrigger=PropertyChanged}" />
-                        </StackPanel>
-                        <StackPanel Margin="0,4,2,0">
-                            <CheckBox Content="{CommonControls:Localize DynamicOutputShape}" IsChecked="{Binding ExtractModel.IsDynamicOutput}" Margin="0,16,0,0"/>
                         </StackPanel>
                     </UniformGrid>
                 </DockPanel>
@@ -176,12 +161,12 @@
                         <TextBlock Text="{CommonControls:Localize Extractor}" FontWeight="SemiBold" FontSize="13"/>
                         <TextBlock Text="{CommonControls:Localize ModelFileDescription}" FontSize="11" Opacity=".7" TextWrapping="Wrap"/>
                     </StackPanel>
-                    <Controls:CheckpointControl Margin="-4" Settings="{Binding Settings}" Checkpoint="{Binding ExtractModel.Checkpoint}" SupportedTypes="{Binding CheckpointTypes, Mode=OneWay}" FileFilter="{Binding FileFilter, Mode=OneWay}">
+                    <Controls:CheckpointControl Margin="-4" Settings="{Binding Settings}" Checkpoint="{Binding ExtractModel.Checkpoint}" SupportedTypes="{Binding CheckpointTypes, Mode=OneWay}">
                         <Controls:CheckpointControl.Style>
                             <Style TargetType="{x:Type Controls:CheckpointControl}">
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding ExtractModel.Checkpoint.Type}" Value="OnlineFile">
-                                        <Setter Property="Height" Value="150"/>
+                                    <DataTrigger Binding="{Binding ExtractModel.Checkpoint.Type}" Value="OnlineFolder">
+                                        <Setter Property="Height" Value="195"/>
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>

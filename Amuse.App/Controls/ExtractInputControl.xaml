@@ -105,6 +105,8 @@
                                 </StackPanel>
                                 <CommonControls:SliderControl Value="{Binding Options.ColorAlpha}" Text="{CommonControls:Localize Alpha}" Minimum="0" Maximum="1" TickFrequency="0.01" ValueFormat="N2" />
                                 <CheckBox Content="{CommonControls:Localize IsTransparent}" IsChecked="{Binding Options.IsTransparent}" Margin="8, 16, 0, 0" />
+                                <CheckBox Content="{CommonControls:Localize PoseHands}" IsChecked="{Binding Options.IsHandEnabled}" Margin="8, 16, 0, 0" />
+                                <CheckBox Content="{CommonControls:Localize PoseFace}" IsChecked="{Binding Options.IsFaceEnabled}" Margin="8, 16, 0, 0" />
                             </UniformGrid>
                         </StackPanel>
 

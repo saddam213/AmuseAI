@@ -154,11 +154,11 @@ namespace Amuse.App.Views
 
 
         /// <summary>
-        /// Determines whether this view loaded the extract model, rather than a diffusion pipeline.
+        /// Determines whether this view owns the loaded extract model, rather than a diffusion pipeline or the interpolate view.
         /// </summary>
         private bool IsModelOwner()
         {
-            return ModelAccessService.GetExtractOwner() == ModelOwnerType.Extract;
+            return ModelAccessService.IsExtractModelOwner(View);
         }
 
 
@@ -327,6 +327,9 @@ namespace Amuse.App.Views
         protected override async Task CancelAsync()
         {
             await base.CancelAsync();
+            if (!IsModelOwner())
+                return;
+
             await ExtractService.CancelAsync();
         }
 
@@ -336,7 +339,7 @@ namespace Amuse.App.Views
         /// </summary>
         protected override bool CanCancel()
         {
-            return base.CanCancel() || ExtractService.CanCancel;
+            return base.CanCancel() || (IsModelOwner() && ExtractService.CanCancel);
         }
 
 

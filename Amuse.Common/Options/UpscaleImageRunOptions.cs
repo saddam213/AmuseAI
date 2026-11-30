@@ -11,7 +11,6 @@ namespace Amuse.Common
     {
         public bool IsTileEnabled { get; set; }
         public int TileSize { get; set; }
-        public int TileOverlap { get; set; }
 
         [JsonIgnore]
         public List<ImageTensor> InputImages { get; set; } = [];

@@ -34,18 +34,12 @@
     <ProjectReference Include="..\..\TensorStack.WPF\TensorStack.WPF.csproj" />
     <ProjectReference Include="..\..\TensorStack.Common\TensorStack.Common.csproj" />
     <ProjectReference Include="..\..\TensorStack.Media\TensorStack.Media.csproj" />
-    <ProjectReference Include="..\..\TensorStack.OnnxRuntime\TensorStack.OnnxRuntime.csproj" />
-    <ProjectReference Include="..\..\TensorStack.OnnxRuntime.Vision\TensorStack.OnnxRuntime.Vision.csproj" />
-    <ProjectReference Include="..\..\TensorStack.OnnxRuntime.LLM\TensorStack.OnnxRuntime.LLM.csproj" />
   </ItemGroup>
 
   <!--Release-->
   <ItemGroup Condition="'$(Configuration)' == 'Release' OR '$(Configuration)' == 'Release_Installer'">
     <PackageReference Include="TensorStack.WPF" Version="$(PackageVersion)" />
     <PackageReference Include="TensorStack.Media" Version="$(PackageVersion)" />
-    <PackageReference Include="TensorStack.OnnxRuntime" Version="$(PackageVersion)" />
-    <PackageReference Include="TensorStack.OnnxRuntime.Vision" Version="$(PackageVersion)" />
-    <PackageReference Include="TensorStack.OnnxRuntime.LLM" Version="$(PackageVersion)" />
   </ItemGroup>
 
   <!--Binaries-->
@@ -53,13 +47,6 @@
     <Reference Include="ColorPicker">
       <HintPath>ColorPicker.dll</HintPath>
     </Reference>
-  </ItemGroup>
-  <ItemGroup>
-    <Content Include="OnnxStack.Adapter.dll">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-      <PackageCopyToOutput>true</PackageCopyToOutput>
-      <Pack>true</Pack>
-    </Content>
   </ItemGroup>
 
   <!--Embedded-->

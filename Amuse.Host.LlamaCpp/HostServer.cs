@@ -102,9 +102,9 @@ namespace Amuse.Host.LlamaCpp
                 await SendLoadingProgress();
                 _pipelineOptions = request.LoadOptions;
 
-                var loadOptions = _options.CreateLoadOptions(_pipelineOptions);
                 var backendDirectory = Path.Combine(_options.Directory, _options.Environment);
                 _pipeline ??= new LlamaCppPipeline(backendDirectory, _progressCallback, Logger);
+                var loadOptions = _options.CreateLoadOptions(_pipelineOptions, _pipeline.Devices, Logger);
                 await _pipeline.LoadAsync(loadOptions, cancellationToken);
 
                 await SendResponse(cancellationToken);

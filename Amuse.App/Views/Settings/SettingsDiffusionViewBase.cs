@@ -40,7 +40,7 @@ namespace Amuse.App.Views
             : base(settings, navigationService, downloadService, modelAccessService, historyService, logger)
         {
             _mediaType = mediaType;
-            FilterBackends = [FilterOption.ShowAll(), .. Enum.GetValues<BackendType>().Where(x => x != BackendType.HuggingFace).Select(x => FilterOption.FromEnum(x))];
+            FilterBackends = [FilterOption.ShowAll(), .. App.Backends.Select(x => FilterOption.FromEnum(x))];
             FilterStatuses = FilterOption.ModelStatuses();
             FilterPipelines = [FilterOption.ShowAll(), .. settings.DiffusionModels.Where(x => x.MediaType == mediaType).Select(x => x.Pipeline.ToString()).Distinct().Order().Select(FilterOption.FromValue)];
             FilterBackend = FilterBackends[0];

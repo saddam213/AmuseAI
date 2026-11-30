@@ -21,6 +21,8 @@ namespace Amuse.App.Common
         private float jointRadius;
         private float boneRadius;
         private float boneThickness;
+        private bool isHandEnabled = true;
+        private bool isFaceEnabled = true;
         private bool isTileSupported;
 
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
@@ -125,6 +127,18 @@ namespace Amuse.App.Common
             set { SetProperty(ref boneThickness, value); }
         }
 
+        public bool IsHandEnabled
+        {
+            get { return isHandEnabled; }
+            set { SetProperty(ref isHandEnabled, value); }
+        }
+
+        public bool IsFaceEnabled
+        {
+            get { return isFaceEnabled; }
+            set { SetProperty(ref isFaceEnabled, value); }
+        }
+
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public bool IsTileSupported
         {
@@ -141,6 +155,8 @@ namespace Amuse.App.Common
                 BoneThickness = BoneThickness,
                 ColorAlpha = ColorAlpha,
                 Detections = Detections,
+                IsHandEnabled = IsHandEnabled,
+                IsFaceEnabled = IsFaceEnabled,
                 IsInverted = IsInverted,
                 IsTransparent = IsTransparent,
                 JointConfidence = JointConfidence,

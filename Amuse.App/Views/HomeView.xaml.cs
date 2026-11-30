@@ -44,7 +44,7 @@ namespace Amuse.App.Views
         {
             _hardwareService = hardwareService;
             _environmentService = environmentService;
-            Backends = [BackendType.OnnxRuntime, BackendType.AudioCpp, BackendType.LlamaCpp, BackendType.StableDiffusionCpp];
+            Backends = [BackendType.AudioCpp, BackendType.LlamaCpp, BackendType.StableDiffusionCpp, BackendType.VisionCpp];
             Devices = new ObservableCollection<HomeDeviceItem>();
             NewModels = new ObservableCollection<IGenerateModel>();
             RecommendedModels = new ObservableCollection<IGenerateModel>();
@@ -189,13 +189,6 @@ namespace Amuse.App.Views
         /// <param name="backend">The backend.</param>
         private HomeBackendItem GetBackendItem(DeviceModel device, BackendType backend)
         {
-            if (device.SupportedBackends is null || !device.SupportedBackends.Contains(backend))
-                return new HomeBackendItem(backend, HomeBackendStatus.Unsupported);
-
-            // OnnxRuntime runs in process, no environment required
-            if (backend == BackendType.OnnxRuntime)
-                return new HomeBackendItem(backend, HomeBackendStatus.Ready);
-
             var environments = Settings.Environments
                 .Where(x => x.Backend == backend && x.Vendor == device.Vendor)
                 .Where(x => x.Type != EnvironmentType.Device || x.Device == device.HardwareID)

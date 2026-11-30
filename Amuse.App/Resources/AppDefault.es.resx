@@ -354,9 +354,6 @@
   <data name="FirstFrameLastFrame" xml:space="preserve">
     <value>Primer y último fotograma</value>
   </data>
-  <data name="DynamicOutputShape" xml:space="preserve">
-    <value>Forma de salida dinámica</value>
-  </data>
   <data name="Settings" xml:space="preserve">
     <value>Configuración</value>
   </data>
@@ -863,12 +860,6 @@
   </data>
   <data name="SampleSize" xml:space="preserve">
     <value>Tamaño de muestra</value>
-  </data>
-  <data name="OutputChannels" xml:space="preserve">
-    <value>Canales de salida</value>
-  </data>
-  <data name="InputNormalization" xml:space="preserve">
-    <value>Normalización de entrada</value>
   </data>
   <data name="OutputNormalization" xml:space="preserve">
     <value>Normalización de salida</value>
@@ -2101,9 +2092,6 @@ Continúe solo si confía en esta acción y la ha solicitado.
   <data name="ExtractModelDescription" xml:space="preserve">
     <value>Lo que produce el extractor, su nombre y su origen.</value>
   </data>
-  <data name="ExtractWizardLocalFileDescription" xml:space="preserve">
-    <value>Un archivo de extractor que ya está en este equipo, un modelo .onnx.</value>
-  </data>
   <data name="ExtractWizardModelDescription" xml:space="preserve">
     <value>Elija el extractor integrado más parecido al suyo; su configuración se usa para el nuevo.</value>
   </data>
@@ -2495,7 +2483,7 @@ También se ponen en cola los componentes compartidos que necesiten.</value>
     <value>El backend y el pipeline que ejecutan el escalador, y su origen.</value>
   </data>
   <data name="UpscaleWizardLocalFileDescription" xml:space="preserve">
-    <value>Un archivo de escalador que ya está en este equipo, como .pth, .safetensors o .onnx.</value>
+    <value>Un archivo de escalador que ya está en este equipo, como .pth, .safetensors o .gguf.</value>
   </data>
   <data name="UpscaleWizardModelDescription" xml:space="preserve">
     <value>Los escaladores de imagen como ESRGAN usan el Upscale Pipeline; SeedVR2 y RelayVSR son escaladores de video.</value>

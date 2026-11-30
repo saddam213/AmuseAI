@@ -2,7 +2,6 @@
 // Licensed under the Apache 2.0 License.
 using Amuse.App.Common;
 using Amuse.App.Resources;
-using Amuse.Common;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -51,12 +50,12 @@ namespace Amuse.App.Dialogs
         /// <summary>
         /// Gets the backends that support upscaling.
         /// </summary>
-        public BackendType[] Backends { get; } = [BackendType.OnnxRuntime, BackendType.StableDiffusionCpp];
+        public BackendType[] Backends { get; } = [BackendType.StableDiffusionCpp];
 
         /// <summary>
         /// Gets the local file picker filter, every file type an upscale backend can load.
         /// </summary>
-        public string FileFilter { get; } = $"{AppDefault.ModelFiles}|*.onnx;*.gguf;*.pth;*.safetensors;";
+        public string FileFilter { get; } = $"{AppDefault.ModelFiles}|*.gguf;*.pth;*.safetensors;";
         public bool IsUpdateMode => _originalUpscaleModel is not null;
 
         public UpscaleModel UpscaleModel
@@ -212,20 +211,14 @@ namespace Amuse.App.Dialogs
                 yield return string.Format(AppErrors.ValidationModelNameExists, UpscaleModel.Name.Trim());
 
             // Options
-            if (UpscaleModel.Channels < 3)
-                yield return string.Format(AppErrors.ValidationMinimum, Default.Channels, 3);
             if (UpscaleModel.ScaleFactor <= 0)
                 yield return string.Format(AppErrors.ValidationGreaterThanZero, AppDefault.ScaleFactor);
-            if (UpscaleModel.SampleSize < 0)
-                yield return string.Format(AppErrors.ValidationZeroOrGreater, AppDefault.SampleSize);
             if (UpscaleModel.MemorySize < 0)
                 yield return string.Format(AppErrors.ValidationZeroOrGreater, AppDefault.MemorySize);
 
             //DefaultOptions
             if (UpscaleModel.DefaultOptions.TileSize < 0)
                 yield return string.Format(AppErrors.ValidationZeroOrGreater, Default.TileSize);
-            if (UpscaleModel.DefaultOptions.TileOverlap < 0)
-                yield return string.Format(AppErrors.ValidationZeroOrGreater, Default.TileOverlap);
 
             // Checkpoint
             if (!UpscaleModel.Checkpoint.IsValid(out var checkpointValidation))
@@ -246,8 +239,6 @@ namespace Amuse.App.Dialogs
         /// <param name="model">The model.</param>
         private static string[] GetSupportedExtensions(UpscaleModel model)
         {
-            if (model.Backend == BackendType.OnnxRuntime)
-                return [".onnx"];
             if (model.IsVideoUpscaler)
                 return [".safetensors", ".gguf"];
 

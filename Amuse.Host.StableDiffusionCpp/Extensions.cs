@@ -1,9 +1,11 @@
 ﻿using Amuse.Common;
+using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using TensorStack.Common;
+using TensorStack.Common.Hardware;
 using TensorStack.Common.Tensor;
 using Pipeline = TensorStack.StableDiffusionCpp;
 using PipelineCommon = TensorStack.StableDiffusionCpp.Common;
@@ -17,12 +19,13 @@ namespace Amuse.Host.StableDiffusionCpp
         /// </summary>
         /// <param name="options">The options.</param>
         /// <param name="pipelineOptions">The pipeline options.</param>
+        /// <param name="deviceIndex">The backend device index, from GetDeviceIndex.</param>
         /// <returns>PipelineCommon.ContextOptions.</returns>
         /// <exception cref="System.NotImplementedException">Pipeline not supported</exception>
-        internal static PipelineCommon.StableDiffusionOptions CreateContextOptions(this PipelineCreateOptions options, PipelineLoadOptions pipelineOptions)
+        internal static PipelineCommon.StableDiffusionOptions CreateContextOptions(this PipelineCreateOptions options, PipelineLoadOptions pipelineOptions, int deviceIndex)
         {
             var backendType = GetBackendType(options);
-            var backendDevice = GetBackend(pipelineOptions, backendType);
+            var backendDevice = GetBackend(pipelineOptions, backendType, deviceIndex);
             var paramsBackend = GetParamsBackend(pipelineOptions);
             var convDirectMode = GetConvDirect(pipelineOptions);
             var flashAttnMode = GetFlashAttention(pipelineOptions);
@@ -306,20 +309,18 @@ namespace Amuse.Host.StableDiffusionCpp
         /// </summary>
         /// <param name="options">The options.</param>
         /// <param name="pipelineOptions">The pipeline options.</param>
+        /// <param name="deviceIndex">The backend device index, from GetDeviceIndex.</param>
         /// <returns>PipelineCommon.UpscaleOptions, or null if no upscaler is configured.</returns>
-        internal static PipelineCommon.UpscaleOptions CreateUpscaleOptions(this PipelineCreateOptions options, PipelineLoadOptions pipelineOptions)
+        internal static PipelineCommon.UpscaleOptions CreateUpscaleOptions(this PipelineCreateOptions options, PipelineLoadOptions pipelineOptions, int deviceIndex)
         {
             var upscaleConfig = pipelineOptions.UpscaleConfig;
             if (upscaleConfig == null)
                 return null;
 
             var backendType = GetBackendType(options);
-            var deviceId = backendType == Pipeline.SDBackendType.Vulkan
-                ? pipelineOptions.DeviceId
-                : pipelineOptions.DeviceVendorIndex;
             var upscaleOptions = new PipelineCommon.UpscaleOptions
             {
-                Backend = $"*={backendType.GetShortName()}{deviceId}",
+                Backend = $"*={backendType.GetShortName()}{deviceIndex}",
                 ParamsBackend = GetParamsBackend(pipelineOptions),
                 TileSize = upscaleConfig.TileSize,
                 ScaleFactor = upscaleConfig.ScaleFactor
@@ -493,17 +494,27 @@ namespace Amuse.Host.StableDiffusionCpp
 
 
         /// <summary>
+        /// Gets the backend index of the selected device (e.g. 1 for vulkan1), matched against the GPUs sd.cpp lists.
+        /// </summary>
+        /// <param name="options">The options.</param>
+        /// <param name="pipelineOptions">The pipeline options.</param>
+        /// <param name="devices">The sd.cpp devices.</param>
+        /// <param name="logger">The logger.</param>
+        internal static int GetDeviceIndex(this PipelineCreateOptions options, PipelineLoadOptions pipelineOptions, IReadOnlyList<BackendDevice> devices, ILogger logger)
+        {
+            return HostDeviceSelector.SelectIndex(devices, pipelineOptions, GetBackendType(options) != Pipeline.SDBackendType.Vulkan, logger);
+        }
+
+
+        /// <summary>
         /// Gets the backend.
         /// </summary>
         /// <param name="pipelineOptions">The pipeline options.</param>
         /// <param name="backendType">Type of the backend.</param>
-        private static string GetBackend(PipelineLoadOptions pipelineOptions, Pipeline.SDBackendType backendType)
+        /// <param name="deviceIndex">The backend device index.</param>
+        private static string GetBackend(PipelineLoadOptions pipelineOptions, Pipeline.SDBackendType backendType, int deviceIndex)
         {
-            var deviceId = backendType == Pipeline.SDBackendType.Vulkan
-                ? pipelineOptions.DeviceId
-                : pipelineOptions.DeviceVendorIndex;
-
-            var diffusionDevice = $"{backendType.GetShortName()}{deviceId}";
+            var diffusionDevice = $"{backendType.GetShortName()}{deviceIndex}";
             var autoEncoderDevice = pipelineOptions.ExecutionOptions.IsAutoEncoderCpuEnabled ? "cpu" : diffusionDevice;
             var textEncoderDevice = pipelineOptions.ExecutionOptions.IsTextEncoderCpuEnabled ? "cpu" : diffusionDevice;
             var controlnetDevice = pipelineOptions.ExecutionOptions.IsControlNetCpuEnabled ? "cpu" : diffusionDevice;

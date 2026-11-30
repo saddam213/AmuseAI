@@ -98,10 +98,6 @@ namespace Amuse.App
                     DataType.Q8_0, DataType.Q6_K, DataType.Q5_K, DataType.Q5_0, DataType.Q4_K, DataType.Q4_0, DataType.Q3_K, DataType.Q2_K,
                     DataType.IQ4_XS, DataType.IQ4_NL, DataType.MXFP4
                 ],
-                BackendType.OnnxRuntime =>
-                [
-                    DataType.Float16, DataType.Float32, DataType.Int8
-                ],
                 _ => []
             };
         }
@@ -209,16 +205,13 @@ namespace Amuse.App
 
 
         /// <summary>
-        /// Determines whether the model can run on the device, the device supports the model backend and vendor.
+        /// Determines whether the model can run on the device, the model supports the device vendor.
         /// </summary>
         /// <param name="model">The model.</param>
         /// <param name="device">The device.</param>
         public static bool IsCompatible(this IGenerateModel model, DeviceModel device)
         {
             if (model is null || device is null)
-                return false;
-
-            if (!device.SupportedBackends.Contains(model.Backend))
                 return false;
 
             if (!model.Vendor.IsNullOrEmpty() && !model.Vendor.Contains(device.Vendor))

@@ -306,24 +306,6 @@
   <data name="TimelineSegmentType3" xml:space="preserve">
     <value>오버레이</value>
   </data>
-  <data name="AdapterFlags0" xml:space="preserve">
-    <value>없음</value>
-  </data>
-  <data name="AdapterFlags1" xml:space="preserve">
-    <value>원격</value>
-  </data>
-  <data name="AdapterFlags2" xml:space="preserve">
-    <value>소프트웨어</value>
-  </data>
-  <data name="AdapterType0" xml:space="preserve">
-    <value>GPU</value>
-  </data>
-  <data name="AdapterType1" xml:space="preserve">
-    <value>NPU</value>
-  </data>
-  <data name="AdapterType2" xml:space="preserve">
-    <value>기타</value>
-  </data>
   <data name="McpTransportType0" xml:space="preserve">
     <value>로컬 명령</value>
   </data>

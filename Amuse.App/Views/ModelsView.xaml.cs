@@ -241,7 +241,7 @@ namespace Amuse.App.Views
                     if (_filterCategoryType.HasValue)
                         isValid = isValid && _filterCategoryType == ModelCategoryType.LoraAdapter;
                     if (_filterBackendType.HasValue)
-                        isValid = isValid && _filterBackendType != BackendType.OnnxRuntime;
+                        isValid = isValid && IsPipelineBackend(loraAdapterModel.Pipeline, _filterBackendType.Value);
                     if (_filterPipeline != FilterAllPipelines)
                         isValid = isValid && pipelineName == _filterPipeline;
                     if (!string.IsNullOrEmpty(_filterText))
@@ -257,7 +257,7 @@ namespace Amuse.App.Views
                     if (_filterCategoryType.HasValue)
                         isValid = isValid && _filterCategoryType == ModelCategoryType.ControlNet;
                     if (_filterBackendType.HasValue)
-                        isValid = isValid && _filterBackendType != BackendType.OnnxRuntime;
+                        isValid = isValid && IsPipelineBackend(controlnet.Pipeline, _filterBackendType.Value);
                     if (_filterPipeline != FilterAllPipelines)
                         isValid = isValid && pipelineName == _filterPipeline;
                     if (!string.IsNullOrEmpty(_filterText))
@@ -319,13 +319,22 @@ namespace Amuse.App.Views
 
                     if (_filterCategoryType.HasValue)
                         isValid = isValid && _filterCategoryType == ModelCategoryType.Component;
-                    if (_filterBackendType.HasValue)
-                        isValid = isValid && _filterBackendType != BackendType.OnnxRuntime;
                     if (!string.IsNullOrEmpty(_filterText))
                         isValid = isValid && model.Name.Contains(_filterText, StringComparison.OrdinalIgnoreCase);
                 }
                 return isValid;
             };
+        }
+
+
+        /// <summary>
+        /// Determines whether a diffusion pipeline runs on the backend, LoRA adapters and ControlNets have no backend of their own.
+        /// </summary>
+        /// <param name="pipeline">The pipeline.</param>
+        /// <param name="backend">The backend.</param>
+        private bool IsPipelineBackend(PipelineType pipeline, BackendType backend)
+        {
+            return Settings.Templates?.DiffusionTemplates?.Any(x => x.Pipeline == pipeline && x.Backend == backend) == true;
         }
 
 

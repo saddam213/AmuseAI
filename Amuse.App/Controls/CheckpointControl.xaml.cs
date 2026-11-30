@@ -16,7 +16,7 @@ namespace Amuse.App.Controls
     /// </summary>
     public partial class CheckpointControl : BaseControl
     {
-        private static readonly string[] _modelExtensions = [".safetensors", ".gguf", ".onnx"];
+        private static readonly string[] _modelExtensions = [".safetensors", ".gguf", ".param"];
 
         /// <summary>
         /// Initializes a new instance of the <see cref="CheckpointControl"/> class.
@@ -104,7 +104,7 @@ namespace Amuse.App.Controls
             if (e.NewValue is CheckpointComponent checkpoint)
                 checkpoint.PropertyChanged += control.Checkpoint_PropertyChanged;
 
-            control.UpdateMainFiles();
+            control.UpdateMainFiles(false);
         }
 
 
@@ -116,15 +116,16 @@ namespace Amuse.App.Controls
         private void Checkpoint_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             if (e.PropertyName == nameof(CheckpointComponent.Type) || e.PropertyName == nameof(CheckpointComponent.Path) || e.PropertyName == nameof(CheckpointComponent.DownloadFiles))
-                UpdateMainFiles();
+                UpdateMainFiles(true);
         }
 
 
         /// <summary>
         /// Fills the main files a folder checkpoint can choose from, the files of a local folder or the files of the download links.
-        /// The main file set is kept, a folder checkpoint with none gets the first model file.
+        /// The main file set is kept, unless the source changed and it is not one of its files, a folder checkpoint with none gets the first model file.
         /// </summary>
-        private void UpdateMainFiles()
+        /// <param name="isSourceChanged">if set to <c>true</c> the source changed and a main file that is not one of its files is replaced.</param>
+        private void UpdateMainFiles(bool isSourceChanged)
         {
             var checkpoint = Checkpoint;
             if (checkpoint == null)
@@ -135,6 +136,9 @@ namespace Amuse.App.Controls
 
             var mainFile = checkpoint.MainFile;
             var mainFiles = GetMainFiles(checkpoint);
+            if (isSourceChanged && mainFiles.Count > 0 && !mainFiles.Contains(mainFile))
+                mainFile = null;
+
             if (!string.IsNullOrEmpty(mainFile) && !mainFiles.Contains(mainFile))
                 mainFiles.Insert(0, mainFile);
 
@@ -161,7 +165,7 @@ namespace Amuse.App.Controls
                 if (checkpoint.Type == CheckpointType.OnlineFolder)
                     return [.. (checkpoint.DownloadFiles ?? []).Select(DownloadLink.GetLocalFileName).Where(x => !string.IsNullOrEmpty(x)).Distinct()];
 
-                if (checkpoint.Type == CheckpointType.LocalFolder && Directory.Exists(checkpoint.Path))
+                if (checkpoint.Type == CheckpointType.LocalFolder && Path.IsPathFullyQualified(checkpoint.Path ?? string.Empty) && Directory.Exists(checkpoint.Path))
                     return [.. Directory.EnumerateFiles(checkpoint.Path).Select(Path.GetFileName).Order()];
 
                 return [];

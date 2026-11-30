@@ -336,9 +336,6 @@
   <data name="ToolTip_MemoryMode_LlamaCpp_Balanced" xml:space="preserve">
     <value>使用执行选项中的“GPU 层数”和“GPU 缓存”设置值。</value>
   </data>
-  <data name="ToolTip_MemoryMode_OnnxRuntime" xml:space="preserve">
-    <value>ONNX Runtime 自行管理内存，此设置无效。</value>
-  </data>
   <data name="ToolTip_WeightType" xml:space="preserve">
     <value>加载时将模型权重转换为此类型。较小的类型占用内存更少，但加载更慢，且会损失一定质量。“默认”保留模型自身的类型。</value>
   </data>

@@ -354,9 +354,6 @@
   <data name="FirstFrameLastFrame" xml:space="preserve">
     <value>Первый и последний кадр</value>
   </data>
-  <data name="DynamicOutputShape" xml:space="preserve">
-    <value>Динамический размер выхода</value>
-  </data>
   <data name="Settings" xml:space="preserve">
     <value>Настройки</value>
   </data>
@@ -863,12 +860,6 @@
   </data>
   <data name="SampleSize" xml:space="preserve">
     <value>Размер сэмпла</value>
-  </data>
-  <data name="OutputChannels" xml:space="preserve">
-    <value>Выходные каналы</value>
-  </data>
-  <data name="InputNormalization" xml:space="preserve">
-    <value>Нормализация входа</value>
   </data>
   <data name="OutputNormalization" xml:space="preserve">
     <value>Нормализация выхода</value>
@@ -2101,9 +2092,6 @@
   <data name="ExtractModelDescription" xml:space="preserve">
     <value>Что создаёт экстрактор: его название и источник.</value>
   </data>
-  <data name="ExtractWizardLocalFileDescription" xml:space="preserve">
-    <value>Файл экстрактора, уже находящийся на этом ПК, — модель .onnx.</value>
-  </data>
   <data name="ExtractWizardModelDescription" xml:space="preserve">
     <value>Выберите встроенный экстрактор, наиболее похожий на ваш; его настройки будут использованы для нового.</value>
   </data>
@@ -2495,7 +2483,7 @@
     <value>Бэкенд и конвейер, запускающие апскейлер, и его источник.</value>
   </data>
   <data name="UpscaleWizardLocalFileDescription" xml:space="preserve">
-    <value>Файл апскейлера, уже находящийся на этом ПК, например .pth, .safetensors или .onnx.</value>
+    <value>Файл апскейлера, уже находящийся на этом ПК, например .pth, .safetensors или .gguf.</value>
   </data>
   <data name="UpscaleWizardModelDescription" xml:space="preserve">
     <value>Апскейлеры изображений, такие как ESRGAN, используют конвейер апскейла; SeedVR2 и RelayVSR — апскейлеры видео.</value>

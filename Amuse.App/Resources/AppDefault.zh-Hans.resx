@@ -354,9 +354,6 @@
   <data name="FirstFrameLastFrame" xml:space="preserve">
     <value>首尾帧</value>
   </data>
-  <data name="DynamicOutputShape" xml:space="preserve">
-    <value>动态输出形状</value>
-  </data>
   <data name="Settings" xml:space="preserve">
     <value>设置</value>
   </data>
@@ -863,12 +860,6 @@
   </data>
   <data name="SampleSize" xml:space="preserve">
     <value>样本尺寸</value>
-  </data>
-  <data name="OutputChannels" xml:space="preserve">
-    <value>输出通道</value>
-  </data>
-  <data name="InputNormalization" xml:space="preserve">
-    <value>输入归一化</value>
   </data>
   <data name="OutputNormalization" xml:space="preserve">
     <value>输出归一化</value>
@@ -2101,9 +2092,6 @@
   <data name="ExtractModelDescription" xml:space="preserve">
     <value>提取模型的输出内容、名称及来源。</value>
   </data>
-  <data name="ExtractWizardLocalFileDescription" xml:space="preserve">
-    <value>此电脑上已有的提取模型文件，即 .onnx 模型。</value>
-  </data>
   <data name="ExtractWizardModelDescription" xml:space="preserve">
     <value>选择与您的模型最相似的内置提取模型，新模型将使用其设置。</value>
   </data>
@@ -2495,7 +2483,7 @@
     <value>运行放大模型的后端和管线，以及其来源。</value>
   </data>
   <data name="UpscaleWizardLocalFileDescription" xml:space="preserve">
-    <value>此电脑上已有的放大模型文件，如 .pth、.safetensors 或 .onnx。</value>
+    <value>此电脑上已有的放大模型文件，如 .pth、.safetensors 或 .gguf。</value>
   </data>
   <data name="UpscaleWizardModelDescription" xml:space="preserve">
     <value>ESRGAN 等图像放大模型使用放大管线，SeedVR2 和 RelayVSR 是视频放大模型。</value>

@@ -77,18 +77,6 @@
                             <TextBlock Text="{CommonControls:Localize MemorySize}" Style="{StaticResource FieldTextBlockStyle}"/>
                             <TextBox Text="{Binding UpscaleModel.MemorySize, UpdateSourceTrigger=PropertyChanged}" />
                         </StackPanel>
-                        <StackPanel Margin="2,0,0,0" Visibility="{Binding UpscaleModel.Backend, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=OnnxRuntime}">
-                            <TextBlock Text="{CommonControls:Localize SampleSize}" Style="{StaticResource FieldTextBlockStyle}"/>
-                            <TextBox Text="{Binding UpscaleModel.SampleSize, UpdateSourceTrigger=PropertyChanged}" />
-                        </StackPanel>
-                        <StackPanel Margin="0,4,2,0" Visibility="{Binding UpscaleModel.Backend, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=OnnxRuntime}">
-                            <TextBlock Text="{CommonControls:Localize InputNormalization}" Style="{StaticResource FieldTextBlockStyle}"/>
-                            <ComboBox ItemsSource="{Binding Source={StaticResource NormalizationType}}" SelectedItem="{Binding UpscaleModel.Normalization}" SelectedIndex="0" Style="{StaticResource EnumComboBox}"/>
-                        </StackPanel>
-                        <StackPanel Margin="2,4,2,0" Visibility="{Binding UpscaleModel.Backend, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=OnnxRuntime}">
-                            <TextBlock Text="{CommonControls:Localize OutputNormalization}" Style="{StaticResource FieldTextBlockStyle}"/>
-                            <ComboBox ItemsSource="{Binding Source={StaticResource NormalizationType}}" SelectedItem="{Binding UpscaleModel.OutputNormalization}" SelectedIndex="0" Style="{StaticResource EnumComboBox}"/>
-                        </StackPanel>
                     </UniformGrid>
                 </DockPanel>
             </Border>
@@ -110,10 +98,6 @@
                             <StackPanel IsEnabled="{Binding UpscaleModel.DefaultOptions.IsTileEnabled}" Margin="2,0,2,0">
                                 <TextBlock Text="{CommonControls:Localize TileSize}" Style="{StaticResource FieldTextBlockStyle}" />
                                 <TextBox Text="{Binding UpscaleModel.DefaultOptions.TileSize}" />
-                            </StackPanel>
-                            <StackPanel IsEnabled="{Binding UpscaleModel.DefaultOptions.IsTileEnabled}" Margin="2,0,0,0" Visibility="{Binding UpscaleModel.Backend, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=OnnxRuntime}">
-                                <TextBlock Text="{CommonControls:Localize TileOverlap}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBox Text="{Binding UpscaleModel.DefaultOptions.TileOverlap}" />
                             </StackPanel>
                         </UniformGrid>
 

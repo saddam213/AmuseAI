@@ -26,7 +26,6 @@ namespace Amuse.App.Services
         private readonly IAudioService _audioService;
         private readonly IUpscaleService _upscaleService;
         private readonly IExtractService _extractService;
-        private readonly IInterpolationService _interpolationService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ModelAccessService"/> class.
@@ -36,9 +35,8 @@ namespace Amuse.App.Services
         /// <param name="audioService">The audio service.</param>
         /// <param name="upscaleService">The upscale service.</param>
         /// <param name="extractService">The extract service.</param>
-        /// <param name="interpolationService">The interpolation service.</param>
         /// <param name="logger">The logger.</param>
-        public ModelAccessService(IGenerateService generateService, ILanguageService languageService, IAudioService audioService, IUpscaleService upscaleService, IExtractService extractService, IInterpolationService interpolationService, ILogger<ModelAccessService> logger)
+        public ModelAccessService(IGenerateService generateService, ILanguageService languageService, IAudioService audioService, IUpscaleService upscaleService, IExtractService extractService, ILogger<ModelAccessService> logger)
         {
             _logger = logger;
             _generateService = generateService;
@@ -46,7 +44,6 @@ namespace Amuse.App.Services
             _audioService = audioService;
             _upscaleService = upscaleService;
             _extractService = extractService;
-            _interpolationService = interpolationService;
         }
 
 
@@ -62,17 +59,6 @@ namespace Amuse.App.Services
                 return true;
 
             return await ResolveOwnersAsync(pipeline, owner);
-        }
-
-
-        /// <summary>
-        /// Requests access to load the interpolation model, asking what to do with each model another pipeline has loaded.
-        /// </summary>
-        /// <param name="pipeline">The interpolation pipeline, it has a device and no models.</param>
-        /// <returns><c>true</c> when the interpolation model can be loaded, <c>false</c> when the load was canceled.</returns>
-        public async Task<bool> RequestInterpolationAccessAsync(PipelineModel pipeline)
-        {
-            return await ResolveOwnersAsync(pipeline ?? new PipelineModel(), ModelOwnerType.Interpolation);
         }
 
 
@@ -283,13 +269,6 @@ namespace Amuse.App.Services
                 loadedPipelines.Add(extractPipeline);
             }
 
-            if (_interpolationService.IsLoaded || _interpolationService.IsLoading)
-            {
-                var interpolationPipeline = new LoadedPipeline(ModelOwnerType.Interpolation, AppDefault.Menu_VideoInterpolate, View.VideoInterpolate, null, () => _interpolationService.IsLoading || _interpolationService.IsExecuting, () => _interpolationService.IsLoaded ? _interpolationService.UnloadAsync() : Task.CompletedTask);
-                interpolationPipeline.AddModel(null, BackendType.OnnxRuntime);
-                loadedPipelines.Add(interpolationPipeline);
-            }
-
             return loadedPipelines;
         }
 
@@ -351,6 +330,20 @@ namespace Amuse.App.Services
                 return ModelOwnerType.None;
 
             return IsDiffusionPipeline(_extractService.Pipeline) ? ModelOwnerType.Diffusion : ModelOwnerType.Extract;
+        }
+
+
+        /// <summary>
+        /// Determines whether a view owns the loaded extract model, an interpolation model belongs to the interpolate view and every other extractor to the extract views.
+        /// </summary>
+        /// <param name="view">The view.</param>
+        public bool IsExtractModelOwner(View view)
+        {
+            if (GetExtractOwner() != ModelOwnerType.Extract)
+                return false;
+
+            var isInterpolation = _extractService.Pipeline?.ExtractModel?.Type == ExtractorType.Interpolation;
+            return isInterpolation == (view == View.VideoInterpolate);
         }
 
 
@@ -690,13 +683,13 @@ namespace Amuse.App.Services
     public interface IModelAccessService
     {
         Task<bool> RequestAccessAsync(PipelineModel pipeline);
-        Task<bool> RequestInterpolationAccessAsync(PipelineModel pipeline);
         Task<bool> RequestModelReleaseAsync(IDownloadModel model);
         Task<bool> RequestEnvironmentReleaseAsync(EnvironmentModel environment, PipelineModel loadingPipeline = null);
         Task<bool> RequestReleaseAllAsync();
         IReadOnlyList<View> GetLoadedViews();
         ModelOwnerType GetUpscaleOwner();
         ModelOwnerType GetExtractOwner();
+        bool IsExtractModelOwner(View view);
         bool IsUpscaleModelLoaded(PipelineModel pipeline);
         bool IsExtractModelLoaded(PipelineModel pipeline);
     }

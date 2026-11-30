@@ -327,6 +327,12 @@
   <data name="IsTransparent" xml:space="preserve">
     <value>Transparent</value>
   </data>
+  <data name="PoseHands" xml:space="preserve">
+    <value>Hands</value>
+  </data>
+  <data name="PoseFace" xml:space="preserve">
+    <value>Face</value>
+  </data>
   <data name="SamplingEnabled" xml:space="preserve">
     <value>Sampling Enabled</value>
   </data>
@@ -356,9 +362,6 @@
   </data>
   <data name="FirstFrameLastFrame" xml:space="preserve">
     <value>First Frame / Last Frame</value>
-  </data>
-  <data name="DynamicOutputShape" xml:space="preserve">
-    <value>Dynamic Output Shape</value>
   </data>
   <data name="Settings" xml:space="preserve">
     <value>Settings</value>
@@ -872,12 +875,6 @@
   </data>
   <data name="SampleSize" xml:space="preserve">
     <value>Sample Size</value>
-  </data>
-  <data name="OutputChannels" xml:space="preserve">
-    <value>Output Channels</value>
-  </data>
-  <data name="InputNormalization" xml:space="preserve">
-    <value>Input Normalization</value>
   </data>
   <data name="OutputNormalization" xml:space="preserve">
     <value>Output Normalization</value>
@@ -1644,6 +1641,9 @@ Do you want to continue?</value>
   <data name="BackendDescriptionLlamaCpp" xml:space="preserve">
     <value>Chat and text assistant (language models)</value>
   </data>
+  <data name="BackendDescriptionVisionCpp" xml:space="preserve">
+    <value>Extractors and video frame interpolation</value>
+  </data>
   <data name="Apply" xml:space="preserve">
     <value>Apply</value>
   </data>
@@ -2313,7 +2313,7 @@ Any shared components they need are queued too.</value>
     <value>Image upscalers such as ESRGAN use the Upscale Pipeline, SeedVR2 and RelayVSR are video upscalers.</value>
   </data>
   <data name="UpscaleWizardLocalFileDescription" xml:space="preserve">
-    <value>An upscaler file already on this PC, such as .pth, .safetensors or .onnx.</value>
+    <value>An upscaler file already on this PC, such as .pth, .safetensors or .gguf.</value>
   </data>
   <data name="UpscaleModelDescription" xml:space="preserve">
     <value>The backend and pipeline that run the upscaler, and where it came from.</value>
@@ -2323,9 +2323,6 @@ Any shared components they need are queued too.</value>
   </data>
   <data name="ExtractWizardWorksLike" xml:space="preserve">
     <value>Works Like</value>
-  </data>
-  <data name="ExtractWizardLocalFileDescription" xml:space="preserve">
-    <value>An extractor file already on this PC, an .onnx model.</value>
   </data>
   <data name="ExtractModelDescription" xml:space="preserve">
     <value>What the extractor produces, its name and where it came from.</value>

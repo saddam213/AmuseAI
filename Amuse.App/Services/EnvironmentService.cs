@@ -18,7 +18,7 @@ namespace Amuse.App.Services
     /// </summary>
     public sealed class EnvironmentService : IEnvironmentService
     {
-        private static readonly BackendType[] SetupBackends = [BackendType.StableDiffusionCpp, BackendType.AudioCpp, BackendType.LlamaCpp];
+        private static readonly BackendType[] SetupBackends = [BackendType.StableDiffusionCpp, BackendType.AudioCpp, BackendType.LlamaCpp, BackendType.VisionCpp];
         private readonly ILogger _logger;
         private readonly Settings _settings;
 
@@ -218,6 +218,7 @@ namespace Amuse.App.Services
                 BackendType.StableDiffusionCpp => ServerType.StableDiffusionCpp,
                 BackendType.AudioCpp => ServerType.AudioCpp,
                 BackendType.LlamaCpp => ServerType.LlamaCpp,
+                BackendType.VisionCpp => ServerType.VisionCppExtract,
                 _ => throw new NotImplementedException()
             };
         }
@@ -244,6 +245,7 @@ namespace Amuse.App.Services
             {
                 BackendType.AudioCpp => Path.Combine(App.DirectoryData, "RuntimeAudioCpp"),
                 BackendType.LlamaCpp => Path.Combine(App.DirectoryData, "RuntimeLlamaCpp"),
+                BackendType.VisionCpp => Path.Combine(App.DirectoryData, "RuntimeVisionCpp"),
                 _ => Path.Combine(App.DirectoryData, "RuntimeStableDiffusionCpp")
             };
         }
@@ -285,16 +287,10 @@ namespace Amuse.App.Services
             {
                 foreach (var backend in SetupBackends)
                 {
-                    var supportedDevices = vendorDevices
-                        .Where(x => x.SupportedBackends is not null && x.SupportedBackends.Contains(backend))
-                        .ToList();
-                    if (supportedDevices.Count == 0)
-                        continue;
-
                     // Pipeline specific environments are installed on demand when the pipeline is used
                     var environments = _settings.Environments
                         .Where(x => x.Backend == backend && x.Vendor == vendorDevices.Key)
-                        .Where(x => x.Type == EnvironmentType.Vendor || (x.Type == EnvironmentType.Device && supportedDevices.Any(d => d.HardwareID == x.Device)))
+                        .Where(x => x.Type == EnvironmentType.Vendor || (x.Type == EnvironmentType.Device && vendorDevices.Any(d => d.HardwareID == x.Device)))
                         .ToList();
                     if (environments.Count == 0)
                         continue;

@@ -508,9 +508,6 @@ namespace Amuse.App.Controls
                 if (_selectedModel is null)
                     return false;
 
-                if (_selectedModel.Backend == BackendType.OnnxRuntime)
-                    return false;
-
                 if (_selectedModel.Pipeline != viewModel.Pipeline)
                     return false;
 
@@ -593,9 +590,6 @@ namespace Amuse.App.Controls
                 if (!viewModel.ViewFilter.IsNullOrEmpty() && !viewModel.ViewFilter.Contains(ViewType))
                     return false;
 
-                if (_selectedDevice is not null && !_selectedDevice.SupportedBackends.Contains(viewModel.Backend))
-                    return false;
-
                 return true;
             };
 
@@ -675,7 +669,7 @@ namespace Amuse.App.Controls
             if (_selectedModel is null)
                 return;
 
-            IsLoraSupported = IsLoraAvailable && _selectedModel.Backend != BackendType.OnnxRuntime;
+            IsLoraSupported = IsLoraAvailable;
             SelectedMemoryMode = _selectedModel.UserMemoryMode is null
                 ? MemoryModes.FirstOrDefault(x => x.MemoryMode == MemoryMode.Auto)
                 : MemoryModes.FirstOrDefault(x => x.MemoryMode == _selectedModel.UserMemoryMode.Value);

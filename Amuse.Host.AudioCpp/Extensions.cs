@@ -17,8 +17,9 @@ namespace Amuse.Host.AudioCpp
         /// </summary>
         /// <param name="options">The options.</param>
         /// <param name="pipelineOptions">The pipeline options.</param>
+        /// <param name="logger">The logger.</param>
         /// <returns>PipelineCommon.AudioCppOptions.</returns>
-        internal static PipelineCommon.AudioCppOptions CreateLoadOptions(this PipelineCreateOptions options, PipelineLoadOptions pipelineOptions)
+        internal static PipelineCommon.AudioCppOptions CreateLoadOptions(this PipelineCreateOptions options, PipelineLoadOptions pipelineOptions, ILogger logger)
         {
             var backend = GetBackend(options);
             return new PipelineCommon.AudioCppOptions
@@ -26,7 +27,7 @@ namespace Amuse.Host.AudioCpp
                 ModelPath = GetModelPath(pipelineOptions),
                 Pipeline = GetPipeline(pipelineOptions.Pipeline),
                 Backend = backend,
-                Device = GetDevice(pipelineOptions, backend),
+                Device = GetDevice(pipelineOptions, backend, logger),
                 Threads = Math.Clamp(Environment.ProcessorCount / 2, 1, 16),
                 IsMemorySaverEnabled = pipelineOptions.MemoryMode != MemoryModeType.Device,
                 DataType = (pipelineOptions.ExecutionOptions?.WeightType ?? DataType.Default).ToNativeDataType()
@@ -155,18 +156,17 @@ namespace Amuse.Host.AudioCpp
 
 
         /// <summary>
-        /// Gets the backend device index.
+        /// Gets the backend device index, audio.cpp can't list its devices: the high performance index for Vulkan, the vendor index for CUDA and ROCm.
         /// </summary>
         /// <param name="pipelineOptions">The pipeline options.</param>
         /// <param name="backend">The backend.</param>
-        private static int GetDevice(PipelineLoadOptions pipelineOptions, string backend)
+        /// <param name="logger">The logger.</param>
+        private static int GetDevice(PipelineLoadOptions pipelineOptions, string backend, ILogger logger)
         {
-            return backend switch
-            {
-                "cpu" => 0,
-                "vulkan" => pipelineOptions.DeviceId,
-                _ => pipelineOptions.DeviceVendorIndex
-            };
+            if (backend == "cpu")
+                return 0;
+
+            return HostDeviceSelector.GetIndex(pipelineOptions, backend != "vulkan", logger);
         }
 
 

@@ -7,7 +7,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
 using TensorStack.Common;
-using TensorStack.OnnxRuntime;
 using TensorStack.WPF;
 
 namespace Amuse.App.Controls
@@ -30,17 +29,15 @@ namespace Amuse.App.Controls
             {
                 _hardwareService = App.GetService<IHardwareService>();
 
-                var cpuDevice = Provider.GetDevice(DeviceType.CPU);
+                var cpuDevice = _hardwareService.CPUDevice;
                 DeviceCollection.Add(new DeviceInfo
                 {
-                    Id = cpuDevice.Id,
-                    DeviceId = cpuDevice.Id,
-                    Name = cpuDevice.Name,
+                    Id = cpuDevice?.Id ?? 0,
+                    DeviceId = cpuDevice?.Id ?? 0,
+                    Name = cpuDevice?.Name,
                     HardwareLUID = 0,
-                    HardwareID = cpuDevice.HardwareID,
-                    HardwareVendorId = cpuDevice.HardwareVendorId,
-                    Memory = _hardwareService.CPUDevice?.MemoryTotal ?? cpuDevice.Memory,
-                    Type = cpuDevice.Type
+                    Memory = cpuDevice?.MemoryTotal ?? 0,
+                    Type = DeviceType.CPU
                 });
 
                 DeviceCollection.AddRange(_hardwareService.GetGPUDevices().Select(x => new DeviceInfo

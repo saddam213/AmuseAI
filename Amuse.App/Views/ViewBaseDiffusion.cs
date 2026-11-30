@@ -423,14 +423,14 @@ namespace Amuse.App.Views
             await base.CancelAsync();
 
             var timestamp = Stopwatch.GetTimestamp();
-            if (_ownerType == ModelOwnerType.Diffusion && UpscaleService.CanCancel)
+            if (_ownerType == ModelOwnerType.Diffusion && IsUpscaleOwner() && UpscaleService.CanCancel)
             {
                 Logger.LogInformation("[{View}] [Cancel] Canceling upscale process...", ViewName);
                 await UpscaleService.CancelAsync();
                 Logger.LogInformation("[{View}] [Cancel] Upscale process canceled, Elapsed: {Elapsed:c}", ViewName, Stopwatch.GetElapsedTime(timestamp));
             }
 
-            if (_ownerType == ModelOwnerType.Diffusion && ExtractService.CanCancel)
+            if (_ownerType == ModelOwnerType.Diffusion && IsExtractOwner() && ExtractService.CanCancel)
             {
                 Logger.LogInformation("[{View}] [Cancel] Canceling extract process...", ViewName);
                 await ExtractService.CancelAsync();
@@ -456,8 +456,26 @@ namespace Amuse.App.Views
 
             return base.CanCancel()
                 || GenerateService.CanCancel
-                || UpscaleService.CanCancel
-                || ExtractService.CanCancel;
+                || (IsUpscaleOwner() && UpscaleService.CanCancel)
+                || (IsExtractOwner() && ExtractService.CanCancel);
+        }
+
+
+        /// <summary>
+        /// Determines whether the diffusion views own the loaded extract model, an extract or interpolate view can have loaded it.
+        /// </summary>
+        private bool IsExtractOwner()
+        {
+            return ModelAccessService.GetExtractOwner() == _ownerType;
+        }
+
+
+        /// <summary>
+        /// Determines whether the diffusion views own the loaded upscale model, an upscale view can have loaded it.
+        /// </summary>
+        private bool IsUpscaleOwner()
+        {
+            return ModelAccessService.GetUpscaleOwner() == _ownerType;
         }
 
 
