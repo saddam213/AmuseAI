@@ -1,6 +1,6 @@
 # Tool calls
 
-[![Language models in Amuse](../images/text/video-06-thumbnail.jpg)](https://youtu.be/VIDEO_ID_06)
+[![Language models in Amuse](../images/text/video-06-thumbnail.jpg)](https://youtu.be/WjVUGpldI_w)
 
 *Video: Language models in Amuse (tool calls start at 0:36).*
 

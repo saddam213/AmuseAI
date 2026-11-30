@@ -1,6 +1,6 @@
 # The Models page
 
-[![Gallery, history and models](../images/library/video-07-thumbnail.jpg)](https://youtu.be/VIDEO_ID_07)
+[![Gallery, history and models](../images/library/video-07-thumbnail.jpg)](https://youtu.be/uREEwfhETzA)
 
 *Video: Gallery, history and models (the Models page starts at 1:57). Downloading a model is shown in [Getting started](../getting-started/your-first-image.md).*
 

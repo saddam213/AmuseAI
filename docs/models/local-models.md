@@ -1,6 +1,6 @@
 # Installing your own models
 
-[![Installing your own models](../images/models/video-08-thumbnail.jpg)](https://youtu.be/VIDEO_ID_08)
+[![Installing your own models](../images/models/video-08-thumbnail.jpg)](https://youtu.be/oGj73hxVDNY)
 
 *Video: Installing your own models.*
 

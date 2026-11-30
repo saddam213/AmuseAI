@@ -1,6 +1,6 @@
 # Installing Amuse
 
-[![Getting started with Amuse](../images/getting-started/video-01-thumbnail.jpg)](https://youtu.be/VIDEO_ID_01)
+[![Getting started with Amuse](../images/getting-started/video-01-thumbnail.jpg)](https://youtu.be/coa8E5XWKUg)
 
 *Video: Getting started with Amuse. Install, download your first model and create your first image (4 min 15 s).*
 
@@ -35,7 +35,7 @@ You don't need to install any of these yourself. Amuse downloads the right one f
 ## Download and install
 
 1. Go to the **[Amuse releases page](https://github.com/TensorStack-AI/AmuseAI/releases/latest)**.
-2. Under **Assets**, download the Amuse installer <!-- TODO: exact installer file name, e.g. Amuse-4.0.0-Setup.exe -->.
+2. Under **Assets**, download the Amuse installer, **Amuse_v4.0.0.exe**.
 3. Run the installer and follow the prompts.
 4. Start **Amuse** from the Start menu.
 

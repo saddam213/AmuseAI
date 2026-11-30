@@ -1,6 +1,6 @@
 # Text to Video and Image to Video
 
-[![Creating videos in Amuse](../images/video/video-04-thumbnail.jpg)](https://youtu.be/VIDEO_ID_04)
+[![Creating videos in Amuse](../images/video/video-04-thumbnail.jpg)](https://youtu.be/FsD5kBkixjc)
 
 *Video: Creating videos in Amuse (Text to Video starts at 0:21, Image to Video at 1:21).*
 

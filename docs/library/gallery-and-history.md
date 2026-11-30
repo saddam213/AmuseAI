@@ -1,6 +1,6 @@
 # Gallery, history and drag and drop
 
-[![Gallery, history and models](../images/library/video-07-thumbnail.jpg)](https://youtu.be/VIDEO_ID_07)
+[![Gallery, history and models](../images/library/video-07-thumbnail.jpg)](https://youtu.be/uREEwfhETzA)
 
 *Video: Gallery, history and models (the Gallery starts at 0:15, the history strip at 1:17).*
 

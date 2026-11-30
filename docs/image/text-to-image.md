@@ -1,6 +1,6 @@
 # Text to Image
 
-[![Creating images in Amuse](../images/image/video-02-thumbnail.jpg)](https://youtu.be/VIDEO_ID_02)
+[![Creating images in Amuse](../images/image/video-02-thumbnail.jpg)](https://youtu.be/VLkXDETr0EE)
 
 *Video: Creating images in Amuse (Text to Image starts at 0:18, batches at 1:29).*
 

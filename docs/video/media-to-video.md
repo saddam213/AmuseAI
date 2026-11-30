@@ -1,6 +1,6 @@
 # Media to Video
 
-[![Media to Video](../images/video/video-10-thumbnail.jpg)](https://youtu.be/VIDEO_ID_10)
+[![Media to Video](../images/video/video-10-thumbnail.jpg)](https://youtu.be/Dr6RmL1c8rU)
 
 *Video: Media to Video.*
 

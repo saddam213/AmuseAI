@@ -12,16 +12,16 @@ This documentation covers every part of Amuse v4. Each guide has a short video f
 
 | # | Video | Length | Guides |
 |---|---|---|---|
-| 1 | [Getting started](https://youtu.be/VIDEO_ID_01) | 4:35 | [First run](getting-started/first-run.md), [Your first image](getting-started/your-first-image.md) |
-| 2 | [Creating images](https://youtu.be/VIDEO_ID_02) | 4:45 | [Text to Image](image/text-to-image.md), [Image Edit](image/image-edit.md), [LoRA and inline upscale](image/lora-and-upscale.md) |
-| 3 | [Music, speech and transcription](https://youtu.be/VIDEO_ID_03) | 4:06 | [Text to Music](audio/text-to-music.md), [Text to Speech](audio/text-to-speech.md), [Speech to Text](audio/speech-to-text.md) |
-| 4 | [Creating videos](https://youtu.be/VIDEO_ID_04) | 4:01 | [Text to Video](video/text-to-video.md), [Chunking](video/chunking.md) |
-| 5 | [Upscale, extract and interpolate](https://youtu.be/VIDEO_ID_05) | 4:16 | [Upscaling](tools/upscale.md), [Interpolation](tools/interpolate.md), [Extractors](tools/extract.md) |
-| 6 | [Language models](https://youtu.be/VIDEO_ID_06) | 3:27 | [Converse, Instruct and Image to Text](text/converse-and-instruct.md), [Tool calls](text/tool-calls.md) |
-| 7 | [Gallery, history and models](https://youtu.be/VIDEO_ID_07) | 3:37 | [Gallery and history](library/gallery-and-history.md), [The Models page](models/models-page.md) |
-| 8 | [Installing your own models](https://youtu.be/VIDEO_ID_08) | 4:44 | [Installing your own models](models/local-models.md) |
-| 9 | [A tour of Settings](https://youtu.be/VIDEO_ID_09) | 2:54 | [Settings](settings.md) |
-| 10 | [Media to Video](https://youtu.be/VIDEO_ID_10) | 2:03 | [Media to Video](video/media-to-video.md) |
+| 1 | [Getting started](https://youtu.be/coa8E5XWKUg) | 4:35 | [First run](getting-started/first-run.md), [Your first image](getting-started/your-first-image.md) |
+| 2 | [Creating images](https://youtu.be/VLkXDETr0EE) | 4:45 | [Text to Image](image/text-to-image.md), [Image Edit](image/image-edit.md), [LoRA and inline upscale](image/lora-and-upscale.md) |
+| 3 | [Music, speech and transcription](https://youtu.be/iKQMo2gLIuo) | 4:06 | [Text to Music](audio/text-to-music.md), [Text to Speech](audio/text-to-speech.md), [Speech to Text](audio/speech-to-text.md) |
+| 4 | [Creating videos](https://youtu.be/FsD5kBkixjc) | 4:01 | [Text to Video](video/text-to-video.md), [Chunking](video/chunking.md) |
+| 5 | [Upscale, extract and interpolate](https://youtu.be/_tvCAu2dHfg) | 4:16 | [Upscaling](tools/upscale.md), [Interpolation](tools/interpolate.md), [Extractors](tools/extract.md) |
+| 6 | [Language models](https://youtu.be/WjVUGpldI_w) | 3:27 | [Converse, Instruct and Image to Text](text/converse-and-instruct.md), [Tool calls](text/tool-calls.md) |
+| 7 | [Gallery, history and models](https://youtu.be/uREEwfhETzA) | 3:37 | [Gallery and history](library/gallery-and-history.md), [The Models page](models/models-page.md) |
+| 8 | [Installing your own models](https://youtu.be/oGj73hxVDNY) | 4:44 | [Installing your own models](models/local-models.md) |
+| 9 | [A tour of Settings](https://youtu.be/e7Alr-Sq0vs) | 2:54 | [Settings](settings.md) |
+| 10 | [Media to Video](https://youtu.be/Dr6RmL1c8rU) | 2:03 | [Media to Video](video/media-to-video.md) |
 
 ---
 

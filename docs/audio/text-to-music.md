@@ -1,6 +1,6 @@
 # Text to Music
 
-[![Music, speech and transcription in Amuse](../images/audio/video-03-thumbnail.jpg)](https://youtu.be/VIDEO_ID_03)
+[![Music, speech and transcription in Amuse](../images/audio/video-03-thumbnail.jpg)](https://youtu.be/iKQMo2gLIuo)
 
 *Video: Music, speech and transcription in Amuse (Text to Music starts at 0:16).*
 

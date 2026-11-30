@@ -1,6 +1,6 @@
 # Long videos with chunking
 
-[![Creating videos in Amuse](../images/video/video-04-thumbnail.jpg)](https://youtu.be/VIDEO_ID_04)
+[![Creating videos in Amuse](../images/video/video-04-thumbnail.jpg)](https://youtu.be/FsD5kBkixjc)
 
 *Video: Creating videos in Amuse (chunking starts at 2:27).*
 

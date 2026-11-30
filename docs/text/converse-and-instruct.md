@@ -1,6 +1,6 @@
 # Converse, Instruct and Image to Text
 
-[![Language models in Amuse](../images/text/video-06-thumbnail.jpg)](https://youtu.be/VIDEO_ID_06)
+[![Language models in Amuse](../images/text/video-06-thumbnail.jpg)](https://youtu.be/WjVUGpldI_w)
 
 *Video: Language models in Amuse (Converse starts at 0:19, Instruct at 1:32, Image to Text at 2:25).*
 

@@ -1,6 +1,6 @@
 # Settings
 
-[![A tour of Settings](images/settings/video-09-thumbnail.jpg)](https://youtu.be/VIDEO_ID_09)
+[![A tour of Settings](images/settings/video-09-thumbnail.jpg)](https://youtu.be/e7Alr-Sq0vs)
 
 *Video: A tour of Settings.*
 

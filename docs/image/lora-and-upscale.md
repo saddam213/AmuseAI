@@ -1,6 +1,6 @@
 # LoRA and inline upscale
 
-[![Creating images in Amuse](../images/image/video-02-thumbnail.jpg)](https://youtu.be/VIDEO_ID_02)
+[![Creating images in Amuse](../images/image/video-02-thumbnail.jpg)](https://youtu.be/VLkXDETr0EE)
 
 *Video: Creating images in Amuse (LoRA starts at 2:49, upscaling at 3:35).*
 

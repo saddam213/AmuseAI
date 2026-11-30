@@ -1,6 +1,6 @@
 # Upscaling images and video
 
-[![Upscale, extract and interpolate in Amuse](../images/tools/video-05-thumbnail.jpg)](https://youtu.be/VIDEO_ID_05)
+[![Upscale, extract and interpolate in Amuse](../images/tools/video-05-thumbnail.jpg)](https://youtu.be/_tvCAu2dHfg)
 
 *Video: Upscale, extract and interpolate (image upscaling starts at 0:20, video upscaling at 3:06).*
 

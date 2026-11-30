@@ -1,6 +1,6 @@
 # First run
 
-[![Getting started with Amuse](../images/getting-started/video-01-thumbnail.jpg)](https://youtu.be/VIDEO_ID_01)
+[![Getting started with Amuse](../images/getting-started/video-01-thumbnail.jpg)](https://youtu.be/coa8E5XWKUg)
 
 *Video: Getting started with Amuse (first run starts at 0:19).*
 
