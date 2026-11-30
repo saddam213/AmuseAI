@@ -59,7 +59,7 @@
 
 ### Models
 - **Models** page to browse, search, filter and download every supported model
-- Safetensors, GGUF and ONNX support
+- Safetensors and GGUF support
 - Install your own model files, or use the models in your ComfyUI folders
 
 ### App
@@ -127,10 +127,10 @@ Amuse runs models on your graphics card through backends. You don't install any 
 
 | Backend | Used for | NVIDIA | AMD | Intel |
 |---|---|---|---|---|
-| StableDiffusion.cpp | Images and video | CUDA or Vulkan | ROCm or Vulkan | Vulkan |
-| Audio.cpp | Music, speech and transcription | CUDA or Vulkan | Vulkan | Vulkan |
+| StableDiffusion.cpp | Image, Video & Upscalers | CUDA or Vulkan | ROCm or Vulkan | Vulkan |
+| Audio.cpp | Music, Speech and Transcription | CUDA or Vulkan | Vulkan | Vulkan |
 | Llama.cpp | Language models | CUDA or Vulkan | ROCm or Vulkan | Vulkan |
-| ONNX Runtime | Upscalers, extractors and interpolation | DirectML | DirectML | DirectML |
+| Vision.cpp | Extractors and Interpolation | Vulkan | Vulkan | Vulkan |
 
 - **CUDA** is the fastest option on NVIDIA RTX cards. CUDA 13 needs driver version `580.65` or later; choose CUDA 12 for older cards or drivers.
 - **ROCm** is the fastest option on newer AMD Radeon cards.
@@ -178,7 +178,7 @@ Amuse is a WPF application built on **.NET 10** and the [TensorStack](https://gi
 4. Select the `Debug` or `Release` configuration and build with **Build → Build Solution** (`Ctrl+Shift+B`).
 5. Run `Amuse.exe` from the build output directory.
 
-Each backend runs in its own host process (`Amuse.Host.StableDiffusionCpp`, `Amuse.Host.LlamaCpp`, `Amuse.Host.AudioCpp` and `Amuse.Host.OnnxRuntime`), which the app starts and talks to over named pipes.
+Each backend runs in its own host process (`Amuse.Host.StableDiffusionCpp`, `Amuse.Host.LlamaCpp`, `Amuse.Host.AudioCpp` and `Amuse.Host.VisionCpp`), which the app starts and talks to over named pipes.
 
 ---
 
@@ -207,7 +207,6 @@ Amuse is made possible in part by these excellent open-source projects:
 - `stable-diffusion.cpp` https://github.com/leejet/stable-diffusion.cpp
 - `llama.cpp` https://github.com/ggml-org/llama.cpp
 - `audio.cpp` https://github.com/0xShug0/audio.cpp
-- `ONNX Runtime` https://github.com/microsoft/onnxruntime
 - `MCP C# SDK` https://github.com/modelcontextprotocol/csharp-sdk
 - `OpenCvSharp` https://github.com/shimat/opencvsharp
 - `SkiaSharp` https://github.com/mono/SkiaSharp
@@ -217,3 +216,5 @@ Amuse is made possible in part by these excellent open-source projects:
 - `ColorCode` https://github.com/CommunityToolkit/ColorCode-Universal
 - `Serilog` https://github.com/serilog/serilog
 - `WebLookup` https://github.com/iyulab/WebLookup
+- `vision.cpp` https://github.com/Acly/vision.cpp
+- `ncnn` https://github.com/Tencent/ncnn
