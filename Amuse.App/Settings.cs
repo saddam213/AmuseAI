@@ -27,7 +27,7 @@ namespace Amuse.App
         private double _volumeOutput = 0.1;
         private bool _isVolumeInputMute;
         private bool _isVolumeOutputMute;
-        private bool _isAutoUpdateEnabled = true;
+        private bool _isAutoUpdateEnabled = false;
         private bool _isUpdateAvailable;
         private bool _isInstalledModelsOnly;
         private VendorType[] vendors;
