@@ -713,7 +713,7 @@ namespace Amuse.App
                     var updateResponse = await GetUpdateInfo();
                     if (updateResponse is not null)
                     {
-                        _settings.IsUpdateAvailable = updateResponse.Version != AppVersionTag;
+                        _settings.IsUpdateAvailable = IsNewerVersion(updateResponse.Version);
                         Log.Logger.Information($"[CheckForUpdates] - Check for updates complete, IsUpdateAvailable: {_settings.IsUpdateAvailable}");
                     }
                     else
@@ -730,6 +730,34 @@ namespace Amuse.App
             {
                 Log.Logger.Error($"[CheckForUpdates] - An exception occured during update check, Error: {ex.Message}");
             }
+        }
+
+
+        /// <summary>
+        /// True when the release tag is a strictly newer version than the running build.
+        /// Comparing the tags for inequality offered a downgrade to a build made from master.
+        /// </summary>
+        private static bool IsNewerVersion(string releaseTag)
+        {
+            static Version ParseVersion(string tag)
+            {
+                if (string.IsNullOrWhiteSpace(tag))
+                    return null;
+
+                var text = tag.Trim().TrimStart('v', 'V');
+                var dash = text.IndexOf('-');
+                if (dash >= 0)
+                    text = text.Substring(0, dash);
+
+                return Version.TryParse(text, out var version) ? version : null;
+            }
+
+            var latest = ParseVersion(releaseTag);
+            var current = ParseVersion(AppVersionTag);
+            if (latest is null || current is null)
+                return false;
+
+            return latest > current;
         }
 
 
