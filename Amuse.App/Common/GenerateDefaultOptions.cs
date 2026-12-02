@@ -235,7 +235,10 @@ namespace Amuse.App.Common
                 InputImageMaxCount = InputImageMaxCount,
                 InputVideoMaxCount = InputVideoMaxCount,
                 IsToolCallsSupported = IsToolCallsSupported,
-                IsLiveSupported = IsLiveSupported
+                IsLiveSupported = IsLiveSupported,
+                LatentUpscaleSteps = LatentUpscaleSteps,
+                LatentUpscaleStrength = LatentUpscaleStrength,
+                LatentUpscaleTileSize = LatentUpscaleTileSize
             };
         }
 

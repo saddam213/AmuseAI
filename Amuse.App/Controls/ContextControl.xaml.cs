@@ -139,6 +139,39 @@ namespace Amuse.App.Controls
         }
 
 
+        /// <summary>
+        /// Gets the images of the context in order, the ones beyond the model limit too.
+        /// </summary>
+        public List<ImageInput> GetImages()
+        {
+            return ContextCollection
+                .Where(x => x.MediaType == MediaType.Image && x.Image is not null)
+                .Select(x => x.Image)
+                .ToList();
+        }
+
+
+        /// <summary>
+        /// Adds an image that is already loaded to the context, an image the context has is not added again.
+        /// </summary>
+        /// <param name="image">The image.</param>
+        public void AddImage(ImageInput image)
+        {
+            if (image is null || ContextCollection.Any(x => ReferenceEquals(x.Image, image)))
+                return;
+
+            ContextCollection.Add(new ContextItemModel
+            {
+                Filename = image.SourceFile,
+                MediaType = MediaType.Image,
+                Id = ContextCollection.Count,
+                Image = image
+            });
+
+            UpdateContextItems();
+        }
+
+
         public async Task CreateFromConversation(Collection<ConversationModel> conversation)
         {
             try

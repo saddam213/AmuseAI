@@ -498,4 +498,22 @@
   <data name="ToolTip_TrackName" xml:space="preserve">
     <value>La pista sobre la que trabaja la tarea, p. ej. voces, guitarra, batería, bajo o piano</value>
   </data>
+  <data name="ToolTip_Preset" xml:space="preserve">
+    <value>Una configuración guardada de las opciones. «Último uso» es la configuración que usó por última vez con este modelo</value>
+  </data>
+  <data name="ToolTip_PresetSave" xml:space="preserve">
+    <value>Guardar las opciones como preajuste</value>
+  </data>
+  <data name="ToolTip_PresetDelete" xml:space="preserve">
+    <value>Eliminar el preajuste seleccionado</value>
+  </data>
+  <data name="ToolTip_PresetName" xml:space="preserve">
+    <value>El nombre del preajuste, el nombre de un preajuste existente lo reemplaza</value>
+  </data>
+  <data name="ToolTip_PresetConfirm" xml:space="preserve">
+    <value>Guardar el preajuste</value>
+  </data>
+  <data name="ToolTip_PresetCancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
 </root>

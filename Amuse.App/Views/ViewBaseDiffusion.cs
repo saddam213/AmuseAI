@@ -1,10 +1,17 @@
 ﻿using Amuse.App.Common;
+using Amuse.App.Controls;
+using Amuse.App.Dialogs;
 using Amuse.App.Resources;
 using Amuse.App.Services;
 using Microsoft.Extensions.Logging;
 using System;
 using System.Diagnostics;
+using System.Linq;
 using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Media;
+using System.Windows.Threading;
+using TensorStack.Common;
 using TensorStack.Common.Pipeline;
 using TensorStack.Common.Tensor;
 using TensorStack.Media.Audio;
@@ -34,6 +41,7 @@ namespace Amuse.App.Views
         private AutomationOptions _automationOptions;
         private bool _isAutomating;
         private bool _isPipelineBusy;
+        private DiffusionHistory _pendingHistory;
         private readonly ModelOwnerType _ownerType;
 
         /// <summary>
@@ -55,6 +63,10 @@ namespace Amuse.App.Views
             StopCommand = new AsyncRelayCommand(GenerateService.StopAsync);
             PipelineProgressCallback = new Progress<PipelineProgress>(OnProgress);
             AutomationProgress = new ProgressInfo();
+            AllowDrop = true;
+            Background = Brushes.Transparent;
+            PreviewDragOver += OnHistoryDragOver;
+            PreviewDrop += OnHistoryDrop;
         }
 
         /// <summary>
@@ -776,10 +788,12 @@ namespace Amuse.App.Views
                         return;// Canceled/Failed to load pipeline
 
                     IsPipelineLoaded = true;
+                    await ApplyPendingHistoryAsync();
                 }
             }
             finally
             {
+                _pendingHistory = null;
                 IsPipelineBusy = false;
                 Progress.Clear();
                 Statistics.Clear();
@@ -862,6 +876,228 @@ namespace Amuse.App.Views
                 return;
 
             await HistoryService.AddAsync(args);
+        }
+
+
+        /// <summary>
+        /// Restores a history item into the view: its models, its options with the prompts and the seed, and the inputs whose files still exist.
+        /// When other models are loaded the user chooses between replacing them and keeping them with the settings of the item.
+        /// </summary>
+        /// <param name="history">The history item.</param>
+        public async Task RestoreHistoryAsync(DiffusionHistory history)
+        {
+            Logger.LogInformation("[{View}] [RestoreHistory] Restoring history item, Id: {Id}, Model: {Model}, Source: {Source}", ViewName, history.Id, history.Model, history.Source);
+            try
+            {
+                _pendingHistory = null;
+                var modelControl = FindName("ModelControl") as DiffusionModelControl;
+                var models = GetHistoryModels(history);
+                var isLoaded = IsPipelineLoaded && CurrentPipeline?.DiffusionModel is not null;
+                if (isLoaded && IsHistoryModelsLoaded(models))
+                {
+                    await ApplyHistoryAsync(history);
+                    return;
+                }
+
+                if (models.Model is not null && isLoaded)
+                {
+                    var result = await DialogService.GetDialog<HistoryRestoreDialog>().ShowDialogAsync(history.Model, CurrentPipeline.DiffusionModel.Name);
+                    if (result == HistoryRestoreResult.Cancel)
+                        return;
+
+                    if (result == HistoryRestoreResult.JustSettings)
+                    {
+                        await ApplyHistoryAsync(history);
+                        return;
+                    }
+                }
+
+                if (modelControl is null || !modelControl.SelectModels(models.Model, models.ControlNet, models.Extractor, models.Upscaler, models.LoraAdapters))
+                {
+                    await DialogService.ShowMessageAsync(AppDefault.HistoryRestoreTitle, string.Format(AppDefault.HistoryModelMissingMessage, history.Model));
+                    if (isLoaded)
+                        await ApplyHistoryAsync(history);
+
+                    return;
+                }
+
+                if (!modelControl.LoadCommand.CanExecute(null))
+                {
+                    if (isLoaded)
+                        await ApplyHistoryAsync(history);
+
+                    return;
+                }
+
+                _pendingHistory = history;
+                if (!await modelControl.LoadSelectionAsync())
+                    _pendingHistory = null;
+            }
+            catch (Exception ex)
+            {
+                _pendingHistory = null;
+                Logger.LogError(ex, "[{View}] [RestoreHistory] An exception occurred restoring a history item.", ViewName);
+                await DialogService.ShowErrorAsync(AppErrors.HistoryRestoreTitle, ex.Message);
+            }
+        }
+
+
+        /// <summary>
+        /// Applies a history item to the options of the pipeline that is loaded and loads its inputs.
+        /// A view that takes its text in a text input of its own, the property named SourceText, gets the prompt of the item there.
+        /// </summary>
+        /// <param name="history">The history item.</param>
+        private async Task ApplyHistoryAsync(DiffusionHistory history)
+        {
+            var inputControl = FindName("InputControl");
+            if (inputControl is DiffusionInputControl diffusionInputControl)
+                diffusionInputControl.ApplyHistory(history);
+            else if (inputControl is AudioDiffusionInputControl audioInputControl)
+                audioInputControl.ApplyHistory(history);
+            else
+                return;
+
+            var sourceText = GetType().GetProperty("SourceText");
+            if (sourceText?.PropertyType == typeof(TextInput) && sourceText.CanWrite && !string.IsNullOrEmpty(history.Options.Prompt))
+                sourceText.SetValue(this, new TextInput(history.Options.Prompt));
+
+            Logger.LogInformation("[{View}] [RestoreHistory] History item applied, Id: {Id}", ViewName, history.Id);
+            await RestoreHistoryInputsAsync(history.Inputs);
+        }
+
+
+        /// <summary>
+        /// Applies the history item that was waiting for its models to load, once the pipeline it selected is the one that loaded.
+        /// </summary>
+        private async Task ApplyPendingHistoryAsync()
+        {
+            var history = _pendingHistory;
+            _pendingHistory = null;
+            if (history is null || !IsHistoryModelsLoaded(GetHistoryModels(history)))
+                return;
+
+            try
+            {
+                await ApplyHistoryAsync(history);
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "[{View}] [RestoreHistory] An exception occurred applying a history item.", ViewName);
+                await DialogService.ShowErrorAsync(AppErrors.HistoryRestoreTitle, ex.Message);
+            }
+        }
+
+
+        /// <summary>
+        /// Gets the models a history item was made with from the models that are installed, by id, or by name for an item that has no ids.
+        /// </summary>
+        /// <param name="history">The history item.</param>
+        /// <returns>The models, a model that is no longer installed is null.</returns>
+        private HistoryModelSet GetHistoryModels(DiffusionHistory history)
+        {
+            var ids = history.Models;
+            var loraAdapters = ids?.LoraModelIds is not null
+                ? Settings.LoraAdapterModels.Where(x => ids.LoraModelIds.Contains(x.Id)).ToArray()
+                : Settings.LoraAdapterModels.Where(x => history.LoraModels?.Contains(x.Name) == true).ToArray();
+            return new HistoryModelSet
+            {
+                Model = Settings.DiffusionModels.FirstOrDefault(x => ids?.DiffusionModelId > 0 && x.Id == ids.DiffusionModelId)
+                     ?? Settings.DiffusionModels.FirstOrDefault(x => ids is null && x.Name == history.Model),
+                ControlNet = Settings.ControlNetModels.FirstOrDefault(x => ids?.ControlNetModelId > 0 && x.Id == ids.ControlNetModelId)
+                          ?? Settings.ControlNetModels.FirstOrDefault(x => ids is null && history.ControlNetModel is not null && x.Name == history.ControlNetModel),
+                Extractor = Settings.ExtractModels.FirstOrDefault(x => ids?.ExtractModelId > 0 && x.Id == ids.ExtractModelId)
+                         ?? Settings.ExtractModels.FirstOrDefault(x => ids is null && history.ExtractModel is not null && x.Name == history.ExtractModel),
+                Upscaler = Settings.UpscaleModels.FirstOrDefault(x => ids?.UpscaleModelId > 0 && x.Id == ids.UpscaleModelId)
+                        ?? Settings.UpscaleModels.FirstOrDefault(x => ids is null && history.UpscaleModel is not null && x.Name == history.UpscaleModel),
+                LoraAdapters = loraAdapters
+            };
+        }
+
+
+        /// <summary>
+        /// Determines whether the pipeline that is loaded has the models of a history item.
+        /// </summary>
+        /// <param name="models">The models of the history item.</param>
+        private bool IsHistoryModelsLoaded(HistoryModelSet models)
+        {
+            var pipeline = CurrentPipeline;
+            if (models.Model is null || pipeline is null)
+                return false;
+
+            var loadedAdapters = pipeline.LoraAdapterModel ?? [];
+            return pipeline.DiffusionModel == models.Model
+                && pipeline.ControlNetModel == models.ControlNet
+                && pipeline.ExtractModel == models.Extractor
+                && pipeline.UpscaleModel == models.Upscaler
+                && loadedAdapters.Length == models.LoraAdapters.Length
+                && loadedAdapters.All(x => models.LoraAdapters.Contains(x));
+        }
+
+
+        /// <summary>
+        /// Gets the history item that is dragged over the options of the view, null for anything else or while the view is busy.
+        /// </summary>
+        /// <param name="e">The <see cref="DragEventArgs"/> instance containing the event data.</param>
+        private DiffusionHistory GetDraggedHistory(DragEventArgs e)
+        {
+            if (IsAutomating || IsPipelineBusy || GenerateService.IsExecuting)
+                return null;
+
+            var inputControl = FindName("InputControl");
+            if (inputControl is not DiffusionInputControl && inputControl is not AudioDiffusionInputControl)
+                return null;
+
+            var file = GetDraggedHistoryFile(e);
+            if (file is null)
+                return null;
+
+            return HistoryService.HistoryCollection
+                .OfType<DiffusionHistory>()
+                .FirstOrDefault(x => x.Options is not null && !IsLanguageHistory(x) && string.Equals(x.MediaPath, file, StringComparison.OrdinalIgnoreCase));
+        }
+
+
+        /// <summary>
+        /// Called when something is dragged over the view, a history item over the options can be dropped.
+        /// </summary>
+        /// <param name="sender">The sender.</param>
+        /// <param name="e">The <see cref="DragEventArgs"/> instance containing the event data.</param>
+        private void OnHistoryDragOver(object sender, DragEventArgs e)
+        {
+            if (GetDraggedHistory(e) is null)
+                return;
+
+            e.Effects = DragDropEffects.Copy;
+            e.Handled = true;
+        }
+
+
+        /// <summary>
+        /// Called when something is dropped on the view, a history item dropped on the options is restored once the drag has ended.
+        /// </summary>
+        /// <param name="sender">The sender.</param>
+        /// <param name="e">The <see cref="DragEventArgs"/> instance containing the event data.</param>
+        private void OnHistoryDrop(object sender, DragEventArgs e)
+        {
+            var history = GetDraggedHistory(e);
+            if (history is null)
+                return;
+
+            e.Handled = true;
+            Dispatcher.BeginInvoke(DispatcherPriority.Background, () => RestoreHistoryAsync(history));
+        }
+
+
+        /// <summary>
+        /// The models of a history item that are installed.
+        /// </summary>
+        private sealed record HistoryModelSet
+        {
+            public DiffusionModel Model { get; init; }
+            public ControlNetModel ControlNet { get; init; }
+            public ExtractModel Extractor { get; init; }
+            public UpscaleModel Upscaler { get; init; }
+            public LoraAdapterModel[] LoraAdapters { get; init; }
         }
     }
 }

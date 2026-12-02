@@ -40,6 +40,12 @@ namespace Amuse.App.Common
         public int Multiplier { get; init; }
         public float OriginalFrameRate { get; set; }
 
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public HistoryModels Models { get; init; }
+
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public HistoryInput[] Inputs { get; init; }
+
 
         [JsonIgnore]
         public string FilePath { get; set; }

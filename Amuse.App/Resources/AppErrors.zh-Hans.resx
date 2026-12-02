@@ -394,4 +394,13 @@
   <data name="VoiceReferenceRequired" xml:space="preserve">
     <value>请先加载或录制声音参考。</value>
   </data>
+  <data name="PresetSaveTitle" xml:space="preserve">
+    <value>保存预设失败</value>
+  </data>
+  <data name="PresetDeleteTitle" xml:space="preserve">
+    <value>删除预设失败</value>
+  </data>
+  <data name="HistoryRestoreTitle" xml:space="preserve">
+    <value>恢复历史记录失败</value>
+  </data>
 </root>

@@ -394,4 +394,28 @@
   <data name="ValidationMcpIconInvalid" xml:space="preserve">
     <value>アイコンは f1e6 のような Font Awesome のコードである必要があります</value>
   </data>
+  <data name="PresetSaveTitle" xml:space="preserve">
+    <value>プリセットの保存に失敗しました</value>
+  </data>
+  <data name="PresetDeleteTitle" xml:space="preserve">
+    <value>プリセットの削除に失敗しました</value>
+  </data>
+  <data name="HistoryRestoreTitle" xml:space="preserve">
+    <value>履歴の復元に失敗しました</value>
+  </data>
+  <data name="PromptStudioTitle" xml:space="preserve">
+    <value>プロンプトスタジオ</value>
+  </data>
+  <data name="PromptEnhanceTitle" xml:space="preserve">
+    <value>プロンプトの強化</value>
+  </data>
+  <data name="PromptEnhanceEmpty" xml:space="preserve">
+    <value>言語モデルがプロンプトを生成しませんでした。もう一度試すか、別のモデルを使用してください。</value>
+  </data>
+  <data name="PromptLayoutTitle" xml:space="preserve">
+    <value>レイアウトの作成</value>
+  </data>
+  <data name="PromptLayoutEmpty" xml:space="preserve">
+    <value>言語モデルがレイアウトを生成しませんでした。もう一度試すか、より大きなモデルを使用してください。</value>
+  </data>
 </root>

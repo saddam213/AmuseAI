@@ -394,4 +394,13 @@ Wenn das Problem weiterhin besteht, versuchen Sie es bitte später erneut.</valu
   <data name="VoiceReferenceRequired" xml:space="preserve">
     <value>Laden oder nehmen Sie zuerst eine Stimmreferenz auf.</value>
   </data>
+  <data name="PresetSaveTitle" xml:space="preserve">
+    <value>Voreinstellung konnte nicht gespeichert werden</value>
+  </data>
+  <data name="PresetDeleteTitle" xml:space="preserve">
+    <value>Voreinstellung konnte nicht gelöscht werden</value>
+  </data>
+  <data name="HistoryRestoreTitle" xml:space="preserve">
+    <value>Verlauf konnte nicht wiederhergestellt werden</value>
+  </data>
 </root>

@@ -327,4 +327,25 @@
   <data name="McpTransportType1_Description" xml:space="preserve">
     <value>ネットワーク経由で接続するサーバー</value>
   </data>
+  <data name="PromptLayoutItemType0" xml:space="preserve">
+    <value>オブジェクト</value>
+  </data>
+  <data name="PromptLayoutItemType1" xml:space="preserve">
+    <value>キャラクター</value>
+  </data>
+  <data name="PromptLayoutItemType2" xml:space="preserve">
+    <value>テキスト</value>
+  </data>
+  <data name="PromptStructure1" xml:space="preserve">
+    <value>MOSS</value>
+  </data>
+  <data name="PromptStructure2" xml:space="preserve">
+    <value>Ideogram</value>
+  </data>
+  <data name="PromptStructure3" xml:space="preserve">
+    <value>Ming Image</value>
+  </data>
+  <data name="PromptStructure4" xml:space="preserve">
+    <value>FLUX.3 Klein</value>
+  </data>
 </root>

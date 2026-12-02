@@ -2557,4 +2557,38 @@ También se ponen en cola los componentes compartidos que necesiten.</value>
   <data name="AddSongTemplate" xml:space="preserve">
     <value>Agregar plantilla de canción</value>
   </data>
+  <data name="PresetLastUsed" xml:space="preserve">
+    <value>Último uso</value>
+  </data>
+  <data name="PresetDeleteTitle" xml:space="preserve">
+    <value>Eliminar preajuste</value>
+  </data>
+  <data name="PresetDeleteMessage" xml:space="preserve">
+    <value>¿Eliminar el preajuste «{0}»?</value>
+  </data>
+  <data name="HistoryRestoreTitle" xml:space="preserve">
+    <value>Restaurar historial</value>
+  </data>
+  <data name="HistoryModelMissingMessage" xml:space="preserve">
+    <value>El modelo «{0}» no está instalado o no está disponible en esta vista, por lo que no se seleccionó.</value>
+  </data>
+  <data name="HistoryInputsMissingMessage" xml:space="preserve">
+    <value>Estas entradas no se pudieron restaurar porque sus archivos ya no existen:
+{0}</value>
+  </data>
+  <data name="HistoryRestoreMessage" xml:space="preserve">
+    <value>Este elemento se creó con otra canalización</value>
+  </data>
+  <data name="HistoryRestoreBody" xml:space="preserve">
+    <value>Elemento: {0}
+Cargado: {1}
+
+«Cargar canalización» reemplaza los modelos cargados por los del elemento. «Solo configuración» mantiene los modelos cargados y aplica el prompt y las opciones del elemento.</value>
+  </data>
+  <data name="HistoryRestoreLoadPipeline" xml:space="preserve">
+    <value>Cargar canalización</value>
+  </data>
+  <data name="HistoryRestoreJustSettings" xml:space="preserve">
+    <value>Solo configuración</value>
+  </data>
 </root>

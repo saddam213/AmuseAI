@@ -2557,4 +2557,38 @@ Benötigte gemeinsame Komponenten werden ebenfalls eingereiht.</value>
   <data name="AddSongTemplate" xml:space="preserve">
     <value>Songvorlage hinzufügen</value>
   </data>
+  <data name="PresetLastUsed" xml:space="preserve">
+    <value>Zuletzt verwendet</value>
+  </data>
+  <data name="PresetDeleteTitle" xml:space="preserve">
+    <value>Voreinstellung löschen</value>
+  </data>
+  <data name="PresetDeleteMessage" xml:space="preserve">
+    <value>Voreinstellung „{0}“ löschen?</value>
+  </data>
+  <data name="HistoryRestoreTitle" xml:space="preserve">
+    <value>Verlauf wiederherstellen</value>
+  </data>
+  <data name="HistoryModelMissingMessage" xml:space="preserve">
+    <value>Das Modell „{0}“ ist nicht installiert oder in dieser Ansicht nicht verfügbar und wurde daher nicht ausgewählt.</value>
+  </data>
+  <data name="HistoryInputsMissingMessage" xml:space="preserve">
+    <value>Diese Eingaben konnten nicht wiederhergestellt werden, weil ihre Dateien nicht mehr vorhanden sind:
+{0}</value>
+  </data>
+  <data name="HistoryRestoreMessage" xml:space="preserve">
+    <value>Dieses Element wurde mit einer anderen Pipeline erstellt</value>
+  </data>
+  <data name="HistoryRestoreBody" xml:space="preserve">
+    <value>Element: {0}
+Geladen: {1}
+
+„Pipeline laden“ ersetzt die geladenen Modelle durch die Modelle des Elements. „Nur Einstellungen“ behält die geladenen Modelle und wendet Prompt und Optionen des Elements an.</value>
+  </data>
+  <data name="HistoryRestoreLoadPipeline" xml:space="preserve">
+    <value>Pipeline laden</value>
+  </data>
+  <data name="HistoryRestoreJustSettings" xml:space="preserve">
+    <value>Nur Einstellungen</value>
+  </data>
 </root>

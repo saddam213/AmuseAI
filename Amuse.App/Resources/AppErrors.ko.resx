@@ -394,4 +394,13 @@
   <data name="VoiceReferenceRequired" xml:space="preserve">
     <value>먼저 음성 참조를 로드하거나 녹음하세요.</value>
   </data>
+  <data name="PresetSaveTitle" xml:space="preserve">
+    <value>프리셋 저장 실패</value>
+  </data>
+  <data name="PresetDeleteTitle" xml:space="preserve">
+    <value>프리셋 삭제 실패</value>
+  </data>
+  <data name="HistoryRestoreTitle" xml:space="preserve">
+    <value>기록 복원 실패</value>
+  </data>
 </root>

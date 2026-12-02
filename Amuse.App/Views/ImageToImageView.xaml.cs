@@ -1,9 +1,11 @@
 ﻿using Amuse.App.Common;
+using Amuse.App.PromptBuilder;
 using Amuse.App.Resources;
 using Amuse.App.Services;
 using Amuse.Common;
 using Microsoft.Extensions.Logging;
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Threading;
@@ -18,7 +20,7 @@ namespace Amuse.App.Views
     /// <summary>
     /// Interaction logic for ImageToImageView.xaml
     /// </summary>
-    public partial class ImageToImageView : ViewBaseDiffusion
+    public partial class ImageToImageView : ViewBaseDiffusion, IPromptImageSource
     {
         private ImageInput _sourceImage;
         private ImageInput _extractImage;
@@ -44,6 +46,39 @@ namespace Amuse.App.Views
         {
             get { return _sourceImage; }
             set { SetProperty(ref _sourceImage, value); }
+        }
+
+
+        /// <summary>
+        /// Gets a value indicating whether the view needs its input images at the size it generates at.
+        /// </summary>
+        public bool IsPromptImageCropRequired => true;
+
+        /// <summary>
+        /// Gets the number of input images the view has with the model that is loaded.
+        /// </summary>
+        public int GetPromptImageMaxCount()
+        {
+            return 1;
+        }
+
+
+        /// <summary>
+        /// Gets the input images of the view, they are the reference images of the Prompt Studio.
+        /// </summary>
+        public List<ImageInput> GetPromptImages()
+        {
+            return _sourceImage is null ? [] : [_sourceImage];
+        }
+
+
+        /// <summary>
+        /// Sets the input images of the view to the reference images of the Prompt Studio.
+        /// </summary>
+        /// <param name="images">The reference images, in order.</param>
+        public void SetPromptImages(List<ImageInput> images)
+        {
+            SourceImage = images.FirstOrDefault();
         }
 
 
@@ -253,6 +288,8 @@ namespace Amuse.App.Views
             {
                 Options = options,
                 Model = CurrentPipeline.DiffusionModel.Name,
+                Models = HistoryModels.Create(CurrentPipeline),
+                Inputs = HistoryInput.CreateList(HistoryInput.Create(nameof(SourceImage), _sourceImage)),
                 LoraModels = CurrentPipeline.LoraAdapterModel?.Select(x => x.Name).ToArray(),
                 ControlNetModel = CurrentPipeline.ControlNetModel?.Name,
                 UpscaleModel = CurrentPipeline?.UpscaleModel?.Name,

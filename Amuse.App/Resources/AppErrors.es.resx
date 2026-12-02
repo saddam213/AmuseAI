@@ -394,4 +394,13 @@ Si el problema continúa, vuelva a intentarlo más tarde.</value>
   <data name="VoiceReferenceRequired" xml:space="preserve">
     <value>Primero cargue o grabe una voz de referencia.</value>
   </data>
+  <data name="PresetSaveTitle" xml:space="preserve">
+    <value>Error al guardar el preajuste</value>
+  </data>
+  <data name="PresetDeleteTitle" xml:space="preserve">
+    <value>Error al eliminar el preajuste</value>
+  </data>
+  <data name="HistoryRestoreTitle" xml:space="preserve">
+    <value>Error al restaurar el historial</value>
+  </data>
 </root>

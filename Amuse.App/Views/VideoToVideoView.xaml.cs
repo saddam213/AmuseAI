@@ -260,6 +260,8 @@ namespace Amuse.App.Views
             {
                 Options = options,
                 Model = CurrentPipeline.DiffusionModel.Name,
+                Models = HistoryModels.Create(CurrentPipeline),
+                Inputs = HistoryInput.CreateList(HistoryInput.Create(nameof(SourceVideo), _sourceVideo)),
                 LoraModels = CurrentPipeline.LoraAdapterModel?.Select(x => x.Name).ToArray(),
                 UpscaleModel = CurrentPipeline?.UpscaleModel?.Name,
                 UpscaleOptions = CurrentPipeline?.UpscaleModel is not null ? UpscaleOptions : null,

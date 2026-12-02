@@ -1,4 +1,5 @@
-﻿using Amuse.App.Resources;
+﻿using Amuse.App.Common;
+using Amuse.App.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -168,6 +169,36 @@ namespace Amuse.App.Controls
 
 
         /// <summary>
+        /// Sets the image references the model uses to the images, in their order: an image takes the place of the reference at its position,
+        /// so the numbers of the pictures stay as they are, a reference that is left without an image is removed and further images are added.
+        /// The image references beyond the current model limit are not changed.
+        /// </summary>
+        /// <param name="images">The images, in order.</param>
+        public void SetImageReferences(List<ImageInput> images)
+        {
+            var references = GetReferences(MediaType.Image).ToList();
+            for (var i = 0; i < Math.Max(references.Count, images.Count); i++)
+            {
+                if (i >= images.Count)
+                {
+                    ReferenceCollection.Remove(references[i]);
+                }
+                else if (i >= references.Count)
+                {
+                    AddReference(new ReferenceItemModel { Filename = images[i].SourceFile, MediaType = MediaType.Image, Image = images[i] });
+                }
+                else if (!ReferenceEquals(references[i].Image, images[i]))
+                {
+                    var index = ReferenceCollection.IndexOf(references[i]);
+                    ReferenceCollection[index] = new ReferenceItemModel { Id = references[i].Id, Filename = images[i].SourceFile ?? references[i].Filename, MediaType = MediaType.Image, Image = images[i] };
+                }
+            }
+            UpdateReferenceItems();
+            CommandManager.InvalidateRequerySuggested();
+        }
+
+
+        /// <summary>
         /// Gets the video references, in order, within the current model limit.
         /// </summary>
         public List<VideoInputStream> GetVideoReferences()
@@ -186,6 +217,36 @@ namespace Amuse.App.Controls
             return GetReferences(MediaType.Audio)
                 .Select(x => x.Audio)
                 .ToList();
+        }
+
+
+        /// <summary>
+        /// Replaces the references with the inputs of a history item, in their order and within the current model limit.
+        /// They are not reported as media imports.
+        /// </summary>
+        /// <param name="inputs">The inputs of the history item.</param>
+        /// <returns>The files of the inputs that no longer exist.</returns>
+        public async Task<List<string>> SetReferencesAsync(HistoryInput[] inputs)
+        {
+            var missingInputs = new List<string>();
+            ReferenceCollection.Clear();
+            UpdateReferenceItems();
+            foreach (var input in inputs)
+            {
+                if (!File.Exists(input.Path))
+                {
+                    missingInputs.Add(input.Path);
+                    continue;
+                }
+
+                if (input.MediaType == MediaType.Image)
+                    await AddImageAsync(input.Path, false);
+                else if (input.MediaType == MediaType.Video)
+                    await AddVideoAsync(input.Path, false);
+                else if (input.MediaType == MediaType.Audio)
+                    await AddAudioAsync(input.Path, false);
+            }
+            return missingInputs;
         }
 
 

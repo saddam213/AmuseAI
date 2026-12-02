@@ -394,4 +394,13 @@
   <data name="VoiceReferenceRequired" xml:space="preserve">
     <value>Сначала загрузите или запишите голосовой референс.</value>
   </data>
+  <data name="PresetSaveTitle" xml:space="preserve">
+    <value>Не удалось сохранить пресет</value>
+  </data>
+  <data name="PresetDeleteTitle" xml:space="preserve">
+    <value>Не удалось удалить пресет</value>
+  </data>
+  <data name="HistoryRestoreTitle" xml:space="preserve">
+    <value>Не удалось восстановить из истории</value>
+  </data>
 </root>

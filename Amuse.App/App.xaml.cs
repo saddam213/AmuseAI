@@ -1,4 +1,7 @@
-﻿using Amuse.App.Dialogs;
+﻿using Amuse.App.Common;
+using Amuse.App.Dialogs;
+using Amuse.App.Presets;
+using Amuse.App.PromptBuilder;
 using Amuse.App.Resources;
 using Amuse.App.Services;
 using Microsoft.Extensions.DependencyInjection;
@@ -102,6 +105,9 @@ namespace Amuse.App
             builder.Services.AddSingleton<IPreviewService, PreviewService>();
             builder.Services.AddSingleton<IMcpService, McpService>();
             builder.Services.AddSingleton<IToolService, ToolService>();
+            builder.Services.AddSingleton(UserSettings.Load(_directoryData));
+            builder.Services.AddSingleton<IPresetService, PresetService>();
+            builder.Services.AddSingleton<IPromptService, PromptService>();
 
             // Build
             _appHost = builder.Build();

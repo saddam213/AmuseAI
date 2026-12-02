@@ -50,6 +50,12 @@
   </ItemGroup>
 
   <!--Embedded-->
+  <ItemGroup>
+    <None Remove="PromptBuilder\PromptStudio.json" />
+    <None Remove="PromptBuilder\Skills\*.txt" />
+    <EmbeddedResource Include="PromptBuilder\PromptStudio.json" LogicalName="Amuse.App.PromptStudio.json" />
+    <EmbeddedResource Include="PromptBuilder\Skills\*.txt" LogicalName="Amuse.App.PromptSkills.%(Filename)%(Extension)" />
+  </ItemGroup>
 
   <!--Images-->
   <ItemGroup>

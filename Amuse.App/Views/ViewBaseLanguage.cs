@@ -1,11 +1,17 @@
 ﻿using Amuse.App.Common;
+using Amuse.App.Controls;
+using Amuse.App.Dialogs;
 using Amuse.App.Resources;
 using Amuse.App.Services;
 using Microsoft.Extensions.Logging;
 using System;
 using System.Diagnostics;
+using System.Linq;
 using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Threading;
 using TensorStack.Common.Pipeline;
 using TensorStack.WPF;
 using TensorStack.WPF.Controls;
@@ -23,6 +29,7 @@ namespace Amuse.App.Views
         private AutomationOptions _automationOptions;
         private bool _isAutomating;
         private bool _isPipelineBusy;
+        private DiffusionHistory _pendingHistory;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ViewBaseLanguage"/> class.
@@ -40,6 +47,10 @@ namespace Amuse.App.Views
             StopCommand = new AsyncRelayCommand(LanguageService.StopAsync);
             PipelineProgressCallback = new Progress<PipelineProgress>(OnProgress);
             AutomationProgress = new ProgressInfo();
+            AllowDrop = true;
+            Background = Brushes.Transparent;
+            PreviewDragOver += OnHistoryDragOver;
+            PreviewDrop += OnHistoryDrop;
         }
 
         /// <summary>
@@ -398,10 +409,12 @@ namespace Amuse.App.Views
                         return;// Canceled/Failed to load pipeline
 
                     IsPipelineLoaded = true;
+                    await ApplyPendingHistoryAsync();
                 }
             }
             finally
             {
+                _pendingHistory = null;
                 IsPipelineBusy = false;
                 Progress.Clear();
                 Statistics.Clear();
@@ -493,6 +506,170 @@ namespace Amuse.App.Views
                 if (CanExecute())
                     ExecuteCommand.Execute(null);
             }
+        }
+
+
+        /// <summary>
+        /// Restores a history item into the view: its model, its options with the prompts and the seed, and the inputs whose files still exist.
+        /// When another model is loaded the user chooses between replacing it and keeping it with the settings of the item.
+        /// </summary>
+        /// <param name="history">The history item.</param>
+        public async Task RestoreHistoryAsync(DiffusionHistory history)
+        {
+            Logger.LogInformation("[{View}] [RestoreHistory] Restoring history item, Id: {Id}, Model: {Model}, Source: {Source}", ViewName, history.Id, history.Model, history.Source);
+            try
+            {
+                _pendingHistory = null;
+                var modelControl = FindName("ModelControl") as LanguageModelControl;
+                var model = GetHistoryModel(history);
+                var isLoaded = IsPipelineLoaded && CurrentPipeline?.LanguageModel is not null;
+                if (isLoaded && model is not null && CurrentPipeline.LanguageModel == model)
+                {
+                    await ApplyHistoryAsync(history);
+                    return;
+                }
+
+                if (model is not null && isLoaded)
+                {
+                    var result = await DialogService.GetDialog<HistoryRestoreDialog>().ShowDialogAsync(history.Model, CurrentPipeline.LanguageModel.Name);
+                    if (result == HistoryRestoreResult.Cancel)
+                        return;
+
+                    if (result == HistoryRestoreResult.JustSettings)
+                    {
+                        await ApplyHistoryAsync(history);
+                        return;
+                    }
+                }
+
+                modelControl?.SelectModel(model);
+                if (model is null || modelControl?.SelectedModel != model)
+                {
+                    await DialogService.ShowMessageAsync(AppDefault.HistoryRestoreTitle, string.Format(AppDefault.HistoryModelMissingMessage, history.Model));
+                    if (isLoaded)
+                        await ApplyHistoryAsync(history);
+
+                    return;
+                }
+
+                if (!modelControl.LoadCommand.CanExecute(null))
+                {
+                    if (isLoaded)
+                        await ApplyHistoryAsync(history);
+
+                    return;
+                }
+
+                _pendingHistory = history;
+                if (!await modelControl.LoadSelectionAsync())
+                    _pendingHistory = null;
+            }
+            catch (Exception ex)
+            {
+                _pendingHistory = null;
+                Logger.LogError(ex, "[{View}] [RestoreHistory] An exception occurred restoring a history item.", ViewName);
+                await DialogService.ShowErrorAsync(AppErrors.HistoryRestoreTitle, ex.Message);
+            }
+        }
+
+
+        /// <summary>
+        /// Applies a history item to the options of the pipeline that is loaded and loads its inputs.
+        /// </summary>
+        /// <param name="history">The history item.</param>
+        private async Task ApplyHistoryAsync(DiffusionHistory history)
+        {
+            if (FindName("InputControl") is not LanguageInputControl inputControl)
+                return;
+
+            inputControl.ApplyHistory(history);
+            Logger.LogInformation("[{View}] [RestoreHistory] History item applied, Id: {Id}", ViewName, history.Id);
+            await RestoreHistoryInputsAsync(history.Inputs);
+        }
+
+
+        /// <summary>
+        /// Applies the history item that was waiting for its model to load, once the model it selected is the one that loaded.
+        /// </summary>
+        private async Task ApplyPendingHistoryAsync()
+        {
+            var history = _pendingHistory;
+            _pendingHistory = null;
+            if (history is null || CurrentPipeline?.LanguageModel is null || CurrentPipeline.LanguageModel != GetHistoryModel(history))
+                return;
+
+            try
+            {
+                await ApplyHistoryAsync(history);
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "[{View}] [RestoreHistory] An exception occurred applying a history item.", ViewName);
+                await DialogService.ShowErrorAsync(AppErrors.HistoryRestoreTitle, ex.Message);
+            }
+        }
+
+
+        /// <summary>
+        /// Gets the language model a history item was made with from the models that are installed, by id, or by name for an item that has no ids.
+        /// </summary>
+        /// <param name="history">The history item.</param>
+        /// <returns>The model, null when it is no longer installed.</returns>
+        private LanguageModel GetHistoryModel(DiffusionHistory history)
+        {
+            var ids = history.Models;
+            return Settings.LanguageModels.FirstOrDefault(x => ids?.LanguageModelId > 0 && x.Id == ids.LanguageModelId)
+                ?? Settings.LanguageModels.FirstOrDefault(x => ids is null && x.Name == history.Model);
+        }
+
+
+        /// <summary>
+        /// Gets the history item that is dragged over the options of the view, null for anything else or while the view is busy.
+        /// </summary>
+        /// <param name="e">The <see cref="DragEventArgs"/> instance containing the event data.</param>
+        private DiffusionHistory GetDraggedHistory(DragEventArgs e)
+        {
+            if (IsAutomating || IsPipelineBusy || LanguageService.IsExecuting)
+                return null;
+
+            var file = GetDraggedHistoryFile(e);
+            if (file is null)
+                return null;
+
+            return HistoryService.HistoryCollection
+                .OfType<DiffusionHistory>()
+                .FirstOrDefault(x => x.Options is not null && IsLanguageHistory(x) && string.Equals(x.MediaPath, file, StringComparison.OrdinalIgnoreCase));
+        }
+
+
+        /// <summary>
+        /// Called when something is dragged over the view, a history item over the options can be dropped.
+        /// </summary>
+        /// <param name="sender">The sender.</param>
+        /// <param name="e">The <see cref="DragEventArgs"/> instance containing the event data.</param>
+        private void OnHistoryDragOver(object sender, DragEventArgs e)
+        {
+            if (GetDraggedHistory(e) is null)
+                return;
+
+            e.Effects = DragDropEffects.Copy;
+            e.Handled = true;
+        }
+
+
+        /// <summary>
+        /// Called when something is dropped on the view, a history item dropped on the options is restored once the drag has ended.
+        /// </summary>
+        /// <param name="sender">The sender.</param>
+        /// <param name="e">The <see cref="DragEventArgs"/> instance containing the event data.</param>
+        private void OnHistoryDrop(object sender, DragEventArgs e)
+        {
+            var history = GetDraggedHistory(e);
+            if (history is null)
+                return;
+
+            e.Handled = true;
+            Dispatcher.BeginInvoke(DispatcherPriority.Background, () => RestoreHistoryAsync(history));
         }
     }
 }

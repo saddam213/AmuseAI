@@ -2557,4 +2557,38 @@
   <data name="AddSongTemplate" xml:space="preserve">
     <value>添加歌曲模板</value>
   </data>
+  <data name="PresetLastUsed" xml:space="preserve">
+    <value>上次使用</value>
+  </data>
+  <data name="PresetDeleteTitle" xml:space="preserve">
+    <value>删除预设</value>
+  </data>
+  <data name="PresetDeleteMessage" xml:space="preserve">
+    <value>删除预设“{0}”?</value>
+  </data>
+  <data name="HistoryRestoreTitle" xml:space="preserve">
+    <value>恢复历史记录</value>
+  </data>
+  <data name="HistoryModelMissingMessage" xml:space="preserve">
+    <value>模型“{0}”未安装或在此视图中不可用,因此未被选中。</value>
+  </data>
+  <data name="HistoryInputsMissingMessage" xml:space="preserve">
+    <value>以下输入的文件已不存在,无法恢复:
+{0}</value>
+  </data>
+  <data name="HistoryRestoreMessage" xml:space="preserve">
+    <value>此项目使用其他管线生成</value>
+  </data>
+  <data name="HistoryRestoreBody" xml:space="preserve">
+    <value>项目:{0}
+已加载:{1}
+
+“加载管线”会用项目的模型替换已加载的模型。“仅设置”会保留已加载的模型,并应用项目的提示词和选项。</value>
+  </data>
+  <data name="HistoryRestoreLoadPipeline" xml:space="preserve">
+    <value>加载管线</value>
+  </data>
+  <data name="HistoryRestoreJustSettings" xml:space="preserve">
+    <value>仅设置</value>
+  </data>
 </root>

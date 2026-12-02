@@ -498,4 +498,22 @@
   <data name="ToolTip_TrackName" xml:space="preserve">
     <value>任务所处理的轨道，例如人声、吉他、鼓、贝斯或钢琴</value>
   </data>
+  <data name="ToolTip_Preset" xml:space="preserve">
+    <value>已保存的选项设置。“上次使用”是此模型上次使用的设置</value>
+  </data>
+  <data name="ToolTip_PresetSave" xml:space="preserve">
+    <value>将选项保存为预设</value>
+  </data>
+  <data name="ToolTip_PresetDelete" xml:space="preserve">
+    <value>删除所选预设</value>
+  </data>
+  <data name="ToolTip_PresetName" xml:space="preserve">
+    <value>预设的名称,使用已有预设的名称会替换该预设</value>
+  </data>
+  <data name="ToolTip_PresetConfirm" xml:space="preserve">
+    <value>保存预设</value>
+  </data>
+  <data name="ToolTip_PresetCancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
 </root>

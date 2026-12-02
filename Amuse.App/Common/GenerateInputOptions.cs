@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Runtime.CompilerServices;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 using TensorStack.Common.Tensor;
 using TensorStack.Media.Audio;
@@ -9,7 +10,7 @@ using TensorStack.WPF;
 
 namespace Amuse.App.Common
 {
-    public sealed record GenerateInputOptions : BaseRecord
+    public sealed record GenerateInputOptions : BaseRecord, IJsonOnDeserializing
     {
         private int _width;
         private int _height;
@@ -245,7 +246,6 @@ namespace Amuse.App.Common
             set { SetProperty(ref _loraOptions, value); }
         }
 
-        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public bool IsSource1Enabled
         {
             get { return _isSource1Enabled; }
@@ -479,21 +479,18 @@ namespace Amuse.App.Common
             set { SetProperty(ref _latentUpscale, value); }
         }
 
-        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public int LatentUpscaleSteps
         {
             get { return _latentUpscaleSteps; }
             set { SetProperty(ref _latentUpscaleSteps, value); }
         }
 
-        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public float LatentUpscaleStrength
         {
             get { return _latentUpscaleStrength; }
             set { SetProperty(ref _latentUpscaleStrength, value); }
         }
 
-        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public int LatentUpscaleTileSize
         {
             get { return _latentUpscaleTileSize; }
@@ -514,14 +511,12 @@ namespace Amuse.App.Common
             set { SetProperty(ref _cacheThreshold, value); }
         }
 
-        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public float CacheStartPercent
         {
             get { return _cacheStartPercent; }
             set { SetProperty(ref _cacheStartPercent, value); }
         }
 
-        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public float CacheEndPercent
         {
             get { return _cacheEndPercent; }
@@ -584,7 +579,6 @@ namespace Amuse.App.Common
             set { SetProperty(ref _cacheType, value); }
         }
 
-        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public bool IsToolCallsEnabled
         {
             get { return _isToolCallsEnabled; }
@@ -613,6 +607,26 @@ namespace Amuse.App.Common
 
         [JsonIgnore]
         public List<VideoSequence> InputVideos { get; set; } = [];
+
+        /// <summary>
+        /// Creates a copy that shares nothing with this instance: the values that are saved, without the inputs.
+        /// </summary>
+        /// <returns>The copy.</returns>
+        public GenerateInputOptions DeepClone()
+        {
+            return JsonSerializer.Deserialize<GenerateInputOptions>(JsonSerializer.Serialize(this, Json.DefaultOptions), Json.DefaultOptions);
+        }
+
+
+        /// <summary>
+        /// Called before the values are read from JSON. Files written before v4.1.0 left these switches out when they were off,
+        /// so a switch that is missing is read as off. Files written since always have them.
+        /// </summary>
+        void IJsonOnDeserializing.OnDeserializing()
+        {
+            _isSource1Enabled = false;
+            _isToolCallsEnabled = false;
+        }
 
         public bool Equals(GenerateInputOptions other) => ReferenceEquals(this, other);
         public override int GetHashCode() => RuntimeHelpers.GetHashCode(this);

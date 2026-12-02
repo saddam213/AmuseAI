@@ -1,4 +1,5 @@
 ﻿using Amuse.App.Common;
+using Amuse.App.PromptBuilder;
 using Amuse.App.Resources;
 using Amuse.App.Services;
 using Microsoft.Extensions.Logging;
@@ -12,6 +13,7 @@ using TensorStack.Common;
 using TensorStack.Common.Tensor;
 using TensorStack.Media.Video;
 using TensorStack.WPF.Controls;
+using TensorStack.WPF.Image;
 using TensorStack.WPF.Services;
 
 namespace Amuse.App.Views
@@ -19,7 +21,7 @@ namespace Amuse.App.Views
     /// <summary>
     /// Interaction logic for MediaToVideoView.xaml
     /// </summary>
-    public partial class MediaToVideoView : ViewBaseDiffusion
+    public partial class MediaToVideoView : ViewBaseDiffusion, IPromptImageSource
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="MediaToVideoView"/> class.
@@ -37,6 +39,39 @@ namespace Amuse.App.Views
 
 
         /// <summary>
+        /// Gets a value indicating whether the view needs its input images at the size it generates at.
+        /// </summary>
+        public bool IsPromptImageCropRequired => false;
+
+        /// <summary>
+        /// Gets the number of input images the view has with the model that is loaded.
+        /// </summary>
+        public int GetPromptImageMaxCount()
+        {
+            return ReferenceControl.ImageMaxCount;
+        }
+
+
+        /// <summary>
+        /// Gets the input images of the view, they are the reference images of the Prompt Studio.
+        /// </summary>
+        public List<ImageInput> GetPromptImages()
+        {
+            return ReferenceControl.GetImageReferences();
+        }
+
+
+        /// <summary>
+        /// Sets the input images of the view to the reference images of the Prompt Studio.
+        /// </summary>
+        /// <param name="images">The reference images, in order.</param>
+        public void SetPromptImages(List<ImageInput> images)
+        {
+            ReferenceControl.SetImageReferences(images);
+        }
+
+
+        /// <summary>
         /// On View Open
         /// </summary>
         public override async Task OpenAsync(OpenViewArgs args = null)
@@ -44,6 +79,17 @@ namespace Amuse.App.Views
             await base.OpenAsync(args);
             if (!IsPipelineLoaded)
                 ModelControl.SetPipeline(GenerateService.Pipeline);
+        }
+
+
+        /// <summary>
+        /// Loads the inputs of a history item into the references, this view keeps its inputs there.
+        /// </summary>
+        /// <param name="inputs">The inputs of the history item.</param>
+        /// <returns>The files of the inputs that no longer exist.</returns>
+        protected override Task<List<string>> LoadHistoryInputsAsync(HistoryInput[] inputs)
+        {
+            return ReferenceControl.SetReferencesAsync(inputs);
         }
 
 
@@ -203,6 +249,8 @@ namespace Amuse.App.Views
             {
                 Options = options,
                 Model = CurrentPipeline.DiffusionModel.Name,
+                Models = HistoryModels.Create(CurrentPipeline),
+                Inputs = HistoryInput.CreateList([.. ReferenceControl.GetImageReferences().Select((x, i) => HistoryInput.Create($"Image{i + 1}", x)), .. ReferenceControl.GetVideoReferences().Select((x, i) => HistoryInput.Create($"Video{i + 1}", x)), .. ReferenceControl.GetAudioReferences().Select((x, i) => HistoryInput.Create($"Audio{i + 1}", x))]),
                 LoraModels = CurrentPipeline.LoraAdapterModel?.Select(x => x.Name).ToArray(),
                 UpscaleModel = CurrentPipeline?.UpscaleModel?.Name,
                 UpscaleOptions = CurrentPipeline?.UpscaleModel is not null ? UpscaleOptions : null,

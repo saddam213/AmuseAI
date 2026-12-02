@@ -163,12 +163,25 @@ namespace Amuse.App.Controls
             set { SetProperty(ref _modelCollectionView, value); }
         }
 
+        /// <summary>
+        /// Loads the selection.
+        /// </summary>
         private async Task LoadAsync()
+        {
+            await LoadSelectionAsync();
+        }
+
+
+        /// <summary>
+        /// Loads the selection: prepares the models, which can ask the user to download them, and raises the selection as the pipeline to load.
+        /// </summary>
+        /// <returns><c>true</c> if the selection was raised, <c>false</c> if the user cancelled.</returns>
+        public async Task<bool> LoadSelectionAsync()
         {
             var isReady = await DownloadService.PrepareLoadAsync(_selectedModel, _selectedCheckpoint?.Type, []);
             RefreshCheckpointSelection();
             if (!isReady)
-                return;
+                return false;
 
             _currentDevice = SelectedDevice;
             _currentModel = SelectedModel;
@@ -189,6 +202,7 @@ namespace Amuse.App.Controls
 
             SelectionChanged?.Invoke(this, pipeline);
             ValidateSelection();
+            return true;
         }
 
 

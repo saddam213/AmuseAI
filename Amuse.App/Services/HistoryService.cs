@@ -163,7 +163,7 @@ namespace Amuse.App.Services
                 return image;
 
             var key = GetRandomName();
-            var history = diffusionHistory with
+            var history = CreateSnapshot(diffusionHistory) with
             {
                 Id = key,
                 Version = HistoryVersion,
@@ -187,7 +187,7 @@ namespace Amuse.App.Services
                 return image;
 
             var key = GetRandomName();
-            var history = extractHistory with
+            var history = CreateSnapshot(extractHistory) with
             {
                 Id = key,
                 Version = HistoryVersion,
@@ -212,7 +212,7 @@ namespace Amuse.App.Services
                 return image;
 
             var key = GetRandomName();
-            var history = upscaleHistory with
+            var history = CreateSnapshot(upscaleHistory) with
             {
                 Id = key,
                 Version = HistoryVersion,
@@ -262,7 +262,7 @@ namespace Amuse.App.Services
                 return videoStream;
 
             var key = GetRandomName();
-            var history = diffusionHistory with
+            var history = CreateSnapshot(diffusionHistory) with
             {
                 Id = key,
                 Version = HistoryVersion,
@@ -290,7 +290,7 @@ namespace Amuse.App.Services
                 return videoStream;
 
             var key = GetRandomName();
-            var history = extractHistory with
+            var history = CreateSnapshot(extractHistory) with
             {
                 Id = key,
                 Version = HistoryVersion,
@@ -318,7 +318,7 @@ namespace Amuse.App.Services
                 return videoStream;
 
             var key = GetRandomName();
-            var history = upscaleHistory with
+            var history = CreateSnapshot(upscaleHistory) with
             {
                 Id = key,
                 Version = HistoryVersion,
@@ -427,7 +427,7 @@ namespace Amuse.App.Services
                 return audio;
 
             var key = GetRandomName();
-            var history = diffusionHistory with
+            var history = CreateSnapshot(diffusionHistory) with
             {
                 Id = key,
                 Version = HistoryVersion,
@@ -477,7 +477,7 @@ namespace Amuse.App.Services
                 return text;
 
             var key = GetRandomName();
-            var history = diffusionHistory with
+            var history = CreateSnapshot(diffusionHistory) with
             {
                 Id = key,
                 Version = HistoryVersion,
@@ -508,7 +508,7 @@ namespace Amuse.App.Services
                 _historyCollection.Remove(existing);
             }
 
-            var history = diffusionHistory with
+            var history = CreateSnapshot(diffusionHistory) with
             {
                 Id = conversationId,
                 Version = HistoryVersion,
@@ -553,6 +553,44 @@ namespace Amuse.App.Services
         public string GetRandomName()
         {
             return Path.GetFileNameWithoutExtension(Path.GetRandomFileName());
+        }
+
+
+        /// <summary>
+        /// Creates a copy of a history item whose options are no longer shared with the view that made it.
+        /// </summary>
+        /// <param name="history">The history item.</param>
+        /// <returns>The copy.</returns>
+        private static DiffusionHistory CreateSnapshot(DiffusionHistory history)
+        {
+            return history with
+            {
+                Options = history.Options?.DeepClone(),
+                ExtractOptions = history.ExtractOptions?.DeepClone(),
+                UpscaleOptions = history.UpscaleOptions?.DeepClone()
+            };
+        }
+
+
+        /// <summary>
+        /// Creates a copy of a history item whose options are no longer shared with the view that made it.
+        /// </summary>
+        /// <param name="history">The history item.</param>
+        /// <returns>The copy.</returns>
+        private static ExtractHistory CreateSnapshot(ExtractHistory history)
+        {
+            return history with { Options = history.Options?.DeepClone() };
+        }
+
+
+        /// <summary>
+        /// Creates a copy of a history item whose options are no longer shared with the view that made it.
+        /// </summary>
+        /// <param name="history">The history item.</param>
+        /// <returns>The copy.</returns>
+        private static UpscaleHistory CreateSnapshot(UpscaleHistory history)
+        {
+            return history with { Options = history.Options?.DeepClone() };
         }
 
 

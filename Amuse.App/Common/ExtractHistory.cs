@@ -40,6 +40,12 @@ namespace Amuse.App.Common
         public ExtractorType ExtractorType { get; init; }
         public ExtractInputOptions Options { get; init; }
 
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public HistoryModels Models { get; init; }
+
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public HistoryInput[] Inputs { get; init; }
+
 
         [JsonIgnore]
         public string FilePath { get; set; }

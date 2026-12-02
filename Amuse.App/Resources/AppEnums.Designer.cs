@@ -610,6 +610,69 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Object.
+        /// </summary>
+        public static string PromptLayoutItemType0 {
+            get {
+                return ResourceManager.GetString("PromptLayoutItemType0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Character.
+        /// </summary>
+        public static string PromptLayoutItemType1 {
+            get {
+                return ResourceManager.GetString("PromptLayoutItemType1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Text.
+        /// </summary>
+        public static string PromptLayoutItemType2 {
+            get {
+                return ResourceManager.GetString("PromptLayoutItemType2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MOSS.
+        /// </summary>
+        public static string PromptStructure1 {
+            get {
+                return ResourceManager.GetString("PromptStructure1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ideogram.
+        /// </summary>
+        public static string PromptStructure2 {
+            get {
+                return ResourceManager.GetString("PromptStructure2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ming Image.
+        /// </summary>
+        public static string PromptStructure3 {
+            get {
+                return ResourceManager.GetString("PromptStructure3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to FLUX.3 Klein.
+        /// </summary>
+        public static string PromptStructure4 {
+            get {
+                return ResourceManager.GetString("PromptStructure4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Video.
         /// </summary>
         public static string TimelineSegmentType0 {

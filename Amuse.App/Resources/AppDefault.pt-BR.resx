@@ -2557,4 +2557,38 @@ Os componentes compartilhados de que precisam também são enfileirados.</value>
   <data name="AddSongTemplate" xml:space="preserve">
     <value>Adicionar modelo de música</value>
   </data>
+  <data name="PresetLastUsed" xml:space="preserve">
+    <value>Último uso</value>
+  </data>
+  <data name="PresetDeleteTitle" xml:space="preserve">
+    <value>Excluir predefinição</value>
+  </data>
+  <data name="PresetDeleteMessage" xml:space="preserve">
+    <value>Excluir a predefinição "{0}"?</value>
+  </data>
+  <data name="HistoryRestoreTitle" xml:space="preserve">
+    <value>Restaurar histórico</value>
+  </data>
+  <data name="HistoryModelMissingMessage" xml:space="preserve">
+    <value>O modelo "{0}" não está instalado ou não está disponível nesta exibição, portanto não foi selecionado.</value>
+  </data>
+  <data name="HistoryInputsMissingMessage" xml:space="preserve">
+    <value>Estas entradas não puderam ser restauradas porque seus arquivos não existem mais:
+{0}</value>
+  </data>
+  <data name="HistoryRestoreMessage" xml:space="preserve">
+    <value>Este item foi criado com outro pipeline</value>
+  </data>
+  <data name="HistoryRestoreBody" xml:space="preserve">
+    <value>Item: {0}
+Carregado: {1}
+
+"Carregar pipeline" substitui os modelos carregados pelos modelos do item. "Só configurações" mantém os modelos carregados e aplica o prompt e as opções do item.</value>
+  </data>
+  <data name="HistoryRestoreLoadPipeline" xml:space="preserve">
+    <value>Carregar pipeline</value>
+  </data>
+  <data name="HistoryRestoreJustSettings" xml:space="preserve">
+    <value>Só configurações</value>
+  </data>
 </root>

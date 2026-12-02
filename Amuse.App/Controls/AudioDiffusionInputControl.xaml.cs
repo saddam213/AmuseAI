@@ -1,13 +1,17 @@
 ﻿using Amuse.App.Common;
+using Amuse.App.Presets;
 using Amuse.App.Resources;
 using Amuse.App.Views;
 using Amuse.Common;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Threading;
 using TensorStack.Common;
 using TensorStack.Media.Audio;
 using TensorStack.WPF;
@@ -47,6 +51,13 @@ namespace Amuse.App.Controls
         private bool _isInstructionSupported;
         private bool _isEmotionSupported;
         private string _rangeText;
+        private readonly PresetModel _lastUsedPreset = new PresetModel { Name = AppDefault.PresetLastUsed, IsLastUsed = true };
+        private PresetModel _selectedPreset;
+        private PresetModel _selectedPresetItem;
+        private IPresetService _presetService;
+        private bool _isPresetRefreshing;
+        private bool _isPresetNaming;
+        private string _presetName;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="AudioDiffusionInputControl"/> class.
@@ -60,7 +71,13 @@ namespace Amuse.App.Controls
             SeedCommand = new RelayCommand<bool>(GenerateSeed);
             AddTriggerWordCommand = new AsyncRelayCommand<string>(AddTriggerWordAsync);
             SelectRangeCommand = new AsyncRelayCommand(SelectRangeAsync, CanSelectRange);
+            PresetItems = [_lastUsedPreset];
+            PresetSaveCommand = new AsyncRelayCommand(BeginPresetSaveAsync, CanSavePreset);
+            PresetConfirmCommand = new AsyncRelayCommand(ConfirmPresetSaveAsync, CanConfirmPresetSave);
+            PresetCancelCommand = new AsyncRelayCommand(CancelPresetSaveAsync);
+            PresetDeleteCommand = new AsyncRelayCommand(DeletePresetAsync, CanDeletePreset);
             InitializeComponent();
+            Unloaded += OnControlUnloaded;
         }
 
         public static readonly DependencyProperty SourceAudioProperty = DependencyProperty.Register(nameof(SourceAudio), typeof(AudioInputStream), typeof(AudioDiffusionInputControl), new PropertyMetadata<AudioDiffusionInputControl, AudioInputStream>((c, n) => c.OnSourceAudioChanged(n)));
@@ -68,7 +85,7 @@ namespace Amuse.App.Controls
         public static readonly DependencyProperty PipelineProperty = DependencyProperty.Register(nameof(Pipeline), typeof(PipelineModel), typeof(AudioDiffusionInputControl), new PropertyMetadata<AudioDiffusionInputControl, PipelineModel>((c, o, n) => c.OnPipelineChanged(o, n)));
         public static readonly DependencyProperty OptionsProperty = DependencyProperty.Register(nameof(Options), typeof(GenerateInputOptions), typeof(AudioDiffusionInputControl));
         public static readonly DependencyProperty AutomationOptionsProperty = DependencyProperty.Register(nameof(AutomationOptions), typeof(AutomationOptions), typeof(AudioDiffusionInputControl));
-        public static readonly DependencyProperty IsExecutingProperty = DependencyProperty.Register(nameof(IsExecuting), typeof(bool), typeof(AudioDiffusionInputControl));
+        public static readonly DependencyProperty IsExecutingProperty = DependencyProperty.Register(nameof(IsExecuting), typeof(bool), typeof(AudioDiffusionInputControl), new PropertyMetadata<AudioDiffusionInputControl>((c) => c.OnIsExecutingChanged()));
         public static readonly DependencyProperty IsAutomatingProperty = DependencyProperty.Register(nameof(IsAutomating), typeof(bool), typeof(AudioDiffusionInputControl));
         public static readonly DependencyProperty AutomationProgressProperty = DependencyProperty.Register(nameof(AutomationProgress), typeof(ProgressInfo), typeof(AudioDiffusionInputControl));
 
@@ -77,6 +94,11 @@ namespace Amuse.App.Controls
         public RelayCommand<bool> SeedCommand { get; }
         public AsyncRelayCommand<string> AddTriggerWordCommand { get; }
         public AsyncRelayCommand SelectRangeCommand { get; }
+        public AsyncRelayCommand PresetSaveCommand { get; }
+        public AsyncRelayCommand PresetConfirmCommand { get; }
+        public AsyncRelayCommand PresetCancelCommand { get; }
+        public AsyncRelayCommand PresetDeleteCommand { get; }
+        public ObservableCollection<PresetModel> PresetItems { get; }
 
         /// <summary>
         /// Gets or sets the source audio of the view, the range of it a task regenerates is chosen in the crop dialog.
@@ -139,6 +161,48 @@ namespace Amuse.App.Controls
         {
             get { return _selectedOption; }
             set { SetProperty(ref _selectedOption, value); }
+        }
+
+        public PresetModel SelectedPreset
+        {
+            get { return _selectedPreset; }
+            set { SetProperty(ref _selectedPreset, value); }
+        }
+
+        public PresetModel SelectedPresetItem
+        {
+            get { return _selectedPresetItem; }
+            set
+            {
+                if (SetProperty(ref _selectedPresetItem, value) && !_isPresetRefreshing && value is not null)
+                    OnPresetSelected(value);
+            }
+        }
+
+        public bool IsPresetNaming
+        {
+            get { return _isPresetNaming; }
+            set { SetProperty(ref _isPresetNaming, value); }
+        }
+
+        public string PresetName
+        {
+            get { return _presetName; }
+            set { SetProperty(ref _presetName, value); }
+        }
+
+        private IPresetService PresetService
+        {
+            get
+            {
+                if (_presetService is null)
+                {
+                    _presetService = App.GetService<IPresetService>();
+                    if (_presetService is not null)
+                        _presetService.Presets.CollectionChanged += OnPresetsChanged;
+                }
+                return _presetService;
+            }
         }
 
         public bool IsSpeechPipeline
@@ -261,10 +325,11 @@ namespace Amuse.App.Controls
 
             if (oldModel == newModel)
             {
-                Options.LoraOptions = CreateLoraOptions(newPipeline, Options.LoraOptions);
+                Options.LoraOptions = CreateLoraOptions(newPipeline, [.. Options.LoraOptions ?? [], .. GetActivePreset()?.Options.LoraOptions ?? []]);
                 return Task.CompletedTask;
             }
 
+            SaveLastUsed(oldPipeline);
             Tasks = GetTasks(newModel);
             var previousOptions = Options;
             Options = new GenerateInputOptions
@@ -346,7 +411,323 @@ namespace Amuse.App.Controls
                 ViewType = ViewType
             };
 
+            if (_selectedPreset?.PipelineType != newModel.Pipeline)
+                SelectedPreset = null;
+
+            IsPresetNaming = false;
+            RefreshPresets();
+            ApplyPreset(GetActivePreset());
             return Task.CompletedTask;
+        }
+
+
+        /// <summary>
+        /// Applies a preset to the options. The prompts, the seed, the inputs and the models are not changed.
+        /// </summary>
+        /// <param name="preset">The preset.</param>
+        public void ApplyPreset(PresetModel preset)
+        {
+            if (preset is null)
+                return;
+
+            ApplyOptions(preset.Options, preset.View, false);
+        }
+
+
+        /// <summary>
+        /// Applies a history item to the options with its prompts and its seed. The options follow Last Used again, the models are not changed.
+        /// </summary>
+        /// <param name="history">The history item.</param>
+        public void ApplyHistory(DiffusionHistory history)
+        {
+            if (history?.Options is null)
+                return;
+
+            SelectedPreset = null;
+            ApplyOptions(history.Options, history.Source, true);
+            RefreshPresets();
+        }
+
+
+        /// <summary>
+        /// Creates a preset from the options as they are set now.
+        /// </summary>
+        /// <param name="name">The name of the preset.</param>
+        /// <returns>The preset, null when no model is selected.</returns>
+        public PresetModel CreatePreset(string name)
+        {
+            return PresetModel.Create(name, Pipeline, ViewType, Options, null, null);
+        }
+
+
+        /// <summary>
+        /// Applies saved options to the options of the model that is selected. A task the view does not run keeps the task that is selected,
+        /// LoRA strengths go to the adapters that are selected, and the range of the source audio stays as it is.
+        /// </summary>
+        /// <param name="source">The saved options.</param>
+        /// <param name="sourceView">The view the options were saved in, values that belong to a view are only applied in that view.</param>
+        /// <param name="includePrompt">if set to <c>true</c> the prompts and the seed are applied too.</param>
+        public void ApplyOptions(GenerateInputOptions source, View sourceView, bool includePrompt)
+        {
+            var model = Pipeline?.DiffusionModel;
+            var current = Options;
+            if (source is null || model is null || current is null)
+                return;
+
+            var defaults = model.DefaultOptions;
+            var options = source.DeepClone();
+            options.Conversation = null;
+            options.RangeStart = current.RangeStart;
+            options.RangeEnd = current.RangeEnd;
+            options.LoraOptions = CreateLoraOptions(Pipeline, [.. source.LoraOptions ?? [], .. current.LoraOptions ?? []]);
+            if (!includePrompt)
+            {
+                options.Prompt = current.Prompt;
+                options.Prompt2 = current.Prompt2;
+                options.NegativePrompt = current.NegativePrompt;
+                options.Seed = current.Seed;
+                options.Instruction = current.Instruction;
+                options.ReferenceText = current.ReferenceText;
+                options.TrackName = current.TrackName;
+            }
+
+            if (sourceView != ViewType)
+            {
+                options.Strength = current.Strength;
+                options.Bpm = current.Bpm;
+                options.Duration = current.Duration;
+            }
+
+            if (!Tasks.Contains(options.Task))
+                options.Task = current.Task;
+
+            if (options.Steps <= 0)
+                options.Steps = defaults.Steps;
+
+            current.PropertyChanged -= OnOptionsPropertyChanged;
+            Options = options;
+            options.PropertyChanged += OnOptionsPropertyChanged;
+            UpdateTaskSupport();
+            UpdateRangeText();
+        }
+
+
+        /// <summary>
+        /// Fills the preset list with Last Used and the presets of the pipeline of the model, and selects the preset the options follow.
+        /// A preset that was replaced is followed by its name, a preset that was deleted falls back to Last Used.
+        /// </summary>
+        private void RefreshPresets()
+        {
+            var model = Pipeline?.DiffusionModel;
+            _isPresetRefreshing = true;
+            try
+            {
+                PresetItems.Clear();
+                PresetItems.Add(_lastUsedPreset);
+                if (model is not null && PresetService is not null)
+                {
+                    foreach (var preset in PresetService.GetPresets(model.Pipeline))
+                    {
+                        PresetItems.Add(preset);
+                    }
+                }
+
+                if (_selectedPreset is not null)
+                    SelectedPreset = PresetItems.FirstOrDefault(x => ReferenceEquals(x, _selectedPreset))
+                                  ?? PresetItems.FirstOrDefault(x => !x.IsLastUsed && string.Equals(x.Name, _selectedPreset.Name, StringComparison.CurrentCultureIgnoreCase));
+
+                SelectedPresetItem = _selectedPreset ?? _lastUsedPreset;
+            }
+            finally
+            {
+                _isPresetRefreshing = false;
+            }
+        }
+
+
+        /// <summary>
+        /// Called when a preset is selected in the list. A named preset is applied, Last Used brings back the setup that was last used with the model.
+        /// </summary>
+        /// <param name="preset">The preset that was selected.</param>
+        private void OnPresetSelected(PresetModel preset)
+        {
+            if (preset.IsLastUsed)
+            {
+                SelectedPreset = null;
+                ApplyPreset(GetActivePreset());
+                return;
+            }
+
+            SaveLastUsed(Pipeline);
+            SelectedPreset = preset;
+            ApplyPreset(preset);
+        }
+
+
+        /// <summary>
+        /// Called when the presets of the user change, in this view or in another.
+        /// </summary>
+        /// <param name="sender">The sender.</param>
+        /// <param name="e">The <see cref="NotifyCollectionChangedEventArgs"/> instance containing the event data.</param>
+        private void OnPresetsChanged(object sender, NotifyCollectionChangedEventArgs e)
+        {
+            RefreshPresets();
+        }
+
+
+        /// <summary>
+        /// Shows the name box so the options can be saved as a preset, it starts with the name of the preset that is selected.
+        /// </summary>
+        private Task BeginPresetSaveAsync()
+        {
+            PresetName = _selectedPreset?.Name ?? string.Empty;
+            IsPresetNaming = true;
+            Dispatcher.BeginInvoke(DispatcherPriority.Input, () =>
+            {
+                PresetNameTextBox.Focus();
+                PresetNameTextBox.SelectAll();
+            });
+            return Task.CompletedTask;
+        }
+
+
+        /// <summary>
+        /// Saves the options as a preset with the name in the name box and selects it, a preset of the pipeline with that name is replaced.
+        /// </summary>
+        private async Task ConfirmPresetSaveAsync()
+        {
+            try
+            {
+                var preset = CreatePreset(PresetName.Trim());
+                if (preset is null)
+                    return;
+
+                SelectedPreset = await PresetService.SaveAsync(preset);
+                IsPresetNaming = false;
+                RefreshPresets();
+            }
+            catch (Exception ex)
+            {
+                await DialogService.ShowErrorAsync(AppErrors.PresetSaveTitle, ex.Message);
+            }
+        }
+
+
+        /// <summary>
+        /// Hides the name box without saving.
+        /// </summary>
+        private Task CancelPresetSaveAsync()
+        {
+            IsPresetNaming = false;
+            return Task.CompletedTask;
+        }
+
+
+        /// <summary>
+        /// Deletes the preset that is selected once the user agrees, the options stay as they are and follow Last Used again.
+        /// </summary>
+        private async Task DeletePresetAsync()
+        {
+            try
+            {
+                var preset = _selectedPreset;
+                var message = string.Format(AppDefault.PresetDeleteMessage, preset.Name);
+                if (!await DialogService.ShowMessageAsync(AppDefault.PresetDeleteTitle, message, MessageDialogType.YesNo, MessageBoxIconType.Question, MessageBoxStyleType.Info))
+                    return;
+
+                SelectedPreset = null;
+                await PresetService.DeleteAsync(preset);
+                RefreshPresets();
+            }
+            catch (Exception ex)
+            {
+                await DialogService.ShowErrorAsync(AppErrors.PresetDeleteTitle, ex.Message);
+            }
+        }
+
+
+        /// <summary>
+        /// Determines whether the options can be saved as a preset: a model is selected.
+        /// </summary>
+        private bool CanSavePreset()
+        {
+            return Pipeline?.DiffusionModel is not null && Options is not null;
+        }
+
+
+        /// <summary>
+        /// Determines whether the name in the name box can be used: it is not empty and is not the name of Last Used.
+        /// </summary>
+        private bool CanConfirmPresetSave()
+        {
+            var name = _presetName?.Trim();
+            return CanSavePreset() && !string.IsNullOrEmpty(name) && !string.Equals(name, _lastUsedPreset.Name, StringComparison.CurrentCultureIgnoreCase);
+        }
+
+
+        /// <summary>
+        /// Determines whether a preset can be deleted: a named preset is selected.
+        /// </summary>
+        private bool CanDeletePreset()
+        {
+            return _selectedPreset is not null;
+        }
+
+
+        /// <summary>
+        /// Gets the preset the options follow: the preset that is selected, or else the setup that was last used with the model in this view.
+        /// </summary>
+        /// <returns>The preset, or null.</returns>
+        private PresetModel GetActivePreset()
+        {
+            if (_selectedPreset is not null)
+                return _selectedPreset;
+
+            var model = Pipeline?.DiffusionModel;
+            if (model is null)
+                return null;
+
+            return PresetService?.GetLastUsed(model.Pipeline, model.Id, ViewType);
+        }
+
+
+        /// <summary>
+        /// Saves the options as the setup that was last used with the model of a pipeline in this view, unless a preset is selected.
+        /// </summary>
+        /// <param name="pipeline">The pipeline the options are set for.</param>
+        private void SaveLastUsed(PipelineModel pipeline)
+        {
+            if (_selectedPreset is not null || IsAutomating || pipeline?.DiffusionModel is null || PresetService is null)
+                return;
+
+            var preset = PresetModel.Create(null, pipeline, ViewType, Options, null, null);
+            if (preset is null)
+                return;
+
+            _ = PresetService.SaveLastUsedAsync(preset with { ModelId = pipeline.DiffusionModel.Id });
+        }
+
+
+        /// <summary>
+        /// Called when a generation starts or ends, the setup a generation starts with is the one that was last used.
+        /// </summary>
+        private Task OnIsExecutingChanged()
+        {
+            if (IsExecuting)
+                SaveLastUsed(Pipeline);
+
+            return Task.CompletedTask;
+        }
+
+
+        /// <summary>
+        /// Called when the control is unloaded, the view it is in was closed.
+        /// </summary>
+        /// <param name="sender">The sender.</param>
+        /// <param name="e">The <see cref="RoutedEventArgs"/> instance containing the event data.</param>
+        private void OnControlUnloaded(object sender, RoutedEventArgs e)
+        {
+            SaveLastUsed(Pipeline);
         }
 
 

@@ -241,6 +241,51 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The language model did not write a prompt. Try again, or use another model..
+        /// </summary>
+        public static string PromptEnhanceEmpty {
+            get {
+                return ResourceManager.GetString("PromptEnhanceEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enhance Prompt.
+        /// </summary>
+        public static string PromptEnhanceTitle {
+            get {
+                return ResourceManager.GetString("PromptEnhanceTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The language model did not write a layout. Try again, or use a larger model..
+        /// </summary>
+        public static string PromptLayoutEmpty {
+            get {
+                return ResourceManager.GetString("PromptLayoutEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Plan Layout.
+        /// </summary>
+        public static string PromptLayoutTitle {
+            get {
+                return ResourceManager.GetString("PromptLayoutTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prompt Studio.
+        /// </summary>
+        public static string PromptStudioTitle {
+            get {
+                return ResourceManager.GetString("PromptStudioTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to An unexpected error occurred.
         /// </summary>
         public static string UnexpectedError {
@@ -886,6 +931,33 @@ namespace Amuse.App.Resources {
         public static string ValidationMcpIconInvalid {
             get {
                 return ResourceManager.GetString("ValidationMcpIconInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save Preset Failed.
+        /// </summary>
+        public static string PresetSaveTitle {
+            get {
+                return ResourceManager.GetString("PresetSaveTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete Preset Failed.
+        /// </summary>
+        public static string PresetDeleteTitle {
+            get {
+                return ResourceManager.GetString("PresetDeleteTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restore History Failed.
+        /// </summary>
+        public static string HistoryRestoreTitle {
+            get {
+                return ResourceManager.GetString("HistoryRestoreTitle", resourceCulture);
             }
         }
     }

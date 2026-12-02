@@ -247,6 +247,7 @@ namespace Amuse.App.Views
             {
                 Options = options,
                 Model = CurrentPipeline.LanguageModel.Name,
+                Models = HistoryModels.Create(CurrentPipeline),
                 LoraModels = CurrentPipeline.LoraAdapterModel?.Select(x => x.Name).ToArray(),
                 Source = View.TextInstruct,
             });

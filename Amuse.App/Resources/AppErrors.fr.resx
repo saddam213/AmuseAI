@@ -394,4 +394,13 @@ Si le problème persiste, veuillez réessayer plus tard.</value>
   <data name="VoiceReferenceRequired" xml:space="preserve">
     <value>Chargez ou enregistrez d'abord une voix de référence.</value>
   </data>
+  <data name="PresetSaveTitle" xml:space="preserve">
+    <value>Échec de l'enregistrement du préréglage</value>
+  </data>
+  <data name="PresetDeleteTitle" xml:space="preserve">
+    <value>Échec de la suppression du préréglage</value>
+  </data>
+  <data name="HistoryRestoreTitle" xml:space="preserve">
+    <value>Échec de la restauration de l'historique</value>
+  </data>
 </root>

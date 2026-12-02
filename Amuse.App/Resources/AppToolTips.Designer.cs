@@ -214,6 +214,195 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The art style the prompt is written in. With Any, a random prompt in Creative mode is given a random style.
+        /// </summary>
+        public static string ToolTip_PromptArtStyle {
+            get {
+                return ResourceManager.GetString("ToolTip_PromptArtStyle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Clear the list of prompts.
+        /// </summary>
+        public static string ToolTip_PromptEnhanceClear {
+            get {
+                return ResourceManager.GetString("ToolTip_PromptEnhanceClear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rewrite the prompt in the selected mode, its subject is kept. Without a prompt the reference images are described as one.
+        /// </summary>
+        public static string ToolTip_PromptEnhanceRun {
+            get {
+                return ResourceManager.GetString("ToolTip_PromptEnhanceRun", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Images and audio the language model is given when it writes the prompt. Without a prompt, Enhance describes the images as one.
+        /// </summary>
+        public static string ToolTip_PromptImages {
+            get {
+                return ResourceManager.GetString("ToolTip_PromptImages", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The device the language model runs on. The device of the image model is used until you choose one, and the CPU when the device does not have enough free memory.
+        /// </summary>
+        public static string ToolTip_PromptLanguageDevice {
+            get {
+                return ResourceManager.GetString("ToolTip_PromptLanguageDevice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The language model that enhances prompts, writes variations and plans layouts. It is loaded the first time it is used.
+        /// </summary>
+        public static string ToolTip_PromptLanguageModel {
+            get {
+                return ResourceManager.GetString("ToolTip_PromptLanguageModel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add an element in the middle of the canvas.
+        /// </summary>
+        public static string ToolTip_PromptLayoutAdd {
+            get {
+                return ResourceManager.GetString("ToolTip_PromptLayoutAdd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove every element.
+        /// </summary>
+        public static string ToolTip_PromptLayoutClear {
+            get {
+                return ResourceManager.GetString("ToolTip_PromptLayoutClear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Have the language model plan the elements and their boxes from the description.
+        /// </summary>
+        public static string ToolTip_PromptLayoutGenerate {
+            get {
+                return ResourceManager.GetString("ToolTip_PromptLayoutGenerate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove the selected element.
+        /// </summary>
+        public static string ToolTip_PromptLayoutRemove {
+            get {
+                return ResourceManager.GetString("ToolTip_PromptLayoutRemove", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The template prompts are written with: the form the model was trained on. The one of the loaded model is selected, or natural language when it has none; choose another to try its prompts with this model.
+        /// </summary>
+        public static string ToolTip_PromptProfile {
+            get {
+                return ResourceManager.GetString("ToolTip_PromptProfile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Have the language model make up a new prompt, different from the ones it made up before.
+        /// </summary>
+        public static string ToolTip_PromptRandom {
+            get {
+                return ResourceManager.GetString("ToolTip_PromptRandom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add this image to the other list of inputs, it is cropped there on its own.
+        /// </summary>
+        public static string ToolTip_PromptReferenceCopy {
+            get {
+                return ResourceManager.GetString("ToolTip_PromptReferenceCopy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Crop this input, the crop is made from the image or audio as it was added.
+        /// </summary>
+        public static string ToolTip_PromptReferenceCrop {
+            get {
+                return ResourceManager.GetString("ToolTip_PromptReferenceCrop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The images Use Prompt gives the view as its input images, in this order.
+        /// </summary>
+        public static string ToolTip_PromptReferenceModel {
+            get {
+                return ResourceManager.GetString("ToolTip_PromptReferenceModel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reset the options to the defaults of the loaded model.
+        /// </summary>
+        public static string ToolTip_PromptReset {
+            get {
+                return ResourceManager.GetString("ToolTip_PromptReset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The size the view generates at, Use Prompt sets it in the view.
+        /// </summary>
+        public static string ToolTip_PromptResolution {
+            get {
+                return ResourceManager.GetString("ToolTip_PromptResolution", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The structured prompt that is written. The one the loaded model was trained on is selected, choose another to use it with any model.
+        /// </summary>
+        public static string ToolTip_PromptStructure {
+            get {
+                return ResourceManager.GetString("ToolTip_PromptStructure", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prompt Studio: enhance the prompt, or write a new one, with a language model.
+        /// </summary>
+        public static string ToolTip_PromptStudio {
+            get {
+                return ResourceManager.GetString("ToolTip_PromptStudio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unload the language model when the Prompt Studio closes, so the image model has the device memory to itself. A model that was already loaded stays loaded..
+        /// </summary>
+        public static string ToolTip_PromptUnload {
+            get {
+                return ResourceManager.GetString("ToolTip_PromptUnload", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Write several different prompts with the same subject.
+        /// </summary>
+        public static string ToolTip_PromptVariations {
+            get {
+                return ResourceManager.GetString("ToolTip_PromptVariations", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Looks for model files again, after you have copied files into the model or search folders yourself..
         /// </summary>
         public static string ToolTip_RescanModels {
@@ -1204,6 +1393,60 @@ namespace Amuse.App.Resources {
         public static string ToolTip_McpIconCode {
             get {
                 return ResourceManager.GetString("ToolTip_McpIconCode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A saved setup of the options. Last Used is the setup you last used with this model.
+        /// </summary>
+        public static string ToolTip_Preset {
+            get {
+                return ResourceManager.GetString("ToolTip_Preset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save the options as a preset.
+        /// </summary>
+        public static string ToolTip_PresetSave {
+            get {
+                return ResourceManager.GetString("ToolTip_PresetSave", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete the selected preset.
+        /// </summary>
+        public static string ToolTip_PresetDelete {
+            get {
+                return ResourceManager.GetString("ToolTip_PresetDelete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The name of the preset, the name of an existing preset replaces it.
+        /// </summary>
+        public static string ToolTip_PresetName {
+            get {
+                return ResourceManager.GetString("ToolTip_PresetName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save the preset.
+        /// </summary>
+        public static string ToolTip_PresetConfirm {
+            get {
+                return ResourceManager.GetString("ToolTip_PresetConfirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cancel.
+        /// </summary>
+        public static string ToolTip_PresetCancel {
+            get {
+                return ResourceManager.GetString("ToolTip_PresetCancel", resourceCulture);
             }
         }
     }

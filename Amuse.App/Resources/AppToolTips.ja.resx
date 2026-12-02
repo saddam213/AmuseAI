@@ -502,4 +502,85 @@
   <data name="ToolTip_FrameRate_Fixed" xml:space="preserve">
     <value>このモデルは固定のフレームレートで生成します</value>
   </data>
+  <data name="ToolTip_Preset" xml:space="preserve">
+    <value>保存したオプションの設定です。「前回の設定」はこのモデルで最後に使った設定です</value>
+  </data>
+  <data name="ToolTip_PresetSave" xml:space="preserve">
+    <value>オプションをプリセットとして保存します</value>
+  </data>
+  <data name="ToolTip_PresetDelete" xml:space="preserve">
+    <value>選択したプリセットを削除します</value>
+  </data>
+  <data name="ToolTip_PresetName" xml:space="preserve">
+    <value>プリセットの名前です。既存のプリセットと同じ名前にすると置き換えます</value>
+  </data>
+  <data name="ToolTip_PresetConfirm" xml:space="preserve">
+    <value>プリセットを保存します</value>
+  </data>
+  <data name="ToolTip_PresetCancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="ToolTip_PromptRandom" xml:space="preserve">
+    <value>言語モデルに新しいプロンプトを考えさせます。これまでに作成したものとは異なる内容になります</value>
+  </data>
+  <data name="ToolTip_PromptUnload" xml:space="preserve">
+    <value>プロンプトスタジオを閉じるときに言語モデルをアンロードし、画像モデルがデバイスメモリを占有できるようにします。すでに読み込まれていたモデルはそのまま残ります。</value>
+  </data>
+  <data name="ToolTip_PromptEnhanceRun" xml:space="preserve">
+    <value>選択したモードでプロンプトを書き直します。被写体は保持されます。プロンプトがない場合は、参照画像をプロンプトとして説明します</value>
+  </data>
+  <data name="ToolTip_PromptVariations" xml:space="preserve">
+    <value>同じ被写体で異なるプロンプトを複数作成します</value>
+  </data>
+  <data name="ToolTip_PromptLayoutGenerate" xml:space="preserve">
+    <value>説明から要素とそのボックスを言語モデルに作成させます</value>
+  </data>
+  <data name="ToolTip_PromptLayoutRemove" xml:space="preserve">
+    <value>選択した要素を削除します</value>
+  </data>
+  <data name="ToolTip_PromptLayoutClear" xml:space="preserve">
+    <value>すべての要素を削除します</value>
+  </data>
+  <data name="ToolTip_PromptLayoutAdd" xml:space="preserve">
+    <value>キャンバスの中央に要素を追加します</value>
+  </data>
+  <data name="ToolTip_PromptLanguageModel" xml:space="preserve">
+    <value>プロンプトの強化、バリエーションの作成、レイアウトの作成を行う言語モデルです。最初に使用するときに読み込まれます</value>
+  </data>
+  <data name="ToolTip_PromptLanguageDevice" xml:space="preserve">
+    <value>言語モデルを実行するデバイスです。選択するまでは画像モデルのデバイスが使用され、デバイスの空きメモリが不足している場合は CPU が使用されます</value>
+  </data>
+  <data name="ToolTip_PromptStudio" xml:space="preserve">
+    <value>プロンプトスタジオ: 言語モデルでプロンプトを強化、または新しく作成します</value>
+  </data>
+  <data name="ToolTip_PromptArtStyle" xml:space="preserve">
+    <value>プロンプトを書くアートスタイルです。指定なしの場合、クリエイティブモードのランダムプロンプトにはランダムなスタイルが使われます</value>
+  </data>
+  <data name="ToolTip_PromptImages" xml:space="preserve">
+    <value>言語モデルがプロンプトを書くときに受け取る画像と音声です。プロンプトがない場合、強化は画像を1つのプロンプトとして説明します</value>
+  </data>
+  <data name="ToolTip_PromptEnhanceClear" xml:space="preserve">
+    <value>プロンプトの一覧をクリアします</value>
+  </data>
+  <data name="ToolTip_PromptStructure" xml:space="preserve">
+    <value>作成する構造化プロンプトの形式です。読み込まれたモデルが学習した形式が選択されます。別の形式を選ぶと、どのモデルでも使用できます</value>
+  </data>
+  <data name="ToolTip_PromptResolution" xml:space="preserve">
+    <value>ビューで生成するサイズです。「プロンプトを使用」でビューに設定されます</value>
+  </data>
+  <data name="ToolTip_PromptProfile" xml:space="preserve">
+    <value>プロンプトを書くテンプレートです。モデルが学習した形式で書きます。読み込まれたモデルのテンプレートが選択され、ない場合は自然言語になります。別のテンプレートを選ぶと、そのプロンプトをこのモデルで試せます</value>
+  </data>
+  <data name="ToolTip_PromptReset" xml:space="preserve">
+    <value>オプションを読み込まれたモデルの既定値に戻します</value>
+  </data>
+  <data name="ToolTip_PromptReferenceModel" xml:space="preserve">
+    <value>「プロンプトを使用」でビューの入力画像になる画像です。この順番で設定されます</value>
+  </data>
+  <data name="ToolTip_PromptReferenceCopy" xml:space="preserve">
+    <value>この画像をもう一方の入力リストにも追加します。そちらで個別に切り抜きます</value>
+  </data>
+  <data name="ToolTip_PromptReferenceCrop" xml:space="preserve">
+    <value>この入力を切り抜きます。追加した元の画像または音声から切り抜きます</value>
+  </data>
 </root>

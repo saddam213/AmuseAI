@@ -502,4 +502,85 @@ Download again to complete it.</value>
   <data name="ToolTip_FrameRate_Fixed" xml:space="preserve">
     <value>This model generates at a fixed frame rate</value>
   </data>
+  <data name="ToolTip_Preset" xml:space="preserve">
+    <value>A saved setup of the options. Last Used is the setup you last used with this model</value>
+  </data>
+  <data name="ToolTip_PresetSave" xml:space="preserve">
+    <value>Save the options as a preset</value>
+  </data>
+  <data name="ToolTip_PresetDelete" xml:space="preserve">
+    <value>Delete the selected preset</value>
+  </data>
+  <data name="ToolTip_PresetName" xml:space="preserve">
+    <value>The name of the preset, the name of an existing preset replaces it</value>
+  </data>
+  <data name="ToolTip_PresetConfirm" xml:space="preserve">
+    <value>Save the preset</value>
+  </data>
+  <data name="ToolTip_PresetCancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="ToolTip_PromptRandom" xml:space="preserve">
+    <value>Have the language model make up a new prompt, different from the ones it made up before</value>
+  </data>
+  <data name="ToolTip_PromptUnload" xml:space="preserve">
+    <value>Unload the language model when the Prompt Studio closes, so the image model has the device memory to itself. A model that was already loaded stays loaded.</value>
+  </data>
+  <data name="ToolTip_PromptEnhanceRun" xml:space="preserve">
+    <value>Rewrite the prompt in the selected mode, its subject is kept. Without a prompt the reference images are described as one</value>
+  </data>
+  <data name="ToolTip_PromptVariations" xml:space="preserve">
+    <value>Write several different prompts with the same subject</value>
+  </data>
+  <data name="ToolTip_PromptLayoutGenerate" xml:space="preserve">
+    <value>Have the language model plan the elements and their boxes from the description</value>
+  </data>
+  <data name="ToolTip_PromptLayoutRemove" xml:space="preserve">
+    <value>Remove the selected element</value>
+  </data>
+  <data name="ToolTip_PromptLayoutClear" xml:space="preserve">
+    <value>Remove every element</value>
+  </data>
+  <data name="ToolTip_PromptLayoutAdd" xml:space="preserve">
+    <value>Add an element in the middle of the canvas</value>
+  </data>
+  <data name="ToolTip_PromptLanguageModel" xml:space="preserve">
+    <value>The language model that enhances prompts, writes variations and plans layouts. It is loaded the first time it is used</value>
+  </data>
+  <data name="ToolTip_PromptLanguageDevice" xml:space="preserve">
+    <value>The device the language model runs on. The device of the image model is used until you choose one, and the CPU when the device does not have enough free memory</value>
+  </data>
+  <data name="ToolTip_PromptStudio" xml:space="preserve">
+    <value>Prompt Studio: enhance the prompt, or write a new one, with a language model</value>
+  </data>
+  <data name="ToolTip_PromptArtStyle" xml:space="preserve">
+    <value>The art style the prompt is written in. With Any, a random prompt in Creative mode is given a random style</value>
+  </data>
+  <data name="ToolTip_PromptImages" xml:space="preserve">
+    <value>Images and audio the language model is given when it writes the prompt. Without a prompt, Enhance describes the images as one</value>
+  </data>
+  <data name="ToolTip_PromptEnhanceClear" xml:space="preserve">
+    <value>Clear the list of prompts</value>
+  </data>
+  <data name="ToolTip_PromptStructure" xml:space="preserve">
+    <value>The structured prompt that is written. The one the loaded model was trained on is selected, choose another to use it with any model</value>
+  </data>
+  <data name="ToolTip_PromptResolution" xml:space="preserve">
+    <value>The size the view generates at, Use Prompt sets it in the view</value>
+  </data>
+  <data name="ToolTip_PromptProfile" xml:space="preserve">
+    <value>The template prompts are written with: the form the model was trained on. The one of the loaded model is selected, or natural language when it has none; choose another to try its prompts with this model</value>
+  </data>
+  <data name="ToolTip_PromptReset" xml:space="preserve">
+    <value>Reset the options to the defaults of the loaded model</value>
+  </data>
+  <data name="ToolTip_PromptReferenceModel" xml:space="preserve">
+    <value>The images Use Prompt gives the view as its input images, in this order</value>
+  </data>
+  <data name="ToolTip_PromptReferenceCopy" xml:space="preserve">
+    <value>Add this image to the other list of inputs, it is cropped there on its own</value>
+  </data>
+  <data name="ToolTip_PromptReferenceCrop" xml:space="preserve">
+    <value>Crop this input, the crop is made from the image or audio as it was added</value>
+  </data>
 </root>

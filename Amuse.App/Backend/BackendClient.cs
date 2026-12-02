@@ -337,6 +337,7 @@ namespace Amuse.App.Runtime
                 var textFileName = MediaService.GetTempFile(MediaType.Text);
                 options.Seed = options.Seed > 0 ? options.Seed : Random.Shared.Next();
                 var generateOptions = GenerateTextOptions(options, textFileName);
+                generateOptions.InputImages = GetLanguageInputImages(generateOptions.InputImages);
                 foreach (var inputAudios in options.InputAudios)
                 {
                     generateOptions.InputAudios.Add(await inputAudios.GetAsync(DefaultOptions.SampleRate, DefaultOptions.Channels));
@@ -368,6 +369,39 @@ namespace Amuse.App.Runtime
             {
                 CancellationTokenSource = null;
             }
+        }
+
+
+        /// <summary>
+        /// Gets the input images within the size the language model reads. The Width and Height of its default options are the most pixels
+        /// it makes use of in one image: a larger image is scaled down to that many pixels, as the model itself would do. Nothing is cropped or padded,
+        /// each side is a multiple of 16 so the shape is kept to within a few pixels. The image that was given is not changed, a model without a size is given the images as they are.
+        /// </summary>
+        /// <param name="images">The input images.</param>
+        /// <returns>The input images, the larger ones as scaled copies.</returns>
+        private List<ImageTensor> GetLanguageInputImages(List<ImageTensor> images)
+        {
+            var maxPixels = (long)DefaultOptions.Width * DefaultOptions.Height;
+            if (maxPixels <= 0 || images.IsNullOrEmpty())
+                return images;
+
+            var results = new List<ImageTensor>(images.Count);
+            foreach (var image in images)
+            {
+                var pixels = (long)image.Width * image.Height;
+                if (pixels <= maxPixels)
+                {
+                    results.Add(image);
+                    continue;
+                }
+
+                var scale = Math.Sqrt((double)maxPixels / pixels);
+                var width = Math.Max(16, (int)(image.Width * scale) / 16 * 16);
+                var height = Math.Max(16, (int)(image.Height * scale) / 16 * 16);
+                Logger.LogInformation("[BackendClient] [GenerateText] Input image resized, Size: {Width}x{Height}, Result: {ResultWidth}x{ResultHeight}", image.Width, image.Height, width, height);
+                results.Add(image.ResizeImage(width, height, ResizeMode.Stretch));
+            }
+            return results;
         }
 
 

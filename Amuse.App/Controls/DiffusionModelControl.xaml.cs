@@ -299,12 +299,25 @@ namespace Amuse.App.Controls
         }
 
 
+        /// <summary>
+        /// Loads the selection.
+        /// </summary>
         private async Task LoadAsync()
+        {
+            await LoadSelectionAsync();
+        }
+
+
+        /// <summary>
+        /// Loads the selection: prepares the models, which can ask the user to download them, and raises the selection as the pipeline to load.
+        /// </summary>
+        /// <returns><c>true</c> if the selection was raised, <c>false</c> if the user cancelled.</returns>
+        public async Task<bool> LoadSelectionAsync()
         {
             var isReady = await DownloadService.PrepareLoadAsync(_selectedModel, _selectedCheckpoint?.Type, GetPipelineModels());
             RefreshCheckpointSelection();
             if (!isReady)
-                return;
+                return false;
 
             _currentDevice = SelectedDevice;
             _currentModel = SelectedModel;
@@ -338,6 +351,7 @@ namespace Amuse.App.Controls
 
             SelectionChanged?.Invoke(this, pipeline);
             ValidateSelection();
+            return true;
         }
 
 
@@ -789,6 +803,64 @@ namespace Amuse.App.Controls
             }
 
             ValidateSelection();
+        }
+
+
+        /// <summary>
+        /// Selects a model with its ControlNet, extractor, upscaler and LoRA adapters, the ones that are not given or not available are switched off.
+        /// Nothing is loaded, the selection is loaded with the load command.
+        /// </summary>
+        /// <param name="model">The model.</param>
+        /// <param name="controlNet">The ControlNet model, or null.</param>
+        /// <param name="extractor">The extract model, or null.</param>
+        /// <param name="upscaler">The upscale model, or null.</param>
+        /// <param name="loraAdapters">The LoRA adapters, or null.</param>
+        /// <returns><c>true</c> if the model was selected, <c>false</c> if it is not available for the current view and device.</returns>
+        public bool SelectModels(DiffusionModel model, ControlNetModel controlNet, ExtractModel extractor, UpscaleModel upscaler, LoraAdapterModel[] loraAdapters)
+        {
+            RefreshSelection();
+            if (model is null || ModelCollectionView is null || !ModelCollectionView.Contains(model))
+                return false;
+
+            SelectedModel = model;
+            RefreshCheckpointSelection();
+            if (IsUpscalerSupported)
+            {
+                IsUpscalerEnabled = upscaler is not null && UpscaleCollectionView?.Contains(upscaler) == true;
+                if (IsUpscalerEnabled)
+                    SelectedUpscaler = upscaler;
+            }
+
+            if (IsExtractorSupported)
+            {
+                IsExtractorEnabled = extractor is not null && ExtractCollectionView?.Contains(extractor) == true;
+                if (IsExtractorEnabled)
+                    SelectedExtractor = extractor;
+            }
+
+            if (IsControlNetSupported)
+            {
+                IsControlNetEnabled = controlNet is not null && ControlNetCollectionView?.Contains(controlNet) == true;
+                if (IsControlNetEnabled)
+                    SelectedControlNet = controlNet;
+            }
+
+            if (IsLoraSupported)
+            {
+                var availableAdapters = loraAdapters?.Where(x => LoraCollectionView?.Contains(x) == true).ToArray() ?? [];
+                IsLoraEnabled = availableAdapters.Length > 0;
+                if (IsLoraEnabled)
+                {
+                    LoraAdapters.Clear();
+                    foreach (var loraAdapter in availableAdapters)
+                    {
+                        LoraAdapters.Add(loraAdapter);
+                    }
+                }
+            }
+
+            ValidateSelection();
+            return true;
         }
 
 

@@ -1,0 +1,225 @@
+{
+  "ArtStyles": [
+    "photograph",
+    "cinematic film still",
+    "black and white photograph",
+    "macro photograph",
+    "studio product photograph",
+    "fashion editorial photograph",
+    "polaroid photograph",
+    "oil painting",
+    "watercolor painting",
+    "gouache painting",
+    "impressionist painting",
+    "surrealist painting",
+    "dark fantasy painting",
+    "digital illustration",
+    "anime illustration",
+    "storybook illustration",
+    "comic book illustration",
+    "vector illustration",
+    "minimalist flat illustration",
+    "isometric illustration",
+    "art nouveau illustration",
+    "pop art illustration",
+    "concept art",
+    "3D render",
+    "low poly 3D render",
+    "claymation still",
+    "pixel art",
+    "pencil sketch",
+    "ink drawing",
+    "charcoal drawing",
+    "pastel drawing",
+    "line art drawing",
+    "ukiyo-e woodblock print",
+    "vintage travel poster",
+    "paper cutout collage",
+    "stained glass artwork"
+  ],
+  "Modes": [
+    {
+      "Key": "Creative",
+      "IsStyleOpen": true,
+      "Instruction": "Be imaginative: add vivid, original and unexpected details, mood and storytelling."
+    },
+    {
+      "Key": "Photorealistic",
+      "Instruction": "Make it a photorealistic photograph: describe the camera, lens, depth of field, natural lighting and true-to-life textures."
+    },
+    {
+      "Key": "Artistic",
+      "Instruction": "Make it a piece of fine art: describe the medium, technique, brushwork, art movement and expressive use of color."
+    },
+    {
+      "Key": "Cinematic",
+      "Instruction": "Make it a cinematic film still: describe the shot type, lens, dramatic lighting, color grading, atmosphere and a sense of story."
+    },
+    {
+      "Key": "Anime",
+      "Instruction": "Make it an anime illustration: describe the character design, expressive features, clean line art, cel shading and vibrant colors."
+    },
+    {
+      "Key": "Fantasy",
+      "Instruction": "Make it epic fantasy art: describe the magical atmosphere, grand scale, ornate details, mythical elements and dramatic lighting."
+    },
+    {
+      "Key": "Product",
+      "Instruction": "Make it professional product photography: describe the studio setup, clean background, controlled lighting, reflections, materials and a sharp focus on the product."
+    },
+    {
+      "Key": "WallArt",
+      "Instruction": "Make it a design for printed wall art: a strong, balanced, decorative composition with a clear focal point and harmonious colors, with no text, borders, frames or watermarks."
+    }
+  ],
+  "Profiles": [
+    {
+      "Key": "Tags",
+      "MaxWords": 60,
+      "Instruction": "Write the prompt as comma-separated keyword phrases, the subject first and the most important phrases early. Use at most 60 words, the model ignores anything longer.",
+      "Pipelines": [ "StableDiffusionPipeline", "StableDiffusionXLPipeline", "LatentConsistencyPipeline" ]
+    },
+    {
+      "Key": "AnimeTags",
+      "MaxWords": 80,
+      "Instruction": "Write the prompt as comma-separated tags in the style of anime image boards, quality tags first, then the subject, then appearance, pose, setting and lighting. A short natural language sentence may follow the tags. Use at most 80 words, the model ignores anything longer.",
+      "Pipelines": [ "AnimaPipeline" ]
+    },
+    {
+      "Key": "Layout",
+      "Structure": "Moss",
+      "MaxWords": 120,
+      "Instruction": "Write the prompt as two to four flowing, descriptive sentences in natural language. Put any text that should appear in the image in double quotes. Do not use keyword lists or quality tags such as masterpiece or 8k.",
+      "Pipelines": [ "MossImagePipeline" ]
+    },
+    {
+      "Key": "Caption",
+      "Structure": "Ideogram",
+      "MaxWords": 120,
+      "Instruction": "Write the prompt as two to four flowing, descriptive sentences in natural language. Put any text that should appear in the image in double quotes. Do not use keyword lists or quality tags such as masterpiece or 8k.",
+      "Pipelines": [ "IdeogramPipeline" ]
+    },
+    {
+      "Key": "Ming",
+      "Structure": "Ming",
+      "MaxLength": 1500,
+      "Skills": [ "Ming-Image-PromptSkill.txt" ],
+      "Instruction": "Write the prompt as two to four flowing, descriptive sentences in natural language. Put any text that should appear in the image in double quotes. Do not use keyword lists or quality tags such as masterpiece or 8k.",
+      "Pipelines": [ "MingImagePipeline" ]
+    },
+    {
+      "Key": "Flux3Klein",
+      "Structure": "Flux3Klein",
+      "MaxLength": 700,
+      "Skills": [ "Flux3-Klein-PromptSkill.txt" ],
+      "Instruction": "Write the prompt as one long, detailed paragraph in natural language that describes the whole scene: the subjects, the setting, the style or medium, the lighting, the composition and the colors. Put any text that should appear in the image in double quotes. Do not use keyword lists or quality tags such as masterpiece or 8k.",
+      "Pipelines": [ "Flux3KleinPipeline" ]
+    },
+    {
+      "Key": "Flux2",
+      "MaxLength": 700,
+      "Skills": [ "Flux2-PromptSkill.txt" ],
+      "Pipelines": [ "Flux2Pipeline", "Flux2KleinPipeline" ]
+    },
+    {
+      "Key": "LongCat",
+      "MaxLength": 700,
+      "Skills": [ "LongCat-Image-PromptSkill.txt" ],
+      "Pipelines": [ "LongCatImagePipeline" ]
+    },
+    {
+      "Key": "Boogu",
+      "MaxLength": 700,
+      "Skills": [ "Boogu-Image-PromptSkill.txt" ],
+      "Pipelines": [ "BooguImagePipeline" ]
+    },
+    {
+      "Key": "Krea2",
+      "MaxLength": 700,
+      "Skills": [ "Krea2-PromptSkill.txt" ],
+      "Pipelines": [ "Krea2Pipeline" ]
+    },
+    {
+      "Key": "Lens",
+      "MaxLength": 700,
+      "Skills": [ "Lens-PromptSkill.txt" ],
+      "Pipelines": [ "LensPipeline" ]
+    },
+    {
+      "Key": "SenseNova",
+      "MaxLength": 1500,
+      "Skills": [ "SenseNova-PromptSkill.txt" ],
+      "Pipelines": [ "SenseNovaPipeline" ]
+    },
+    {
+      "Key": "Fibo",
+      "MaxLength": 1500,
+      "Skills": [ "Fibo2-PromptSkill.txt" ],
+      "Pipelines": [ "Fibo2Pipeline" ]
+    },
+    {
+      "Key": "LtxVideo",
+      "MaxLength": 900,
+      "Skills": [ "LTX-Video-PromptSkill.txt" ],
+      "Pipelines": [ "LTX20Pipeline" ]
+    },
+    {
+      "Key": "MiniMaxVideo",
+      "MaxLength": 2000,
+      "Skills": [ "MiniMax-H3-PromptSkill.txt" ],
+      "Tasks": {
+        "TextToVideo": "The task is T2VA, there is no reference image.",
+        "ImageToVideo": "The task is I2VA: the image the user gives you is <Picture 1>, the first frame of the video. When the user gives you no image, describe the first frame only as far as the prompt of the user does."
+      },
+      "Templates": [ "MiniMax_H3" ]
+    },
+    {
+      "Key": "MiniMaxReference",
+      "MaxLength": 2500,
+      "Skills": [ "MiniMax-H3-PromptSkill.txt", "MiniMax-H3-Ref-PromptSkill.txt" ],
+      "Tasks": {
+        "MediaToVideo": "The task is full-reference mode: write the six sections of the Full-Reference Mode guide. The images the user gives you are the reference pictures in their order, <Picture 1>, <Picture 2> and so on. Reference videos and audio you cannot see or hear, use them only as far as the prompt of the user describes them."
+      },
+      "Templates": [ "MiniMax_H3_Ref" ]
+    },
+    {
+      "Key": "Video",
+      "MaxWords": 140,
+      "Instruction": "Write the prompt as three to five flowing sentences in natural language that describe a short video clip: the subject, what it does and how it moves over time, the camera movement, the setting and the lighting. Do not use keyword lists or quality tags such as masterpiece or 8k.",
+      "Pipelines": [ "WanPipeline", "HunyuanVideoPipeline", "MiniMaxVideoPipeline" ]
+    },
+    {
+      "Key": "Natural",
+      "MaxWords": 120,
+      "Instruction": "Write the prompt as two to four flowing, descriptive sentences in natural language. Do not use keyword lists or quality tags such as masterpiece or 8k."
+    }
+  ],
+  "Instructions": {
+    "Enhance": "You write prompts for AI image and video generators. Rewrite the prompt the user gives you into one improved prompt. Keep its subject, its meaning and every detail the user asked for, and add what is missing: the look of the subject, the setting, lighting, composition, colors and textures.",
+    "Variations": "You write prompts for AI image and video generators. Write {0} different creative variations of the prompt the user gives you. Every variation keeps the main subject, and changes the setting, mood, lighting, composition or style. Write each variation as one complete prompt on its own line, with a blank line between them.",
+    "Describe": "You write prompts for AI image and video generators. Write one prompt from the image the user gives you, so that a generator can recreate what it shows: its subject, the setting, the style or medium, lighting, composition, colors and textures. When the user gives you more than one image, write a single prompt that combines them.",
+    "DescribeVariations": "You write prompts for AI image and video generators. Write {0} different prompts inspired by the image the user gives you. Every prompt keeps its main subject, and changes the setting, mood, lighting, composition or style. Write each prompt as one complete prompt on its own line, with a blank line between them.",
+    "Variation": "You write prompts for AI image and video generators. Write one creative variation of the prompt the user gives you: keep its main subject, and change the setting, mood, lighting, composition or style. When the user lists prompts they already have, write one that is different from all of them.",
+    "DescribeVariation": "You write prompts for AI image and video generators. Write one prompt inspired by the image the user gives you: keep its main subject, and change the setting, mood, lighting, composition or style. When the user lists prompts they already have, write one that is different from all of them.",
+    "EditEnhance": "You write edit instructions for AI image editing models. The user gives you an edit instruction for an image. Rewrite it into one clear, complete edit instruction: say exactly what to change, add or remove and how the result should look, and say what must stay the same. Keep the meaning and every detail the user asked for, and do not invent other changes.",
+    "EditVariations": "You write edit instructions for AI image editing models. The user gives you an edit instruction for an image. Write {0} different edit instructions that each carry out the same request in a different way: a different look, mood, lighting or degree of change. Every instruction says what to change and what must stay the same. Write each instruction on its own line, with a blank line between them.",
+    "EditVariation": "You write edit instructions for AI image editing models. The user gives you an edit instruction for an image. Write one edit instruction that carries out the same request in a different way: a different look, mood, lighting or degree of change. Say what to change and what must stay the same. When the user lists instructions they already have, write one that is different from all of them.",
+    "EditReference": "The user also gives you the images that are edited, in their order: image 1 is the image that is changed, any further images are references for it. Look at them so the instruction names what is really in them, and refer to them as image 1, image 2 and so on where it helps.",
+    "EditArtStyle": "The result is in this art style: {0}. Have the instruction change the image to that style.",
+    "EditForm": "Write the instruction as one to three plain, direct sentences that start with a verb. Do not describe the whole image again, and do not use keyword lists or quality tags such as masterpiece or 8k.",
+    "DescribeRequest": "Write the prompt for this image.",
+    "Reference": "The user also gives you reference images: take the look of the subject, the style, the setting and the colors from them wherever the prompt does not say otherwise.",
+    "ReferenceAudio": "The user also gives you audio: listen to it, and work what it says or how it sounds into the prompt wherever the prompt does not say otherwise.",
+    "ArtStyle": "The image is in this art style: {0}. Name the style in the prompt and write the prompt for it.",
+    "Random": "You write prompts for AI image and video generators. Invent one new prompt, with a subject, a setting and a mood of your own choosing. When the user gives you an art style, name the style in the prompt, and choose a subject that suits it. When the user lists prompts they already have, choose a completely different subject and setting.",
+    "RandomRequest": "Write a new prompt.",
+    "RandomStyle": "Style: {0}",
+    "Previous": "Already have:",
+    "Output": "Reply with the prompt only. Do not add a title, an explanation, notes, quotes or markdown.",
+    "OutputList": "Reply with the prompts only, do not number them. Do not add a title, an explanation, notes, quotes or markdown.",
+    "Skill": "The guide below describes the prompts an AI generator was trained on. Every prompt you write follows the guide exactly: its structure, its field names, its labels and all of its rules.",
+    "SkillDuration": "The video is {0} seconds long.",
+    "OutputSkill": "Reply with the prompt only, in the form of the guide. Do not add a title, an explanation, notes or markdown.",
+    "Layout": "You plan the layout of an image for an AI image generator. From the prompt the user gives you, write a JSON object that describes the image and places its main elements in boxes.\n\nUse exactly this structure:\n{\"high_level_description\": \"one or two sentences that describe the whole image\", \"compositional_deconstruction\": {\"background\": \"what is behind the elements\", \"elements\": [{\"type\": \"obj\", \"bbox\": [y_min, x_min, y_max, x_max], \"desc\": \"what the element looks like\"}, {\"type\": \"text\", \"bbox\": [y_min, x_min, y_max, x_max], \"text\": \"the exact words to show\", \"desc\": \"the look of the lettering\"}]}}\n\nRules:\n- A bbox is four whole numbers from 0 to 1000: the top, the left, the bottom and the right of the box. 0 is the top or left edge of the image and 1000 is the bottom or right edge. The image is {0} wide and {1} high.\n- Use type \"obj\" for people, animals, objects and scenery, and type \"text\" only for words that are written in the image. Add a text element only when the prompt asks for text.\n- Use two to six elements, the most important first, and give every element a box that fits its shape and its place in the image. Boxes may overlap.\n- The scene itself belongs in high_level_description and background, never make it an element. Place the elements where they would be in a well composed picture and do not stack them in the middle: what stands on the ground goes in the lower half, signs, skies and what hangs go in the upper half.\n- Reply with the JSON object only. Do not add an explanation or markdown."
+  }
+}

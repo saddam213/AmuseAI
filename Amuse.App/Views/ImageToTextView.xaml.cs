@@ -299,6 +299,8 @@ namespace Amuse.App.Views
             {
                 Options = options,
                 Model = CurrentPipeline.LanguageModel.Name,
+                Models = HistoryModels.Create(CurrentPipeline),
+                Inputs = HistoryInput.CreateList(HistoryInput.Create(nameof(SourceImage1), _sourceImage1), HistoryInput.Create(nameof(SourceImage2), _sourceImage2), HistoryInput.Create(nameof(SourceImage3), _sourceImage3), HistoryInput.Create(nameof(SourceImage4), _sourceImage4)),
                 LoraModels = CurrentPipeline.LoraAdapterModel?.Select(x => x.Name).ToArray(),
                 Source = View.ImageToText,
             });

@@ -52,6 +52,30 @@
                 </TabItem.Header>
                 <DockPanel Margin="0,4,0,0" >
 
+                    <!--Presets-->
+                    <StackPanel DockPanel.Dock="Top" Margin="0,0,0,2">
+                        <TextBlock Text="{CommonControls:Localize Presets}" Style="{StaticResource FieldTextBlockStyle}" />
+                        <DockPanel Visibility="{Binding IsPresetNaming, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
+                            <UniformGrid DockPanel.Dock="Right" Columns="2">
+                                <CommonControls:AddOnButton Icon="f0c7" IconSize="13" IconColor="{StaticResource DefaultForeground}" Width="25" IconOpacity=".8" Command="{Binding PresetSaveCommand}" ToolTip="{CommonControls:Localize ToolTip_PresetSave}" ToolTipService.InitialShowDelay="200" />
+                                <CommonControls:AddOnButton Icon="f1f8" IconSize="12" IconColor="{StaticResource DefaultForeground}" Width="25" IconOpacity=".8" Command="{Binding PresetDeleteCommand}" ToolTip="{CommonControls:Localize ToolTip_PresetDelete}" ToolTipService.InitialShowDelay="200" />
+                            </UniformGrid>
+                            <ComboBox ItemsSource="{Binding PresetItems}" SelectedItem="{Binding SelectedPresetItem}" DisplayMemberPath="Name" ToolTip="{CommonControls:Localize ToolTip_Preset}" ToolTipService.InitialShowDelay="200" />
+                        </DockPanel>
+                        <DockPanel Visibility="{Binding IsPresetNaming, Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <UniformGrid DockPanel.Dock="Right" Columns="2">
+                                <CommonControls:AddOnButton Icon="f00c" IconSize="12" IconColor="{StaticResource DefaultForeground}" Width="25" IconOpacity=".8" Command="{Binding PresetConfirmCommand}" ToolTip="{CommonControls:Localize ToolTip_PresetConfirm}" ToolTipService.InitialShowDelay="200" />
+                                <CommonControls:AddOnButton Icon="f00d" IconSize="12" IconColor="{StaticResource DefaultForeground}" Width="25" IconOpacity=".8" Command="{Binding PresetCancelCommand}" ToolTip="{CommonControls:Localize ToolTip_PresetCancel}" ToolTipService.InitialShowDelay="200" />
+                            </UniformGrid>
+                            <TextBox x:Name="PresetNameTextBox" Text="{Binding PresetName, UpdateSourceTrigger=PropertyChanged}" MaxLength="40" ToolTip="{CommonControls:Localize ToolTip_PresetName}" ToolTipService.InitialShowDelay="200">
+                                <TextBox.InputBindings>
+                                    <KeyBinding Key="Return" Command="{Binding PresetConfirmCommand}" />
+                                    <KeyBinding Key="Esc" Command="{Binding PresetCancelCommand}" />
+                                </TextBox.InputBindings>
+                            </TextBox>
+                        </DockPanel>
+                    </StackPanel>
+
                     <!--TextToMusic-->
                     <StackPanel DockPanel.Dock="Top" Visibility="{Binding ViewType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=TextToMusic}" >
 

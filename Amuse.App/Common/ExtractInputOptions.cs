@@ -170,6 +170,34 @@ namespace Amuse.App.Common
             };
         }
 
+        /// <summary>
+        /// Copies the values of other options onto these options, the controls bound to them follow.
+        /// </summary>
+        /// <param name="options">The options to copy.</param>
+        public void CopyFrom(ExtractInputOptions options)
+        {
+            if (options is null)
+                return;
+
+            BodyConfidence = options.BodyConfidence;
+            BoneRadius = options.BoneRadius;
+            BoneThickness = options.BoneThickness;
+            ColorAlpha = options.ColorAlpha;
+            Detections = options.Detections;
+            IsFaceEnabled = options.IsFaceEnabled;
+            IsHandEnabled = options.IsHandEnabled;
+            IsInverted = options.IsInverted;
+            IsTransparent = options.IsTransparent;
+            JointConfidence = options.JointConfidence;
+            JointRadius = options.JointRadius;
+            MergeInput = options.MergeInput;
+            Mode = options.Mode;
+            IsTileEnabled = options.IsTileEnabled;
+            TileOverlap = options.TileOverlap;
+            TileSize = options.TileSize;
+        }
+
+
         public bool Equals(ExtractInputOptions other) => ReferenceEquals(this, other);
         public override int GetHashCode() => RuntimeHelpers.GetHashCode(this);
     }

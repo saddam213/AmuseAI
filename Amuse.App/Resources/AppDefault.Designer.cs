@@ -4057,6 +4057,555 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Anime.
+        /// </summary>
+        public static string PromptMode_Anime {
+            get {
+                return ResourceManager.GetString("PromptMode_Anime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Artistic.
+        /// </summary>
+        public static string PromptMode_Artistic {
+            get {
+                return ResourceManager.GetString("PromptMode_Artistic", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cinematic.
+        /// </summary>
+        public static string PromptMode_Cinematic {
+            get {
+                return ResourceManager.GetString("PromptMode_Cinematic", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Creative.
+        /// </summary>
+        public static string PromptMode_Creative {
+            get {
+                return ResourceManager.GetString("PromptMode_Creative", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fantasy.
+        /// </summary>
+        public static string PromptMode_Fantasy {
+            get {
+                return ResourceManager.GetString("PromptMode_Fantasy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Photorealistic.
+        /// </summary>
+        public static string PromptMode_Photorealistic {
+            get {
+                return ResourceManager.GetString("PromptMode_Photorealistic", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Product Photography.
+        /// </summary>
+        public static string PromptMode_Product {
+            get {
+                return ResourceManager.GetString("PromptMode_Product", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Print-on-Demand / Wall Art.
+        /// </summary>
+        public static string PromptMode_WallArt {
+            get {
+                return ResourceManager.GetString("PromptMode_WallArt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Anime tags (Anima).
+        /// </summary>
+        public static string PromptProfile_AnimeTags {
+            get {
+                return ResourceManager.GetString("PromptProfile_AnimeTags", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ideogram.
+        /// </summary>
+        public static string PromptProfile_Caption {
+            get {
+                return ResourceManager.GetString("PromptProfile_Caption", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to FLUX.3 Klein.
+        /// </summary>
+        public static string PromptProfile_Flux3Klein {
+            get {
+                return ResourceManager.GetString("PromptProfile_Flux3Klein", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MOSS Image.
+        /// </summary>
+        public static string PromptProfile_Layout {
+            get {
+                return ResourceManager.GetString("PromptProfile_Layout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ming Image.
+        /// </summary>
+        public static string PromptProfile_Ming {
+            get {
+                return ResourceManager.GetString("PromptProfile_Ming", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MiniMax H3 Reference.
+        /// </summary>
+        public static string PromptProfile_MiniMaxReference {
+            get {
+                return ResourceManager.GetString("PromptProfile_MiniMaxReference", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MiniMax H3.
+        /// </summary>
+        public static string PromptProfile_MiniMaxVideo {
+            get {
+                return ResourceManager.GetString("PromptProfile_MiniMaxVideo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Natural language.
+        /// </summary>
+        public static string PromptProfile_Natural {
+            get {
+                return ResourceManager.GetString("PromptProfile_Natural", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tags (Stable Diffusion, SDXL).
+        /// </summary>
+        public static string PromptProfile_Tags {
+            get {
+                return ResourceManager.GetString("PromptProfile_Tags", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Boogu Image.
+        /// </summary>
+        public static string PromptProfile_Boogu {
+            get {
+                return ResourceManager.GetString("PromptProfile_Boogu", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to FIBO 2.0.
+        /// </summary>
+        public static string PromptProfile_Fibo {
+            get {
+                return ResourceManager.GetString("PromptProfile_Fibo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to FLUX.2.
+        /// </summary>
+        public static string PromptProfile_Flux2 {
+            get {
+                return ResourceManager.GetString("PromptProfile_Flux2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Krea 2.
+        /// </summary>
+        public static string PromptProfile_Krea2 {
+            get {
+                return ResourceManager.GetString("PromptProfile_Krea2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lens.
+        /// </summary>
+        public static string PromptProfile_Lens {
+            get {
+                return ResourceManager.GetString("PromptProfile_Lens", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to LongCat Image.
+        /// </summary>
+        public static string PromptProfile_LongCat {
+            get {
+                return ResourceManager.GetString("PromptProfile_LongCat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to LTX Video.
+        /// </summary>
+        public static string PromptProfile_LtxVideo {
+            get {
+                return ResourceManager.GetString("PromptProfile_LtxVideo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to SenseNova.
+        /// </summary>
+        public static string PromptProfile_SenseNova {
+            get {
+                return ResourceManager.GetString("PromptProfile_SenseNova", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Video (Wan, Hunyuan).
+        /// </summary>
+        public static string PromptProfile_Video {
+            get {
+                return ResourceManager.GetString("PromptProfile_Video", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Prompt Studio.
+        /// </summary>
+        public static string PromptStudio {
+            get {
+                return ResourceManager.GetString("PromptStudio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Art Style.
+        /// </summary>
+        public static string PromptStudioArtStyle {
+            get {
+                return ResourceManager.GetString("PromptStudioArtStyle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Any.
+        /// </summary>
+        public static string PromptStudioArtStyleAny {
+            get {
+                return ResourceManager.GetString("PromptStudioArtStyleAny", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A model input does not match the resolution, re-crop it on the Enhance tab.
+        /// </summary>
+        public static string PromptStudioCropRequired {
+            get {
+                return ResourceManager.GetString("PromptStudioCropRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enhance.
+        /// </summary>
+        public static string PromptStudioEnhance {
+            get {
+                return ResourceManager.GetString("PromptStudioEnhance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Get a Language Model.
+        /// </summary>
+        public static string PromptStudioGetModel {
+            get {
+                return ResourceManager.GetString("PromptStudioGetModel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Drop images here, or add one below.
+        /// </summary>
+        public static string PromptStudioImagesDrop {
+            get {
+                return ResourceManager.GetString("PromptStudioImagesDrop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This language model does not read images..
+        /// </summary>
+        public static string PromptStudioImagesNone {
+            get {
+                return ResourceManager.GetString("PromptStudioImagesNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to not used, over the limit.
+        /// </summary>
+        public static string PromptStudioInputIgnored {
+            get {
+                return ResourceManager.GetString("PromptStudioInputIgnored", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Drop images or audio here, or add one below.
+        /// </summary>
+        public static string PromptStudioInputsDrop {
+            get {
+                return ResourceManager.GetString("PromptStudioInputsDrop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Language Model Inputs.
+        /// </summary>
+        public static string PromptStudioLanguageInputs {
+            get {
+                return ResourceManager.GetString("PromptStudioLanguageInputs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Language Model.
+        /// </summary>
+        public static string PromptStudioLanguageModel {
+            get {
+                return ResourceManager.GetString("PromptStudioLanguageModel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Layout.
+        /// </summary>
+        public static string PromptStudioLayout {
+            get {
+                return ResourceManager.GetString("PromptStudioLayout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Element description.
+        /// </summary>
+        public static string PromptStudioLayoutDescription {
+            get {
+                return ResourceManager.GetString("PromptStudioLayoutDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Elements.
+        /// </summary>
+        public static string PromptStudioLayoutElements {
+            get {
+                return ResourceManager.GetString("PromptStudioLayoutElements", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Plan Layout.
+        /// </summary>
+        public static string PromptStudioLayoutGenerate {
+            get {
+                return ResourceManager.GetString("PromptStudioLayoutGenerate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Drag on the canvas to draw a box, hold Ctrl to draw over another box. Drag a box to move it and its handles to resize it, Delete removes it..
+        /// </summary>
+        public static string PromptStudioLayoutHint {
+            get {
+                return ResourceManager.GetString("PromptStudioLayoutHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Words to show.
+        /// </summary>
+        public static string PromptStudioLayoutText {
+            get {
+                return ResourceManager.GetString("PromptStudioLayoutText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Loading {0}....
+        /// </summary>
+        public static string PromptStudioLoading {
+            get {
+                return ResourceManager.GetString("PromptStudioLoading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Model Inputs.
+        /// </summary>
+        public static string PromptStudioModelInputs {
+            get {
+                return ResourceManager.GetString("PromptStudioModelInputs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No language model is installed. Install one to enhance prompts and plan layouts on this computer..
+        /// </summary>
+        public static string PromptStudioNoModel {
+            get {
+                return ResourceManager.GetString("PromptStudioNoModel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Changing the structure type clears the layout. Do you want to continue?.
+        /// </summary>
+        public static string PromptStudioStructureChange {
+            get {
+                return ResourceManager.GetString("PromptStudioStructureChange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aesthetics.
+        /// </summary>
+        public static string PromptStudioStyleAesthetics {
+            get {
+                return ResourceManager.GetString("PromptStudioStyleAesthetics", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Photo / Art Style.
+        /// </summary>
+        public static string PromptStudioStyleDetail {
+            get {
+                return ResourceManager.GetString("PromptStudioStyleDetail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lighting.
+        /// </summary>
+        public static string PromptStudioStyleLighting {
+            get {
+                return ResourceManager.GetString("PromptStudioStyleLighting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Medium.
+        /// </summary>
+        public static string PromptStudioStyleMedium {
+            get {
+                return ResourceManager.GetString("PromptStudioStyleMedium", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Color Palette.
+        /// </summary>
+        public static string PromptStudioStylePalette {
+            get {
+                return ResourceManager.GetString("PromptStudioStylePalette", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Structure Type.
+        /// </summary>
+        public static string PromptStudioStructure {
+            get {
+                return ResourceManager.GetString("PromptStudioStructure", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Template.
+        /// </summary>
+        public static string PromptStudioTemplate {
+            get {
+                return ResourceManager.GetString("PromptStudioTemplate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unload when done.
+        /// </summary>
+        public static string PromptStudioUnload {
+            get {
+                return ResourceManager.GetString("PromptStudioUnload", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use Prompt.
+        /// </summary>
+        public static string PromptStudioUse {
+            get {
+                return ResourceManager.GetString("PromptStudioUse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Variations.
+        /// </summary>
+        public static string PromptStudioVariations {
+            get {
+                return ResourceManager.GetString("PromptStudioVariations", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} words.
+        /// </summary>
+        public static string PromptStudioWords {
+            get {
+                return ResourceManager.GetString("PromptStudioWords", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} words, the model reads about {1}.
+        /// </summary>
+        public static string PromptStudioWordsLimit {
+            get {
+                return ResourceManager.GetString("PromptStudioWordsLimit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Writing, {0} tokens....
+        /// </summary>
+        public static string PromptStudioWriting {
+            get {
+                return ResourceManager.GetString("PromptStudioWriting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Publisher.
         /// </summary>
         public static string Publisher {
@@ -7362,6 +7911,96 @@ namespace Amuse.App.Resources {
         public static string LlmTools {
             get {
                 return ResourceManager.GetString("LlmTools", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Last Used.
+        /// </summary>
+        public static string PresetLastUsed {
+            get {
+                return ResourceManager.GetString("PresetLastUsed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete Preset.
+        /// </summary>
+        public static string PresetDeleteTitle {
+            get {
+                return ResourceManager.GetString("PresetDeleteTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete the preset "{0}"?.
+        /// </summary>
+        public static string PresetDeleteMessage {
+            get {
+                return ResourceManager.GetString("PresetDeleteMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restore History.
+        /// </summary>
+        public static string HistoryRestoreTitle {
+            get {
+                return ResourceManager.GetString("HistoryRestoreTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The model "{0}" is not installed or is not available in this view, so it was not selected..
+        /// </summary>
+        public static string HistoryModelMissingMessage {
+            get {
+                return ResourceManager.GetString("HistoryModelMissingMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to These inputs could not be restored because their files no longer exist:.
+        /// </summary>
+        public static string HistoryInputsMissingMessage {
+            get {
+                return ResourceManager.GetString("HistoryInputsMissingMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This item was made with a different pipeline.
+        /// </summary>
+        public static string HistoryRestoreMessage {
+            get {
+                return ResourceManager.GetString("HistoryRestoreMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Item: {0}.
+        /// </summary>
+        public static string HistoryRestoreBody {
+            get {
+                return ResourceManager.GetString("HistoryRestoreBody", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Load Pipeline.
+        /// </summary>
+        public static string HistoryRestoreLoadPipeline {
+            get {
+                return ResourceManager.GetString("HistoryRestoreLoadPipeline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Just Settings.
+        /// </summary>
+        public static string HistoryRestoreJustSettings {
+            get {
+                return ResourceManager.GetString("HistoryRestoreJustSettings", resourceCulture);
             }
         }
     }

@@ -1,4 +1,5 @@
 ﻿using Amuse.App.Common;
+using Amuse.App.PromptBuilder;
 using Amuse.App.Resources;
 using Amuse.App.Services;
 using Microsoft.Extensions.Logging;
@@ -20,7 +21,7 @@ namespace Amuse.App.Views
     /// <summary>
     /// Interaction logic for ImageToVideoView.xaml
     /// </summary>
-    public partial class ImageToVideoView : ViewBaseDiffusion
+    public partial class ImageToVideoView : ViewBaseDiffusion, IPromptImageSource
     {
         private ImageInput _sourceImage1;
         private ImageInput _sourceImage2;
@@ -57,6 +58,62 @@ namespace Amuse.App.Views
             get { return _sourceImage2; }
             set { SetProperty(ref _sourceImage2, value); }
         }
+
+        /// <summary>
+        /// Gets a value indicating whether the view needs its input images at the size it generates at.
+        /// </summary>
+        public bool IsPromptImageCropRequired => true;
+
+        /// <summary>
+        /// Gets the number of input images the view has with the model that is loaded.
+        /// </summary>
+        public int GetPromptImageMaxCount()
+        {
+            return Options is null ? 0 : PromptImageSlots.GetMaxCount(GetPromptImageSlots());
+        }
+
+
+        /// <summary>
+        /// Gets the image inputs of the view the model uses: the first frame, and the last frame for a model that takes one.
+        /// </summary>
+        private PromptImageSlot[] GetPromptImageSlots()
+        {
+            var firstFrame = new PromptImageSlot { Image = _sourceImage1, IsEnabled = Options.IsSource1Enabled };
+            if (CurrentPipeline?.DiffusionModel?.DefaultOptions?.IsFirstFrameLastFrameEnabled != true)
+                return [firstFrame];
+
+            return [firstFrame, new PromptImageSlot { Image = _sourceImage2, IsEnabled = Options.IsSource2Enabled }];
+        }
+
+
+        /// <summary>
+        /// Gets the input images of the view, they are the reference images of the Prompt Studio.
+        /// </summary>
+        public List<ImageInput> GetPromptImages()
+        {
+            return Options is null ? [] : PromptImageSlots.GetImages(GetPromptImageSlots());
+        }
+
+
+        /// <summary>
+        /// Sets the input images of the view to the reference images of the Prompt Studio, the inputs that are given an image are the ones that are used.
+        /// </summary>
+        /// <param name="images">The reference images, in order.</param>
+        public void SetPromptImages(List<ImageInput> images)
+        {
+            if (Options is null)
+                return;
+
+            var slots = PromptImageSlots.Assign(images, GetPromptImageSlots());
+            SourceImage1 = slots[0].Image;
+            Options.IsSource1Enabled = slots[0].IsEnabled;
+            if (slots.Length < 2)
+                return;
+
+            SourceImage2 = slots[1].Image;
+            Options.IsSource2Enabled = slots[1].IsEnabled;
+        }
+
 
         /// <summary>
         /// On View Open
@@ -279,6 +336,8 @@ namespace Amuse.App.Views
             {
                 Options = options,
                 Model = CurrentPipeline.DiffusionModel.Name,
+                Models = HistoryModels.Create(CurrentPipeline),
+                Inputs = HistoryInput.CreateList(HistoryInput.Create(nameof(SourceImage1), _sourceImage1), HistoryInput.Create(nameof(SourceImage2), _sourceImage2)),
                 LoraModels = CurrentPipeline.LoraAdapterModel?.Select(x => x.Name).ToArray(),
                 UpscaleModel = CurrentPipeline?.UpscaleModel?.Name,
                 UpscaleOptions = CurrentPipeline?.UpscaleModel is not null ? UpscaleOptions : null,

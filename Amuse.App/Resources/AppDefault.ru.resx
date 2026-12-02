@@ -2557,4 +2557,38 @@
   <data name="AddSongTemplate" xml:space="preserve">
     <value>Добавить шаблон песни</value>
   </data>
+  <data name="PresetLastUsed" xml:space="preserve">
+    <value>Последние настройки</value>
+  </data>
+  <data name="PresetDeleteTitle" xml:space="preserve">
+    <value>Удалить пресет</value>
+  </data>
+  <data name="PresetDeleteMessage" xml:space="preserve">
+    <value>Удалить пресет «{0}»?</value>
+  </data>
+  <data name="HistoryRestoreTitle" xml:space="preserve">
+    <value>Восстановить из истории</value>
+  </data>
+  <data name="HistoryModelMissingMessage" xml:space="preserve">
+    <value>Модель «{0}» не установлена или недоступна в этом представлении, поэтому она не выбрана.</value>
+  </data>
+  <data name="HistoryInputsMissingMessage" xml:space="preserve">
+    <value>Эти входные данные не удалось восстановить, так как их файлы больше не существуют:
+{0}</value>
+  </data>
+  <data name="HistoryRestoreMessage" xml:space="preserve">
+    <value>Этот элемент создан с другим пайплайном</value>
+  </data>
+  <data name="HistoryRestoreBody" xml:space="preserve">
+    <value>Элемент: {0}
+Загружено: {1}
+
+«Загрузить пайплайн» заменяет загруженные модели моделями элемента. «Только настройки» оставляет загруженные модели и применяет промпт и параметры элемента.</value>
+  </data>
+  <data name="HistoryRestoreLoadPipeline" xml:space="preserve">
+    <value>Загрузить пайплайн</value>
+  </data>
+  <data name="HistoryRestoreJustSettings" xml:space="preserve">
+    <value>Только настройки</value>
+  </data>
 </root>

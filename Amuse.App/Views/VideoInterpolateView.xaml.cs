@@ -208,6 +208,7 @@ namespace Amuse.App.Views
                 {
                     Multiplier = _options.Multiplier,
                     Source = View.VideoInterpolate,
+                    Inputs = HistoryInput.CreateList(HistoryInput.Create(nameof(SourceVideo), _sourceVideo)),
                     FrameRate = resultVideo.FrameRate,
                     OriginalFrameRate = _sourceVideo.FrameRate
                 });
@@ -280,6 +281,7 @@ namespace Amuse.App.Views
                         {
                             Multiplier = options.Multiplier,
                             Source = View.VideoInterpolate,
+                            Inputs = HistoryInput.CreateList(HistoryInput.Create(nameof(SourceVideo), _sourceVideo)),
                             FrameRate = resultVideo.FrameRate,
                             OriginalFrameRate = _sourceVideo.FrameRate
                         });

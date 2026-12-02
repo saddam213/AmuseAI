@@ -498,4 +498,22 @@
   <data name="ToolTip_TrackName" xml:space="preserve">
     <value>Дорожка, с которой работает задача, например vocals, guitar, drums, bass или piano</value>
   </data>
+  <data name="ToolTip_Preset" xml:space="preserve">
+    <value>Сохранённая настройка параметров. «Последние настройки» — это настройка, которую вы использовали с этой моделью в последний раз</value>
+  </data>
+  <data name="ToolTip_PresetSave" xml:space="preserve">
+    <value>Сохранить параметры как пресет</value>
+  </data>
+  <data name="ToolTip_PresetDelete" xml:space="preserve">
+    <value>Удалить выбранный пресет</value>
+  </data>
+  <data name="ToolTip_PresetName" xml:space="preserve">
+    <value>Имя пресета, имя существующего пресета заменяет его</value>
+  </data>
+  <data name="ToolTip_PresetConfirm" xml:space="preserve">
+    <value>Сохранить пресет</value>
+  </data>
+  <data name="ToolTip_PresetCancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
 </root>

@@ -42,6 +42,12 @@ namespace Amuse.App.Common
         public int OriginalHeight { get; init; }
         public UpscaleInputOptions Options { get; init; }
 
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public HistoryModels Models { get; init; }
+
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public HistoryInput[] Inputs { get; init; }
+
 
         [JsonIgnore]
         public string FilePath { get; set; }

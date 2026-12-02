@@ -394,4 +394,13 @@ Se o problema persistir, tente novamente mais tarde.</value>
   <data name="VoiceReferenceRequired" xml:space="preserve">
     <value>Carregue ou grave primeiro uma referência de voz.</value>
   </data>
+  <data name="PresetSaveTitle" xml:space="preserve">
+    <value>Falha ao salvar a predefinição</value>
+  </data>
+  <data name="PresetDeleteTitle" xml:space="preserve">
+    <value>Falha ao excluir a predefinição</value>
+  </data>
+  <data name="HistoryRestoreTitle" xml:space="preserve">
+    <value>Falha ao restaurar o histórico</value>
+  </data>
 </root>

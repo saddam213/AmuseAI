@@ -498,4 +498,22 @@
   <data name="ToolTip_TrackName" xml:space="preserve">
     <value>작업 대상 트랙입니다. 예: vocals, guitar, drums, bass, piano</value>
   </data>
+  <data name="ToolTip_Preset" xml:space="preserve">
+    <value>저장된 옵션 설정입니다. "마지막 사용"은 이 모델에서 마지막으로 사용한 설정입니다</value>
+  </data>
+  <data name="ToolTip_PresetSave" xml:space="preserve">
+    <value>옵션을 프리셋으로 저장합니다</value>
+  </data>
+  <data name="ToolTip_PresetDelete" xml:space="preserve">
+    <value>선택한 프리셋을 삭제합니다</value>
+  </data>
+  <data name="ToolTip_PresetName" xml:space="preserve">
+    <value>프리셋 이름입니다. 기존 프리셋과 같은 이름이면 그 프리셋을 바꿉니다</value>
+  </data>
+  <data name="ToolTip_PresetConfirm" xml:space="preserve">
+    <value>프리셋을 저장합니다</value>
+  </data>
+  <data name="ToolTip_PresetCancel" xml:space="preserve">
+    <value>취소</value>
+  </data>
 </root>

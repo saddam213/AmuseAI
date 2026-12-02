@@ -263,6 +263,14 @@ namespace Amuse.App
                                 defaultSettings.ControlNetModels.Add(controlNetModel);
                         }
                     }
+                    if (property.Name == nameof(defaultSettings.Components))
+                    {
+                        foreach (var component in currentSettings.Components.Where(x => x.Id > 1000))
+                        {
+                            if (!defaultSettings.Components.Any(x => x.Id == component.Id))
+                                defaultSettings.Components.Add(component);
+                        }
+                    }
                     if (property.Name == nameof(defaultSettings.ExtractModels))
                     {
                         foreach (var extractModel in currentSettings.ExtractModels.Where(x => x.Id > 1000 && App.Backends.Contains(x.Backend)))

@@ -51,11 +51,11 @@
       "Backend": "StableDiffusionCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 1154,
+      "Version": 1171,
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1154-3d0df00/sd-master-3d0df00-bin-win-vulkan-x64.zip"
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1171-f93d45b/sd-master-f93d45b-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -68,12 +68,12 @@
       "Backend": "StableDiffusionCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 1154,
+      "Version": 1171,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1154-3d0df00/sd-master-3d0df00-bin-win-vulkan-x64.zip"
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1171-f93d45b/sd-master-f93d45b-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -86,12 +86,12 @@
       "Backend": "StableDiffusionCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 1154,
+      "Version": 1171,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1154-3d0df00/sd-master-3d0df00-bin-win-vulkan-x64.zip"
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1171-f93d45b/sd-master-f93d45b-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -104,13 +104,13 @@
       "Backend": "StableDiffusionCpp",
       "Environment": "cuda",
       "HostVersion": "CUDA",
-      "Version": 1154,
+      "Version": 1171,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1154-3d0df00/cudart-sd-bin-win-cu12-x64.zip",
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1154-3d0df00/sd-master-3d0df00-bin-win-cuda12-x64.zip"
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1171-f93d45b/cudart-sd-bin-win-cu12-x64.zip",
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1171-f93d45b/sd-master-f93d45b-bin-win-cuda12-x64.zip"
       ]
     },
     {
@@ -123,11 +123,11 @@
       "Backend": "StableDiffusionCpp",
       "Environment": "rocm",
       "HostVersion": "ROCM",
-      "Version": 1154,
+      "Version": 1171,
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1154-3d0df00/sd-master-3d0df00-bin-win-rocm-10.1.0-x64.zip",
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1171-f93d45b/sd-master-f93d45b-bin-win-rocm-10.1.0-x64.zip",
         "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-multiarch-10.1.0.tar.gz"
       ]
     },
@@ -141,11 +141,11 @@
       "Backend": "AudioCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 96,
+      "Version": 97,
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.6/audio-v0.9.6-lib-windows-x64-vulkan-portable.zip"
+        "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.7/audio-v0.9.7-lib-windows-x64-vulkan-portable.zip"
       ]
     },
     {
@@ -158,14 +158,14 @@
       "Backend": "AudioCpp",
       "Environment": "cuda-12",
       "HostVersion": "CUDA",
-      "Version": 96,
+      "Version": 97,
       "Status": "Create",
       "Variables": {
         "CUDA_DEVICE_ORDER": "PCI_BUS_ID"
       },
       "Requirements": [
-        "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.6/audio-v0.9.6-lib-windows-x64-cuda12.4.zip",
-        "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.6/audio-v0.9.6-cudart-windows-x64-cuda12.4.zip"
+        "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.7/audio-v0.9.7-lib-windows-x64-cuda12.4.zip",
+        "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.7/audio-v0.9.7-cudart-windows-x64-cuda12.4.zip"
       ]
     },
     {
@@ -178,15 +178,15 @@
       "Backend": "AudioCpp",
       "Environment": "cuda-13",
       "HostVersion": "CUDA",
-      "Version": 96,
+      "Version": 97,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {
         "CUDA_DEVICE_ORDER": "PCI_BUS_ID"
       },
       "Requirements": [
-        "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.6/audio-v0.9.6-lib-windows-x64-cuda13.3.zip",
-        "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.6/audio-v0.9.6-cudart-windows-x64-cuda13.3.zip"
+        "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.7/audio-v0.9.7-lib-windows-x64-cuda13.3.zip",
+        "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.7/audio-v0.9.7-cudart-windows-x64-cuda13.3.zip"
       ]
     },
     {
@@ -199,12 +199,12 @@
       "Backend": "AudioCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 96,
+      "Version": 97,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.6/audio-v0.9.6-lib-windows-x64-vulkan-portable.zip"
+        "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.7/audio-v0.9.7-lib-windows-x64-vulkan-portable.zip"
       ]
     },
     {
@@ -217,12 +217,12 @@
       "Backend": "AudioCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 96,
+      "Version": 97,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.6/audio-v0.9.6-lib-windows-x64-vulkan-portable.zip"
+        "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.7/audio-v0.9.7-lib-windows-x64-vulkan-portable.zip"
       ]
     },
     {
@@ -235,11 +235,11 @@
       "Backend": "LlamaCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 12835,
+      "Version": 12904,
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12835/llama-b12835-bin-win-vulkan-x64.zip"
+        "https://github.com/ggml-org/llama.cpp/releases/download/b12904/llama-b12904-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -252,12 +252,12 @@
       "Backend": "LlamaCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 12835,
+      "Version": 12904,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12835/llama-b12835-bin-win-vulkan-x64.zip"
+        "https://github.com/ggml-org/llama.cpp/releases/download/b12904/llama-b12904-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -270,12 +270,12 @@
       "Backend": "LlamaCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 12835,
+      "Version": 12904,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12835/llama-b12835-bin-win-vulkan-x64.zip"
+        "https://github.com/ggml-org/llama.cpp/releases/download/b12904/llama-b12904-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -288,12 +288,12 @@
       "Backend": "LlamaCpp",
       "Environment": "cuda-12",
       "HostVersion": "CUDA",
-      "Version": 12835,
+      "Version": 12904,
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12835/cudart-llama-bin-win-cuda-12.4-x64.zip",
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12835/llama-b12835-bin-win-cuda-12.4-x64.zip"
+        "https://github.com/ggml-org/llama.cpp/releases/download/b12904/cudart-llama-bin-win-cuda-12.4-x64.zip",
+        "https://github.com/ggml-org/llama.cpp/releases/download/b12904/llama-b12904-bin-win-cuda-12.4-x64.zip"
       ]
     },
     {
@@ -306,13 +306,13 @@
       "Backend": "LlamaCpp",
       "Environment": "cuda-13",
       "HostVersion": "CUDA",
-      "Version": 12835,
+      "Version": 12904,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12835/cudart-llama-bin-win-cuda-13.5-x64.zip",
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12835/llama-b12835-bin-win-cuda-13.5-x64.zip"
+        "https://github.com/ggml-org/llama.cpp/releases/download/b12904/cudart-llama-bin-win-cuda-13.5-x64.zip",
+        "https://github.com/ggml-org/llama.cpp/releases/download/b12904/llama-b12904-bin-win-cuda-13.5-x64.zip"
       ]
     },
     {
@@ -325,11 +325,11 @@
       "Backend": "LlamaCpp",
       "Environment": "rocm",
       "HostVersion": "ROCM",
-      "Version": 12835,
+      "Version": 12904,
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12835/llama-b12835-bin-win-rocm-10.0-x64.zip",
+        "https://github.com/ggml-org/llama.cpp/releases/download/b12904/llama-b12904-bin-win-rocm-10.0-x64.zip",
         "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-multiarch-10.1.0.tar.gz"
       ]
     },
@@ -42930,6 +42930,8 @@
         }
       ],
       "DefaultOptions": {
+        "Width": 800,
+        "Height": 800,
         "MaxLength": 131072,
         "Beams": 1,
         "TopK": 64,
@@ -43015,6 +43017,8 @@
         }
       ],
       "DefaultOptions": {
+        "Width": 800,
+        "Height": 800,
         "MaxLength": 131072,
         "Beams": 1,
         "TopK": 64,
@@ -43682,6 +43686,8 @@
         }
       ],
       "DefaultOptions": {
+        "Width": 800,
+        "Height": 800,
         "MaxLength": 262144,
         "Beams": 1,
         "TopK": 64,
@@ -43764,6 +43770,8 @@
         }
       ],
       "DefaultOptions": {
+        "Width": 800,
+        "Height": 800,
         "MaxLength": 262144,
         "Beams": 1,
         "TopK": 64,
@@ -43847,6 +43855,8 @@
         }
       ],
       "DefaultOptions": {
+        "Width": 800,
+        "Height": 800,
         "MaxLength": 262144,
         "Beams": 1,
         "TopK": 64,

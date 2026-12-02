@@ -196,6 +196,8 @@ namespace Amuse.App.Views
                 {
                     Options = _options,
                     Model = CurrentPipeline.ExtractModel.Name,
+                    Models = HistoryModels.Create(CurrentPipeline),
+                    Inputs = HistoryInput.CreateList(HistoryInput.Create(nameof(SourceImage), _sourceImage)),
                     ExtractorType = CurrentPipeline.ExtractModel.Type,
                     Source = View.ImageExtract,
                 });
@@ -267,6 +269,8 @@ namespace Amuse.App.Views
                         {
                             Options = automationJob.ExtractOptions,
                             Model = CurrentPipeline.ExtractModel.Name,
+                            Models = HistoryModels.Create(CurrentPipeline),
+                            Inputs = HistoryInput.CreateList(HistoryInput.Create(nameof(SourceImage), _sourceImage)),
                             ExtractorType = CurrentPipeline.ExtractModel.Type,
                             Source = View.ImageExtract,
                         });

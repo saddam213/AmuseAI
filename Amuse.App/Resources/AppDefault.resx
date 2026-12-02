@@ -2566,4 +2566,221 @@ Servers started with npx need Node.js, and servers started with uvx need uv.</va
   <data name="AddSongTemplate" xml:space="preserve">
     <value>Add Song Template</value>
   </data>
+  <data name="PresetLastUsed" xml:space="preserve">
+    <value>Last Used</value>
+  </data>
+  <data name="PresetDeleteTitle" xml:space="preserve">
+    <value>Delete Preset</value>
+  </data>
+  <data name="PresetDeleteMessage" xml:space="preserve">
+    <value>Delete the preset "{0}"?</value>
+  </data>
+  <data name="HistoryRestoreTitle" xml:space="preserve">
+    <value>Restore History</value>
+  </data>
+  <data name="HistoryModelMissingMessage" xml:space="preserve">
+    <value>The model "{0}" is not installed or is not available in this view, so it was not selected.</value>
+  </data>
+  <data name="HistoryInputsMissingMessage" xml:space="preserve">
+    <value>These inputs could not be restored because their files no longer exist:
+{0}</value>
+  </data>
+  <data name="HistoryRestoreMessage" xml:space="preserve">
+    <value>This item was made with a different pipeline</value>
+  </data>
+  <data name="HistoryRestoreBody" xml:space="preserve">
+    <value>Item: {0}
+Loaded: {1}
+
+Load Pipeline replaces the loaded models with the models of the item. Just Settings keeps the loaded models and applies the prompt and options of the item.</value>
+  </data>
+  <data name="HistoryRestoreLoadPipeline" xml:space="preserve">
+    <value>Load Pipeline</value>
+  </data>
+  <data name="HistoryRestoreJustSettings" xml:space="preserve">
+    <value>Just Settings</value>
+  </data>
+  <data name="PromptStudio" xml:space="preserve">
+    <value>Prompt Studio</value>
+  </data>
+  <data name="PromptStudioEnhance" xml:space="preserve">
+    <value>Enhance</value>
+  </data>
+  <data name="PromptStudioLayout" xml:space="preserve">
+    <value>Layout</value>
+  </data>
+  <data name="PromptStudioUse" xml:space="preserve">
+    <value>Use Prompt</value>
+  </data>
+  <data name="PromptStudioWords" xml:space="preserve">
+    <value>{0} words</value>
+  </data>
+  <data name="PromptStudioWordsLimit" xml:space="preserve">
+    <value>{0} words, the model reads about {1}</value>
+  </data>
+  <data name="PromptStudioLanguageModel" xml:space="preserve">
+    <value>Language Model</value>
+  </data>
+  <data name="PromptStudioUnload" xml:space="preserve">
+    <value>Unload when done</value>
+  </data>
+  <data name="PromptStudioVariations" xml:space="preserve">
+    <value>Variations</value>
+  </data>
+  <data name="PromptStudioNoModel" xml:space="preserve">
+    <value>No language model is installed. Install one to enhance prompts and plan layouts on this computer.</value>
+  </data>
+  <data name="PromptStudioGetModel" xml:space="preserve">
+    <value>Get a Language Model</value>
+  </data>
+  <data name="PromptStudioLoading" xml:space="preserve">
+    <value>Loading {0}...</value>
+  </data>
+  <data name="PromptStudioWriting" xml:space="preserve">
+    <value>Writing, {0} tokens...</value>
+  </data>
+  <data name="PromptStudioLayoutHint" xml:space="preserve">
+    <value>Drag on the canvas to draw a box, hold Ctrl to draw over another box. Drag a box to move it and its handles to resize it, Delete removes it.</value>
+  </data>
+  <data name="PromptStudioLayoutElements" xml:space="preserve">
+    <value>Elements</value>
+  </data>
+  <data name="PromptStudioLayoutText" xml:space="preserve">
+    <value>Words to show</value>
+  </data>
+  <data name="PromptStudioLayoutDescription" xml:space="preserve">
+    <value>Element description</value>
+  </data>
+  <data name="PromptStudioLayoutGenerate" xml:space="preserve">
+    <value>Plan Layout</value>
+  </data>
+  <data name="PromptMode_Creative" xml:space="preserve">
+    <value>Creative</value>
+  </data>
+  <data name="PromptMode_Photorealistic" xml:space="preserve">
+    <value>Photorealistic</value>
+  </data>
+  <data name="PromptMode_Artistic" xml:space="preserve">
+    <value>Artistic</value>
+  </data>
+  <data name="PromptMode_Cinematic" xml:space="preserve">
+    <value>Cinematic</value>
+  </data>
+  <data name="PromptMode_Anime" xml:space="preserve">
+    <value>Anime</value>
+  </data>
+  <data name="PromptMode_Fantasy" xml:space="preserve">
+    <value>Fantasy</value>
+  </data>
+  <data name="PromptMode_Product" xml:space="preserve">
+    <value>Product Photography</value>
+  </data>
+  <data name="PromptMode_WallArt" xml:space="preserve">
+    <value>Print-on-Demand / Wall Art</value>
+  </data>
+  <data name="PromptStudioArtStyle" xml:space="preserve">
+    <value>Art Style</value>
+  </data>
+  <data name="PromptStudioArtStyleAny" xml:space="preserve">
+    <value>Any</value>
+  </data>
+  <data name="PromptStudioImagesNone" xml:space="preserve">
+    <value>This language model does not read images.</value>
+  </data>
+  <data name="PromptStudioStructure" xml:space="preserve">
+    <value>Structure Type</value>
+  </data>
+  <data name="PromptProfile_AnimeTags" xml:space="preserve">
+    <value>Anime tags (Anima)</value>
+  </data>
+  <data name="PromptProfile_Caption" xml:space="preserve">
+    <value>Ideogram</value>
+  </data>
+  <data name="PromptProfile_Layout" xml:space="preserve">
+    <value>MOSS Image</value>
+  </data>
+  <data name="PromptProfile_MiniMaxReference" xml:space="preserve">
+    <value>MiniMax H3 Reference</value>
+  </data>
+  <data name="PromptProfile_MiniMaxVideo" xml:space="preserve">
+    <value>MiniMax H3</value>
+  </data>
+  <data name="PromptProfile_Natural" xml:space="preserve">
+    <value>Natural language</value>
+  </data>
+  <data name="PromptProfile_Tags" xml:space="preserve">
+    <value>Tags (Stable Diffusion, SDXL)</value>
+  </data>
+  <data name="PromptProfile_Video" xml:space="preserve">
+    <value>Video (Wan, Hunyuan)</value>
+  </data>
+  <data name="PromptStudioImagesDrop" xml:space="preserve">
+    <value>Drop images here, or add one below</value>
+  </data>
+  <data name="PromptStudioLanguageInputs" xml:space="preserve">
+    <value>Language Model Inputs</value>
+  </data>
+  <data name="PromptStudioModelInputs" xml:space="preserve">
+    <value>Model Inputs</value>
+  </data>
+  <data name="PromptProfile_Flux3Klein" xml:space="preserve">
+    <value>FLUX.3 Klein</value>
+  </data>
+  <data name="PromptProfile_Ming" xml:space="preserve">
+    <value>Ming Image</value>
+  </data>
+  <data name="PromptStudioStyleAesthetics" xml:space="preserve">
+    <value>Aesthetics</value>
+  </data>
+  <data name="PromptStudioStyleDetail" xml:space="preserve">
+    <value>Photo / Art Style</value>
+  </data>
+  <data name="PromptStudioStyleLighting" xml:space="preserve">
+    <value>Lighting</value>
+  </data>
+  <data name="PromptStudioStyleMedium" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="PromptStudioStylePalette" xml:space="preserve">
+    <value>Color Palette</value>
+  </data>
+  <data name="PromptStudioTemplate" xml:space="preserve">
+    <value>Template</value>
+  </data>
+  <data name="PromptStudioCropRequired" xml:space="preserve">
+    <value>A model input does not match the resolution, re-crop it on the Enhance tab</value>
+  </data>
+  <data name="PromptStudioInputIgnored" xml:space="preserve">
+    <value>not used, over the limit</value>
+  </data>
+  <data name="PromptStudioInputsDrop" xml:space="preserve">
+    <value>Drop images or audio here, or add one below</value>
+  </data>
+  <data name="PromptStudioStructureChange" xml:space="preserve">
+    <value>Changing the structure type clears the layout. Do you want to continue?</value>
+  </data>
+  <data name="PromptProfile_Boogu" xml:space="preserve">
+    <value>Boogu Image</value>
+  </data>
+  <data name="PromptProfile_Fibo" xml:space="preserve">
+    <value>FIBO 2.0</value>
+  </data>
+  <data name="PromptProfile_Flux2" xml:space="preserve">
+    <value>FLUX.2</value>
+  </data>
+  <data name="PromptProfile_Krea2" xml:space="preserve">
+    <value>Krea 2</value>
+  </data>
+  <data name="PromptProfile_Lens" xml:space="preserve">
+    <value>Lens</value>
+  </data>
+  <data name="PromptProfile_LongCat" xml:space="preserve">
+    <value>LongCat Image</value>
+  </data>
+  <data name="PromptProfile_LtxVideo" xml:space="preserve">
+    <value>LTX Video</value>
+  </data>
+  <data name="PromptProfile_SenseNova" xml:space="preserve">
+    <value>SenseNova</value>
+  </data>
 </root>

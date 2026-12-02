@@ -219,7 +219,7 @@
 
             <!--List Item Glow-->
             <LinearGradientBrush x:Key="ListItemGlowBrush" StartPoint="0,0" EndPoint="1,0">
-                <GradientStop Color="#180D72BA" Offset="0"/>
+                <GradientStop Color="#110D72BA" Offset="0"/>
                 <GradientStop Color="#000D72BA" Offset="1"/>
             </LinearGradientBrush>
 

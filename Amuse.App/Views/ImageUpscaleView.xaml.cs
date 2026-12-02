@@ -197,6 +197,8 @@ namespace Amuse.App.Views
                 {
                     Options = _options,
                     Model = CurrentPipeline.UpscaleModel.Name,
+                    Models = HistoryModels.Create(CurrentPipeline),
+                    Inputs = HistoryInput.CreateList(HistoryInput.Create(nameof(SourceImage), _sourceImage)),
                     Source = View.ImageUpscale,
                     OriginalWidth = _sourceImage.Width,
                     OriginalHeight = _sourceImage.Height,
@@ -271,6 +273,8 @@ namespace Amuse.App.Views
                         {
                             Options = automationJob.UpscaleOptions,
                             Model = CurrentPipeline.UpscaleModel.Name,
+                            Models = HistoryModels.Create(CurrentPipeline),
+                            Inputs = HistoryInput.CreateList(HistoryInput.Create(nameof(SourceImage), _sourceImage)),
                             Source = View.ImageUpscale,
                             OriginalWidth = _sourceImage.Width,
                             OriginalHeight = _sourceImage.Height,

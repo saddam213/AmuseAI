@@ -2557,4 +2557,38 @@ Les composants partagés dont ils ont besoin sont aussi mis en file d'attente.</
   <data name="AddSongTemplate" xml:space="preserve">
     <value>Ajouter un modèle de chanson</value>
   </data>
+  <data name="PresetLastUsed" xml:space="preserve">
+    <value>Dernière utilisation</value>
+  </data>
+  <data name="PresetDeleteTitle" xml:space="preserve">
+    <value>Supprimer le préréglage</value>
+  </data>
+  <data name="PresetDeleteMessage" xml:space="preserve">
+    <value>Supprimer le préréglage « {0} » ?</value>
+  </data>
+  <data name="HistoryRestoreTitle" xml:space="preserve">
+    <value>Restaurer l'historique</value>
+  </data>
+  <data name="HistoryModelMissingMessage" xml:space="preserve">
+    <value>Le modèle « {0} » n'est pas installé ou n'est pas disponible dans cette vue, il n'a donc pas été sélectionné.</value>
+  </data>
+  <data name="HistoryInputsMissingMessage" xml:space="preserve">
+    <value>Ces entrées n'ont pas pu être restaurées car leurs fichiers n'existent plus :
+{0}</value>
+  </data>
+  <data name="HistoryRestoreMessage" xml:space="preserve">
+    <value>Cet élément a été créé avec un autre pipeline</value>
+  </data>
+  <data name="HistoryRestoreBody" xml:space="preserve">
+    <value>Élément : {0}
+Chargé : {1}
+
+« Charger le pipeline » remplace les modèles chargés par ceux de l'élément. « Réglages seuls » garde les modèles chargés et applique le prompt et les options de l'élément.</value>
+  </data>
+  <data name="HistoryRestoreLoadPipeline" xml:space="preserve">
+    <value>Charger le pipeline</value>
+  </data>
+  <data name="HistoryRestoreJustSettings" xml:space="preserve">
+    <value>Réglages seuls</value>
+  </data>
 </root>

@@ -73,6 +73,23 @@ namespace Amuse.App.Common
             };
         }
 
+        /// <summary>
+        /// Copies the values of other options onto these options, the controls bound to them follow.
+        /// </summary>
+        /// <param name="options">The options to copy.</param>
+        public void CopyFrom(UpscaleInputOptions options)
+        {
+            if (options is null)
+                return;
+
+            IsTileEnabled = options.IsTileEnabled;
+            TileSize = options.TileSize;
+            Seed = options.Seed;
+            WindowSize = options.WindowSize;
+            TemporalChunkSize = options.TemporalChunkSize;
+        }
+
+
         public bool Equals(UpscaleInputOptions other) => ReferenceEquals(this, other);
         public override int GetHashCode() => RuntimeHelpers.GetHashCode(this);
     }

@@ -498,4 +498,22 @@
   <data name="ToolTip_TrackName" xml:space="preserve">
     <value>Die Spur, an der die Aufgabe arbeitet, z. B. Gesang, Gitarre, Schlagzeug, Bass oder Klavier</value>
   </data>
+  <data name="ToolTip_Preset" xml:space="preserve">
+    <value>Eine gespeicherte Einstellung der Optionen. „Zuletzt verwendet“ ist die Einstellung, die Sie zuletzt mit diesem Modell verwendet haben</value>
+  </data>
+  <data name="ToolTip_PresetSave" xml:space="preserve">
+    <value>Optionen als Voreinstellung speichern</value>
+  </data>
+  <data name="ToolTip_PresetDelete" xml:space="preserve">
+    <value>Ausgewählte Voreinstellung löschen</value>
+  </data>
+  <data name="ToolTip_PresetName" xml:space="preserve">
+    <value>Der Name der Voreinstellung, der Name einer vorhandenen Voreinstellung ersetzt diese</value>
+  </data>
+  <data name="ToolTip_PresetConfirm" xml:space="preserve">
+    <value>Voreinstellung speichern</value>
+  </data>
+  <data name="ToolTip_PresetCancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
 </root>

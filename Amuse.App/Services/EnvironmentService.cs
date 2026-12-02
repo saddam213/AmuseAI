@@ -253,7 +253,8 @@ namespace Amuse.App.Services
 
         /// <summary>
         /// Gets the installed environments that need an update or rebuild, then the backends on the system's devices.
-        /// Vendors can share an environment folder, so an update is only listed when the system has a device from its vendor.
+        /// Vendors can share an environment folder, so an update is only listed when the system has a device from its vendor,
+        /// and a shared folder is listed once, under a vendor that uses it as its default environment when there is one.
         /// </summary>
         /// <param name="includeMissing">if set to <c>true</c> include backends with no installed environment.</param>
         /// <param name="includeInstalled">if set to <c>true</c> include backends that are already installed, to change or try other environments.</param>
@@ -263,7 +264,12 @@ namespace Amuse.App.Services
 
             // Updates
             var systemDevices = _settings.Devices ?? [];
-            foreach (var environment in _settings.Environments.Where(x => x.Status == BackendStatus.Update))
+            var updateEnvironments = _settings.Environments
+                .Where(x => x.Status == BackendStatus.Update)
+                .OrderBy(x => x.Backend)
+                .ThenByDescending(x => x.IsDefault)
+                .ThenBy(x => x.Id);
+            foreach (var environment in updateEnvironments)
             {
                 if (!Exists(environment))
                     continue;

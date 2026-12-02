@@ -1,4 +1,5 @@
-﻿using Serilog;
+﻿using Amuse.App.Common;
+using Serilog;
 using System;
 using System.IO;
 using System.Text.Json;
@@ -17,7 +18,7 @@ namespace Amuse.App
             DefaultOptions = new JsonSerializerOptions
             {
                 WriteIndented = true,
-                Converters = { new JsonStringEnumConverter() },
+                Converters = { new ViewJsonConverter(), new JsonStringEnumConverter() },
                 PropertyNameCaseInsensitive = true
             };
         }

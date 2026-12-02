@@ -394,4 +394,28 @@ If problems persist please try again later.</value>
   <data name="ValidationMcpIconInvalid" xml:space="preserve">
     <value>Icon must be a Font Awesome code such as f1e6</value>
   </data>
+  <data name="PresetSaveTitle" xml:space="preserve">
+    <value>Save Preset Failed</value>
+  </data>
+  <data name="PresetDeleteTitle" xml:space="preserve">
+    <value>Delete Preset Failed</value>
+  </data>
+  <data name="HistoryRestoreTitle" xml:space="preserve">
+    <value>Restore History Failed</value>
+  </data>
+  <data name="PromptStudioTitle" xml:space="preserve">
+    <value>Prompt Studio</value>
+  </data>
+  <data name="PromptEnhanceTitle" xml:space="preserve">
+    <value>Enhance Prompt</value>
+  </data>
+  <data name="PromptEnhanceEmpty" xml:space="preserve">
+    <value>The language model did not write a prompt. Try again, or use another model.</value>
+  </data>
+  <data name="PromptLayoutTitle" xml:space="preserve">
+    <value>Plan Layout</value>
+  </data>
+  <data name="PromptLayoutEmpty" xml:space="preserve">
+    <value>The language model did not write a layout. Try again, or use a larger model.</value>
+  </data>
 </root>
