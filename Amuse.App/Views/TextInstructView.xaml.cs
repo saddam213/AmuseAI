@@ -1,5 +1,6 @@
 ﻿using Amuse.App.Common;
 using Amuse.App.Resources;
+using Amuse.App.Runtime;
 using Amuse.App.Services;
 using Amuse.Common;
 using Microsoft.Extensions.Logging;
@@ -24,8 +25,8 @@ namespace Amuse.App.Views
         /// <summary>
         /// Initializes a new instance of the <see cref="TextInstructView"/> class.
         /// </summary>
-        public TextInstructView(Settings settings, NavigationService navigationService, IModelDownloadService downloadService, IModelAccessService modelAccessService, ILanguageService languageService, IGenerateService generateService, IHistoryService historyService, IToolService toolService, ILogger<TextInstructView> logger)
-            : base(settings, navigationService, downloadService, modelAccessService, languageService, generateService, historyService, toolService, logger)
+        public TextInstructView(Settings settings, NavigationService navigationService, IModelDownloadService downloadService, IModelAccessService modelAccessService, ILlamaCppService llamaCppService, IHistoryService historyService, IToolService toolService, ILogger<TextInstructView> logger)
+            : base(settings, navigationService, downloadService, modelAccessService, llamaCppService.GetHost(View.TextInstruct), historyService, toolService, logger)
         {
             InitializeComponent();
         }
@@ -52,7 +53,7 @@ namespace Amuse.App.Views
         {
             await base.OpenAsync(args);
             if (!IsPipelineLoaded)
-                ModelControl.SetPipeline(LanguageService.Pipeline);
+                ModelControl.SetPipeline(Host.Pipeline);
         }
 
 
@@ -112,7 +113,7 @@ namespace Amuse.App.Views
             catch (Exception ex)
             {
                 Statistics.Clear();
-                IsPipelineLoaded = LanguageService.IsLoaded;
+                IsPipelineLoaded = Host.IsLoaded;
                 Logger.LogError(ex, "[TextInstruct] [Execute] An exception occurred executing pipeline, Elapsed: {Elapsed:c}", Stopwatch.GetElapsedTime(timestamp));
                 await DialogService.ShowErrorAsync(AppErrors.ExecutePipelineTitle, ex.Message);
             }
@@ -200,7 +201,7 @@ namespace Amuse.App.Views
             catch (Exception ex)
             {
                 Statistics.Clear();
-                IsPipelineLoaded = LanguageService.IsLoaded;
+                IsPipelineLoaded = Host.IsLoaded;
                 Logger.LogError(ex, "[TextInstruct] [ExecuteAutomation] An exception occurred executing pipeline, Elapsed: {Elapsed:c}", Stopwatch.GetElapsedTime(timestamp));
                 await DialogService.ShowErrorAsync(AppErrors.ExecuteAutomationTitle, ex.Message);
             }

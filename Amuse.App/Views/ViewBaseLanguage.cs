@@ -2,6 +2,7 @@
 using Amuse.App.Controls;
 using Amuse.App.Dialogs;
 using Amuse.App.Resources;
+using Amuse.App.Runtime;
 using Amuse.App.Services;
 using Microsoft.Extensions.Logging;
 using System;
@@ -34,17 +35,17 @@ namespace Amuse.App.Views
         /// <summary>
         /// Initializes a new instance of the <see cref="ViewBaseLanguage"/> class.
         /// </summary>
-        public ViewBaseLanguage(Settings settings, NavigationService navigationService, IModelDownloadService downloadService, IModelAccessService modelAccessService, ILanguageService languageService, IGenerateService generateService, IHistoryService historyService, IToolService toolService, ILogger logger)
+        /// <param name="host">The llama.cpp host the view's language models run in.</param>
+        public ViewBaseLanguage(Settings settings, NavigationService navigationService, IModelDownloadService downloadService, IModelAccessService modelAccessService, BackendHost host, IHistoryService historyService, IToolService toolService, ILogger logger)
             : base(settings, navigationService, downloadService, modelAccessService, historyService, logger)
         {
-            LanguageService = languageService;
-            GenerateService = generateService;
+            Host = host;
             ToolService = toolService;
             Statistics = new StatisticsModel(Dispatcher);
             ProgressCallback = new Progress<RunProgress>(OnProgress);
             ExecuteCommand = new AsyncRelayCommand(() => ExecutePipelineAsync(ExecuteAsync), CanExecute);
             ExecuteAutomationCommand = new AsyncRelayCommand(() => ExecutePipelineAsync(ExecuteAutomationAsync), CanExecuteAutomation);
-            StopCommand = new AsyncRelayCommand(LanguageService.StopAsync);
+            StopCommand = new AsyncRelayCommand(Host.StopAsync);
             PipelineProgressCallback = new Progress<PipelineProgress>(OnProgress);
             AutomationProgress = new ProgressInfo();
             AllowDrop = true;
@@ -54,14 +55,9 @@ namespace Amuse.App.Views
         }
 
         /// <summary>
-        /// Gets the language service.
+        /// Gets the host the view's language models run in.
         /// </summary>
-        public ILanguageService LanguageService { get; }
-
-        /// <summary>
-        /// Gets the generate service, its diffusion model can stay loaded next to the language model.
-        /// </summary>
-        public IGenerateService GenerateService { get; }
+        public BackendHost Host { get; }
 
         /// <summary>
         /// Gets the tool service.
@@ -204,7 +200,7 @@ namespace Amuse.App.Views
         /// <param name="args">The arguments.</param>
         public override Task OpenAsync(OpenViewArgs args = null)
         {
-            IsPipelineLoaded = LanguageService.IsLoaded && LanguageService.Pipeline == CurrentPipeline;
+            IsPipelineLoaded = Host.IsLoaded && Host.Pipeline == CurrentPipeline;
             Logger.LogInformation("[{View}] [Open] View opened, IsPipelineLoaded: {IsPipelineLoaded}", ViewName, IsPipelineLoaded);
             _ = ConnectToolsAsync();
             return base.OpenAsync(args);
@@ -268,9 +264,9 @@ namespace Amuse.App.Views
 
             try
             {
-                if (LanguageService.IsLoaded)
+                if (Host.IsLoaded)
                 {
-                    await LanguageService.UnloadAsync();
+                    await Host.UnloadAsync();
                     Logger.LogInformation("[{View}] [UnloadPipeline] Unloaded language model.", ViewName);
                 }
 
@@ -291,7 +287,7 @@ namespace Amuse.App.Views
         /// </summary>
         protected virtual bool CanExecute()
         {
-            return !LanguageService.IsExecuting;
+            return !Host.IsExecuting;
         }
 
 
@@ -312,10 +308,10 @@ namespace Amuse.App.Views
             await base.CancelAsync();
 
             var timestamp = Stopwatch.GetTimestamp();
-            if (LanguageService.CanCancel)
+            if (Host.CanCancel)
             {
                 Logger.LogInformation("[{View}] [Cancel] Canceling generation process...", ViewName);
-                await LanguageService.CancelAsync();
+                await Host.CancelAsync();
                 Logger.LogInformation("[{View}] [Cancel] Generation process canceled, Elapsed: {Elapsed:c}", ViewName, Stopwatch.GetElapsedTime(timestamp));
             }
         }
@@ -326,7 +322,7 @@ namespace Amuse.App.Views
         /// </summary>
         protected override bool CanCancel()
         {
-            return base.CanCancel() || LanguageService.CanCancel;
+            return base.CanCancel() || Host.CanCancel;
         }
 
 
@@ -338,32 +334,13 @@ namespace Amuse.App.Views
             var timestamp = Stopwatch.GetTimestamp();
             if (CurrentPipeline.LanguageModel is not null)
             {
-                if (LanguageService.IsLoaded)
-                {
-                    if (LanguageService.Pipeline.IsLoadRequired(CurrentPipeline))
-                    {
-                        Logger.LogInformation("[{View}] [LoadLanguageModel] Loading language model {Name}...", ViewName, CurrentPipeline.LanguageModel.Name);
-                        await LanguageService.LoadAsync(CurrentPipeline, PipelineProgressCallback);
-                    }
-                    else if (LanguageService.Pipeline.IsReloadRequired(CurrentPipeline))
-                    {
-                        Logger.LogInformation("[{View}] [LoadLanguageModel] Reloading language model {Name}...", ViewName, CurrentPipeline.LanguageModel.Name);
-                        await LanguageService.ReloadAsync(CurrentPipeline, PipelineProgressCallback);
-                    }
-                    else
-                    {
-                        await LanguageService.UpdateAsync(CurrentPipeline);
-                    }
-                    return true;
-                }
-
                 Logger.LogInformation("[{View}] [LoadLanguageModel] Loading language model {Name}...", ViewName, CurrentPipeline.LanguageModel.Name);
-                await LanguageService.LoadAsync(CurrentPipeline, PipelineProgressCallback);
+                await Host.LoadAsync(View, CurrentPipeline, PipelineProgressCallback);
                 Logger.LogInformation("[{View}] [LoadLanguageModel] Successfully loaded language model, Elapsed: {Elapsed:c}", ViewName, Stopwatch.GetElapsedTime(timestamp));
                 return true;
             }
 
-            await LanguageService.UnloadAsync();
+            await Host.UnloadAsync();
             Logger.LogInformation("[{View}] [LoadLanguageModel] Unloaded language model.", ViewName);
             return false;
         }
@@ -378,7 +355,7 @@ namespace Amuse.App.Views
             var timestamp = Stopwatch.GetTimestamp();
             Logger.LogInformation("[{View}] [ExecuteLanguageModel] Executing language model...", ViewName);
 
-            var textResult = await LanguageService.GenerateTextAsync(options);
+            var textResult = await Host.GenerateTextAsync(options, PipelineProgressCallback);
 
             Logger.LogInformation("[{View}] [ExecuteLanguageModel] Execution complete, Elapsed: {Elapsed:c}", ViewName, Stopwatch.GetElapsedTime(timestamp));
             return textResult;
@@ -462,7 +439,7 @@ namespace Amuse.App.Views
                 }
                 else
                 {
-                    if (LanguageService.IsExecuting)
+                    if (Host.IsExecuting)
                     {
                         var message = progress.Subkey == "Transformer" && Options.Beams > 1
                             ? AppDefault.GeneratingBeamResults
@@ -629,7 +606,7 @@ namespace Amuse.App.Views
         /// <param name="e">The <see cref="DragEventArgs"/> instance containing the event data.</param>
         private DiffusionHistory GetDraggedHistory(DragEventArgs e)
         {
-            if (IsAutomating || IsPipelineBusy || LanguageService.IsExecuting)
+            if (IsAutomating || IsPipelineBusy || Host.IsExecuting)
                 return null;
 
             var file = GetDraggedHistoryFile(e);

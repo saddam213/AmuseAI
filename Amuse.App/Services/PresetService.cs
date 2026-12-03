@@ -8,11 +8,10 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace Amuse.App.Presets
+namespace Amuse.App.Services
 {
     /// <summary>
-    /// The presets of the user: the named presets of each pipeline, and the setup that was last used with each model in each view.
-    /// They are kept in UserSettings.json.
+    /// The presets of the user: the named presets of each pipeline
     /// </summary>
     public sealed class PresetService : IPresetService
     {

@@ -1,5 +1,6 @@
 ﻿using Amuse.App.Common;
 using Amuse.App.Resources;
+using Amuse.App.Runtime;
 using Amuse.App.Services;
 using Microsoft.Extensions.Logging;
 using System;
@@ -24,8 +25,8 @@ namespace Amuse.App.Views
         /// <summary>
         /// Initializes a new instance of the <see cref="TextToAudioView"/> class.
         /// </summary>
-        public TextToAudioView(Settings settings, NavigationService navigationService, IModelDownloadService downloadService, IModelAccessService modelAccessService, IAudioService audioService, ILanguageService languageService, IExtractService extractService, IUpscaleService upscaleService, IHistoryService historyService, ILogger<TextToAudioView> logger)
-            : base(settings, navigationService, downloadService, modelAccessService, audioService, languageService, extractService, upscaleService, historyService, logger)
+        public TextToAudioView(Settings settings, NavigationService navigationService, IModelDownloadService downloadService, IModelAccessService modelAccessService, IAudioCppService audioCppService, IExtractService extractService, IUpscaleService upscaleService, IHistoryService historyService, ILogger<TextToAudioView> logger)
+            : base(settings, navigationService, downloadService, modelAccessService, audioCppService.GetHost(View.TextToAudio), extractService, upscaleService, historyService, logger)
         {
             _sourceText = new TextInput(string.Empty);
             InitializeComponent();
@@ -51,7 +52,7 @@ namespace Amuse.App.Views
         {
             await base.OpenAsync(args);
             if (!IsPipelineLoaded)
-                ModelControl.SetPipeline(GenerateService.Pipeline);
+                ModelControl.SetPipeline(Host.Pipeline);
         }
 
 
@@ -100,7 +101,7 @@ namespace Amuse.App.Views
             catch (Exception ex)
             {
                 Statistics.Clear();
-                IsPipelineLoaded = GenerateService.IsLoaded;
+                IsPipelineLoaded = Host.IsLoaded;
                 Logger.LogError(ex, "[TextToAudio] [Execute] An exception occurred executing pipeline, Elapsed: {Elapsed:c}", Stopwatch.GetElapsedTime(timestamp));
                 await DialogService.ShowErrorAsync(AppErrors.ExecutePipelineTitle, ex.Message);
             }
@@ -163,7 +164,7 @@ namespace Amuse.App.Views
             catch (Exception ex)
             {
                 Statistics.Clear();
-                IsPipelineLoaded = GenerateService.IsLoaded;
+                IsPipelineLoaded = Host.IsLoaded;
                 Logger.LogError(ex, "[TextToAudio] [ExecuteAutomation] An exception occurred executing pipeline, Elapsed: {Elapsed:c}", Stopwatch.GetElapsedTime(timestamp));
                 await DialogService.ShowErrorAsync(AppErrors.ExecuteAutomationTitle, ex.Message);
             }

@@ -23,8 +23,8 @@
                 <DockPanel x:Name="LeftPanelContainer" Margin="4" IsEnabled="{Binding IsViewBusy, Converter={StaticResource InverseBoolConverter}, Mode=OneWay}">
 
                     <!--ModelControl-->
-                    <Grid DockPanel.Dock="Top" IsEnabled="{Binding LanguageService.IsLoading, Converter={StaticResource InverseBoolConverter}, Mode=OneWay}">
-                        <Grid IsEnabled="{Binding LanguageService.IsExecuting, Converter={StaticResource InverseBoolConverter}, Mode=OneWay}">
+                    <Grid DockPanel.Dock="Top" IsEnabled="{Binding Host.IsLoading, Converter={StaticResource InverseBoolConverter}, Mode=OneWay}">
+                        <Grid IsEnabled="{Binding Host.IsExecuting, Converter={StaticResource InverseBoolConverter}, Mode=OneWay}">
                             <Grid IsEnabled="{Binding IsPipelineBusy, Converter={StaticResource InverseBoolConverter}, Mode=OneWay}">
                                 <Controls:LanguageModelControl
                                     x:Name="ModelControl"
@@ -44,16 +44,16 @@
                         <!--Execute/Cancel-->
                         <UniformGrid DockPanel.Dock="Bottom" Columns="2" Height="30" >
                             <DockPanel>
-                                <Button DockPanel.Dock="Left" Width="30" Command="{Binding StopCommand, Mode=OneWay}" Visibility="{Binding LanguageService.IsCanceling, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneWay}" ToolTip="{CommonControls:Localize ToolTip_GenerateStop}" ToolTipService.InitialShowDelay="200">
+                                <Button DockPanel.Dock="Left" Width="30" Command="{Binding StopCommand, Mode=OneWay}" Visibility="{Binding Host.IsCanceling, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneWay}" ToolTip="{CommonControls:Localize ToolTip_GenerateStop}" ToolTipService.InitialShowDelay="200">
                                     <CommonControls:FontAwesome Icon="f00d" Color="{StaticResource DangerColour}" />
                                 </Button>
-                                <Grid IsEnabled="{Binding LanguageService.IsCanceling, Converter={StaticResource InverseBoolConverter}, Mode=OneWay}">
+                                <Grid IsEnabled="{Binding Host.IsCanceling, Converter={StaticResource InverseBoolConverter}, Mode=OneWay}">
                                     <Button Command="{Binding CancelCommand, Mode=OneWay}" >
                                         <Button.Style>
                                             <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Type Button}}">
                                                 <Setter Property="Content" Value="{CommonControls:Localize Cancel}" />
                                                 <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding LanguageService.IsCanceling, Mode=OneWay}" Value="True">
+                                                    <DataTrigger Binding="{Binding Host.IsCanceling, Mode=OneWay}" Value="True">
                                                         <Setter Property="Content" Value="{CommonControls:Localize Canceling}" />
                                                     </DataTrigger>
                                                 </Style.Triggers>
@@ -69,7 +69,7 @@
                         </UniformGrid>
 
                         <!--InputControl-->
-                        <Grid IsEnabled="{Binding LanguageService.IsLoaded, Mode=OneWay}" >
+                        <Grid IsEnabled="{Binding Host.IsLoaded, Mode=OneWay}" >
                             <Controls:LanguageInputControl 
                                 x:Name="InputControl"
                                 ViewType="ImageToText"
@@ -81,7 +81,7 @@
                                 AutomationOptions="{Binding AutomationOptions, Mode=OneWayToSource}"
                                 AutomationProgress="{Binding AutomationProgress, Mode=OneWay}"
                                 Pipeline="{Binding CurrentPipeline, Mode=OneWay}" 
-                                IsExecuting="{Binding LanguageService.IsExecuting, Mode=OneWay}"
+                                IsExecuting="{Binding Host.IsExecuting, Mode=OneWay}"
                                 IsAutomating="{Binding IsAutomating, Mode=OneWay}"
                                 ToolService="{Binding ToolService, Mode=OneTime}"
                                 IsEnabled="{Binding CurrentPipeline, Converter={StaticResource InverseNullBooleanConverter}, Mode=OneWay}"/>
@@ -313,7 +313,7 @@
                                     x:Name="TextResultElement" 
                                     Settings="{Binding Settings, Mode=OneWay}"
                                     MaxTokenLength="{Binding Options.MaxLength, Mode=OneWay}"
-                                    IsInputEnabled="{Binding LanguageService.IsExecuting,UpdateSourceTrigger=PropertyChanged, Mode=OneWay, Converter={StaticResource InverseBoolConverter}}">
+                                    IsInputEnabled="{Binding Host.IsExecuting,UpdateSourceTrigger=PropertyChanged, Mode=OneWay, Converter={StaticResource InverseBoolConverter}}">
                                     <Controls:TextResultControl.Style>
                                         <Style TargetType="{x:Type Controls:TextResultControl}">
                                             <Setter Property="IsMultipleBeamResult" Value="True" />

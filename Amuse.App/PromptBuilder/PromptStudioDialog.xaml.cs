@@ -1,5 +1,6 @@
 ﻿using Amuse.App.Common;
 using Amuse.App.Resources;
+using Amuse.App.Runtime;
 using Amuse.App.Services;
 using Amuse.App.Views;
 using Amuse.Common;
@@ -43,7 +44,7 @@ namespace Amuse.App.PromptBuilder
         private const int LayoutMaxLength = 1200;
         private readonly ILogger _logger;
         private readonly IPromptService _promptService;
-        private readonly IGenerateService _generateService;
+        private readonly BackendHost _diffusionHost;
         private readonly IHistoryService _historyService;
         private readonly NavigationService _navigationService;
         private readonly IProgress<PipelineProgress> _progressCallback;
@@ -105,15 +106,15 @@ namespace Amuse.App.PromptBuilder
         /// Initializes a new instance of the <see cref="PromptStudioDialog"/> class.
         /// </summary>
         /// <param name="promptService">The prompt service.</param>
-        /// <param name="generateService">The generate service, the language model is not loaded while the diffusion model is busy.</param>
+        /// <param name="stableDiffusionCppService">The StableDiffusion.cpp service, the language model is not loaded while the diffusion model is busy.</param>
         /// <param name="historyService">The history service.</param>
         /// <param name="navigationService">The navigation service.</param>
         /// <param name="logger">The logger.</param>
-        public PromptStudioDialog(IPromptService promptService, IGenerateService generateService, IHistoryService historyService, NavigationService navigationService, ILogger<PromptStudioDialog> logger)
+        public PromptStudioDialog(IPromptService promptService, IStableDiffusionCppService stableDiffusionCppService, IHistoryService historyService, NavigationService navigationService, ILogger<PromptStudioDialog> logger)
         {
             _logger = logger;
             _promptService = promptService;
-            _generateService = generateService;
+            _diffusionHost = stableDiffusionCppService.Generate;
             _historyService = historyService;
             _navigationService = navigationService;
             _progressCallback = new ProgressCallback(OnProgress);
@@ -1609,7 +1610,7 @@ namespace Amuse.App.PromptBuilder
         /// <returns><c>true</c> when the language model can be used.</returns>
         private async Task<bool> BeginLanguageAsync()
         {
-            if (_generateService.IsExecuting || _generateService.IsLoading)
+            if (_diffusionHost.IsExecuting || _diffusionHost.IsLoading)
             {
                 _logger.LogInformation("[PromptStudio] [BeginLanguage] The diffusion model is loading or generating, language model not used");
                 await DialogService.ShowMessageAsync(AppDefault.ModelBusyTitle, AppDefault.ModelBusyMessage, MessageDialogType.Ok, MessageBoxIconType.Info, MessageBoxStyleType.Info);

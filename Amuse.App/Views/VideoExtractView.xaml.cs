@@ -171,7 +171,7 @@ namespace Amuse.App.Views
         /// </summary>
         private bool IsModelOwner()
         {
-            return ModelAccessService.IsExtractModelOwner(View);
+            return ModelAccessService.IsExtractModelOwner();
         }
 
 

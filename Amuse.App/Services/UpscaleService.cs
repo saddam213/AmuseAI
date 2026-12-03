@@ -21,18 +21,12 @@ namespace Amuse.App.Services
     public sealed class UpscaleService : ServiceBase, IUpscaleService
     {
         private readonly ILogger _logger;
-        private readonly Settings _settings;
-        private readonly IToolService _toolService;
         private readonly IMediaService _mediaService;
-        private readonly IEnvironmentService _environmentService;
-        private readonly IGenerateService _generateService;
-        private readonly ILanguageService _languageService;
-        private readonly IAudioService _audioService;
+        private readonly IMemoryService _memoryService;
+        private readonly BackendHost _host;
         private readonly SemaphoreSlim _operationLock = new SemaphoreSlim(1, 1);
         private PipelineModel _currentPipeline;
-        private BackendClient _backendClient;
         private CancellationTokenSource _cancellationTokenSource;
-        private IProgress<RunProgress> _executeProgress;
         private int _loadedTileSize;
         private bool _isLoadedUntiled;
         private bool _isLoadDeferred;
@@ -44,24 +38,16 @@ namespace Amuse.App.Services
         /// <summary>
         /// Initializes a new instance of the <see cref="UpscaleService"/> class.
         /// </summary>
-        /// <param name="settings">The settings.</param>
-        /// <param name="environmentService">The environment service.</param>
-        /// <param name="toolService">The tool service.</param>
+        /// <param name="stableDiffusionCppService">The StableDiffusion.cpp service, its Upscale host runs the upscaler.</param>
+        /// <param name="memoryService">The memory service, the upscaler's memory mode leaves room for the models loaded on its device.</param>
         /// <param name="mediaService">The media service.</param>
-        /// <param name="generateService">The generate service, its loaded model shares the device memory.</param>
-        /// <param name="languageService">The language service, its loaded model shares the device memory.</param>
-        /// <param name="audioService">The audio service, its loaded model shares the device memory.</param>
         /// <param name="logger">The logger.</param>
-        public UpscaleService(Settings settings, IEnvironmentService environmentService, IToolService toolService, IMediaService mediaService, IGenerateService generateService, ILanguageService languageService, IAudioService audioService, ILogger<UpscaleService> logger)
+        public UpscaleService(IStableDiffusionCppService stableDiffusionCppService, IMemoryService memoryService, IMediaService mediaService, ILogger<UpscaleService> logger)
         {
             _logger = logger;
-            _settings = settings;
-            _toolService = toolService;
             _mediaService = mediaService;
-            _environmentService = environmentService;
-            _generateService = generateService;
-            _languageService = languageService;
-            _audioService = audioService;
+            _memoryService = memoryService;
+            _host = stableDiffusionCppService.Upscale;
         }
 
         /// <summary>
@@ -121,7 +107,6 @@ namespace Amuse.App.Services
                 IsLoading = true;
                 using (_cancellationTokenSource = new CancellationTokenSource())
                 {
-                    // Deferred, a disabled tile option resolves to the input size, the first execute loads the host
                     var defaultOptions = pipeline.UpscaleModel.DefaultOptions;
                     if (IsLoadTileSize(pipeline.UpscaleModel) && !defaultOptions.IsTileEnabled)
                     {
@@ -132,7 +117,7 @@ namespace Amuse.App.Services
 
                     // Load
                     var tileSize = defaultOptions?.IsTileEnabled == true ? defaultOptions.TileSize : 0;
-                    await LoadBackendAsync(pipeline, tileSize, false, _cancellationTokenSource.Token);
+                    await LoadHostAsync(pipeline, tileSize, false, _cancellationTokenSource.Token);
                     _logger.LogInformation("[UpscaleService] [Load] Upscale model loaded, Elapsed: {Elapsed:c}", Stopwatch.GetElapsedTime(timestamp));
                 }
             }
@@ -176,8 +161,7 @@ namespace Amuse.App.Services
                     await EnsureTileSizeAsync(request.Options, request.Image.Width, request.Image.Height, cancellationToken);
 
                     // Upscale
-                    _executeProgress = progressCallback;
-                    return await RunOnBackendAsync(() => _backendClient.UpscaleImageAsync(request.Image, request.Options));
+                    return await _host.UpscaleImageAsync(request.Image, request.Options, CreateHostProgress(progressCallback));
                 }
             }
             catch (OperationCanceledException)
@@ -185,9 +169,14 @@ namespace Amuse.App.Services
                 _logger.LogInformation("[UpscaleService] [Execute] Image upscale cancelled.");
                 throw;
             }
+            catch (Exception ex) when (!_host.IsLoaded)
+            {
+                _logger.LogError(ex, "[UpscaleService] [Execute] Upscale failed, the upscale host was stopped.");
+                ClearState();
+                throw;
+            }
             finally
             {
-                _executeProgress = null;
                 IsExecuting = false;
                 _operationLock.Release();
             }
@@ -215,8 +204,7 @@ namespace Amuse.App.Services
                     {
                         // Video upscaler, the whole video in one pass
                         var videoSequence = await request.VideoStream.GetSequenceAsync(includeAudio: true, cancellationToken: cancellationToken);
-                        _executeProgress = progressCallback;
-                        var resultVideo = await RunOnBackendAsync(() => _backendClient.UpscaleVideoAsync(videoSequence, request.Options));
+                        var resultVideo = await _host.UpscaleVideoAsync(videoSequence, request.Options, CreateHostProgress(progressCallback));
                         await resultVideo.SaveAsync(videoFileName, cancellationToken);
                         return new VideoInputStream(videoFileName);
                     }
@@ -226,14 +214,11 @@ namespace Amuse.App.Services
 
                     // Image upscaler, the frames are streamed through the host
                     var inputFrames = request.VideoStream.GetAsync(cancellationToken: cancellationToken);
-                    var upscaledFrames = _backendClient.UpscaleVideoStreamAsync(inputFrames, request.Options, cancellationToken);
+                    var upscaledFrames = _host.UpscaleVideoStreamAsync(inputFrames, request.Options, null, cancellationToken);
                     var resultFrames = ReportProgressAsync(upscaledFrames, request.VideoStream.FrameCount, progressCallback, cancellationToken);
                     var audioSourceFile = request.VideoStream.HasAudio ? request.VideoStream.SourceFile : null;
-                    return await RunOnBackendAsync(async () =>
-                    {
-                        await resultFrames.SaveAsync(videoFileName, audioSourceFile: audioSourceFile, cancellationToken: cancellationToken);
-                        return await VideoInputStream.CreateAsync(videoFileName);
-                    });
+                    await resultFrames.SaveAsync(videoFileName, audioSourceFile: audioSourceFile, cancellationToken: cancellationToken);
+                    return await VideoInputStream.CreateAsync(videoFileName);
                 }
             }
             catch (OperationCanceledException)
@@ -241,9 +226,14 @@ namespace Amuse.App.Services
                 _logger.LogInformation("[UpscaleService] [Execute] Video upscale cancelled.");
                 throw;
             }
+            catch (Exception ex) when (!_host.IsLoaded)
+            {
+                _logger.LogError(ex, "[UpscaleService] [Execute] Upscale failed, the upscale host was stopped.");
+                ClearState();
+                throw;
+            }
             finally
             {
-                _executeProgress = null;
                 IsExecuting = false;
                 _operationLock.Release();
             }
@@ -256,9 +246,7 @@ namespace Amuse.App.Services
         public async Task CancelAsync()
         {
             await _cancellationTokenSource.SafeCancelAsync();
-            var backendClient = _backendClient;
-            if (backendClient is not null)
-                await backendClient.CancelAsync();
+            await _host.CancelAsync();
         }
 
 
@@ -267,12 +255,11 @@ namespace Amuse.App.Services
         /// </summary>
         public async Task UnloadAsync()
         {
-            // Interrupt a running load or execute, then wait for it to finish
             await CancelAsync();
             await _operationLock.WaitAsync();
             try
             {
-                await UnloadBackendAsync();
+                await UnloadHostAsync();
                 IsLoaded = false;
                 IsLoading = false;
                 IsExecuting = false;
@@ -285,17 +272,17 @@ namespace Amuse.App.Services
 
 
         /// <summary>
-        /// Loads the upscale model into a new backend host, the pipeline is set before the host loads so its owner and model are known while it is loading.
+        /// Loads the upscale model into the upscale host
         /// </summary>
         /// <param name="pipeline">The pipeline.</param>
         /// <param name="tileSize">The tile size, StableDiffusionCpp sets it when the model loads.</param>
         /// <param name="isUntiled">Whether the tile size is a single tile covering the input, tiling disabled.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
-        private async Task LoadBackendAsync(PipelineModel pipeline, int tileSize, bool isUntiled, CancellationToken cancellationToken)
+        private async Task LoadHostAsync(PipelineModel pipeline, int tileSize, bool isUntiled, CancellationToken cancellationToken)
         {
-            // Unload
-            await UnloadBackendAsync();
-            cancellationToken.ThrowIfCancellationRequested();
+            // Pipeline
+            IsLoaded = false;
+            _isLoadDeferred = false;
             _currentPipeline = pipeline;
 
             // Tile size is a load option for StableDiffusionCpp image upscalers
@@ -308,7 +295,7 @@ namespace Amuse.App.Services
             }
 
             // Load, upscalers use the backend defaults rather than the view's execution options
-            var memoryMode = GetMemoryMode(pipeline);
+            var memoryMode = _memoryService.ResolveMemoryMode(model.MemorySize, pipeline.Device, _host);
             _logger.LogInformation("[UpscaleService] [Load] Loading upscale model {Name}, Backend: {Backend}, MemoryMode: {MemoryMode}, TileSize: {TileSize}...", model.Name, model.Backend, memoryMode, tileSize);
             var upscalePipeline = new PipelineModel
             {
@@ -317,16 +304,14 @@ namespace Amuse.App.Services
                 ViewType = pipeline.ViewType,
                 MemoryMode = memoryMode
             };
-            _backendClient = CreateBackendClient(model.Backend);
             try
             {
-                await _backendClient.LoadAsync(upscalePipeline, new Progress<Amuse.Common.PipelineProgress>(OnHostProgress));
+                await _host.LoadAsync(pipeline.ViewType, upscalePipeline, null);
                 cancellationToken.ThrowIfCancellationRequested();
             }
             catch (Exception)
             {
-                // Never leave a disconnected client behind
-                await UnloadBackendAsync();
+                await UnloadHostAsync();
                 throw;
             }
 
@@ -346,7 +331,7 @@ namespace Amuse.App.Services
         private async Task DeferLoadAsync(PipelineModel pipeline)
         {
             // Unload
-            await UnloadBackendAsync();
+            await UnloadHostAsync();
 
             // Result, an untiled zero tile size is reloaded by the first execute
             _currentPipeline = pipeline;
@@ -394,32 +379,8 @@ namespace Amuse.App.Services
 
             var timestamp = Stopwatch.GetTimestamp();
             _logger.LogInformation("[UpscaleService] [Execute] Tile size changed from {OldTileSize} to {TileSize}, reloading upscale model...", _loadedTileSize, tileSize);
-            await LoadBackendAsync(pipeline, tileSize, isUntiled, cancellationToken);
+            await LoadHostAsync(pipeline, tileSize, isUntiled, cancellationToken);
             _logger.LogInformation("[UpscaleService] [Execute] Upscale model reloaded, Elapsed: {Elapsed:c}", Stopwatch.GetElapsedTime(timestamp));
-        }
-
-
-        /// <summary>
-        /// Runs a call on the backend host, stopping the host when the call fails in a way that requires it.
-        /// </summary>
-        /// <typeparam name="T">The result type.</typeparam>
-        /// <param name="backendCall">The backend call.</param>
-        private async Task<T> RunOnBackendAsync<T>(Func<Task<T>> backendCall)
-        {
-            try
-            {
-                return await backendCall();
-            }
-            catch (OperationCanceledException)
-            {
-                throw;
-            }
-            catch (Exception ex) when (IsHostFailed())
-            {
-                _logger.LogError(ex, "[UpscaleService] [Execute] Upscale failed, stopping the upscale host.");
-                await UnloadBackendOnErrorAsync();
-                throw;
-            }
         }
 
 
@@ -441,42 +402,32 @@ namespace Amuse.App.Services
 
 
         /// <summary>
+        /// Creates the host progress of an execute, the host step progress is reported to the execute progress callback.
+        /// </summary>
+        /// <param name="progressCallback">The execute progress callback.</param>
+        private static IProgress<Amuse.Common.PipelineProgress> CreateHostProgress(IProgress<RunProgress> progressCallback)
+        {
+            if (progressCallback is null)
+                return null;
+
+            return new SyncProgress<Amuse.Common.PipelineProgress>(progress =>
+            {
+                if (progress.Maximum > 0)
+                    progressCallback.Report(new RunProgress(progress.Value, progress.Maximum));
+            });
+        }
+
+
+        /// <summary>
         /// Gets the loaded upscale model.
         /// </summary>
         /// <exception cref="InvalidOperationException">No upscale model is loaded</exception>
         private UpscaleModel GetLoadedModel()
         {
-            if (!_isLoaded || (_backendClient is null && !_isLoadDeferred) || _currentPipeline?.UpscaleModel is null)
+            if (!_isLoaded || (!_host.IsLoaded && !_isLoadDeferred) || _currentPipeline?.UpscaleModel is null)
                 throw new InvalidOperationException(AppErrors.UpscaleModelNotLoaded);
 
             return _currentPipeline.UpscaleModel;
-        }
-
-
-        /// <summary>
-        /// Gets the memory mode for the upscaler, from the device memory left by the generate, language and audio models loaded on the same device.
-        /// </summary>
-        /// <param name="pipeline">The pipeline.</param>
-        private MemoryMode GetMemoryMode(PipelineModel pipeline)
-        {
-            var device = pipeline.Device;
-            var reservedMemory = GetReservedMemory(_generateService.Pipeline, device) + GetReservedMemory(_languageService.Pipeline, device) + GetReservedMemory(_audioService.Pipeline, device);
-            var availableMemory = Math.Max(0, device.MemoryGB - (int)Math.Ceiling(reservedMemory));
-            return Extensions.ResolveMemoryMode(pipeline.UpscaleModel.MemorySize, availableMemory);
-        }
-
-
-        /// <summary>
-        /// Gets the device memory used by the model loaded in a pipeline, zero when it is loaded on another device.
-        /// </summary>
-        /// <param name="loadedPipeline">The loaded pipeline.</param>
-        /// <param name="device">The device.</param>
-        private static float GetReservedMemory(PipelineModel loadedPipeline, DeviceModel device)
-        {
-            if (loadedPipeline?.Device != device)
-                return 0;
-
-            return loadedPipeline.GenerateModel?.GetMemorySize(loadedPipeline.CheckpointType) ?? 0;
         }
 
 
@@ -494,41 +445,13 @@ namespace Amuse.App.Services
 
 
         /// <summary>
-        /// Relays the host step progress to the current execute progress callback.
+        /// Unloads the upscale host and clears the loaded model.
         /// </summary>
-        /// <param name="progress">The host progress.</param>
-        private void OnHostProgress(Amuse.Common.PipelineProgress progress)
-        {
-            if (_executeProgress is null || progress.Maximum <= 0)
-                return;
-
-            _executeProgress.Report(new RunProgress(progress.Value, progress.Maximum));
-        }
-
-
-        /// <summary>
-        /// Creates the backend client for the upscale model backend, upscale hosts run separately from the generate hosts.
-        /// </summary>
-        /// <param name="backend">The backend.</param>
-        private BackendClient CreateBackendClient(BackendType backend)
-        {
-            return backend switch
-            {
-                BackendType.StableDiffusionCpp => new StableDiffusionCppClient(_settings, _toolService, _mediaService, _environmentService, _logger, ServerType.StableDiffusionCppUpscale),
-                _ => throw new NotSupportedException(string.Format(AppErrors.UpscaleBackendNotSupported, backend))
-            };
-        }
-
-
-        /// <summary>
-        /// Unloads the backend client and stops its host.
-        /// </summary>
-        private async Task UnloadBackendAsync()
+        private async Task UnloadHostAsync()
         {
             try
             {
-                if (_backendClient is not null)
-                    await _backendClient.UnloadAsync();
+                await _host.UnloadAsync();
             }
             catch (Exception ex)
             {
@@ -536,50 +459,22 @@ namespace Amuse.App.Services
             }
             finally
             {
-                _backendClient?.Dispose();
-                _backendClient = null;
-                _currentPipeline = null;
-                _defaultOptions = null;
-                _loadedTileSize = 0;
-                _isLoadedUntiled = false;
-                _isLoadDeferred = false;
-                IsLoaded = false;
+                ClearState();
             }
         }
 
 
         /// <summary>
-        /// Determines whether an execution error requires the upscale host to be stopped,
-        /// the backend stops on any error, or the host connection was lost.
+        /// Clears the loaded model, the host process is stopped or was never started.
         /// </summary>
-        private bool IsHostFailed()
+        private void ClearState()
         {
-            return _backendClient is not null
-                && (_backendClient.StopHostOnException || !_backendClient.IsConnected);
-        }
-
-
-        /// <summary>
-        /// Stops the backend host after an execution error.
-        /// </summary>
-        private async Task UnloadBackendOnErrorAsync()
-        {
-            try
-            {
-                await _backendClient.StopAsync();
-            }
-            catch (Exception) { }
-            finally
-            {
-                _backendClient?.Dispose();
-                _backendClient = null;
-                _currentPipeline = null;
-                _defaultOptions = null;
-                _loadedTileSize = 0;
-                _isLoadedUntiled = false;
-                _isLoadDeferred = false;
-                IsLoaded = false;
-            }
+            _currentPipeline = null;
+            _defaultOptions = null;
+            _loadedTileSize = 0;
+            _isLoadedUntiled = false;
+            _isLoadDeferred = false;
+            IsLoaded = false;
         }
     }
 

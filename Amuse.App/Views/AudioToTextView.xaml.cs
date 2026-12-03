@@ -1,5 +1,6 @@
 ﻿using Amuse.App.Common;
 using Amuse.App.Resources;
+using Amuse.App.Runtime;
 using Amuse.App.Services;
 using Amuse.Common;
 using Microsoft.Extensions.Logging;
@@ -30,8 +31,8 @@ namespace Amuse.App.Views
         /// <summary>
         /// Initializes a new instance of the <see cref="AudioToTextView"/> class.
         /// </summary>
-        public AudioToTextView(Settings settings, NavigationService navigationService, IModelDownloadService downloadService, IModelAccessService modelAccessService, IAudioService audioService, ILanguageService languageService, IExtractService extractService, IUpscaleService upscaleService, IHistoryService historyService, ILogger<AudioToTextView> logger)
-            : base(settings, navigationService, downloadService, modelAccessService, audioService, languageService, extractService, upscaleService, historyService, logger)
+        public AudioToTextView(Settings settings, NavigationService navigationService, IModelDownloadService downloadService, IModelAccessService modelAccessService, IAudioCppService audioCppService, IExtractService extractService, IUpscaleService upscaleService, IHistoryService historyService, ILogger<AudioToTextView> logger)
+            : base(settings, navigationService, downloadService, modelAccessService, audioCppService.GetHost(View.AudioToText), extractService, upscaleService, historyService, logger)
         {
             LiveCommand = new AsyncRelayCommand(() => ExecutePipelineAsync(ExecuteLiveAsync), CanExecuteLive);
             InitializeComponent();
@@ -70,7 +71,7 @@ namespace Amuse.App.Views
         {
             await base.OpenAsync(args);
             if (!IsPipelineLoaded)
-                ModelControl.SetPipeline(GenerateService.Pipeline);
+                ModelControl.SetPipeline(Host.Pipeline);
         }
 
 
@@ -105,13 +106,13 @@ namespace Amuse.App.Views
                 // Microphone
                 var options = Options with { };
                 var transcript = new StringBuilder();
-                var sampleRate = GenerateService.DefaultOptions.SampleRate > 0 ? GenerateService.DefaultOptions.SampleRate : LiveSampleRate;
+                var sampleRate = Host.DefaultOptions.SampleRate > 0 ? Host.DefaultOptions.SampleRate : LiveSampleRate;
                 var inputAudio = LiveInputControl.CaptureAsync(sampleRate, LiveChannels);
                 Logger.LogInformation("[AudioToText] [ExecuteLive] Microphone: {Microphone}, SampleRate: {SampleRate}, Channels: {Channels}", LiveInputControl.SelectedDevice?.Name, sampleRate, LiveChannels);
 
                 // Transcribe
                 Progress.Indeterminate(AppDefault.ProgressListening);
-                await foreach (var text in GenerateService.GenerateTextStreamAsync(options, inputAudio))
+                await foreach (var text in Host.GenerateTextStreamAsync(options, inputAudio, PipelineProgressCallback))
                 {
                     transcript.Append(text);
                     PreviewResult = transcript.ToString();
@@ -133,7 +134,7 @@ namespace Amuse.App.Views
             catch (Exception ex)
             {
                 Statistics.Clear();
-                IsPipelineLoaded = GenerateService.IsLoaded;
+                IsPipelineLoaded = Host.IsLoaded;
                 Logger.LogError(ex, "[AudioToText] [ExecuteLive] An exception occurred executing live pipeline, Elapsed: {Elapsed:c}", Stopwatch.GetElapsedTime(timestamp));
                 await DialogService.ShowErrorAsync(AppErrors.ExecutePipelineTitle, ex.Message);
             }
@@ -207,7 +208,7 @@ namespace Amuse.App.Views
             catch (Exception ex)
             {
                 Statistics.Clear();
-                IsPipelineLoaded = GenerateService.IsLoaded;
+                IsPipelineLoaded = Host.IsLoaded;
                 Logger.LogError(ex, "[AudioToText] [Execute] An exception occurred executing pipeline, Elapsed: {Elapsed:c}", Stopwatch.GetElapsedTime(timestamp));
                 await DialogService.ShowErrorAsync(AppErrors.ExecutePipelineTitle, ex.Message);
             }
@@ -277,7 +278,7 @@ namespace Amuse.App.Views
             catch (Exception ex)
             {
                 Statistics.Clear();
-                IsPipelineLoaded = GenerateService.IsLoaded;
+                IsPipelineLoaded = Host.IsLoaded;
                 Logger.LogError(ex, "[AudioToText] [ExecuteAutomation] An exception occurred executing pipeline, Elapsed: {Elapsed:c}", Stopwatch.GetElapsedTime(timestamp));
                 await DialogService.ShowErrorAsync(AppErrors.ExecuteAutomationTitle, ex.Message);
             }
@@ -341,7 +342,7 @@ namespace Amuse.App.Views
                 ? progress.Message
                 : PreviewResult + progress.Message;
 
-            if (GenerateService.IsExecuting)
+            if (Host.IsExecuting)
             {
                 if (progress.Maximum > 0)
                     Progress.Update(progress.Value, progress.Maximum, string.Format(AppDefault.ProgressStep, progress.Key, progress.Subkey, progress.ElapsedKey, progress.Timestamp, progress.Elapsed, progress.Value, progress.Maximum));

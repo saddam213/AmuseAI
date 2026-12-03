@@ -1,5 +1,6 @@
 ﻿using Amuse.App.Common;
 using Amuse.App.Resources;
+using Amuse.App.Runtime;
 using Amuse.App.Services;
 using Microsoft.Extensions.Logging;
 using System;
@@ -22,8 +23,8 @@ namespace Amuse.App.Views
         private ImageInput _sourceImage;
         private ImageInput _sourceImageMask;
 
-        public ImageInpaintView(Settings settings, NavigationService navigationService, IModelDownloadService downloadService, IModelAccessService modelAccessService, IGenerateService generateService, ILanguageService languageService, IExtractService extractService, IUpscaleService upscaleService, IHistoryService historyService, ILogger<ImageInpaintView> logger)
-            : base(settings, navigationService, downloadService, modelAccessService, generateService, languageService, extractService, upscaleService, historyService, logger)
+        public ImageInpaintView(Settings settings, NavigationService navigationService, IModelDownloadService downloadService, IModelAccessService modelAccessService, IStableDiffusionCppService stableDiffusionCppService, IExtractService extractService, IUpscaleService upscaleService, IHistoryService historyService, ILogger<ImageInpaintView> logger)
+            : base(settings, navigationService, downloadService, modelAccessService, stableDiffusionCppService.GetHost(View.ImageInpaint), extractService, upscaleService, historyService, logger)
         {
             InitializeComponent();
         }
@@ -56,7 +57,7 @@ namespace Amuse.App.Views
         {
             await base.OpenAsync(args);
             if (!IsPipelineLoaded)
-                ModelControl.SetPipeline(GenerateService.Pipeline);
+                ModelControl.SetPipeline(Host.Pipeline);
         }
 
 
@@ -107,7 +108,7 @@ namespace Amuse.App.Views
             catch (Exception ex)
             {
                 Statistics.Clear();
-                IsPipelineLoaded = GenerateService.IsLoaded;
+                IsPipelineLoaded = Host.IsLoaded;
                 Logger.LogError(ex, "[ImageInpaint] [Execute] An exception occurred executing pipeline, Elapsed: {Elapsed:c}", Stopwatch.GetElapsedTime(timestamp));
                 await DialogService.ShowErrorAsync(AppErrors.ExecutePipelineTitle, ex.Message);
             }
@@ -186,7 +187,7 @@ namespace Amuse.App.Views
             catch (Exception ex)
             {
                 Statistics.Clear();
-                IsPipelineLoaded = GenerateService.IsLoaded;
+                IsPipelineLoaded = Host.IsLoaded;
                 Logger.LogError(ex, "[ImageInpaint] [ExecuteAutomation] An exception occurred executing pipeline, Elapsed: {Elapsed:c}", Stopwatch.GetElapsedTime(timestamp));
                 await DialogService.ShowErrorAsync(AppErrors.ExecuteAutomationTitle, ex.Message);
             }
@@ -207,8 +208,8 @@ namespace Amuse.App.Views
         /// </summary>
         protected override bool CanExecute()
         {
-            return GenerateService.IsLoaded
-                && !GenerateService.IsExecuting
+            return Host.IsLoaded
+                && !Host.IsExecuting
                 && ImageEditControl.HasImage;
         }
 

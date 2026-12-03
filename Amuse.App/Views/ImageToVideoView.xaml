@@ -24,8 +24,8 @@
                     <DockPanel x:Name="LeftPanelContainer" Margin="4" IsEnabled="{Binding IsViewBusy, Mode=OneWay, Converter={StaticResource InverseBoolConverter}}">
 
                         <!--ModelControl-->
-                        <Grid DockPanel.Dock="Top" IsEnabled="{Binding GenerateService.IsLoading, Mode=OneWay, Converter={StaticResource InverseBoolConverter}}">
-                            <Grid IsEnabled="{Binding GenerateService.IsExecuting, Mode=OneWay, Converter={StaticResource InverseBoolConverter}}">
+                        <Grid DockPanel.Dock="Top" IsEnabled="{Binding Host.IsLoading, Mode=OneWay, Converter={StaticResource InverseBoolConverter}}">
+                            <Grid IsEnabled="{Binding Host.IsExecuting, Mode=OneWay, Converter={StaticResource InverseBoolConverter}}">
                                 <Grid IsEnabled="{Binding IsPipelineBusy, Mode=OneWay, Converter={StaticResource InverseBoolConverter}}">
                                     <Controls:DiffusionModelControl
                                         x:Name="ModelControl"
@@ -48,16 +48,16 @@
                             <!--Execute/Cancel-->
                             <UniformGrid DockPanel.Dock="Bottom" Columns="2" Height="30" >
                                 <DockPanel>
-                                    <Button DockPanel.Dock="Left" Width="30" Command="{Binding StopCommand, Mode=OneWay}" Visibility="{Binding GenerateService.IsCanceling, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}" ToolTip="{CommonControls:Localize ToolTip_GenerateStop}" ToolTipService.InitialShowDelay="200">
+                                    <Button DockPanel.Dock="Left" Width="30" Command="{Binding StopCommand, Mode=OneWay}" Visibility="{Binding Host.IsCanceling, Mode=OneWay, Converter={StaticResource BooleanToVisibilityConverter}}" ToolTip="{CommonControls:Localize ToolTip_GenerateStop}" ToolTipService.InitialShowDelay="200">
                                         <CommonControls:FontAwesome Icon="f00d" Color="{StaticResource DangerColour}" />
                                     </Button>
-                                    <Grid IsEnabled="{Binding GenerateService.IsCanceling, Mode=OneWay, Converter={StaticResource InverseBoolConverter}}">
+                                    <Grid IsEnabled="{Binding Host.IsCanceling, Mode=OneWay, Converter={StaticResource InverseBoolConverter}}">
                                         <Button Command="{Binding CancelCommand, Mode=OneWay}" >
                                             <Button.Style>
                                                 <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Type Button}}">
                                                     <Setter Property="Content" Value="{CommonControls:Localize Cancel}" />
                                                     <Style.Triggers>
-                                                        <DataTrigger Binding="{Binding GenerateService.IsCanceling, Mode=OneWay}" Value="True">
+                                                        <DataTrigger Binding="{Binding Host.IsCanceling, Mode=OneWay}" Value="True">
                                                             <Setter Property="Content" Value="{CommonControls:Localize Canceling}" />
                                                         </DataTrigger>
                                                     </Style.Triggers>
@@ -73,7 +73,7 @@
                             </UniformGrid>
 
                             <!--InputControl-->
-                            <Grid IsEnabled="{Binding GenerateService.IsLoaded}" >
+                            <Grid IsEnabled="{Binding Host.IsLoaded}" >
                                 <Controls:DiffusionInputControl 
                                     x:Name="InputControl"
                                     ViewType="ImageToVideo"
@@ -86,7 +86,7 @@
                                     AutomationOptions="{Binding AutomationOptions, Mode=OneWayToSource}"
                                     AutomationProgress="{Binding AutomationProgress, Mode=OneWay}"
                                     Pipeline="{Binding CurrentPipeline, Mode=OneWay}" 
-                                    IsExecuting="{Binding GenerateService.IsExecuting, Mode=OneWay}"
+                                    IsExecuting="{Binding Host.IsExecuting, Mode=OneWay}"
                                     IsAutomating="{Binding IsAutomating, Mode=OneWay}"
                                     IsEnabled="{Binding CurrentPipeline, Mode=OneWay, Converter={StaticResource InverseNullBooleanConverter}}"/>
                             </Grid>
@@ -115,7 +115,7 @@
                         Progress="{Binding Progress, Mode=OneWay}" />
 
                     <Border Margin="4" IsEnabled="{Binding IsViewBusy, Mode=OneWay, Converter={StaticResource InverseBoolConverter}}">
-                        <UniformGrid Columns="2" IsEnabled="{Binding GenerateService.IsExecuting, Mode=OneWay, Converter={StaticResource InverseBoolConverter}}">
+                        <UniformGrid Columns="2" IsEnabled="{Binding Host.IsExecuting, Mode=OneWay, Converter={StaticResource InverseBoolConverter}}">
 
                             <!--Inputs-->
                             <UniformGrid >

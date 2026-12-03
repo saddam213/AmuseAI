@@ -126,26 +126,35 @@ namespace Amuse.App.Common
         }
 
 
+        /// <summary>
+        /// Determines whether the pipeline needs a new host process, a different model, device or memory option.
+        /// An upscale or extract only pipeline also needs one for a different upscaler or extractor.
+        /// </summary>
+        /// <param name="pipeline">The pipeline.</param>
         public bool IsLoadRequired(PipelineModel pipeline)
         {
             return pipeline is null
                 || pipeline.Device != _device
                 || pipeline.DiffusionModel != _diffusionModel
                 || pipeline.LanguageModel != _languageModel
+                || (pipeline.GenerateModel is null && (pipeline.UpscaleModel != _upscaleModel || pipeline.ExtractModel != _extractModel))
                 || pipeline.CheckpointType != _checkpointType
                 || pipeline.MemoryMode != _memoryMode
                 || pipeline.ExecutionOptions != _executionOptions;
         }
 
 
+        /// <summary>
+        /// Determines whether the pipeline can reuse the running host with a reload, the same generate model with other options.
+        /// </summary>
+        /// <param name="pipeline">The pipeline.</param>
         public bool IsReloadRequired(PipelineModel pipeline)
         {
-            if (pipeline is null || pipeline.DiffusionModel != _diffusionModel || pipeline.LanguageModel != _languageModel)
+            if (pipeline is null || pipeline.GenerateModel is null || pipeline.DiffusionModel != _diffusionModel || pipeline.LanguageModel != _languageModel)
                 return false;
 
             // ProcessType, LoraAdapters and ControlNet are the only options that can be modified
-            return pipeline.ViewType != _viewType
-                || pipeline.ProcessType != _processType
+            return pipeline.ProcessType != _processType
                 || pipeline.ControlNetModel != _controlNetModel
                 || pipeline.LoraAdapterModel.HasChanged(_loraAdapterModel);
         }

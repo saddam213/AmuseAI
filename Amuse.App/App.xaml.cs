@@ -1,8 +1,8 @@
 ﻿using Amuse.App.Common;
 using Amuse.App.Dialogs;
-using Amuse.App.Presets;
 using Amuse.App.PromptBuilder;
 using Amuse.App.Resources;
+using Amuse.App.Runtime;
 using Amuse.App.Services;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -94,9 +94,11 @@ namespace Amuse.App
             builder.Services.AddSingleton<IHistoryService, HistoryService>();
             builder.Services.AddSingleton<IUpscaleService, UpscaleService>();
             builder.Services.AddSingleton<IExtractService, ExtractService>();
-            builder.Services.AddSingleton<IGenerateService, GenerateService>();
-            builder.Services.AddSingleton<ILanguageService, LanguageService>();
-            builder.Services.AddSingleton<IAudioService, AudioService>();
+            builder.Services.AddSingleton<IStableDiffusionCppService, StableDiffusionCppService>();
+            builder.Services.AddSingleton<IAudioCppService, AudioCppService>();
+            builder.Services.AddSingleton<ILlamaCppService, LlamaCppService>();
+            builder.Services.AddSingleton<IVisionCppService, VisionCppService>();
+            builder.Services.AddSingleton<IMemoryService, MemoryService>();
             builder.Services.AddSingleton<IEnvironmentService, EnvironmentService>();
             builder.Services.AddSingleton<IModelDownloadService, ModelDownloadService>();
             builder.Services.AddSingleton<IModelAccessService, ModelAccessService>();
@@ -297,6 +299,7 @@ namespace Amuse.App
             Log.Logger.Information($"[AppShutdown] Shutting down application...");
             using (_appHost)
             {
+                await RunShutdownStepAsync("StopBackends", StopBackendsAsync);
                 Log.Logger.Information($"[AppShutdown] Deleting Temp Directory.");
                 if (!_settings.DeleteTempDirectory())
                 {
@@ -317,6 +320,22 @@ namespace Amuse.App
                 // Log before _appHost is disposed, it owns and disposes the Serilog logger
                 Log.Logger.Information($"[AppShutdown] Application shutdown complete.");
             }
+        }
+
+
+        /// <summary>
+        /// Kills the host processes of every backend, before the temp folder they write to is deleted.
+        /// </summary>
+        private Task StopBackendsAsync()
+        {
+            var services = _appHost.Services;
+            return Task.WhenAll
+            (
+                services.GetRequiredService<IStableDiffusionCppService>().StopAsync(),
+                services.GetRequiredService<IAudioCppService>().StopAsync(),
+                services.GetRequiredService<ILlamaCppService>().StopAsync(),
+                services.GetRequiredService<IVisionCppService>().StopAsync()
+            );
         }
 
 

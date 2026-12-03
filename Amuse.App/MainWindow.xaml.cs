@@ -1,6 +1,7 @@
 ﻿using Amuse.App.Common;
 using Amuse.App.Dialogs;
 using Amuse.App.Resources;
+using Amuse.App.Runtime;
 using Amuse.App.Services;
 using Amuse.App.Views;
 using System;
@@ -30,7 +31,7 @@ namespace Amuse.App
         private Dictionary<View, bool> _loadedViews;
         private Dictionary<ViewCategory, bool> _loadedCategories;
 
-        public MainWindow(Settings settings, NavigationService navigation, IHistoryService historyService, IModelDownloadService downloadService, IModelAccessService modelAccessService, IGenerateService generateService, ILanguageService languageService, IAudioService audioService, IUpscaleService upscaleService, IExtractService extractService)
+        public MainWindow(Settings settings, NavigationService navigation, IHistoryService historyService, IModelDownloadService downloadService, IModelAccessService modelAccessService, IStableDiffusionCppService stableDiffusionCppService, IAudioCppService audioCppService, ILlamaCppService llamaCppService, IVisionCppService visionCppService, IUpscaleService upscaleService, IExtractService extractService)
         {
             Settings = settings;
             ModelAccessService = modelAccessService;
@@ -43,7 +44,7 @@ namespace Amuse.App
             NavigateForwardCommand = new AsyncRelayCommand(NavigateForwardAsync, CanNavigateForward);
             RemoveHistoryItemCommand = new AsyncRelayCommand<IHistoryItem>(RemoveHistoryItemAsync, CanRemoveHistoryItem);
             PreviewHistoryItemCommand = new AsyncRelayCommand<IHistoryItem>(PreviewHistoryItemAsync, CanPreviewHistoryItem);
-            SubscribeLoadState(generateService, languageService, audioService, upscaleService, extractService);
+            SubscribeLoadState([.. stableDiffusionCppService.Hosts, .. audioCppService.Hosts, .. llamaCppService.Hosts, .. visionCppService.Hosts, upscaleService, extractService]);
             if (!Settings.IsFirstRunComplete)
                 Settings.UIScale = GetFitScale();
 
@@ -115,9 +116,9 @@ namespace Amuse.App
 
 
         /// <summary>
-        /// Subscribes to the load state of the services that load models.
+        /// Subscribes to the load state of the hosts and services that load models.
         /// </summary>
-        /// <param name="services">The services.</param>
+        /// <param name="services">The hosts and services.</param>
         private void SubscribeLoadState(params object[] services)
         {
             foreach (var service in services.OfType<INotifyPropertyChanged>())
@@ -132,7 +133,7 @@ namespace Amuse.App
         /// <param name="e">The property that changed.</param>
         private void Service_Changed(object sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName is nameof(IGenerateService.IsLoaded) or nameof(IGenerateService.IsLoading) or nameof(IGenerateService.IsExecuting))
+            if (e.PropertyName is nameof(BackendHost.IsLoaded) or nameof(BackendHost.IsLoading) or nameof(BackendHost.IsExecuting) or nameof(BackendHost.Pipeline))
                 _ = Dispatcher.InvokeAsync(UpdateLoadedViews);
         }
 

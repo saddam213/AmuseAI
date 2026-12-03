@@ -24,8 +24,8 @@
                     <DockPanel x:Name="LeftPanelContainer" Margin="4" IsEnabled="{Binding IsViewBusy, Converter={StaticResource InverseBoolConverter}}">
 
                         <!--ModelControl-->
-                        <Grid DockPanel.Dock="Top" IsEnabled="{Binding ExtractService.IsLoading, Converter={StaticResource InverseBoolConverter}}">
-                            <Grid IsEnabled="{Binding ExtractService.IsExecuting, Mode=OneWay, Converter={StaticResource InverseBoolConverter}}">
+                        <Grid DockPanel.Dock="Top" IsEnabled="{Binding Host.IsLoading, Converter={StaticResource InverseBoolConverter}}">
+                            <Grid IsEnabled="{Binding Host.IsExecuting, Mode=OneWay, Converter={StaticResource InverseBoolConverter}}">
                                 <Grid IsEnabled="{Binding IsPipelineBusy, Mode=OneWay, Converter={StaticResource InverseBoolConverter}}">
                                     <Controls:ModelControl
                                             x:Name="ModelControl"
@@ -77,7 +77,7 @@
                                 x:Name="InputControl"
                                 ViewType="VideoInterpolate"
                                 Pipeline="{Binding CurrentPipeline, Mode=OneWay}" 
-                                IsExecuting="{Binding ExtractService.IsExecuting, Mode=OneWay}"
+                                IsExecuting="{Binding Host.IsExecuting, Mode=OneWay}"
                                 IsAutomating="{Binding IsAutomating, Mode=OneWay}"
                                 Options="{Binding Options, Mode=OneWayToSource}"
                                 AutomationOptions="{Binding AutomationOptions, Mode=OneWayToSource}"

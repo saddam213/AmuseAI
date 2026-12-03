@@ -23,7 +23,10 @@ using TensorStack.WPF.Image;
 
 namespace Amuse.App.Runtime
 {
-    public abstract class BackendClient : ServiceBase
+    /// <summary>
+    /// One backend host process with the pipeline loaded in it, a new client is created for every process a <see cref="BackendHost"/> starts.
+    /// </summary>
+    public sealed class BackendClient
     {
         private PipelineClient _loadingClient;
 
@@ -31,9 +34,10 @@ namespace Amuse.App.Runtime
         /// Initializes a new instance of the <see cref="BackendClient"/> class.
         /// </summary>
         /// <param name="settings">The settings.</param>
+        /// <param name="toolService">The tool service.</param>
         /// <param name="mediaService">The media service.</param>
         /// <param name="logger">The logger.</param>
-        protected BackendClient(Settings settings, IToolService toolService, IMediaService mediaService, ILogger logger)
+        public BackendClient(Settings settings, IToolService toolService, IMediaService mediaService, ILogger logger)
         {
             Logger = logger;
             Settings = settings;
@@ -41,43 +45,35 @@ namespace Amuse.App.Runtime
             MediaService = mediaService;
         }
 
-        public PipelineModel Pipeline { get; protected set; }
-        public GenerateDefaultOptions DefaultOptions { get; protected set; }
-        public bool StopHostOnException { get; protected set; }
-        public bool ResolveComponentFiles { get; protected set; }
-
-        /// <summary>
-        /// Gets a value indicating whether the client is connected to its host, false once the host closed unexpectedly.
-        /// </summary>
-        public bool IsConnected => PipelineClient is not null;
-        protected ILogger Logger { get; }
-        protected Settings Settings { get; }
-        protected IToolService ToolService { get; }
-        protected IMediaService MediaService { get; }
-        protected PipelineClient PipelineClient { get; set; }
-        protected IProgress<PipelineProgress> ProgressCallback { get; set; }
-        protected CancellationTokenSource CancellationTokenSource { get; set; }
-        protected abstract Task<PipelineClient> CreatePipelineClientAsync(CancellationToken cancellationToken = default);
+        public PipelineModel Pipeline { get; private set; }
+        public GenerateDefaultOptions DefaultOptions { get; private set; }
+        public IProgress<PipelineProgress> ProgressCallback { get; set; }
+        private ILogger Logger { get; }
+        private Settings Settings { get; }
+        private IToolService ToolService { get; }
+        private IMediaService MediaService { get; }
+        private PipelineClient PipelineClient { get; set; }
+        private CancellationTokenSource CancellationTokenSource { get; set; }
 
 
         /// <summary>
-        /// Load the pipeline, a load that fails after it was cancelled or its host was stopped is reported as cancelled.
+        /// Load the pipeline in a new host process, a load that fails after it was cancelled or its host was stopped is reported as cancelled.
         /// </summary>
         /// <param name="pipeline">The pipeline.</param>
+        /// <param name="clientConfig">The client configuration of the host.</param>
+        /// <param name="createOptions">The options the host creates its environment with.</param>
         /// <param name="progressCallback">The progress callback.</param>
-        public async Task LoadAsync(PipelineModel pipeline, IProgress<PipelineProgress> progressCallback)
+        public async Task LoadAsync(PipelineModel pipeline, ClientConfig clientConfig, PipelineCreateOptions createOptions, IProgress<PipelineProgress> progressCallback)
         {
             var cancellationTokenSource = new CancellationTokenSource();
             try
             {
                 using (CancellationTokenSource = cancellationTokenSource)
                 {
-                    await UnloadPipelineClientAsync();
-
                     Pipeline = pipeline;
                     ProgressCallback = progressCallback;
                     DefaultOptions = Pipeline.GenerateModel?.DefaultOptions;
-                    PipelineClient = await CreatePipelineClientAsync(CancellationTokenSource.Token);
+                    PipelineClient = await CreatePipelineClientAsync(clientConfig, createOptions, CancellationTokenSource.Token);
                     if (Pipeline.GenerateModel is not null)
                         Pipeline.GenerateModel.Status = ModelStatusType.Installed;
                     if (Pipeline.IsUpscaleOnly)
@@ -254,7 +250,6 @@ namespace Amuse.App.Runtime
                 var generateOptions = GenerateVideoOptions(options, videoFileName);
                 foreach (var inputAudio in options.InputAudios)
                 {
-                    // A default of zero keeps the source sample rate or channels
                     generateOptions.InputAudios.Add(await inputAudio.GetAsync(DefaultOptions.SampleRate, DefaultOptions.Channels));
                 }
 
@@ -373,9 +368,7 @@ namespace Amuse.App.Runtime
 
 
         /// <summary>
-        /// Gets the input images within the size the language model reads. The Width and Height of its default options are the most pixels
-        /// it makes use of in one image: a larger image is scaled down to that many pixels, as the model itself would do. Nothing is cropped or padded,
-        /// each side is a multiple of 16 so the shape is kept to within a few pixels. The image that was given is not changed, a model without a size is given the images as they are.
+        /// Gets the input images within the size the language model reads.
         /// </summary>
         /// <param name="images">The input images.</param>
         /// <returns>The input images, the larger ones as scaled copies.</returns>
@@ -558,13 +551,6 @@ namespace Amuse.App.Runtime
 
 
         /// <summary>
-        /// Runs a video frame stream on the host.
-        /// </summary>
-        /// <param name="runOptions">The run options.</param>
-        /// <param name="inputFrames">The input frames.</param>
-        /// <param name="cancellationToken">The cancellation token.</param>
-        /// <exception cref="Exception">Pipeline Closed Unexpectedly</exception>
-        /// <summary>
         /// Interpolates the video frames, streaming them through the host as they are read.
         /// </summary>
         /// <param name="inputFrames">The input frames.</param>
@@ -587,6 +573,13 @@ namespace Amuse.App.Runtime
         }
 
 
+        /// <summary>
+        /// Runs a video frame stream on the host.
+        /// </summary>
+        /// <param name="runOptions">The run options.</param>
+        /// <param name="inputFrames">The input frames.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        /// <exception cref="Exception">Pipeline Closed Unexpectedly</exception>
         private async IAsyncEnumerable<VideoFrame> RunVideoStreamAsync(PipelineRunOptions runOptions, IAsyncEnumerable<VideoFrame> inputFrames, [EnumeratorCancellation] CancellationToken cancellationToken)
         {
             var inputItems = CreateStreamItemsAsync(inputFrames, cancellationToken);
@@ -694,36 +687,6 @@ namespace Amuse.App.Runtime
 
 
         /// <summary>
-        /// Creates the extract run options.
-        /// </summary>
-        /// <param name="options">The extract options.</param>
-        /// <param name="isTransparentSupported">Whether a transparent result is supported, background extractors.</param>
-        private static ExtractImageRunOptions CreateExtractOptions(ExtractInputOptions options, bool isTransparentSupported)
-        {
-            return new ExtractImageRunOptions
-            {
-                IsTileEnabled = options?.IsTileEnabled ?? false,
-                TileSize = options?.TileSize ?? 0,
-                TileOverlap = options?.TileOverlap ?? 0,
-                IsInverted = options?.IsInverted ?? false,
-                MergeInput = options?.MergeInput ?? false,
-                Mode = options?.Mode ?? default,
-                IsTransparentSupported = isTransparentSupported,
-                Detections = options?.Detections ?? 0,
-                BodyConfidence = options?.BodyConfidence ?? 0,
-                JointConfidence = options?.JointConfidence ?? 0,
-                ColorAlpha = options?.ColorAlpha ?? 0,
-                JointRadius = options?.JointRadius ?? 0,
-                BoneRadius = options?.BoneRadius ?? 0,
-                BoneThickness = options?.BoneThickness ?? 0,
-                IsTransparent = options?.IsTransparent ?? false,
-                IsHandEnabled = options?.IsHandEnabled ?? true,
-                IsFaceEnabled = options?.IsFaceEnabled ?? true
-            };
-        }
-
-
-        /// <summary>
         /// Converts the video frames to stream items as the host takes them.
         /// </summary>
         /// <param name="frames">The frames.</param>
@@ -762,9 +725,9 @@ namespace Amuse.App.Runtime
         /// </summary>
         /// <param name="config">The configuration.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
-        protected async Task<PipelineClient> CreatePipelineClientAsync(ClientConfig config, PipelineCreateOptions createOptions, CancellationToken cancellationToken)
+        private async Task<PipelineClient> CreatePipelineClientAsync(ClientConfig config, PipelineCreateOptions createOptions, CancellationToken cancellationToken)
         {
-            var progressCallback = new Progress<PipelineProgress>(progress => ProgressCallback?.Report(progress));
+            var progressCallback = new SyncProgress<PipelineProgress>(progress => ProgressCallback?.Report(progress));
             var pipelineClient = new PipelineClient(config, progressCallback, Logger);
             _loadingClient = pipelineClient;
             try
@@ -789,7 +752,7 @@ namespace Amuse.App.Runtime
         /// <summary>
         /// Unload pipeline client.
         /// </summary>
-        protected async Task UnloadPipelineClientAsync()
+        private async Task UnloadPipelineClientAsync()
         {
             try
             {
@@ -811,7 +774,7 @@ namespace Amuse.App.Runtime
         /// Handles the pipeline client error.
         /// </summary>
         /// <param name="exception">The exception.</param>
-        protected void HandlePipelineClientError(Exception exception)
+        private void HandlePipelineClientError(Exception exception)
         {
             try
             {
@@ -827,7 +790,7 @@ namespace Amuse.App.Runtime
         }
 
 
-        protected GenerateImageOptions GenerateImageOptions(GenerateInputOptions options, string tempFileName)
+        private GenerateImageOptions GenerateImageOptions(GenerateInputOptions options, string tempFileName)
         {
             return new GenerateImageOptions
             {
@@ -868,7 +831,7 @@ namespace Amuse.App.Runtime
         }
 
 
-        protected GenerateVideoOptions GenerateVideoOptions(GenerateInputOptions options, string tempFileName)
+        private GenerateVideoOptions GenerateVideoOptions(GenerateInputOptions options, string tempFileName)
         {
             return new GenerateVideoOptions
             {
@@ -917,7 +880,7 @@ namespace Amuse.App.Runtime
         }
 
 
-        protected GenerateAudioOptions GenerateAudioOptions(GenerateInputOptions options, string tempFileName)
+        private GenerateAudioOptions GenerateAudioOptions(GenerateInputOptions options, string tempFileName)
         {
             return new GenerateAudioOptions
             {
@@ -956,7 +919,7 @@ namespace Amuse.App.Runtime
         }
 
 
-        protected GenerateTextOptions GenerateTextOptions(GenerateInputOptions options, string tempFileName)
+        private GenerateTextOptions GenerateTextOptions(GenerateInputOptions options, string tempFileName)
         {
             return new GenerateTextOptions
             {
@@ -990,7 +953,41 @@ namespace Amuse.App.Runtime
         }
 
 
-        protected PipelineLoadOptions GetPipelineLoadOptions()
+        /// <summary>
+        /// Creates the extract run options.
+        /// </summary>
+        /// <param name="options">The extract options.</param>
+        /// <param name="isTransparentSupported">Whether a transparent result is supported, background extractors.</param>
+        private static ExtractImageRunOptions CreateExtractOptions(ExtractInputOptions options, bool isTransparentSupported)
+        {
+            return new ExtractImageRunOptions
+            {
+                IsTileEnabled = options?.IsTileEnabled ?? false,
+                TileSize = options?.TileSize ?? 0,
+                TileOverlap = options?.TileOverlap ?? 0,
+                IsInverted = options?.IsInverted ?? false,
+                MergeInput = options?.MergeInput ?? false,
+                Mode = options?.Mode ?? default,
+                IsTransparentSupported = isTransparentSupported,
+                Detections = options?.Detections ?? 0,
+                BodyConfidence = options?.BodyConfidence ?? 0,
+                JointConfidence = options?.JointConfidence ?? 0,
+                ColorAlpha = options?.ColorAlpha ?? 0,
+                JointRadius = options?.JointRadius ?? 0,
+                BoneRadius = options?.BoneRadius ?? 0,
+                BoneThickness = options?.BoneThickness ?? 0,
+                IsTransparent = options?.IsTransparent ?? false,
+                IsHandEnabled = options?.IsHandEnabled ?? true,
+                IsFaceEnabled = options?.IsFaceEnabled ?? true
+            };
+        }
+
+
+        /// <summary>
+        /// Gets the Pipeline load options
+        /// </summary>
+        /// <param name="model">The extract model.</param>
+        private PipelineLoadOptions GetPipelineLoadOptions()
         {
             if (Pipeline.LanguageModel != null)
                 return GetPipelineLoadOptions(Pipeline.LanguageModel);
@@ -1004,7 +1001,7 @@ namespace Amuse.App.Runtime
 
 
         /// <summary>
-        /// Creates the load options with the selected device, the backend host looks the device up by LUID and matches it to its own device list.
+        /// Creates the Pipeline load options with the selected device
         /// </summary>
         private PipelineLoadOptions CreatePipelineLoadOptions()
         {
@@ -1084,9 +1081,8 @@ namespace Amuse.App.Runtime
             if (model is null)
                 return null;
 
-            var resolveFiles = ResolveComponentFiles;
-            var modelPath = model.Checkpoint?.Resolve(Settings, Settings.DirectoryUpscale, resolveFiles);
-            var vaePath = model.Vae?.Resolve(Settings, Settings.DirectoryUpscale, resolveFiles);
+            var modelPath = model.Checkpoint?.Resolve(Settings, Settings.DirectoryUpscale, true);
+            var vaePath = model.Vae?.Resolve(Settings, Settings.DirectoryUpscale, true);
             return new UpscaleConfig
             {
                 Pipeline = model.Pipeline,
@@ -1137,26 +1133,25 @@ namespace Amuse.App.Runtime
 
         private CheckpointConfig GetCheckpoint(DiffusionCheckpointModel checkpoint, string modelDirectory)
         {
-            var resolveFiles = ResolveComponentFiles;
             var checkpointConfig = new CheckpointConfig
             {
-                Compute = checkpoint.Compute?.Resolve(Settings, modelDirectory, resolveFiles),
-                Tokenizer = checkpoint.Tokenizer?.Resolve(Settings, modelDirectory, resolveFiles),
-                TextEncoder = checkpoint.TextEncoder?.Resolve(Settings, modelDirectory, resolveFiles),
-                TextEncoder2 = checkpoint.TextEncoder2?.Resolve(Settings, modelDirectory, resolveFiles),
-                TextEncoder3 = checkpoint.TextEncoder3?.Resolve(Settings, modelDirectory, resolveFiles),
-                Unet = checkpoint.Unet?.Resolve(Settings, modelDirectory, resolveFiles),
-                Transformer = checkpoint.Transformer?.Resolve(Settings, modelDirectory, resolveFiles),
-                Transformer2 = checkpoint.Transformer2?.Resolve(Settings, modelDirectory, resolveFiles),
-                Vae = checkpoint.Vae?.Resolve(Settings, modelDirectory, resolveFiles),
-                AudioVae = checkpoint.AudioVae?.Resolve(Settings, modelDirectory, resolveFiles),
-                Vocoder = checkpoint.Vocoder?.Resolve(Settings, modelDirectory, resolveFiles),
-                Connectors = checkpoint.Connectors?.Resolve(Settings, modelDirectory, resolveFiles),
-                LatentUpsampler = checkpoint.LatentUpsampler?.Resolve(Settings, modelDirectory, resolveFiles),
-                LatentUpsamplerTemporal = checkpoint.LatentUpsamplerTemporal?.Resolve(Settings, modelDirectory, resolveFiles),
-                ConditionEncoder = checkpoint.ConditionEncoder?.Resolve(Settings, modelDirectory, resolveFiles),
-                AudioTokenizer = checkpoint.AudioTokenizer?.Resolve(Settings, modelDirectory, resolveFiles),
-                AudioDetokenizer = checkpoint.AudioDetokenizer?.Resolve(Settings, modelDirectory, resolveFiles),
+                Compute = checkpoint.Compute?.Resolve(Settings, modelDirectory, true),
+                Tokenizer = checkpoint.Tokenizer?.Resolve(Settings, modelDirectory, true),
+                TextEncoder = checkpoint.TextEncoder?.Resolve(Settings, modelDirectory, true),
+                TextEncoder2 = checkpoint.TextEncoder2?.Resolve(Settings, modelDirectory, true),
+                TextEncoder3 = checkpoint.TextEncoder3?.Resolve(Settings, modelDirectory, true),
+                Unet = checkpoint.Unet?.Resolve(Settings, modelDirectory, true),
+                Transformer = checkpoint.Transformer?.Resolve(Settings, modelDirectory, true),
+                Transformer2 = checkpoint.Transformer2?.Resolve(Settings, modelDirectory, true),
+                Vae = checkpoint.Vae?.Resolve(Settings, modelDirectory, true),
+                AudioVae = checkpoint.AudioVae?.Resolve(Settings, modelDirectory, true),
+                Vocoder = checkpoint.Vocoder?.Resolve(Settings, modelDirectory, true),
+                Connectors = checkpoint.Connectors?.Resolve(Settings, modelDirectory, true),
+                LatentUpsampler = checkpoint.LatentUpsampler?.Resolve(Settings, modelDirectory, true),
+                LatentUpsamplerTemporal = checkpoint.LatentUpsamplerTemporal?.Resolve(Settings, modelDirectory, true),
+                ConditionEncoder = checkpoint.ConditionEncoder?.Resolve(Settings, modelDirectory, true),
+                AudioTokenizer = checkpoint.AudioTokenizer?.Resolve(Settings, modelDirectory, true),
+                AudioDetokenizer = checkpoint.AudioDetokenizer?.Resolve(Settings, modelDirectory, true),
             };
             return checkpointConfig;
         }
@@ -1164,11 +1159,10 @@ namespace Amuse.App.Runtime
 
         private CheckpointConfig GetCheckpoint(LanguageCheckpointModel checkpoint, string modelDirectory)
         {
-            var resolveFiles = ResolveComponentFiles;
             var checkpointConfig = new CheckpointConfig
             {
-                TextEncoder = checkpoint.TextModel?.Resolve(Settings, modelDirectory, resolveFiles),
-                TextEncoder2 = checkpoint.TextModel2?.Resolve(Settings, modelDirectory, resolveFiles),
+                TextEncoder = checkpoint.TextModel?.Resolve(Settings, modelDirectory, true),
+                TextEncoder2 = checkpoint.TextModel2?.Resolve(Settings, modelDirectory, true),
             };
             return checkpointConfig;
         }
@@ -1225,7 +1219,7 @@ namespace Amuse.App.Runtime
             if (model is null)
                 return null;
 
-            var resolvedCheckpoint = model.Checkpoint.Resolve(Settings, Settings.DirectoryControlNet, ResolveComponentFiles);
+            var resolvedCheckpoint = model.Checkpoint.Resolve(Settings, Settings.DirectoryControlNet, true);
             return new ControlNetConfig
             {
                 Name = model.Name,

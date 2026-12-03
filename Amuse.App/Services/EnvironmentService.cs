@@ -218,7 +218,7 @@ namespace Amuse.App.Services
                 BackendType.StableDiffusionCpp => ServerType.StableDiffusionCpp,
                 BackendType.AudioCpp => ServerType.AudioCpp,
                 BackendType.LlamaCpp => ServerType.LlamaCpp,
-                BackendType.VisionCpp => ServerType.VisionCppExtract,
+                BackendType.VisionCpp => ServerType.VisionCpp,
                 _ => throw new NotImplementedException()
             };
         }

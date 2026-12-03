@@ -8,7 +8,6 @@ using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Threading;
-using TensorStack.Common;
 using TensorStack.WPF;
 using TensorStack.WPF.Controls;
 
@@ -16,7 +15,7 @@ namespace Amuse.App.Dialogs
 {
     /// <summary>
     /// Lists the models that are already loaded before another model is loaded next to them, each can be unloaded from the list.
-    /// The memory left on the devices they are loaded on is shown with them, and follows the models that are unloaded.
+    /// The memory left on the devices they are loaded on, estimated from the models, is shown with them and follows the models that are unloaded.
     /// </summary>
     public sealed partial class ModelLoadedListDialog : DialogControl
     {
@@ -41,7 +40,7 @@ namespace Amuse.App.Dialogs
             ContinueCommand = new AsyncRelayCommand(SaveAsync);
             CancelCommand = new AsyncRelayCommand(CancelAsync);
             Items = new ObservableCollection<ModelLoadedItem>();
-            Devices = new ObservableCollection<ModelLoadedDevice>();
+            Devices = new ObservableCollection<PipelineDevice>();
             InitializeComponent();
         }
 
@@ -50,7 +49,7 @@ namespace Amuse.App.Dialogs
         public AsyncRelayCommand ContinueCommand { get; }
         public AsyncRelayCommand CancelCommand { get; }
         public ObservableCollection<ModelLoadedItem> Items { get; }
-        public ObservableCollection<ModelLoadedDevice> Devices { get; }
+        public ObservableCollection<PipelineDevice> Devices { get; }
 
         /// <summary>
         /// Gets or sets a value indicating whether a model is unloading or the dialog is closing after the unload, the buttons are locked while set.
@@ -66,16 +65,16 @@ namespace Amuse.App.Dialogs
         /// Shows the dialog for the loaded models.
         /// </summary>
         /// <param name="items">The loaded models.</param>
-        /// <param name="devices">The devices the new model and the loaded models are on, their memory is shown above the models.</param>
+        /// <param name="devices">The devices the new model and the loaded models are on, their memory is shown above the models, with the memory the new model needs on its device.</param>
         /// <returns><c>true</c> when the load continues with the models that are still loaded, <c>false</c> when it was canceled.</returns>
-        public Task<bool> ShowDialogAsync(IReadOnlyList<ModelLoadedItem> items, IReadOnlyList<DeviceModel> devices)
+        public Task<bool> ShowDialogAsync(IReadOnlyList<ModelLoadedItem> items, IReadOnlyList<PipelineDevice> devices)
         {
             Title = AppDefault.ModelLoadedTitle;
             foreach (var item in items)
                 Items.Add(item);
 
             foreach (var device in devices)
-                Devices.Add(new ModelLoadedDevice(device));
+                Devices.Add(device);
 
             UpdateDevices();
             _updateTimer.Start();
@@ -94,16 +93,16 @@ namespace Amuse.App.Dialogs
 
 
         /// <summary>
-        /// Unloads every model that is still loaded.
+        /// Unloads every model that is still loaded, the model the new model replaces is left to the load.
         /// </summary>
         private Task UnloadAllAsync()
         {
-            return UnloadItemsAsync(Items.Where(x => x.Status == ModelLoadedStatus.Loaded).ToList());
+            return UnloadItemsAsync(Items.Where(x => x.Status == ModelLoadedStatus.Loaded && !x.IsReplaced).ToList());
         }
 
 
         /// <summary>
-        /// Unloads the models one after the other, the load continues once none is left loaded and is canceled when an unload fails.
+        /// Unloads the models one after the other, the load continues once none is left loaded, other than the model it replaces, and is canceled when an unload fails.
         /// </summary>
         /// <param name="items">The loaded models to unload.</param>
         private async Task UnloadItemsAsync(IReadOnlyList<ModelLoadedItem> items)
@@ -120,7 +119,7 @@ namespace Amuse.App.Dialogs
                         break;
                 }
 
-                isClosing = !isUnloaded || Items.All(x => x.Status == ModelLoadedStatus.Unloaded);
+                isClosing = !isUnloaded || Items.Where(x => !x.IsReplaced).All(x => x.Status == ModelLoadedStatus.Unloaded);
             }
             finally
             {
@@ -148,17 +147,21 @@ namespace Amuse.App.Dialogs
 
 
         /// <summary>
-        /// Updates the memory in use on the devices from the latest hardware status.
+        /// Updates the memory in use on the devices from the models that are still loaded, and the free system memory
+        /// a model that does not fit is offloaded to from the latest hardware status.
         /// </summary>
         private void UpdateDevices()
         {
+            foreach (var device in Devices)
+                device.Refresh();
+
             try
             {
-                foreach (var gpuStatus in _hardwareService.GPUStatus)
+                var cpuStatus = _hardwareService.CPUStatus;
+                if (cpuStatus.MemoryTotal > 0)
                 {
-                    var device = Devices.FirstOrDefault(x => x.Device.Id == gpuStatus.Id && x.Device.Type == DeviceType.GPU);
-                    if (device != null)
-                        device.MemoryUsage = gpuStatus.MemoryUsage / 1024f;
+                    foreach (var device in Devices)
+                        device.SystemMemoryAvailable = cpuStatus.MemoryAvailable / 1024f;
                 }
             }
             catch (Exception)

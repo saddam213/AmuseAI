@@ -1932,12 +1932,6 @@
   <data name="ModelLoadedTitle" xml:space="preserve">
     <value>模型已加载</value>
   </data>
-  <data name="ModelLoadedMessage" xml:space="preserve">
-    <value>已有模型处于加载状态</value>
-  </data>
-  <data name="ModelLoadedDetail" xml:space="preserve">
-    <value>“{0}”已加载。同时运行两个模型需要足够的设备内存来容纳两者。请先将其卸载、在两者均已加载的情况下继续，或取消。</value>
-  </data>
   <data name="ModelLoadedUnload" xml:space="preserve">
     <value>卸载</value>
   </data>
@@ -2336,9 +2330,6 @@
   <data name="ModelOptionsDescription" xml:space="preserve">
     <value>首次选择模型时使用的选项。</value>
   </data>
-  <data name="ModelPipelineReplaceDetail" xml:space="preserve">
-    <value>“{0}”已加载了放大模型或提取模型，加载此模型会将其替换。请先卸载“{0}”，或继续并仅替换其放大模型或提取模型，或取消。</value>
-  </data>
   <data name="ModelPipelineReplaceNote" xml:space="preserve">
     <value>加载此模型将替换其放大模型或提取模型</value>
   </data>
@@ -2362,9 +2353,6 @@
   </data>
   <data name="ModelSettingsDescription" xml:space="preserve">
     <value>模型的工作方式，必须与模型文件一致。</value>
-  </data>
-  <data name="ModelViewReplaceDetail" xml:space="preserve">
-    <value>“{0}”已由其他视图加载，加载此管线会将其替换。请先卸载它，或继续并替换它，或取消。</value>
   </data>
   <data name="ModelViewReplaceNote" xml:space="preserve">
     <value>加载此管线将替换它</value>

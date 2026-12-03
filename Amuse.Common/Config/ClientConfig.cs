@@ -7,6 +7,7 @@ namespace Amuse.Common.Config
         public bool IsDebugMode { get; set; }
         public string ServerPath { get; set; }
         public ServerType ServerType { get; set; }
+        public string InstanceId { get; set; }
         public Dictionary<string, string> ServerVariables { get; set; }
     }
 }

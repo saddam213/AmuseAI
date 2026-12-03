@@ -1,5 +1,5 @@
 ﻿using Amuse.App.Common;
-using Amuse.App.Services;
+using Amuse.App.Runtime;
 using Amuse.App.Views;
 using Amuse.Common;
 using Microsoft.Extensions.Logging;
@@ -21,7 +21,7 @@ namespace Amuse.App.PromptBuilder
 {
     /// <summary>
     /// The Prompt Studio: the art styles, enhance modes and prompt profiles of the diffusion pipelines, and the language model that writes prompts.
-    /// The language model is loaded next to the diffusion model, in the host of the <see cref="LanguageService"/>.
+    /// The language model is loaded next to the diffusion model, in the llama.cpp host it shares with the text views (<see cref="ILlamaCppService"/>).
     /// </summary>
     public sealed class PromptService : IPromptService
     {
@@ -30,7 +30,7 @@ namespace Amuse.App.PromptBuilder
         private const int PreviousPromptCount = 4;
         private readonly ILogger _logger;
         private readonly Settings _settings;
-        private readonly ILanguageService _languageService;
+        private readonly BackendHost _languageHost;
         private readonly ProgressRelay _progressRelay = new ProgressRelay();
         private readonly Dictionary<string, string> _skills = [];
         private readonly string _stateFile;
@@ -43,13 +43,13 @@ namespace Amuse.App.PromptBuilder
         /// Initializes a new instance of the <see cref="PromptService"/> class.
         /// </summary>
         /// <param name="settings">The settings.</param>
-        /// <param name="languageService">The language service.</param>
+        /// <param name="llamaCppService">The llama.cpp service.</param>
         /// <param name="logger">The logger.</param>
-        public PromptService(Settings settings, ILanguageService languageService, ILogger<PromptService> logger)
+        public PromptService(Settings settings, ILlamaCppService llamaCppService, ILogger<PromptService> logger)
         {
             _logger = logger;
             _settings = settings;
-            _languageService = languageService;
+            _languageHost = llamaCppService.GetHost(View.TextInstruct);
             _stateFile = Path.Combine(App.DirectoryData, "Prompts", "PromptStudio.json");
         }
 
@@ -59,12 +59,12 @@ namespace Amuse.App.PromptBuilder
         /// <summary>
         /// Gets the language model that is loaded, by a text view or by the studio, null when none is.
         /// </summary>
-        public LanguageModel LoadedLanguageModel => _languageService.IsLoaded ? _languageService.Pipeline?.LanguageModel : null;
+        public LanguageModel LoadedLanguageModel => _languageHost.IsLoaded ? _languageHost.Pipeline?.LanguageModel : null;
 
         /// <summary>
         /// Gets the device of the language model that is loaded, null when none is.
         /// </summary>
-        public DeviceModel LoadedLanguageDevice => _languageService.IsLoaded ? _languageService.Pipeline?.Device : null;
+        public DeviceModel LoadedLanguageDevice => _languageHost.IsLoaded ? _languageHost.Pipeline?.Device : null;
 
 
         /// <summary>
@@ -274,7 +274,7 @@ namespace Amuse.App.PromptBuilder
                 };
 
                 // Generate
-                var textResult = await _languageService.GenerateTextAsync(options);
+                var textResult = await _languageHost.GenerateTextAsync(options, _progressRelay);
                 var response = textResult?.Result?.Text ?? string.Empty;
                 _logger.LogInformation("[PromptStudio] [Generate] Reply written, Model: {Model}, Images: {Images}, Audios: {Audios}, Length: {Length}, Elapsed: {Elapsed:c}", request.Model.Name, images.Count, audios.Count, response.Length, Stopwatch.GetElapsedTime(timestamp));
                 return response;
@@ -291,8 +291,8 @@ namespace Amuse.App.PromptBuilder
         /// </summary>
         public async Task CancelAsync()
         {
-            if (_languageService.CanCancel)
-                await _languageService.CancelAsync();
+            if (_languageHost.CanCancel)
+                await _languageHost.CancelAsync();
         }
 
 
@@ -302,13 +302,13 @@ namespace Amuse.App.PromptBuilder
         /// </summary>
         public async Task ReleaseAsync()
         {
-            var isLoaded = _pipeline is not null && _languageService.IsLoaded && ReferenceEquals(_languageService.Pipeline, _pipeline);
-            if (!isLoaded || !_isPipelineOwned || !State.IsUnloadEnabled || _languageService.IsExecuting)
+            var isLoaded = _pipeline is not null && _languageHost.IsLoaded && ReferenceEquals(_languageHost.Pipeline, _pipeline);
+            if (!isLoaded || !_isPipelineOwned || !State.IsUnloadEnabled || _languageHost.IsExecuting)
                 return;
 
             var timestamp = Stopwatch.GetTimestamp();
             var modelName = _pipeline.LanguageModel?.Name;
-            await _languageService.UnloadAsync();
+            await _languageHost.UnloadAsync();
             _pipeline = null;
             _isPipelineOwned = false;
             _logger.LogInformation("[PromptStudio] [Release] Language model unloaded, Model: {Model}, Elapsed: {Elapsed:c}", modelName, Stopwatch.GetElapsedTime(timestamp));
@@ -429,7 +429,7 @@ namespace Amuse.App.PromptBuilder
         private async Task LoadLanguageModelAsync(PromptLanguageRequest request)
         {
             // Loaded by the studio
-            var loadedPipeline = _languageService.IsLoaded ? _languageService.Pipeline : null;
+            var loadedPipeline = _languageHost.IsLoaded ? _languageHost.Pipeline : null;
             var isLoaded = loadedPipeline is not null && loadedPipeline.LanguageModel == request.Model && loadedPipeline.Device == request.Device;
             if (isLoaded && ReferenceEquals(loadedPipeline, _pipeline))
                 return;
@@ -439,7 +439,7 @@ namespace Amuse.App.PromptBuilder
             if (isLoaded)
             {
                 var pipeline = CreatePipeline(request.Model, loadedPipeline.Device, loadedPipeline.CheckpointType, loadedPipeline.MemoryMode, loadedPipeline.ExecutionOptions);
-                await _languageService.ReloadAsync(pipeline, _progressRelay);
+                await _languageHost.LoadAsync(View.TextInstruct, pipeline, _progressRelay);
                 _pipeline = pipeline;
                 _isPipelineOwned = false;
                 _logger.LogInformation("[PromptStudio] [LoadLanguageModel] Using loaded language model, Model: {Model}, Device: {Device}, Elapsed: {Elapsed:c}", request.Model.Name, loadedPipeline.Device?.Name, Stopwatch.GetElapsedTime(timestamp));
@@ -452,7 +452,7 @@ namespace Amuse.App.PromptBuilder
             var newPipeline = CreatePipeline(request.Model, request.Device, checkpointType, memoryMode, request.Model.UserExecutionOptions ?? new ExecutionOptionsModel());
             _logger.LogInformation("[PromptStudio] [LoadLanguageModel] Loading language model, Model: {Model}, Device: {Device}, MemoryMode: {MemoryMode}", request.Model.Name, request.Device?.Name, memoryMode);
             _pipeline = null;
-            await _languageService.LoadAsync(newPipeline, _progressRelay);
+            await _languageHost.LoadAsync(View.TextInstruct, newPipeline, _progressRelay);
             _pipeline = newPipeline;
             _isPipelineOwned = true;
             _logger.LogInformation("[PromptStudio] [LoadLanguageModel] Language model loaded, Model: {Model}, Elapsed: {Elapsed:c}", request.Model.Name, Stopwatch.GetElapsedTime(timestamp));

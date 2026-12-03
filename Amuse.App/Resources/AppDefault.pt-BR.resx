@@ -1932,12 +1932,6 @@ Deseja continuar?</value>
   <data name="ModelLoadedTitle" xml:space="preserve">
     <value>Modelo carregado</value>
   </data>
-  <data name="ModelLoadedMessage" xml:space="preserve">
-    <value>Já existe um modelo carregado</value>
-  </data>
-  <data name="ModelLoadedDetail" xml:space="preserve">
-    <value>'{0}' já está carregado. Executar os dois modelos ao mesmo tempo exige memória suficiente no dispositivo para ambos. Descarregue-o primeiro, continue com os dois carregados ou cancele.</value>
-  </data>
   <data name="ModelLoadedUnload" xml:space="preserve">
     <value>Descarregar</value>
   </data>
@@ -2336,9 +2330,6 @@ Servidores iniciados com npx precisam do Node.js, e servidores iniciados com uvx
   <data name="ModelOptionsDescription" xml:space="preserve">
     <value>As opções usadas quando o modelo é selecionado pela primeira vez.</value>
   </data>
-  <data name="ModelPipelineReplaceDetail" xml:space="preserve">
-    <value>'{0}' está carregado com um upscaler ou extrator que o carregamento deste modelo substitui. Descarregue '{0}' primeiro, continue e substitua apenas o upscaler ou extrator dele, ou cancele.</value>
-  </data>
   <data name="ModelPipelineReplaceNote" xml:space="preserve">
     <value>Carregar este modelo substitui seu upscaler ou extrator</value>
   </data>
@@ -2362,9 +2353,6 @@ Servidores iniciados com npx precisam do Node.js, e servidores iniciados com uvx
   </data>
   <data name="ModelSettingsDescription" xml:space="preserve">
     <value>Como o modelo funciona; estas configurações devem corresponder ao arquivo do modelo.</value>
-  </data>
-  <data name="ModelViewReplaceDetail" xml:space="preserve">
-    <value>'{0}' está carregado por outra visualização e o carregamento deste pipeline o substitui. Descarregue-o primeiro, continue e substitua-o, ou cancele.</value>
   </data>
   <data name="ModelViewReplaceNote" xml:space="preserve">
     <value>Carregar este pipeline o substitui</value>

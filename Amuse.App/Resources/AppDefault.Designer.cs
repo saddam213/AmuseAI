@@ -3139,24 +3139,6 @@ namespace Amuse.App.Resources {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to &apos;{0}&apos; is loaded with an upscaler or extractor that loading this model replaces. Unload &apos;{0}&apos; first, continue and replace only its upscaler or extractor, or cancel..
-        /// </summary>
-        public static string ModelPipelineReplaceDetail {
-            get {
-                return ResourceManager.GetString("ModelPipelineReplaceDetail", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to &apos;{0}&apos; is loaded by another view and loading this pipeline replaces it. Unload it first, continue and replace it, or cancel..
-        /// </summary>
-        public static string ModelViewReplaceDetail {
-            get {
-                return ResourceManager.GetString("ModelViewReplaceDetail", resourceCulture);
-            }
-        }
-
-        /// <summary>
         ///   Looks up a localized string similar to Other models are already loaded.
         /// </summary>
         public static string ModelLoadedListMessage {
@@ -3198,6 +3180,33 @@ namespace Amuse.App.Resources {
         public static string ModelLoadedUnloaded {
             get {
                 return ResourceManager.GetString("ModelLoadedUnloaded", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Needs about.
+        /// </summary>
+        public static string ModelLoadedNeeds {
+            get {
+                return ResourceManager.GetString("ModelLoadedNeeds", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Replace.
+        /// </summary>
+        public static string ModelLoadedReplace {
+            get {
+                return ResourceManager.GetString("ModelLoadedReplace", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to CPU offload.
+        /// </summary>
+        public static string ModelLoadedOffload {
+            get {
+                return ResourceManager.GetString("ModelLoadedOffload", resourceCulture);
             }
         }
 
@@ -3324,24 +3333,6 @@ namespace Amuse.App.Resources {
         public static string ModelLoadedContinue {
             get {
                 return ResourceManager.GetString("ModelLoadedContinue", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to &apos;{0}&apos; is already loaded. Running both models at the same time needs enough device memory for both. Unload it first, continue with both loaded, or cancel..
-        /// </summary>
-        public static string ModelLoadedDetail {
-            get {
-                return ResourceManager.GetString("ModelLoadedDetail", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to A model is already loaded.
-        /// </summary>
-        public static string ModelLoadedMessage {
-            get {
-                return ResourceManager.GetString("ModelLoadedMessage", resourceCulture);
             }
         }
         

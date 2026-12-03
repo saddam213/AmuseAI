@@ -24,14 +24,14 @@ namespace Amuse.Host.StableDiffusionCpp
         /// <param name="args">The arguments.</param>
         static async Task Main(string[] args)
         {
-            if (!Enum.TryParse<ServerType>(args[0], true, out var serverType))
-                throw new InvalidOperationException("Invalid ServerType");
+            if (args.Length < 2 || !Enum.TryParse<ServerType>(args[0], true, out var serverType))
+                throw new InvalidOperationException("Invalid arguments, expected ServerType and InstanceId");
 
             _directoryBase = AppDomain.CurrentDomain.BaseDirectory;
             _directoryData = GetApplicationDataDirectory();
-            _serverConfig = ServerConfig.GetConfig(serverType, _directoryData);
+            _serverConfig = ServerConfig.GetConfig(serverType, args[1]);
 
-            using (var mutex = new Mutex(true, $"Global\\{_serverConfig.Name}", out var createdNew))
+            using (var mutex = new Mutex(true, $"Global\\{_serverConfig.InstanceName}", out var createdNew))
             {
                 if (!createdNew)
                     throw new InvalidOperationException("Another instance of this application is already running.");
@@ -113,7 +113,7 @@ namespace Amuse.Host.StableDiffusionCpp
         private static string GetLogName()
         {
             var now = DateTime.Now;
-            return Path.Combine(_directoryData, @$"Logs\{_serverConfig.Name}-{DateTime.Now:dd-MM-yyyy}-{now.Hour * 3600 + now.Minute * 60 + now.Second}.txt");
+            return Path.Combine(_directoryData, @$"Logs\{_serverConfig.Name}-{_serverConfig.InstanceId}-{DateTime.Now:dd-MM-yyyy}-{now.Hour * 3600 + now.Minute * 60 + now.Second}.txt");
         }
     }
 }

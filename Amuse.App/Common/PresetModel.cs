@@ -1,14 +1,12 @@
-﻿using Amuse.App.Common;
-using Amuse.App.Views;
+﻿using Amuse.App.Views;
 using Amuse.Common;
 using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
 
-namespace Amuse.App.Presets
+namespace Amuse.App.Common
 {
     /// <summary>
     /// A saved setup of the options of a pipeline: everything that is not a prompt or a model.
-    /// The upscale and extract options are saved with the pipeline of the model they were set for, and are applied to a model of that pipeline only.
     /// </summary>
     public sealed record PresetModel
     {
@@ -39,8 +37,7 @@ namespace Amuse.App.Presets
 
 
         /// <summary>
-        /// Creates a preset from the options of a view. The prompts, the seed and the conversation are left out,
-        /// the upscale and extract options are taken only when the pipeline has that model.
+        /// Creates a preset from the options of a view. The prompts
         /// </summary>
         /// <param name="name">The name of the preset.</param>
         /// <param name="pipeline">The pipeline the options are set for.</param>
@@ -85,7 +82,7 @@ namespace Amuse.App.Presets
         /// <summary>
         /// Returns the name of the preset.
         /// </summary>
-        /// <returns>A <see cref="System.String" /> that represents this instance.</returns>
+        /// <returns>A <see cref="string" /> that represents this instance.</returns>
         public override string ToString()
         {
             return Name ?? string.Empty;

@@ -55,7 +55,22 @@ namespace Amuse.Common
         }
 
         public PipelineClient(ClientConfig config, IProgress<PipelineProgress> progressCallback, ILogger logger = default)
-            : this(config, ServerConfig.GetConfig(config.ServerType), progressCallback, logger) { }
+            : this(config, ServerConfig.GetConfig(config.ServerType, GetInstanceId(config)), progressCallback, logger) { }
+
+        /// <summary>
+        /// Gets the instance id of the host, its channel names include it so hosts of the same type can run side by side.
+        /// </summary>
+        public string InstanceId => _serverConfig.InstanceId;
+
+
+        /// <summary>
+        /// Gets the instance id from the configuration, a new one when it has none.
+        /// </summary>
+        /// <param name="config">The configuration.</param>
+        private static string GetInstanceId(ClientConfig config)
+        {
+            return string.IsNullOrEmpty(config.InstanceId) ? ServerConfig.CreateInstanceId() : config.InstanceId;
+        }
 
 
         /// <summary>
@@ -256,6 +271,7 @@ namespace Amuse.Common
 
             _serverProcess = Process.Start(processInfo);
             _processHandler.AddProcess(_serverProcess);
+            _logger?.LogInformation("[PipelineClient] [Start] Host started, Name: {Name}, InstanceId: {InstanceId}, ProcessId: {ProcessId}", _serverConfig.Name, _serverConfig.InstanceId, _serverProcess.Id);
             return Task.CompletedTask;
         }
 

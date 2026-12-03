@@ -1,6 +1,7 @@
 ﻿using Amuse.App.Common;
 using Amuse.App.Dialogs;
 using Amuse.App.Resources;
+using Amuse.App.Runtime;
 using Amuse.App.Views;
 using Microsoft.Extensions.Logging;
 using System;
@@ -21,29 +22,35 @@ namespace Amuse.App.Services
     public sealed class ModelAccessService : IModelAccessService
     {
         private readonly ILogger _logger;
-        private readonly IGenerateService _generateService;
-        private readonly ILanguageService _languageService;
-        private readonly IAudioService _audioService;
+        private readonly IStableDiffusionCppService _stableDiffusionCppService;
+        private readonly IAudioCppService _audioCppService;
+        private readonly ILlamaCppService _llamaCppService;
+        private readonly IVisionCppService _visionCppService;
         private readonly IUpscaleService _upscaleService;
         private readonly IExtractService _extractService;
+        private readonly IMemoryService _memoryService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ModelAccessService"/> class.
         /// </summary>
-        /// <param name="generateService">The generate service.</param>
-        /// <param name="languageService">The language service.</param>
-        /// <param name="audioService">The audio service.</param>
+        /// <param name="stableDiffusionCppService">The StableDiffusion.cpp service.</param>
+        /// <param name="audioCppService">The audio.cpp service.</param>
+        /// <param name="llamaCppService">The llama.cpp service.</param>
+        /// <param name="visionCppService">The Vision.cpp service.</param>
         /// <param name="upscaleService">The upscale service.</param>
         /// <param name="extractService">The extract service.</param>
+        /// <param name="memoryService">The memory service, the loaded models list shows the memory the new model needs.</param>
         /// <param name="logger">The logger.</param>
-        public ModelAccessService(IGenerateService generateService, ILanguageService languageService, IAudioService audioService, IUpscaleService upscaleService, IExtractService extractService, ILogger<ModelAccessService> logger)
+        public ModelAccessService(IStableDiffusionCppService stableDiffusionCppService, IAudioCppService audioCppService, ILlamaCppService llamaCppService, IVisionCppService visionCppService, IUpscaleService upscaleService, IExtractService extractService, IMemoryService memoryService, ILogger<ModelAccessService> logger)
         {
             _logger = logger;
-            _generateService = generateService;
-            _languageService = languageService;
-            _audioService = audioService;
+            _stableDiffusionCppService = stableDiffusionCppService;
+            _audioCppService = audioCppService;
+            _llamaCppService = llamaCppService;
+            _visionCppService = visionCppService;
             _upscaleService = upscaleService;
             _extractService = extractService;
+            _memoryService = memoryService;
         }
 
 
@@ -118,13 +125,14 @@ namespace Amuse.App.Services
         /// <summary>
         /// Asks what to do with the models of every other kind of pipeline before the pipeline loads, a busy one cancels the load.
         /// The upscaler or extractor a view loaded is kept without asking when the pipeline uses the same one.
-        /// A single loaded pipeline is asked about on its own, several are asked about together as a list.
+        /// The loaded pipelines are asked about as a list, a single one too, after the pipeline of its own kind that it replaces.
         /// </summary>
         /// <param name="pipeline">The pipeline to load.</param>
         /// <param name="owner">The kind of the pipeline.</param>
         private async Task<bool> ResolveOwnersAsync(PipelineModel pipeline, ModelOwnerType owner)
         {
-            var loadedPipelines = GetLoadedPipelines()
+            var allPipelines = GetLoadedPipelines();
+            var loadedPipelines = allPipelines
                 .Where(x => x.Owner != owner && !IsLoadedModelKept(x.Owner, pipeline))
                 .ToList();
             if (loadedPipelines.Count == 0)
@@ -133,10 +141,23 @@ namespace Amuse.App.Services
             if (loadedPipelines.Any(x => x.IsBusy))
                 return await ShowBusyAsync();
 
-            if (loadedPipelines.Count == 1)
-                return await ResolveAsync(loadedPipelines[0], GetLoadedMessage(loadedPipelines[0].Owner, pipeline, owner).Detail);
+            var replacedPipeline = allPipelines.FirstOrDefault(x => x.Owner == owner && IsReplaced(x, pipeline));
+            return await ResolveListAsync(loadedPipelines, replacedPipeline, pipeline, owner);
+        }
 
-            return await ResolveListAsync(loadedPipelines, pipeline, owner);
+
+        /// <summary>
+        /// Determines whether loading the pipeline replaces the loaded pipeline of its own kind, rather than keeping or reloading its model.
+        /// </summary>
+        /// <param name="loadedPipeline">The loaded pipeline of the same kind.</param>
+        /// <param name="pipeline">The pipeline to load.</param>
+        private bool IsReplaced(LoadedPipeline loadedPipeline, PipelineModel pipeline)
+        {
+            if (IsLoadedModelKept(loadedPipeline.Owner, pipeline))
+                return false;
+
+            var host = GetHost(pipeline);
+            return host?.Pipeline is null || host.Pipeline.IsLoadRequired(pipeline);
         }
 
 
@@ -153,24 +174,24 @@ namespace Amuse.App.Services
 
 
         /// <summary>
-        /// Gets the messages that say what loading the pipeline does with a loaded pipeline, a model the pipeline to load replaces says so.
+        /// Gets the note on a loaded pipeline in the list of loaded pipelines, saying what loading the pipeline replaces of it.
         /// </summary>
         /// <param name="loadedOwner">The kind of the loaded pipeline.</param>
         /// <param name="pipeline">The pipeline to load.</param>
         /// <param name="owner">The kind of the pipeline to load.</param>
-        /// <returns>The message format that asks about the loaded pipeline on its own, its name is the argument, and its note in the list of loaded pipelines, <c>null</c> when nothing of it is replaced.</returns>
-        private (string Detail, string Note) GetLoadedMessage(ModelOwnerType loadedOwner, PipelineModel pipeline, ModelOwnerType owner)
+        /// <returns>The note, <c>null</c> when nothing of it is replaced.</returns>
+        private string GetLoadedNote(ModelOwnerType loadedOwner, PipelineModel pipeline, ModelOwnerType owner)
         {
             switch (loadedOwner)
             {
                 case ModelOwnerType.Diffusion when owner == ModelOwnerType.Upscale && GetUpscaleOwner() == ModelOwnerType.Diffusion:
                 case ModelOwnerType.Diffusion when owner == ModelOwnerType.Extract && GetExtractOwner() == ModelOwnerType.Diffusion:
-                    return (AppDefault.ModelPipelineReplaceDetail, AppDefault.ModelPipelineReplaceNote);
+                    return AppDefault.ModelPipelineReplaceNote;
                 case ModelOwnerType.Upscale when pipeline.UpscaleModel is not null:
-                case ModelOwnerType.Extract when pipeline.ExtractModel is not null:
-                    return (AppDefault.ModelViewReplaceDetail, AppDefault.ModelViewReplaceNote);
+                case ModelOwnerType.Extract when pipeline.ExtractModel is not null && owner != ModelOwnerType.Interpolate:
+                    return AppDefault.ModelViewReplaceNote;
                 default:
-                    return (AppDefault.ModelLoadedDetail, null);
+                    return null;
             }
         }
 
@@ -233,13 +254,14 @@ namespace Amuse.App.Services
             var extractOwner = GetExtractOwner();
             var isUpscaleOwned = upscaleOwner == ModelOwnerType.Diffusion;
             var isExtractOwned = extractOwner == ModelOwnerType.Diffusion;
-            var isGenerateActive = _generateService.IsLoaded || _generateService.IsLoading;
+            var diffusionHost = _stableDiffusionCppService.Generate;
+            var isGenerateActive = diffusionHost.IsLoaded || diffusionHost.IsLoading;
             if (isGenerateActive || isUpscaleOwned || isExtractOwned)
             {
                 var pipeline = GetDiffusionPipeline(isUpscaleOwned, isExtractOwned);
                 var diffusionPipeline = new LoadedPipeline(ModelOwnerType.Diffusion, pipeline?.DiffusionModel?.Name, pipeline?.ViewType, pipeline?.Device, () => IsDiffusionPipelineBusy(isUpscaleOwned, isExtractOwned), () => UnloadDiffusionPipelineAsync(isUpscaleOwned, isExtractOwned));
                 if (isGenerateActive)
-                    diffusionPipeline.AddGenerate(_generateService.Pipeline);
+                    diffusionPipeline.AddGenerate(diffusionHost.Pipeline);
 
                 if (isUpscaleOwned)
                     diffusionPipeline.AddModel(_upscaleService.Pipeline?.UpscaleModel, _upscaleService.Pipeline?.UpscaleModel?.Backend);
@@ -250,8 +272,9 @@ namespace Amuse.App.Services
                 loadedPipelines.Add(diffusionPipeline);
             }
 
-            AddGeneratePipeline(loadedPipelines, ModelOwnerType.Language, _languageService);
-            AddGeneratePipeline(loadedPipelines, ModelOwnerType.Audio, _audioService);
+            var otherHosts = GetHosts().Except([diffusionHost, _stableDiffusionCppService.Upscale, _visionCppService.Extract]);
+            foreach (var host in otherHosts)
+                AddGeneratePipeline(loadedPipelines, host);
 
             if (upscaleOwner == ModelOwnerType.Upscale)
             {
@@ -274,19 +297,22 @@ namespace Amuse.App.Services
 
 
         /// <summary>
-        /// Adds the pipeline of a service that runs a single generate model in its own host, the language and audio services, when it is loaded or loading.
+        /// Adds the pipeline of a host that runs a single model of its own, every host but the diffusion, upscale and extract hosts, when it is loaded or loading.
         /// </summary>
         /// <param name="loadedPipelines">The loaded pipelines.</param>
-        /// <param name="owner">The kind of pipeline the service runs.</param>
-        /// <param name="generateService">The service.</param>
-        private static void AddGeneratePipeline(List<LoadedPipeline> loadedPipelines, ModelOwnerType owner, IGenerateService generateService)
+        /// <param name="host">The host.</param>
+        private static void AddGeneratePipeline(List<LoadedPipeline> loadedPipelines, BackendHost host)
         {
-            if (!generateService.IsLoaded && !generateService.IsLoading)
+            if (!host.IsLoaded && !host.IsLoading)
                 return;
 
-            var pipeline = generateService.Pipeline;
-            var loadedPipeline = new LoadedPipeline(owner, pipeline?.GenerateModel?.Name, pipeline?.ViewType, pipeline?.Device, () => generateService.IsLoading || generateService.IsExecuting, () => generateService.IsLoaded ? generateService.UnloadAsync() : Task.CompletedTask);
+            var pipeline = host.Pipeline;
+            var name = pipeline?.GenerateModel?.Name ?? pipeline?.ExtractModel?.Name;
+            var loadedPipeline = new LoadedPipeline(host.OwnerType, name, pipeline?.ViewType, pipeline?.Device, () => host.IsLoading || host.IsExecuting, () => host.IsLoaded ? host.UnloadAsync() : Task.CompletedTask);
             loadedPipeline.AddGenerate(pipeline);
+            if (pipeline?.GenerateModel is null)
+                loadedPipeline.AddModel(pipeline?.ExtractModel, pipeline?.ExtractModel?.Backend);
+
             loadedPipelines.Add(loadedPipeline);
         }
 
@@ -299,8 +325,9 @@ namespace Amuse.App.Services
         /// <param name="isExtractOwned">Whether the loaded extractor belongs to the diffusion pipeline.</param>
         private PipelineModel GetDiffusionPipeline(bool isUpscaleOwned, bool isExtractOwned)
         {
-            if ((_generateService.IsLoaded || _generateService.IsLoading) && _generateService.Pipeline is not null)
-                return _generateService.Pipeline;
+            var diffusionHost = _stableDiffusionCppService.Generate;
+            if ((diffusionHost.IsLoaded || diffusionHost.IsLoading) && diffusionHost.Pipeline is not null)
+                return diffusionHost.Pipeline;
 
             if (isUpscaleOwned && _upscaleService.Pipeline is not null)
                 return _upscaleService.Pipeline;
@@ -334,16 +361,11 @@ namespace Amuse.App.Services
 
 
         /// <summary>
-        /// Determines whether a view owns the loaded extract model, an interpolation model belongs to the interpolate view and every other extractor to the extract views.
+        /// Determines whether the extract views own the loaded extract model, rather than a diffusion view.
         /// </summary>
-        /// <param name="view">The view.</param>
-        public bool IsExtractModelOwner(View view)
+        public bool IsExtractModelOwner()
         {
-            if (GetExtractOwner() != ModelOwnerType.Extract)
-                return false;
-
-            var isInterpolation = _extractService.Pipeline?.ExtractModel?.Type == ExtractorType.Interpolation;
-            return isInterpolation == (view == View.VideoInterpolate);
+            return GetExtractOwner() == ModelOwnerType.Extract;
         }
 
 
@@ -373,27 +395,44 @@ namespace Amuse.App.Services
 
 
         /// <summary>
-        /// Gets the kind of the pipeline.
+        /// Gets the kind of the pipeline, the kind of the host its view loads it into.
         /// </summary>
         /// <param name="pipeline">The pipeline.</param>
-        private static ModelOwnerType GetOwner(PipelineModel pipeline)
+        private ModelOwnerType GetOwner(PipelineModel pipeline)
         {
-            if (pipeline is null)
+            if (pipeline?.GenerateModel is null && pipeline?.UpscaleModel is null && pipeline?.ExtractModel is null)
                 return ModelOwnerType.None;
 
-            if (pipeline.DiffusionModel is not null)
-                return pipeline.DiffusionModel.Backend == BackendType.AudioCpp ? ModelOwnerType.Audio : ModelOwnerType.Diffusion;
+            return GetHost(pipeline)?.OwnerType ?? ModelOwnerType.None;
+        }
 
-            if (pipeline.LanguageModel is not null)
-                return ModelOwnerType.Language;
 
-            if (pipeline.UpscaleModel is not null)
-                return ModelOwnerType.Upscale;
+        /// <summary>
+        /// Gets the host a pipeline loads into, from the backend of its model and the view that loads it.
+        /// </summary>
+        /// <param name="pipeline">The pipeline.</param>
+        private BackendHost GetHost(PipelineModel pipeline)
+        {
+            return pipeline.Backend switch
+            {
+                BackendType.StableDiffusionCpp => _stableDiffusionCppService.GetHost(pipeline.ViewType),
+                BackendType.AudioCpp => _audioCppService.GetHost(pipeline.ViewType),
+                BackendType.LlamaCpp => _llamaCppService.GetHost(pipeline.ViewType),
+                BackendType.VisionCpp => _visionCppService.GetHost(pipeline.ViewType),
+                _ => null
+            };
+        }
 
-            if (pipeline.ExtractModel is not null)
-                return ModelOwnerType.Extract;
 
-            return ModelOwnerType.None;
+        /// <summary>
+        /// Gets the hosts of every backend service.
+        /// </summary>
+        private IEnumerable<BackendHost> GetHosts()
+        {
+            return _stableDiffusionCppService.Hosts
+                .Concat(_audioCppService.Hosts)
+                .Concat(_llamaCppService.Hosts)
+                .Concat(_visionCppService.Hosts);
         }
 
 
@@ -404,19 +443,15 @@ namespace Amuse.App.Services
         /// <param name="owner">The kind of the pipeline.</param>
         private bool IsLoadRequired(PipelineModel pipeline, ModelOwnerType owner)
         {
-            if (owner == ModelOwnerType.Language)
-                return !_languageService.IsLoaded || _languageService.Pipeline.IsLoadRequired(pipeline);
-
-            if (owner == ModelOwnerType.Audio)
-                return !_audioService.IsLoaded || _audioService.Pipeline.IsLoadRequired(pipeline);
-
-            if (owner != ModelOwnerType.Diffusion)
+            if (owner == ModelOwnerType.Upscale || owner == ModelOwnerType.Extract)
                 return true;
 
-            return !_generateService.IsLoaded
-                || _generateService.Pipeline.IsLoadRequired(pipeline)
-                || (pipeline.UpscaleModel is not null && !IsUpscaleModelLoaded(pipeline))
-                || (pipeline.ExtractModel is not null && !IsExtractModelLoaded(pipeline));
+            var host = GetHost(pipeline);
+            if (!host.IsLoaded || host.Pipeline.IsLoadRequired(pipeline))
+                return true;
+
+            return owner == ModelOwnerType.Diffusion
+                && ((pipeline.UpscaleModel is not null && !IsUpscaleModelLoaded(pipeline)) || (pipeline.ExtractModel is not null && !IsExtractModelLoaded(pipeline)));
         }
 
 
@@ -427,57 +462,64 @@ namespace Amuse.App.Services
         /// <param name="isExtractOwned">Whether the loaded extractor belongs to the diffusion pipeline.</param>
         private bool IsDiffusionPipelineBusy(bool isUpscaleOwned, bool isExtractOwned)
         {
-            return _generateService.IsLoading
-                || _generateService.IsExecuting
+            var diffusionHost = _stableDiffusionCppService.Generate;
+            return diffusionHost.IsLoading
+                || diffusionHost.IsExecuting
                 || (isUpscaleOwned && (_upscaleService.IsLoading || _upscaleService.IsExecuting))
                 || (isExtractOwned && (_extractService.IsLoading || _extractService.IsExecuting));
         }
 
 
         /// <summary>
-        /// Shows the loaded model dialog and unloads the model when the user chooses to.
-        /// </summary>
-        /// <param name="loadedPipeline">The loaded pipeline.</param>
-        /// <param name="messageFormat">The message format, the model name is its argument.</param>
-        /// <returns><c>true</c> when the load can continue.</returns>
-        private async Task<bool> ResolveAsync(LoadedPipeline loadedPipeline, string messageFormat)
-        {
-            var dialog = DialogService.GetDialog<ModelLoadedDialog>();
-            var result = await dialog.ShowDialogAsync(string.Format(messageFormat, loadedPipeline.Name));
-            _logger.LogInformation("[ModelAccess] [RequestAccess] Model {Name} is loaded, Result: {Result}", loadedPipeline.Name, result);
-            if (result != ModelLoadedResult.Unload)
-                return result == ModelLoadedResult.Continue;
-
-            return await UnloadAsync(loadedPipeline);
-        }
-
-
-        /// <summary>
         /// Shows the loaded pipelines as a list, each can be unloaded from the list before the load continues with the ones left loaded.
-        /// The memory of the device the pipeline loads on is shown with them, and of the devices the loaded pipelines are on,
-        /// with more than one device each loaded pipeline names its device.
+        /// The pipeline it replaces is shown first and cannot be unloaded from the list. The memory of the device the pipeline loads on
+        /// is shown with them, with the memory its model needs, and of the devices the loaded pipelines are on, with more than one
+        /// device each loaded pipeline names its device.
         /// </summary>
         /// <param name="loadedPipelines">The loaded pipelines.</param>
+        /// <param name="replacedPipeline">The loaded pipeline of its own kind that the pipeline replaces, <c>null</c> when there is none.</param>
         /// <param name="pipeline">The pipeline to load.</param>
         /// <param name="owner">The kind of the pipeline to load.</param>
         /// <returns><c>true</c> when the load can continue.</returns>
-        private async Task<bool> ResolveListAsync(IReadOnlyList<LoadedPipeline> loadedPipelines, PipelineModel pipeline, ModelOwnerType owner)
+        private async Task<bool> ResolveListAsync(IReadOnlyList<LoadedPipeline> loadedPipelines, LoadedPipeline replacedPipeline, PipelineModel pipeline, ModelOwnerType owner)
         {
+            var host = GetHost(pipeline);
             var devices = loadedPipelines
+                .Prepend(replacedPipeline)
+                .Where(x => x is not null)
                 .Select(x => x.Device)
                 .Prepend(pipeline.Device)
                 .Where(x => x is not null)
                 .Distinct()
+                .Select(x => CreatePipelineDevice(x, pipeline, host))
                 .ToList();
+            var isDeviceShown = devices.Count > 1;
             var items = loadedPipelines
-                .Select(x => new ModelLoadedItem(x.Name, GetViewName(x), devices.Count > 1 ? x.Device?.Name : null, GetLoadedMessage(x.Owner, pipeline, owner).Note, x.MemorySize, () => UnloadListAsync(x)))
+                .Select(x => new ModelLoadedItem(x.Name, GetViewName(x), isDeviceShown ? x.Device?.Name : null, GetLoadedNote(x.Owner, pipeline, owner), x.MemorySize, () => UnloadListAsync(x)))
                 .ToList();
+            var listItems = replacedPipeline is null
+                ? items
+                : items.Prepend(new ModelLoadedItem(replacedPipeline.Name, GetViewName(replacedPipeline), isDeviceShown ? replacedPipeline.Device?.Name : null, null, replacedPipeline.MemorySize, null, true)).ToList();
 
             var dialog = DialogService.GetDialog<ModelLoadedListDialog>();
-            var result = await dialog.ShowDialogAsync(items, devices);
+            var result = await dialog.ShowDialogAsync(listItems, devices);
             var loadedNames = string.Join("', '", items.Where(x => x.Status != ModelLoadedStatus.Unloaded).Select(x => x.Name));
             _logger.LogInformation("[ModelAccess] [RequestAccess] {Count} models are loaded, Continue: {Result}, Left loaded: '{Names}'", items.Count, result, loadedNames);
             return result;
+        }
+
+
+        /// <summary>
+        /// Creates a device of the loaded models list. Its memory in use is the estimate of the models loaded on it, other than the model
+        /// in the host the pipeline loads into, which the pipeline replaces, and the device the pipeline loads on gets the memory its model needs.
+        /// </summary>
+        /// <param name="device">The device.</param>
+        /// <param name="pipeline">The pipeline to load.</param>
+        /// <param name="host">The host the pipeline loads into.</param>
+        private PipelineDevice CreatePipelineDevice(DeviceModel device, PipelineModel pipeline, BackendHost host)
+        {
+            var memoryRequired = device == pipeline.Device ? _memoryService.GetPipelineMemory(pipeline) : 0;
+            return new PipelineDevice(device, memoryRequired, () => _memoryService.GetLoadedMemory(device, host));
         }
 
 
@@ -546,8 +588,8 @@ namespace Amuse.App.Services
             if (isExtractOwned && _extractService.IsLoaded)
                 await _extractService.UnloadAsync();
 
-            if (_generateService.IsLoaded)
-                await _generateService.UnloadAsync();
+            if (_stableDiffusionCppService.Generate.IsLoaded)
+                await _stableDiffusionCppService.Generate.UnloadAsync();
         }
 
 
@@ -689,7 +731,7 @@ namespace Amuse.App.Services
         IReadOnlyList<View> GetLoadedViews();
         ModelOwnerType GetUpscaleOwner();
         ModelOwnerType GetExtractOwner();
-        bool IsExtractModelOwner(View view);
+        bool IsExtractModelOwner();
         bool IsUpscaleModelLoaded(PipelineModel pipeline);
         bool IsExtractModelLoaded(PipelineModel pipeline);
     }

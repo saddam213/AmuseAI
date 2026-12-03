@@ -1,6 +1,6 @@
 ﻿using Amuse.App.Common;
-using Amuse.App.Presets;
 using Amuse.App.Resources;
+using Amuse.App.Services;
 using Amuse.App.Views;
 using Amuse.Common;
 using System;
@@ -81,7 +81,6 @@ namespace Amuse.App.Controls
         }
 
         public static readonly DependencyProperty SourceAudioProperty = DependencyProperty.Register(nameof(SourceAudio), typeof(AudioInputStream), typeof(AudioDiffusionInputControl), new PropertyMetadata<AudioDiffusionInputControl, AudioInputStream>((c, n) => c.OnSourceAudioChanged(n)));
-
         public static readonly DependencyProperty PipelineProperty = DependencyProperty.Register(nameof(Pipeline), typeof(PipelineModel), typeof(AudioDiffusionInputControl), new PropertyMetadata<AudioDiffusionInputControl, PipelineModel>((c, o, n) => c.OnPipelineChanged(o, n)));
         public static readonly DependencyProperty OptionsProperty = DependencyProperty.Register(nameof(Options), typeof(GenerateInputOptions), typeof(AudioDiffusionInputControl));
         public static readonly DependencyProperty AutomationOptionsProperty = DependencyProperty.Register(nameof(AutomationOptions), typeof(AutomationOptions), typeof(AudioDiffusionInputControl));

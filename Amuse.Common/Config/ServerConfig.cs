@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+﻿using System;
 
 namespace Amuse.Common.Config
 {
@@ -6,6 +6,8 @@ namespace Amuse.Common.Config
     {
         public int ChunkSize { get; } = 32 * 1024 * 1024; // 32 MB
         public string Name { get; init; }
+        public string InstanceId { get; init; }
+        public string InstanceName { get; init; }
         public string Executable { get; init; }
         public string[] Arguments { get; set; }
         public string ChannelCommand { get; init; }
@@ -13,84 +15,45 @@ namespace Amuse.Common.Config
         public string ChannelProgress { get; init; }
         public string ChannelTensor { get; init; }
         public string ChannelStream { get; init; }
-        public string DirectoryBase { get; init; }
 
-        public static ServerConfig GetConfig(ServerType serverType, string directoryBase = null)
+
+        /// <summary>
+        /// Gets the configuration of a host instance, every channel name includes the instance id so hosts of the same type can run side by side.
+        /// </summary>
+        /// <param name="serverType">The server type.</param>
+        /// <param name="instanceId">The instance id.</param>
+        /// <exception cref="ArgumentException">The instance id is empty.</exception>
+        public static ServerConfig GetConfig(ServerType serverType, string instanceId)
         {
-            return _configurations[serverType] with
+            if (string.IsNullOrWhiteSpace(instanceId))
+                throw new ArgumentException("An instance id is required.", nameof(instanceId));
+
+            var name = serverType.ToString();
+            var instanceName = $"AmuseHost.{name}.{instanceId}";
+            return new ServerConfig
             {
-                DirectoryBase = directoryBase,
+                Name = name,
+                InstanceId = instanceId,
+                InstanceName = instanceName,
+                Executable = $"AmuseHost.{name}.exe",
+                Arguments = [name, instanceId],
+                ChannelCommand = $"{instanceName}.Command",
+                ChannelPipeName = $"{instanceName}.PipeName",
+                ChannelProgress = $"{instanceName}.Progress",
+                ChannelTensor = $"{instanceName}.Tensor",
+                ChannelStream = $"{instanceName}.Stream"
             };
         }
 
 
-        private readonly static Dictionary<ServerType, ServerConfig> _configurations = new Dictionary<ServerType, ServerConfig>
+        /// <summary>
+        /// Creates a new instance id, short so the channel and log names stay readable.
+        /// </summary>
+        /// <param name="prefix">The prefix, e.g. the role of the host, or null.</param>
+        public static string CreateInstanceId(string prefix = null)
         {
-            {
-                ServerType.StableDiffusionCpp,  new ServerConfig
-                {
-                    Name = "StableDiffusionCpp",
-                    Arguments = [nameof(ServerType.StableDiffusionCpp)],
-                    Executable = "AmuseHost.StableDiffusionCpp.exe",
-                    ChannelCommand = "AmuseHost.StableDiffusionCpp.Command",
-                    ChannelPipeName = "AmuseHost.StableDiffusionCpp.PipeName",
-                    ChannelProgress = "AmuseHost.StableDiffusionCpp.Progress",
-                    ChannelTensor = "AmuseHost.StableDiffusionCpp.Tensor",
-                    ChannelStream = "AmuseHost.StableDiffusionCpp.Stream"
-                }
-            },
-            {
-                ServerType.StableDiffusionCppUpscale,  new ServerConfig
-                {
-                    Name = "StableDiffusionCppUpscale",
-                    Arguments = [nameof(ServerType.StableDiffusionCppUpscale)],
-                    Executable = "AmuseHost.StableDiffusionCpp.exe",
-                    ChannelCommand = "AmuseHost.StableDiffusionCppUpscale.Command",
-                    ChannelPipeName = "AmuseHost.StableDiffusionCppUpscale.PipeName",
-                    ChannelProgress = "AmuseHost.StableDiffusionCppUpscale.Progress",
-                    ChannelTensor = "AmuseHost.StableDiffusionCppUpscale.Tensor",
-                    ChannelStream = "AmuseHost.StableDiffusionCppUpscale.Stream"
-                }
-            },
-            {
-                ServerType.AudioCpp,  new ServerConfig
-                {
-                    Name = "AudioCpp",
-                    Arguments = [nameof(ServerType.AudioCpp)],
-                    Executable = "AmuseHost.AudioCpp.exe",
-                    ChannelCommand = "AmuseHost.AudioCpp.Command",
-                    ChannelPipeName = "AmuseHost.AudioCpp.PipeName",
-                    ChannelProgress = "AmuseHost.AudioCpp.Progress",
-                    ChannelTensor = "AmuseHost.AudioCpp.Tensor",
-                    ChannelStream = "AmuseHost.AudioCpp.Stream"
-                }
-            },
-            {
-                ServerType.LlamaCpp,  new ServerConfig
-                {
-                    Name = "LlamaCpp",
-                    Arguments = [nameof(ServerType.LlamaCpp)],
-                    Executable = "AmuseHost.LlamaCpp.exe",
-                    ChannelCommand = "AmuseHost.LlamaCpp.Command",
-                    ChannelPipeName = "AmuseHost.LlamaCpp.PipeName",
-                    ChannelProgress = "AmuseHost.LlamaCpp.Progress",
-                    ChannelTensor = "AmuseHost.LlamaCpp.Tensor",
-                    ChannelStream = "AmuseHost.LlamaCpp.Stream"
-                }
-            },
-            {
-                ServerType.VisionCppExtract,  new ServerConfig
-                {
-                    Name = "VisionCppExtract",
-                    Arguments = [nameof(ServerType.VisionCppExtract)],
-                    Executable = "AmuseHost.VisionCpp.exe",
-                    ChannelCommand = "AmuseHost.VisionCppExtract.Command",
-                    ChannelPipeName = "AmuseHost.VisionCppExtract.PipeName",
-                    ChannelProgress = "AmuseHost.VisionCppExtract.Progress",
-                    ChannelTensor = "AmuseHost.VisionCppExtract.Tensor",
-                    ChannelStream = "AmuseHost.VisionCppExtract.Stream"
-                }
-            }
-        };
+            var id = Guid.NewGuid().ToString("N")[..8];
+            return string.IsNullOrEmpty(prefix) ? id : $"{prefix}-{id}";
+        }
     }
 }

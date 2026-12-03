@@ -5,10 +5,9 @@ namespace Amuse.Common
     public enum ServerType
     {
         StableDiffusionCpp = 20,
-        StableDiffusionCppUpscale = 21,
         AudioCpp = 30,
         LlamaCpp = 40,
-        VisionCppExtract = 50
+        VisionCpp = 50
     }
 
     public enum PipelineType

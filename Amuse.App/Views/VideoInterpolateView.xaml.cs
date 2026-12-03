@@ -1,6 +1,8 @@
 ﻿using Amuse.App.Common;
 using Amuse.App.Resources;
+using Amuse.App.Runtime;
 using Amuse.App.Services;
+using Amuse.Common;
 using Microsoft.Extensions.Logging;
 using System;
 using System.Diagnostics;
@@ -8,10 +10,12 @@ using System.Threading;
 using System.Threading.Tasks;
 using TensorStack.Common;
 using TensorStack.Common.Pipeline;
+using TensorStack.Media;
 using TensorStack.Media.Video;
 using TensorStack.WPF.Controls;
 using TensorStack.WPF.Resources;
 using TensorStack.WPF.Services;
+using PipelineProgress = Amuse.Common.PipelineProgress;
 
 namespace Amuse.App.Views
 {
@@ -20,6 +24,7 @@ namespace Amuse.App.Views
     /// </summary>
     public partial class VideoInterpolateView : ViewBaseModel
     {
+        private readonly IMediaService _mediaService;
         private VideoInputStream _sourceVideo;
         private VideoInputStream _resultVideo;
         private VideoInputStream _compareVideo;
@@ -28,10 +33,11 @@ namespace Amuse.App.Views
         /// <summary>
         /// Initializes a new instance of the <see cref="VideoInterpolateView"/> class.
         /// </summary>
-        public VideoInterpolateView(Settings settings, NavigationService navigationService, IModelDownloadService downloadService, IModelAccessService modelAccessService, IHistoryService historyService, IExtractService extractService, ILogger<VideoInterpolateView> logger)
+        public VideoInterpolateView(Settings settings, NavigationService navigationService, IModelDownloadService downloadService, IModelAccessService modelAccessService, IHistoryService historyService, IVisionCppService visionCppService, IMediaService mediaService, ILogger<VideoInterpolateView> logger)
             : base(settings, navigationService, downloadService, modelAccessService, historyService, logger)
         {
-            ExtractService = extractService;
+            _mediaService = mediaService;
+            Host = visionCppService.GetHost(View.VideoInterpolate);
             InitializeComponent();
         }
 
@@ -41,9 +47,9 @@ namespace Amuse.App.Views
         public override View View => View.VideoInterpolate;
 
         /// <summary>
-        /// Gets the extract service, it runs the interpolation model.
+        /// Gets the host the interpolation model runs in.
         /// </summary>
-        public IExtractService ExtractService { get; }
+        public BackendHost Host { get; }
 
         /// <summary>
         /// Gets or sets the result video.
@@ -88,8 +94,8 @@ namespace Amuse.App.Views
         /// <param name="args">The arguments.</param>
         public override Task OpenAsync(OpenViewArgs args = null)
         {
-            ModelControl.SetPipeline(IsModelOwner() ? ExtractService.Pipeline : null);
-            IsPipelineLoaded = IsModelOwner() && ExtractService.IsLoaded && ExtractService.Pipeline.ExtractModel == CurrentPipeline?.ExtractModel;
+            ModelControl.SetPipeline(Host.Pipeline);
+            IsPipelineLoaded = Host.IsLoaded && Host.Pipeline?.ExtractModel == CurrentPipeline?.ExtractModel;
             return base.OpenAsync(args);
         }
 
@@ -119,7 +125,7 @@ namespace Amuse.App.Views
 
                 await RequestModelAccessAsync(CurrentPipeline);
 
-                await ExtractService.LoadAsync(CurrentPipeline);
+                await Host.LoadAsync(View, CurrentPipeline, null);
 
                 Logger.LogInformation("[VideoInterpolate] [LoadPipeline] Pipeline successfully loaded, Elapsed: {Elapsed:c}", Stopwatch.GetElapsedTime(timestamp));
                 return true;
@@ -152,8 +158,7 @@ namespace Amuse.App.Views
 
             try
             {
-                if (IsModelOwner())
-                    await ExtractService.UnloadAsync();
+                await Host.UnloadAsync();
                 Logger.LogInformation("[VideoInterpolate] [UnloadPipeline] Pipeline unloaded successfully, Elapsed: {Elapsed:c}", Stopwatch.GetElapsedTime(timestamp));
                 return true;
             }
@@ -163,15 +168,6 @@ namespace Amuse.App.Views
                 await DialogService.ShowErrorAsync(AppErrors.UnloadPipelineTitle, ex.Message);
                 return false;
             }
-        }
-
-
-        /// <summary>
-        /// Determines whether the extract service has the interpolation model of this view loaded, another view can have loaded an extractor.
-        /// </summary>
-        private bool IsModelOwner()
-        {
-            return ModelAccessService.IsExtractModelOwner(View);
         }
 
 
@@ -191,15 +187,10 @@ namespace Amuse.App.Views
                 ResultVideo = default;
                 CompareVideo = default;
                 Statistics.Start();
+                CancellationTokenSource = new CancellationTokenSource();
 
                 // Interpolation
-                var resultVideo = await ExtractService.ExecuteAsync(new ExtractInterpolationRequest
-                {
-                    VideoStream = _sourceVideo,
-                    Frames = _sourceVideo.FrameCount,
-                    FrameRate = _sourceVideo.FrameRate,
-                    Multiplier = _options.Multiplier
-                }, ProgressCallback);
+                var resultVideo = await InterpolateAsync(_sourceVideo, _options.Multiplier, CancellationTokenSource.Token);
 
                 Statistics.Stop();
 
@@ -224,13 +215,15 @@ namespace Amuse.App.Views
             catch (Exception ex)
             {
                 Statistics.Clear();
-                IsPipelineLoaded = ExtractService.IsLoaded && IsModelOwner();
+                IsPipelineLoaded = Host.IsLoaded;
                 Logger.LogError(ex, "[VideoInterpolate] [Execute] An exception occurred executing pipeline, Elapsed: {Elapsed:c}", Stopwatch.GetElapsedTime(timestamp));
                 await DialogService.ShowErrorAsync(AppErrors.ExecutePipelineTitle, ex.Message);
             }
             finally
             {
                 Progress.Clear();
+                CancellationTokenSource?.Dispose();
+                CancellationTokenSource = null;
             }
         }
 
@@ -266,13 +259,7 @@ namespace Amuse.App.Views
                     var options = automationJob.InterpolateOptions;
 
                     // Interpolate
-                    var resultVideo = await ExtractService.ExecuteAsync(new ExtractInterpolationRequest
-                    {
-                        VideoStream = _sourceVideo,
-                        Frames = _sourceVideo.FrameCount,
-                        FrameRate = _sourceVideo.FrameRate,
-                        Multiplier = options.Multiplier
-                    }, ProgressCallback);
+                    var resultVideo = await InterpolateAsync(_sourceVideo, options.Multiplier, cancellationToken);
 
                     // Result
                     ResultVideo = !AutomationOptions.IsHistoryEnabled
@@ -304,7 +291,7 @@ namespace Amuse.App.Views
             catch (Exception ex)
             {
                 Statistics.Clear();
-                IsPipelineLoaded = ExtractService.IsLoaded && IsModelOwner();
+                IsPipelineLoaded = Host.IsLoaded;
                 Logger.LogError(ex, "[VideoInterpolate] [ExecuteAutomation] An exception occurred executing pipeline, Elapsed: {Elapsed:c}", Stopwatch.GetElapsedTime(timestamp));
                 await DialogService.ShowErrorAsync(AppErrors.ExecuteAutomationTitle, ex.Message);
             }
@@ -320,11 +307,32 @@ namespace Amuse.App.Views
 
 
         /// <summary>
+        /// Interpolates a video on the host, the frames are streamed through the host as they are read and saved to a temp video.
+        /// </summary>
+        /// <param name="sourceVideo">The source video.</param>
+        /// <param name="multiplier">The frame multiplier.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        private async Task<VideoInputStream> InterpolateAsync(VideoInputStream sourceVideo, int multiplier, CancellationToken cancellationToken)
+        {
+            var videoFileName = _mediaService.GetTempFile(MediaType.Video);
+            var hostProgress = new SyncProgress<PipelineProgress>(progress =>
+            {
+                if (progress.Maximum > 0)
+                    ProgressCallback.Report(new RunProgress(progress.Value, progress.Maximum));
+            });
+            var inputFrames = sourceVideo.GetAsync(cancellationToken: cancellationToken);
+            var interpolatedFrames = Host.InterpolateVideoStreamAsync(inputFrames, multiplier, sourceVideo.FrameCount, sourceVideo.FrameRate, hostProgress, cancellationToken);
+            await interpolatedFrames.SaveAsync(videoFileName, audioSourceFile: sourceVideo.SourceFile, cancellationToken: cancellationToken);
+            return await VideoInputStream.CreateAsync(videoFileName);
+        }
+
+
+        /// <summary>
         /// Determines whether this instance can execute.
         /// </summary>
         protected override bool CanExecute()
         {
-            return _sourceVideo is not null && ExtractService.IsLoaded && IsModelOwner() && !ExtractService.IsExecuting;
+            return _sourceVideo is not null && Host.IsLoaded && !Host.IsExecuting;
         }
 
 
@@ -333,7 +341,7 @@ namespace Amuse.App.Views
         /// </summary>
         protected override bool CanExecuteAutomation()
         {
-            return ExtractService.IsLoaded && IsModelOwner() && !ExtractService.IsExecuting && AutomationOptions?.IsValid() == true;
+            return Host.IsLoaded && !Host.IsExecuting && AutomationOptions?.IsValid() == true;
         }
 
 
@@ -343,13 +351,10 @@ namespace Amuse.App.Views
         protected override async Task CancelAsync()
         {
             await base.CancelAsync();
-            if (!IsModelOwner())
-                return;
-
-            if (ExtractService.IsLoading)
+            if (Host.IsLoading)
                 CurrentPipeline = null;
 
-            await ExtractService.CancelAsync();
+            await Host.CancelAsync();
         }
 
 
@@ -358,7 +363,7 @@ namespace Amuse.App.Views
         /// </summary>
         protected override bool CanCancel()
         {
-            return base.CanCancel() || (IsModelOwner() && ExtractService.CanCancel);
+            return base.CanCancel() || Host.CanCancel;
         }
 
 

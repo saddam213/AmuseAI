@@ -1956,12 +1956,6 @@
   <data name="ModelLoadedTitle" xml:space="preserve">
     <value>モデル読み込み済み</value>
   </data>
-  <data name="ModelLoadedMessage" xml:space="preserve">
-    <value>モデルはすでに読み込まれています</value>
-  </data>
-  <data name="ModelLoadedDetail" xml:space="preserve">
-    <value>「{0}」はすでに読み込まれています。両方のモデルを同時に実行するには、両方に十分なデバイスメモリが必要です。先にアンロードするか、両方を読み込んだまま続行するか、キャンセルしてください。</value>
-  </data>
   <data name="ModelLoadedUnload" xml:space="preserve">
     <value>アンロード</value>
   </data>
@@ -1973,12 +1967,6 @@
   </data>
   <data name="ModelBusyMessage" xml:space="preserve">
     <value>別のモデルが読み込み中または生成中です。このモデルを読み込む前に、完了するまで待つか、キャンセルしてください。</value>
-  </data>
-  <data name="ModelPipelineReplaceDetail" xml:space="preserve">
-    <value>「{0}」は、このモデルを読み込むと置き換えられるアップスケーラーまたはエクストラクターと一緒に読み込まれています。先に「{0}」をアンロードするか、アップスケーラーまたはエクストラクターのみを置き換えて続行するか、キャンセルしてください。</value>
-  </data>
-  <data name="ModelViewReplaceDetail" xml:space="preserve">
-    <value>「{0}」は別のビューで読み込まれており、このパイプラインを読み込むと置き換えられます。先にアンロードするか、置き換えて続行するか、キャンセルしてください。</value>
   </data>
   <data name="ModelLoadedListMessage" xml:space="preserve">
     <value>他のモデルがすでに読み込まれています</value>
@@ -1994,6 +1982,15 @@
   </data>
   <data name="ModelLoadedUnloaded" xml:space="preserve">
     <value>アンロード済み</value>
+  </data>
+  <data name="ModelLoadedNeeds" xml:space="preserve">
+    <value>必要量 約</value>
+  </data>
+  <data name="ModelLoadedReplace" xml:space="preserve">
+    <value>置き換え</value>
+  </data>
+  <data name="ModelLoadedOffload" xml:space="preserve">
+    <value>CPUオフロード</value>
   </data>
   <data name="ModelPipelineReplaceNote" xml:space="preserve">
     <value>このモデルを読み込むと、アップスケーラーまたはエクストラクターが置き換えられます</value>

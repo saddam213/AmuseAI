@@ -2,6 +2,7 @@
 using Amuse.App.Controls;
 using Amuse.App.Dialogs;
 using Amuse.App.Resources;
+using Amuse.App.Runtime;
 using Amuse.App.Services;
 using Microsoft.Extensions.Logging;
 using System;
@@ -47,20 +48,19 @@ namespace Amuse.App.Views
         /// <summary>
         /// Initializes a new instance of the <see cref="ViewBaseDiffusion"/> class.
         /// </summary>
-        /// <param name="generateService">The service that runs the view's pipelines, the diffusion service, or the audio service for an audio view.</param>
-        public ViewBaseDiffusion(Settings settings, NavigationService navigationService, IModelDownloadService downloadService, IModelAccessService modelAccessService, IGenerateService generateService, ILanguageService languageService, IExtractService extractService, IUpscaleService upscaleService, IHistoryService historyService, ILogger logger)
+        /// <param name="host">The host the view's pipelines run in, the StableDiffusion.cpp or audio.cpp host its view maps to.</param>
+        public ViewBaseDiffusion(Settings settings, NavigationService navigationService, IModelDownloadService downloadService, IModelAccessService modelAccessService, BackendHost host, IExtractService extractService, IUpscaleService upscaleService, IHistoryService historyService, ILogger logger)
             : base(settings, navigationService, downloadService, modelAccessService, historyService, logger)
         {
-            _ownerType = generateService is IAudioService ? ModelOwnerType.Audio : ModelOwnerType.Diffusion;
-            GenerateService = generateService;
-            LanguageService = languageService;
+            _ownerType = host.OwnerType;
+            Host = host;
             ExtractService = extractService;
             UpscaleService = upscaleService;
             Statistics = new StatisticsModel(Dispatcher);
             ProgressCallback = new Progress<RunProgress>(OnProgress);
             ExecuteCommand = new AsyncRelayCommand(() => ExecutePipelineAsync(ExecuteAsync), CanExecute);
             ExecuteAutomationCommand = new AsyncRelayCommand(() => ExecutePipelineAsync(ExecuteAutomationAsync), CanExecuteAutomation);
-            StopCommand = new AsyncRelayCommand(GenerateService.StopAsync);
+            StopCommand = new AsyncRelayCommand(Host.StopAsync);
             PipelineProgressCallback = new Progress<PipelineProgress>(OnProgress);
             AutomationProgress = new ProgressInfo();
             AllowDrop = true;
@@ -70,15 +70,9 @@ namespace Amuse.App.Views
         }
 
         /// <summary>
-        /// Gets the service that runs the view's pipelines, the diffusion service, or the audio service for an audio view,
-        /// it runs in its own host so an audio model stays loaded next to the diffusion model.
+        /// Gets the host the view's pipelines run in, hosts of other roles stay loaded next to it.
         /// </summary>
-        public IGenerateService GenerateService { get; }
-
-        /// <summary>
-        /// Gets the language service, its language model can stay loaded next to the diffusion model.
-        /// </summary>
-        public ILanguageService LanguageService { get; }
+        public BackendHost Host { get; }
 
         /// <summary>
         /// Gets the extract service.
@@ -309,7 +303,7 @@ namespace Amuse.App.Views
         /// </summary>
         private bool IsCurrentPipelineLoaded()
         {
-            return GenerateService.IsLoaded && GenerateService.Pipeline == CurrentPipeline
+            return Host.IsLoaded && Host.Pipeline == CurrentPipeline
                 && (CurrentPipeline.ExtractModel is null || IsExtractModelLoaded())
                 && (CurrentPipeline.UpscaleModel is null || IsUpscaleModelLoaded());
         }
@@ -379,9 +373,9 @@ namespace Amuse.App.Views
                     Logger.LogInformation("[{View}] [UnloadPipeline] Unloaded extract model.", ViewName);
                 }
 
-                if (GenerateService.IsLoaded)
+                if (Host.IsLoaded)
                 {
-                    await GenerateService.UnloadAsync();
+                    await Host.UnloadAsync();
                     Logger.LogInformation("[{View}] [UnloadPipeline] Unloaded diffusion model.", ViewName);
                 }
 
@@ -409,9 +403,9 @@ namespace Amuse.App.Views
         protected virtual bool CanExecute()
         {
             if (_ownerType != ModelOwnerType.Diffusion)
-                return !GenerateService.IsExecuting;
+                return !Host.IsExecuting;
 
-            return !GenerateService.IsExecuting
+            return !Host.IsExecuting
                 && !UpscaleService.IsExecuting
                 && !ExtractService.IsExecuting;
         }
@@ -449,10 +443,10 @@ namespace Amuse.App.Views
                 Logger.LogInformation("[{View}] [Cancel] Extract process canceled, Elapsed: {Elapsed:c}", ViewName, Stopwatch.GetElapsedTime(timestamp));
             }
 
-            if (GenerateService.CanCancel)
+            if (Host.CanCancel)
             {
                 Logger.LogInformation("[{View}] [Cancel] Canceling diffusion process...", ViewName);
-                await GenerateService.CancelAsync();
+                await Host.CancelAsync();
                 Logger.LogInformation("[{View}] [Cancel] Diffusion process canceled, Elapsed: {Elapsed:c}", ViewName, Stopwatch.GetElapsedTime(timestamp));
             }
         }
@@ -464,10 +458,10 @@ namespace Amuse.App.Views
         protected override bool CanCancel()
         {
             if (_ownerType != ModelOwnerType.Diffusion)
-                return base.CanCancel() || GenerateService.CanCancel;
+                return base.CanCancel() || Host.CanCancel;
 
             return base.CanCancel()
-                || GenerateService.CanCancel
+                || Host.CanCancel
                 || (IsUpscaleOwner() && UpscaleService.CanCancel)
                 || (IsExtractOwner() && ExtractService.CanCancel);
         }
@@ -499,32 +493,13 @@ namespace Amuse.App.Views
             var timestamp = Stopwatch.GetTimestamp();
             if (CurrentPipeline.DiffusionModel is not null)
             {
-                if (GenerateService.IsLoaded)
-                {
-                    if (GenerateService.Pipeline.IsLoadRequired(CurrentPipeline))
-                    {
-                        Logger.LogInformation("[{View}] [LoadDiffusionModel] Loading diffusion model {Name}...", ViewName, CurrentPipeline.DiffusionModel.Name);
-                        await GenerateService.LoadAsync(CurrentPipeline, PipelineProgressCallback);
-                    }
-                    else if (GenerateService.Pipeline.IsReloadRequired(CurrentPipeline))
-                    {
-                        Logger.LogInformation("[{View}] [LoadDiffusionModel] Reloading diffusion model {Name}...", ViewName, CurrentPipeline.DiffusionModel.Name);
-                        await GenerateService.ReloadAsync(CurrentPipeline, PipelineProgressCallback);
-                    }
-                    else
-                    {
-                        await GenerateService.UpdateAsync(CurrentPipeline);
-                    }
-                    return true;
-                }
-
                 Logger.LogInformation("[{View}] [LoadDiffusionModel] Loading diffusion model {Name}...", ViewName, CurrentPipeline.DiffusionModel.Name);
-                await GenerateService.LoadAsync(CurrentPipeline, PipelineProgressCallback);
+                await Host.LoadAsync(View, CurrentPipeline, PipelineProgressCallback);
                 Logger.LogInformation("[{View}] [LoadDiffusionModel] Successfully loaded diffusion model, Elapsed: {Elapsed:c}", ViewName, Stopwatch.GetElapsedTime(timestamp));
                 return true;
             }
 
-            await GenerateService.UnloadAsync();
+            await Host.UnloadAsync();
             Logger.LogInformation("[{View}] [LoadDiffusionModel] Unloaded diffusion model.", ViewName);
             return false;
         }
@@ -539,7 +514,7 @@ namespace Amuse.App.Views
             var timestamp = Stopwatch.GetTimestamp();
             Logger.LogInformation("[{View}] [ExecuteImageDiffusion] Executing diffusion...", ViewName);
 
-            var resultTensor = await GenerateService.GenerateImageAsync(options);
+            var resultTensor = await Host.GenerateImageAsync(options, PipelineProgressCallback);
 
             Logger.LogInformation("[{View}] [ExecuteImageDiffusion] Diffusion complete, Elapsed: {Elapsed:c}", ViewName, Stopwatch.GetElapsedTime(timestamp));
             return resultTensor;
@@ -555,7 +530,7 @@ namespace Amuse.App.Views
             var timestamp = Stopwatch.GetTimestamp();
             Logger.LogInformation("[{View}] [ExecuteAudioDiffusion] Executing diffusion...", ViewName);
 
-            var resultTensor = await GenerateService.GenerateAudioAsync(options);
+            var resultTensor = await Host.GenerateAudioAsync(options, PipelineProgressCallback);
 
             Logger.LogInformation("[{View}] [ExecuteAudioDiffusion] Diffusion complete, Elapsed: {Elapsed:c}", ViewName, Stopwatch.GetElapsedTime(timestamp));
             return resultTensor;
@@ -571,7 +546,7 @@ namespace Amuse.App.Views
             var timestamp = Stopwatch.GetTimestamp();
             Logger.LogInformation("[{View}] [ExecuteVideoDiffusion] Executing diffusion...", ViewName);
 
-            var resultTensor = await GenerateService.GenerateVideoAsync(options);
+            var resultTensor = await Host.GenerateVideoAsync(options, PipelineProgressCallback);
 
             Logger.LogInformation("[{View}] [ExecuteVideoDiffusion] Diffusion complete, Elapsed: {Elapsed:c}", ViewName, Stopwatch.GetElapsedTime(timestamp));
             return resultTensor;
@@ -587,7 +562,7 @@ namespace Amuse.App.Views
             var timestamp = Stopwatch.GetTimestamp();
             Logger.LogInformation("[{View}] [ExecuteTextDiffusion] Executing diffusion...", ViewName);
 
-            var textResult = await GenerateService.GenerateTextAsync(options);
+            var textResult = await Host.GenerateTextAsync(options, PipelineProgressCallback);
 
             Logger.LogInformation("[{View}] [ExecuteTextDiffusion] Diffusion complete, Elapsed: {Elapsed:c}", ViewName, Stopwatch.GetElapsedTime(timestamp));
             return textResult;
@@ -836,8 +811,8 @@ namespace Amuse.App.Views
                 {
                     Statistics.UpdateStep(progress);
                     Progress.Update(progress.Value, progress.Maximum, message);
-                    var previewImage = await GenerateService.GeneratePreviewAsync(progress);
-                    if (previewImage != null && GenerateService.IsExecuting)
+                    var previewImage = await Host.GeneratePreviewAsync(progress);
+                    if (previewImage != null && Host.IsExecuting)
                         PreviewImage = previewImage;
 
                     Logger.LogDebug("[{View}] [OnProgress] Step: {Value}/{Maximum}, it/s: {IterationsPerSecond:N2}, s/it: {SecondsPerIteration:N2}", ViewName, progress.Value, progress.Maximum, progress.IterationsPerSecond, progress.SecondsPerIteration);
@@ -1040,7 +1015,7 @@ namespace Amuse.App.Views
         /// <param name="e">The <see cref="DragEventArgs"/> instance containing the event data.</param>
         private DiffusionHistory GetDraggedHistory(DragEventArgs e)
         {
-            if (IsAutomating || IsPipelineBusy || GenerateService.IsExecuting)
+            if (IsAutomating || IsPipelineBusy || Host.IsExecuting)
                 return null;
 
             var inputControl = FindName("InputControl");

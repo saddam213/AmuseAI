@@ -1956,12 +1956,6 @@ Do you want to continue?</value>
   <data name="ModelLoadedTitle" xml:space="preserve">
     <value>Model Loaded</value>
   </data>
-  <data name="ModelLoadedMessage" xml:space="preserve">
-    <value>A model is already loaded</value>
-  </data>
-  <data name="ModelLoadedDetail" xml:space="preserve">
-    <value>'{0}' is already loaded. Running both models at the same time needs enough device memory for both. Unload it first, continue with both loaded, or cancel.</value>
-  </data>
   <data name="ModelLoadedUnload" xml:space="preserve">
     <value>Unload</value>
   </data>
@@ -1973,12 +1967,6 @@ Do you want to continue?</value>
   </data>
   <data name="ModelBusyMessage" xml:space="preserve">
     <value>Another model is still loading or generating. Wait for it to finish, or cancel it, before loading this model.</value>
-  </data>
-  <data name="ModelPipelineReplaceDetail" xml:space="preserve">
-    <value>'{0}' is loaded with an upscaler or extractor that loading this model replaces. Unload '{0}' first, continue and replace only its upscaler or extractor, or cancel.</value>
-  </data>
-  <data name="ModelViewReplaceDetail" xml:space="preserve">
-    <value>'{0}' is loaded by another view and loading this pipeline replaces it. Unload it first, continue and replace it, or cancel.</value>
   </data>
   <data name="ModelLoadedListMessage" xml:space="preserve">
     <value>Other models are already loaded</value>
@@ -1994,6 +1982,15 @@ Do you want to continue?</value>
   </data>
   <data name="ModelLoadedUnloaded" xml:space="preserve">
     <value>Unloaded</value>
+  </data>
+  <data name="ModelLoadedNeeds" xml:space="preserve">
+    <value>Needs about</value>
+  </data>
+  <data name="ModelLoadedReplace" xml:space="preserve">
+    <value>Replace</value>
+  </data>
+  <data name="ModelLoadedOffload" xml:space="preserve">
+    <value>CPU offload</value>
   </data>
   <data name="ModelPipelineReplaceNote" xml:space="preserve">
     <value>Loading this model replaces its upscaler or extractor</value>

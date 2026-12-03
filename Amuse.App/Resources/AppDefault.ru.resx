@@ -1932,12 +1932,6 @@
   <data name="ModelLoadedTitle" xml:space="preserve">
     <value>Модель загружена</value>
   </data>
-  <data name="ModelLoadedMessage" xml:space="preserve">
-    <value>Модель уже загружена</value>
-  </data>
-  <data name="ModelLoadedDetail" xml:space="preserve">
-    <value>Модель «{0}» уже загружена. Для одновременной работы обеих моделей нужно достаточно памяти устройства для обеих. Сначала выгрузите её, продолжите с обеими загруженными моделями или отмените.</value>
-  </data>
   <data name="ModelLoadedUnload" xml:space="preserve">
     <value>Выгрузить</value>
   </data>
@@ -2336,9 +2330,6 @@
   <data name="ModelOptionsDescription" xml:space="preserve">
     <value>Параметры, применяемые при первом выборе модели.</value>
   </data>
-  <data name="ModelPipelineReplaceDetail" xml:space="preserve">
-    <value>'{0}' загружена вместе с апскейлером или экстрактором, которые заменит загрузка этой модели. Сначала выгрузите '{0}', продолжите, заменив только её апскейлер или экстрактор, или отмените.</value>
-  </data>
   <data name="ModelPipelineReplaceNote" xml:space="preserve">
     <value>Загрузка этой модели заменит её апскейлер или экстрактор</value>
   </data>
@@ -2362,9 +2353,6 @@
   </data>
   <data name="ModelSettingsDescription" xml:space="preserve">
     <value>Как работает модель; значения должны соответствовать файлу модели.</value>
-  </data>
-  <data name="ModelViewReplaceDetail" xml:space="preserve">
-    <value>'{0}' загружена другим разделом, и загрузка этого конвейера её заменит. Сначала выгрузите её, продолжите с заменой или отмените.</value>
   </data>
   <data name="ModelViewReplaceNote" xml:space="preserve">
     <value>Загрузка этого конвейера заменит её</value>

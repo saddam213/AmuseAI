@@ -47,8 +47,8 @@
 
         <!--Unload All / Continue / Cancel-->
         <Grid DockPanel.Dock="Bottom" Margin="0,15,0,0" IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}">
-            <UniformGrid Columns="3" Height="30" HorizontalAlignment="Right">
-                <Button Content="{CommonControls:Localize ModelLoadedUnloadAll}" Command="{Binding UnloadAllCommand}" Width="110" IsDefault="True" />
+            <Button Content="{CommonControls:Localize ModelLoadedUnloadAll}" Command="{Binding UnloadAllCommand}" Width="110" Height="30" HorizontalAlignment="Left" IsDefault="True" />
+            <UniformGrid Columns="2" Height="30" HorizontalAlignment="Right">
                 <Button Content="{CommonControls:Localize ModelLoadedContinue}" Command="{Binding ContinueCommand}" Width="110" />
                 <Button Content="{CommonControls:Localize Cancel}" Command="{Binding CancelCommand}" Width="110" IsCancel="True" />
             </UniformGrid>
@@ -71,7 +71,7 @@
         <!--Devices-->
         <ItemsControl DockPanel.Dock="Top" ItemsSource="{Binding Devices}" Margin="0,0,0,2">
             <ItemsControl.ItemTemplate>
-                <DataTemplate DataType="{x:Type Common:ModelLoadedDevice}">
+                <DataTemplate DataType="{x:Type Common:PipelineDevice}">
                     <StackPanel Margin="10,0,8,6">
                         <DockPanel TextBlock.FontSize="12">
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="10,0,0,0">
@@ -80,9 +80,35 @@
                                 <TextBlock Text=" / " FontStyle="Italic" Opacity=".7"/>
                                 <TextBlock Text="{Binding MemoryGB, StringFormat={}{0} GB}"/>
                             </StackPanel>
+                            <Border DockPanel.Dock="Right" Margin="10,-1,0,-1" Padding="4,0" BorderThickness="1" Visibility="{Binding MemoryRequired, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
+                                <Border.Style>
+                                    <Style TargetType="{x:Type Border}">
+                                        <Setter Property="Background" Value="Transparent"/>
+                                        <Setter Property="BorderBrush" Value="Transparent"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsMemoryAvailable}" Value="False">
+                                                <Setter Property="Background" Value="{StaticResource WarningTintBrush}"/>
+                                                <Setter Property="BorderBrush" Value="{StaticResource WarningTintBorderBrush}"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding IsOffloadAvailable}" Value="False">
+                                                <Setter Property="Background" Value="{StaticResource DangerTintBrush}"/>
+                                                <Setter Property="BorderBrush" Value="{StaticResource DangerTintBorderBrush}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{CommonControls:Localize ModelLoadedNeeds}" FontStyle="Italic" Opacity=".7" Margin="0,0,4,0"/>
+                                    <TextBlock Text="{Binding MemoryRequired, StringFormat={}{0:0.#} GB}"/>
+                                </StackPanel>
+                            </Border>
                             <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
                         </DockPanel>
                         <ProgressBar Maximum="{Binding MemoryGB}" Value="{Binding MemoryUsage, Mode=OneWay}" Height="4" Margin="0,3,0,0"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,3,0,0" TextBlock.FontSize="12" Visibility="{Binding MemoryOffload, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
+                            <TextBlock Text="{CommonControls:Localize ModelLoadedOffload, Append=:}" FontStyle="Italic" Opacity=".7" Margin="0,0,4,0"/>
+                            <TextBlock Text="{Binding MemoryOffload, StringFormat={}{0:0.#} GB}"/>
+                        </StackPanel>
                     </StackPanel>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
@@ -95,10 +121,22 @@
                     <Border Background="{StaticResource ContainerGlassBackground}" Margin="0,2" Padding="10,6,8,6" MinHeight="46">
                         <DockPanel>
 
-                            <!--Unload / Status-->
+                            <!--Unload / Replace / Status-->
                             <Grid DockPanel.Dock="Right" Width="110" Margin="10,0,0,0">
                                 <Grid IsEnabled="{Binding IsBusy, RelativeSource={RelativeSource AncestorType={x:Type local:ModelLoadedListDialog}}, Converter={StaticResource InverseBoolConverter}}" Visibility="{Binding Status, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Loaded}">
-                                    <Button Content="{CommonControls:Localize ModelLoadedUnload}" Command="{Binding UnloadCommand, RelativeSource={RelativeSource AncestorType={x:Type local:ModelLoadedListDialog}}}" CommandParameter="{Binding}" Height="26" VerticalAlignment="Center" />
+                                    <Button Command="{Binding UnloadCommand, RelativeSource={RelativeSource AncestorType={x:Type local:ModelLoadedListDialog}}}" CommandParameter="{Binding}" Height="26" VerticalAlignment="Center">
+                                        <Button.Style>
+                                            <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Type Button}}">
+                                                <Setter Property="Content" Value="{CommonControls:Localize ModelLoadedUnload}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding IsReplaced}" Value="True">
+                                                        <Setter Property="Content" Value="{CommonControls:Localize ModelLoadedReplace}"/>
+                                                        <Setter Property="IsEnabled" Value="False"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
                                 </Grid>
                                 <StackPanel Style="{StaticResource ModelStatusPanel}" Visibility="{Binding Status, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Unloading}">
                                     <CommonControls:FontAwesome Icon="f110" Size="12" Color="{StaticResource InfoColour}" IsSpinner="True" Margin="0,0,5,0"/>
