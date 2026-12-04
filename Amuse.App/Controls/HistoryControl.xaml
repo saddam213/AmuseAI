@@ -16,13 +16,12 @@
 
     <CommonControls:BaseControl.Resources>
 
-
+        <!--Popup-->
         <Style x:Key="HistoryPopup" TargetType="{x:Type Popup}">
             <Setter Property="StaysOpen" Value="True"/>
             <Setter Property="PopupAnimation" Value="Fade"/>
             <Setter Property="AllowsTransparency" Value="True"/>
             <Setter Property="Width" Value="230"/>
-            <Setter Property="Height" Value="100"/>
             <Setter Property="Placement" Value="Top"/>
             <Setter Property="VerticalOffset" Value="16"/>
             <Setter Property="HorizontalOffset" Value="-2"/>
@@ -35,22 +34,40 @@
             </Style.Triggers>
         </Style>
 
+        <!--Popup Card-->
         <Style x:Key="HistoryContainer" TargetType="{x:Type Border}">
             <Setter Property="Margin" Value="0,0,0,18"/>
-            <Setter Property="CornerRadius" Value="6,6,0,0"/>
-            <Setter Property="BorderThickness" Value="1,1,1,0"/>
-            <Setter Property="Background" Value="{StaticResource HistoryItemBackground}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource ContainerBorder}"/>
+            <Setter Property="Background" Value="{StaticResource ContainerBackground}"/>
             <Style.Triggers>
                 <DataTrigger Binding="{Binding Orientation, RelativeSource={RelativeSource AncestorType={x:Type local:HistoryControl}}}" Value="Vertical">
                     <Setter Property="Margin" Value="0,0,0,0"/>
-                    <Setter Property="CornerRadius" Value="6,0,0,6"/>
-                    <Setter Property="BorderThickness" Value="1,1,0,1"/>
                 </DataTrigger>
             </Style.Triggers>
         </Style>
 
+        <!--Popup Model, hidden when the item has no model-->
+        <Style x:Key="HistoryModelTextBlock" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
+            <Setter Property="Text" Value="{Binding Model}"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Opacity" Value=".75"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Model}" Value="{x:Null}">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Model}" Value="">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Model}" Value="Compose">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Model}" Value="Interpolation">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
 
+        <!--Filter-->
         <Style x:Key="HistoryFilterPanel" TargetType="{x:Type UniformGrid}">
             <Setter Property="DockPanel.Dock" Value="Left"/>
             <Setter Property="Columns" Value="1"/>
@@ -73,210 +90,60 @@
             <Setter Property="Margin" Value="0,0,0,0"/>
             <Setter Property="SizeTrue" Value="12"/>
             <Setter Property="SizeFalse" Value="12"/>
-            <Setter Property="IconStyleTrue" Value="Solid"/>
-            <Setter Property="IconStyleFalse" Value="Solid"/>
+            <Setter Property="IconStyleTrue" Value="SharpSolid"/>
+            <Setter Property="IconStyleFalse" Value="SharpSolid"/>
             <Setter Property="ColorTrue" Value="{DynamicResource AccentColour2}"/>
             <Setter Property="ColorFalse" Value="{StaticResource DefaultForeground}"/>
             <Setter Property="ToolTipInitialDelay" Value="200"/>
         </Style>
 
+        <!--Item-->
+        <Style x:Key="HistoryItemContainer" TargetType="{x:Type ListBoxItem}" BasedOn="{StaticResource HistoryListBoxItem}">
+            <Setter Property="Margin" Value="0,1,3,1"/>
+        </Style>
 
-        <!--DiffusionHistory-->
-        <DataTemplate  DataType="{x:Type Common:DiffusionHistory}">
+        <DataTemplate x:Key="HistoryItemTemplate">
             <Grid x:Name="Root" Background="Transparent" >
                 <DockPanel Height="134" Width="100" >
-                    <Grid DockPanel.Dock="Top">
-                        <Border Width="100" Height="100" Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Audio}" BorderBrush="{StaticResource DefaultBorderColor}" BorderThickness="0,0,0,1">
-                            <CommonControls:FontAwesome Icon="f001" IconStyle="Solid" Size="70" Color="{StaticResource DefaultForeground}" Opacity=".2" />
-                        </Border>
-                        <Border Width="100" Height="100" Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Text}" BorderBrush="{StaticResource DefaultBorderColor}" BorderThickness="0,0,0,1">
-                            <Grid>
-                                <CommonControls:FontAwesome Icon="f894" IconStyle="Solid" Size="70" Color="{StaticResource DefaultForeground}" Opacity=".2" Visibility="{Binding Source, Converter={StaticResource InverseEnumToVisibilityConverter}, ConverterParameter=TextConverse}"/>
-                                <CommonControls:FontAwesome Icon="e1e7" IconStyle="Regular" Size="70" Color="{StaticResource DefaultForeground}" Opacity=".2" Visibility="{Binding Source, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=TextConverse}"/>
-                            </Grid>
-                        </Border>
-                        <CommonControls:TransparentImageElement 
-                            Height="100" 
-                            Stretch="Uniform" 
-                            DecodePixelHeight="100"
-                            UriSource="{Binding ThumbPath, Converter={StaticResource StringToUriConverter}}" />
+                    <Grid DockPanel.Dock="Top" Height="100">
+                        <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryThumbnailTemplate}"/>
 
-                        <UniformGrid Columns="2" Height="24" VerticalAlignment="Bottom" Visibility="{Binding IsMouseOver, ElementName=Root, Converter={StaticResource BooleanToHiddenConverter}}" Background="#8F000000">
+                        <!--Preview / Remove-->
+                        <UniformGrid Columns="2" Height="24" VerticalAlignment="Bottom" Visibility="{Binding IsMouseOver, ElementName=Root, Converter={StaticResource BooleanToHiddenConverter}}" Background="{StaticResource HistoryOverlayBrush}">
                             <Button
                                 Style="{StaticResource TransparentButton}"
                                 Command="{Binding PreviewItemCommand, RelativeSource={RelativeSource AncestorType=Controls:HistoryControl}}"
                                 CommandParameter="{Binding}">
-                                <CommonControls:FontAwesome Icon="f08e" IconStyle="Solid" Size="16" Color="{StaticResource InfoColour}"  />
+                                <CommonControls:FontAwesome Icon="f08e" IconStyle="SharpSolid" Size="14" Color="{StaticResource InfoColour}" />
                             </Button>
                             <Button
                                 Style="{StaticResource TransparentButton}"
                                 Command="{Binding RemoveItemCommand, RelativeSource={RelativeSource AncestorType=Controls:HistoryControl}}"
                                 CommandParameter="{Binding}">
-                                <CommonControls:FontAwesome Icon="e2b4" IconStyle="Solid" Size="16" Color="{StaticResource DangerColour}"  />
+                                <CommonControls:FontAwesome Icon="e2b4" IconStyle="SharpSolid" Size="14" Color="{StaticResource DangerColour}" />
                             </Button>
                         </UniformGrid>
                     </Grid>
-                    <Grid Margin="0,3,0,0">
-                        <StackPanel Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Image|Video}">
-                            <TextBlock TextAlignment="Center" LineHeight="14" LineStackingStrategy="BlockLineHeight">
-                                <Run Text="{Binding Width}" />
-                                <Run Text="x" />
-                                <Run Text="{Binding Height}" />
-                                <LineBreak/>
-                                <Run Text="{Binding Source}" />
-                            </TextBlock>
-                        </StackPanel>
-                        <StackPanel Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Audio}">
-                            <TextBlock TextAlignment="Center" LineHeight="14" LineStackingStrategy="BlockLineHeight">
-                                <Run Text="{Binding Duration, FallbackValue=00:00:00, StringFormat={}mm\\:ss\\.ff}" />
-                                <LineBreak/>
-                                <Run Text="{Binding Source}" />
-                            </TextBlock>
-                        </StackPanel>
-                        <StackPanel Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Text}">
-                            <TextBlock TextAlignment="Center" LineHeight="14" LineStackingStrategy="BlockLineHeight">
-                                <Run Text="{Binding Length}" />
-                                <LineBreak/>
-                                <Run Text="{Binding Source}" />
-                            </TextBlock>
-                        </StackPanel>
-                    </Grid>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryCaptionTemplate}"/>
                 </DockPanel>
 
-
-                <!-- Popup card -->
+                <!--Popup Card-->
                 <Popup x:Name="CardPopup" Style="{StaticResource HistoryPopup}">
                     <Border Background="#01000000">
-                        <Border Style="{StaticResource HistoryContainer}" >
-                            <Grid Margin="6,4,6,6">
-                                <StackPanel Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Image|Video}">
-                                    <TextBlock Text="{Binding Source}" />
-                                    <TextBlock>
-                                        <Run Text="{Binding Width}" />
-                                        <Run Text="x" />
-                                        <Run Text="{Binding Height}" />
-                                    </TextBlock>
-                                    <TextBlock>
-                                        <Run Text="{CommonControls:Localize Model, Append=:}"/>
-                                        <Run Text="{Binding Model}"/>
-                                    </TextBlock>
-                                    <TextBlock Text="{Binding MediaPath}" />
+                        <Border Style="{StaticResource HistoryContainer}">
+                            <Border Background="{StaticResource HistoryItemBackground}" BorderBrush="{StaticResource AccentBorderBrush}" BorderThickness="1">
+                                <StackPanel Margin="8,5,8,7">
+                                    <TextBlock Text="{Binding Source, Converter={StaticResource EnumDisplayNameConverter}}" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Style="{StaticResource HistoryModelTextBlock}"/>
+                                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryTagsTemplate}" Margin="0,5,0,0"/>
+                                    <TextBlock Text="{Binding MediaPath, Converter={StaticResource FullPathToFileNameConverter}}" FontSize="10" Opacity=".6" TextTrimming="CharacterEllipsis"/>
                                 </StackPanel>
-                                <StackPanel Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Audio}">
-                                    <TextBlock Text="{Binding Source}" />
-                                    <TextBlock Text="{Binding Duration, FallbackValue=00:00:00, StringFormat={}mm\\:ss\\.ff}" />
-                                    <TextBlock>
-                                        <Run Text="{CommonControls:Localize SampleRate, Append=:}"/>
-                                        <Run Text="{Binding SampleRate}"/>
-                                    </TextBlock>
-                                    <TextBlock>
-                                        <Run Text="{CommonControls:Localize Model, Append=:}"/>
-                                        <Run Text="{Binding Model}"/>
-                                    </TextBlock>
-                                    <TextBlock Text="{Binding MediaPath}" />
-                                </StackPanel>
-                                <StackPanel Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Text}">
-                                    <TextBlock Text="{Binding Source}" />
-                                    <TextBlock>
-                                        <Run Text="{CommonControls:Localize Model, Append=:}"/>
-                                        <Run Text="{Binding Model}"/>
-                                    </TextBlock>
-                                    <TextBlock Text="{Binding MediaPath}" />
-                                </StackPanel>
-                            </Grid>
+                            </Border>
                         </Border>
                     </Border>
                 </Popup>
 
-
-                <!-- Hover triggers -->
-                <Grid.Triggers>
-                    <EventTrigger RoutedEvent="MouseEnter">
-                        <BeginStoryboard>
-                            <Storyboard>
-                                <BooleanAnimationUsingKeyFrames Storyboard.TargetName="CardPopup" Storyboard.TargetProperty="IsOpen">
-                                    <DiscreteBooleanKeyFrame KeyTime="0:0:0.4" Value="True"/>
-                                </BooleanAnimationUsingKeyFrames>
-                            </Storyboard>
-                        </BeginStoryboard>
-                    </EventTrigger>
-                    <EventTrigger RoutedEvent="MouseLeave">
-                        <BeginStoryboard>
-                            <Storyboard>
-                                <BooleanAnimationUsingKeyFrames Storyboard.TargetName="CardPopup" Storyboard.TargetProperty="IsOpen">
-                                    <DiscreteBooleanKeyFrame KeyTime="0:0:0" Value="False"/>
-                                </BooleanAnimationUsingKeyFrames>
-                            </Storyboard>
-                        </BeginStoryboard>
-                    </EventTrigger>
-                </Grid.Triggers>
-
-
-            </Grid>
-        </DataTemplate>
-
-
-        <!--UpscaleHistory-->
-        <DataTemplate  DataType="{x:Type Common:UpscaleHistory}">
-            <Grid x:Name="Root" Background="Transparent" >
-                <DockPanel Height="134" Width="100" >
-                    <Grid DockPanel.Dock="Top">
-                        <CommonControls:TransparentImageElement 
-                           Height="100" 
-                           Stretch="Uniform" 
-                           DecodePixelHeight="100"
-                           UriSource="{Binding ThumbPath, Converter={StaticResource StringToUriConverter}}" />
-
-                        <UniformGrid Columns="2" Height="24" VerticalAlignment="Bottom" Visibility="{Binding IsMouseOver, ElementName=Root, Converter={StaticResource BooleanToHiddenConverter}}" Background="#8F000000">
-                            <Button
-                                Style="{StaticResource TransparentButton}"
-                                Command="{Binding PreviewItemCommand, RelativeSource={RelativeSource AncestorType=Controls:HistoryControl}}"
-                                CommandParameter="{Binding}">
-                                <CommonControls:FontAwesome Icon="f08e" IconStyle="Solid" Size="16" Color="{StaticResource InfoColour}"  />
-                            </Button>
-                            <Button
-                                Style="{StaticResource TransparentButton}"
-                                Command="{Binding RemoveItemCommand, RelativeSource={RelativeSource AncestorType=Controls:HistoryControl}}"
-                                CommandParameter="{Binding}">
-                                <CommonControls:FontAwesome Icon="e2b4" IconStyle="Solid" Size="16" Color="{StaticResource DangerColour}"  />
-                            </Button>
-                        </UniformGrid>
-                    </Grid>
-                    <StackPanel Margin="0,3,0,0">
-                        <TextBlock TextAlignment="Center" LineHeight="14" LineStackingStrategy="BlockLineHeight">
-                            <Run Text="{Binding Width}" />
-                            <Run Text="x" />
-                            <Run Text="{Binding Height}" />
-                            <LineBreak/>
-                            <Run Text="{Binding Source}" />
-                        </TextBlock>
-                    </StackPanel>
-                </DockPanel>
-
-
-                <!-- Popup card -->
-                <Popup x:Name="CardPopup" Style="{StaticResource HistoryPopup}">
-                    <Border Background="#01000000">
-                        <Border Style="{StaticResource HistoryContainer}" >
-                            <StackPanel Margin="6,4,6,6">
-                                <TextBlock Text="{Binding Source}" />
-                                <TextBlock>
-                                    <Run Text="{Binding Width}" />
-                                    <Run Text="x" />
-                                    <Run Text="{Binding Height}" />
-                                </TextBlock>
-                                <TextBlock>
-                                    <Run Text="{CommonControls:Localize Model, Append=:}"/>
-                                    <Run Text="{Binding Model}"/>
-                                </TextBlock>
-                                <TextBlock Text="{Binding MediaPath}" />
-                            </StackPanel>
-                        </Border>
-                    </Border>
-                </Popup>
-
-
-                <!-- Hover triggers -->
+                <!--Hover-->
                 <Grid.Triggers>
                     <EventTrigger RoutedEvent="MouseEnter">
                         <BeginStoryboard>
@@ -301,535 +168,6 @@
             </Grid>
         </DataTemplate>
 
-
-        <!--ExtractHistory-->
-        <DataTemplate  DataType="{x:Type Common:ExtractHistory}">
-            <Grid x:Name="Root" Background="Transparent" >
-                <DockPanel Height="134" Width="100" >
-                    <Grid DockPanel.Dock="Top">
-                        <CommonControls:TransparentImageElement 
-                            Height="100" 
-                            Stretch="Uniform" 
-                            DecodePixelHeight="100"
-                            UriSource="{Binding ThumbPath, Converter={StaticResource StringToUriConverter}}" />
-
-                        <UniformGrid Columns="2" Height="24" VerticalAlignment="Bottom" Visibility="{Binding IsMouseOver, ElementName=Root, Converter={StaticResource BooleanToHiddenConverter}}" Background="#8F000000">
-                            <Button
-                                Style="{StaticResource TransparentButton}"
-                                Command="{Binding PreviewItemCommand, RelativeSource={RelativeSource AncestorType=Controls:HistoryControl}}"
-                                CommandParameter="{Binding}">
-                                <CommonControls:FontAwesome Icon="f08e" IconStyle="Solid" Size="16" Color="{StaticResource InfoColour}"  />
-                            </Button>
-                            <Button
-                                Style="{StaticResource TransparentButton}"
-                                Command="{Binding RemoveItemCommand, RelativeSource={RelativeSource AncestorType=Controls:HistoryControl}}"
-                                CommandParameter="{Binding}">
-                                <CommonControls:FontAwesome Icon="e2b4" IconStyle="Solid" Size="16" Color="{StaticResource DangerColour}"  />
-                            </Button>
-                        </UniformGrid>
-                    </Grid>
-                    <StackPanel Margin="0,3,0,0">
-                        <TextBlock TextAlignment="Center" LineHeight="14" LineStackingStrategy="BlockLineHeight">
-                            <Run Text="{Binding Width}" />
-                            <Run Text="x" />
-                            <Run Text="{Binding Height}" />
-                            <LineBreak/>
-                            <Run Text="{Binding Source}" />
-                        </TextBlock>
-                    </StackPanel>
-                </DockPanel>
-
-
-                <!-- Popup card -->
-                <Popup x:Name="CardPopup" Style="{StaticResource HistoryPopup}">
-                    <Border Background="#01000000">
-                        <Border Style="{StaticResource HistoryContainer}" >
-                            <StackPanel Margin="6,4,6,6">
-                                <TextBlock Text="{Binding Source}" />
-                                <TextBlock>
-                                    <Run Text="{Binding Width}" />
-                                    <Run Text="x" />
-                                    <Run Text="{Binding Height}" />
-                                </TextBlock>
-                                <TextBlock>
-                                    <Run Text="{CommonControls:Localize Model, Append=:}"/>
-                                    <Run Text="{Binding Model}"/>
-                                </TextBlock>
-                                <TextBlock Text="{Binding MediaPath}" />
-                            </StackPanel>
-                        </Border>
-                    </Border>
-                </Popup>
-
-
-                <!-- Hover triggers -->
-                <Grid.Triggers>
-                    <EventTrigger RoutedEvent="MouseEnter">
-                        <BeginStoryboard>
-                            <Storyboard>
-                                <BooleanAnimationUsingKeyFrames Storyboard.TargetName="CardPopup" Storyboard.TargetProperty="IsOpen">
-                                    <DiscreteBooleanKeyFrame KeyTime="0:0:0.4" Value="True"/>
-                                </BooleanAnimationUsingKeyFrames>
-                            </Storyboard>
-                        </BeginStoryboard>
-                    </EventTrigger>
-                    <EventTrigger RoutedEvent="MouseLeave">
-                        <BeginStoryboard>
-                            <Storyboard>
-                                <BooleanAnimationUsingKeyFrames Storyboard.TargetName="CardPopup" Storyboard.TargetProperty="IsOpen">
-                                    <DiscreteBooleanKeyFrame KeyTime="0:0:0" Value="False"/>
-                                </BooleanAnimationUsingKeyFrames>
-                            </Storyboard>
-                        </BeginStoryboard>
-                    </EventTrigger>
-                </Grid.Triggers>
-
-            </Grid>
-        </DataTemplate>
-
-
-        <!--InterpolateHistory-->
-        <DataTemplate  DataType="{x:Type Common:InterpolateHistory}">
-            <Grid x:Name="Root" Background="Transparent" >
-                <DockPanel Height="134" Width="100" >
-                    <Grid DockPanel.Dock="Top">
-                        <CommonControls:TransparentImageElement 
-                           Height="100" 
-                           Stretch="Uniform" 
-                           DecodePixelHeight="100"
-                           UriSource="{Binding ThumbPath, Converter={StaticResource StringToUriConverter}}" />
-
-                        <UniformGrid Columns="2" Height="24" VerticalAlignment="Bottom" Visibility="{Binding IsMouseOver, ElementName=Root, Converter={StaticResource BooleanToHiddenConverter}}" Background="#8F000000">
-                            <Button
-                                Style="{StaticResource TransparentButton}"
-                                Command="{Binding PreviewItemCommand, RelativeSource={RelativeSource AncestorType=Controls:HistoryControl}}"
-                                CommandParameter="{Binding}">
-                                <CommonControls:FontAwesome Icon="f08e" IconStyle="Solid" Size="16" Color="{StaticResource InfoColour}"  />
-                            </Button>
-                            <Button
-                                Style="{StaticResource TransparentButton}"
-                                Command="{Binding RemoveItemCommand, RelativeSource={RelativeSource AncestorType=Controls:HistoryControl}}"
-                                CommandParameter="{Binding}">
-                                <CommonControls:FontAwesome Icon="e2b4" IconStyle="Solid" Size="16" Color="{StaticResource DangerColour}"  />
-                            </Button>
-                        </UniformGrid>
-                    </Grid>
-                    <StackPanel Margin="0,3,0,0">
-                        <TextBlock TextAlignment="Center" LineHeight="14" LineStackingStrategy="BlockLineHeight">
-                            <Run Text="{Binding Width}" />
-                            <Run Text="x" />
-                            <Run Text="{Binding Height}" />
-                            <LineBreak/>
-                            <Run Text="{Binding Source}" />
-                        </TextBlock>
-                    </StackPanel>
-                </DockPanel>
-
-
-                <!-- Popup card -->
-                <Popup x:Name="CardPopup" Style="{StaticResource HistoryPopup}">
-                    <Border Background="#01000000">
-                        <Border Style="{StaticResource HistoryContainer}" >
-                            <StackPanel Margin="6,4,6,6">
-                                <TextBlock Text="{Binding Source}" />
-                                <TextBlock>
-                                    <Run Text="{Binding Width}" />
-                                    <Run Text="x" />
-                                    <Run Text="{Binding Height}" />
-                                </TextBlock>
-                                <TextBlock Text="{Binding MediaPath}" />
-                            </StackPanel>
-                        </Border>
-                    </Border>
-                </Popup>
-
-
-                <!-- Hover triggers -->
-                <Grid.Triggers>
-                    <EventTrigger RoutedEvent="MouseEnter">
-                        <BeginStoryboard>
-                            <Storyboard>
-                                <BooleanAnimationUsingKeyFrames Storyboard.TargetName="CardPopup" Storyboard.TargetProperty="IsOpen">
-                                    <DiscreteBooleanKeyFrame KeyTime="0:0:0.4" Value="True"/>
-                                </BooleanAnimationUsingKeyFrames>
-                            </Storyboard>
-                        </BeginStoryboard>
-                    </EventTrigger>
-                    <EventTrigger RoutedEvent="MouseLeave">
-                        <BeginStoryboard>
-                            <Storyboard>
-                                <BooleanAnimationUsingKeyFrames Storyboard.TargetName="CardPopup" Storyboard.TargetProperty="IsOpen">
-                                    <DiscreteBooleanKeyFrame KeyTime="0:0:0" Value="False"/>
-                                </BooleanAnimationUsingKeyFrames>
-                            </Storyboard>
-                        </BeginStoryboard>
-                    </EventTrigger>
-                </Grid.Triggers>
-
-            </Grid>
-        </DataTemplate>
-
-
-        <!--AudioHistory-->
-        <DataTemplate  DataType="{x:Type Common:AudioHistory}">
-            <Grid x:Name="Root" Background="Transparent" >
-                <DockPanel Height="134" Width="100" >
-                    <Grid DockPanel.Dock="Top">
-
-                        <Grid Width="100" Height="100">
-                            <CommonControls:FontAwesome Icon="f001" IconStyle="Solid" Size="70" Color="{StaticResource DefaultForeground}" Opacity=".2" />
-                        </Grid>
-
-                        <UniformGrid Columns="2" Height="24" VerticalAlignment="Bottom" Visibility="{Binding IsMouseOver, ElementName=Root, Converter={StaticResource BooleanToHiddenConverter}}" Background="#8F000000">
-                            <Button
-                                Style="{StaticResource TransparentButton}"
-                                Command="{Binding PreviewItemCommand, RelativeSource={RelativeSource AncestorType=Controls:HistoryControl}}"
-                                CommandParameter="{Binding}">
-                                <CommonControls:FontAwesome Icon="f08e" IconStyle="Solid" Size="16" Color="{StaticResource InfoColour}"  />
-                            </Button>
-                            <Button
-                                Style="{StaticResource TransparentButton}"
-                                Command="{Binding RemoveItemCommand, RelativeSource={RelativeSource AncestorType=Controls:HistoryControl}}"
-                                CommandParameter="{Binding}">
-                                <CommonControls:FontAwesome Icon="e2b4" IconStyle="Solid" Size="16" Color="{StaticResource DangerColour}"  />
-                            </Button>
-                        </UniformGrid>
-                    </Grid>
-
-                    <StackPanel Margin="0,3,0,0">
-                        <TextBlock TextAlignment="Center" LineHeight="14" LineStackingStrategy="BlockLineHeight">
-                            <Run Text="{Binding Duration, FallbackValue=00:00:00, StringFormat={}mm\\:ss\\.ff}" />
-                            <LineBreak/>
-                            <Run Text="{Binding Source}" />
-                        </TextBlock>
-                    </StackPanel>
-                </DockPanel>
-
-
-                <!-- Popup card -->
-                <Popup x:Name="CardPopup" Style="{StaticResource HistoryPopup}">
-                    <Border Background="#01000000">
-                        <Border Style="{StaticResource HistoryContainer}" >
-                            <StackPanel Margin="6,4,6,6">
-                                <TextBlock Text="{Binding Source}" />
-                                <TextBlock>
-                                    <Run Text="{CommonControls:Localize Model, Append=:}"/>
-                                    <Run Text="{Binding Model}"/>
-                                </TextBlock>
-                                <TextBlock>
-                                    <Run Text="{CommonControls:Localize SampleRate, Append=:}"/>
-                                    <Run Text="{Binding SampleRate}"/>
-                                </TextBlock>
-                                <TextBlock Text="{Binding Duration, FallbackValue=00:00:00, StringFormat={}mm\\:ss\\.ff}" />
-                                <TextBlock Text="{Binding MediaPath}" />
-                            </StackPanel>
-                        </Border>
-                    </Border>
-                </Popup>
-
-
-                <!-- Hover triggers -->
-                <Grid.Triggers>
-                    <EventTrigger RoutedEvent="MouseEnter">
-                        <BeginStoryboard>
-                            <Storyboard>
-                                <BooleanAnimationUsingKeyFrames Storyboard.TargetName="CardPopup" Storyboard.TargetProperty="IsOpen">
-                                    <DiscreteBooleanKeyFrame KeyTime="0:0:0.4" Value="True"/>
-                                </BooleanAnimationUsingKeyFrames>
-                            </Storyboard>
-                        </BeginStoryboard>
-                    </EventTrigger>
-                    <EventTrigger RoutedEvent="MouseLeave">
-                        <BeginStoryboard>
-                            <Storyboard>
-                                <BooleanAnimationUsingKeyFrames Storyboard.TargetName="CardPopup" Storyboard.TargetProperty="IsOpen">
-                                    <DiscreteBooleanKeyFrame KeyTime="0:0:0" Value="False"/>
-                                </BooleanAnimationUsingKeyFrames>
-                            </Storyboard>
-                        </BeginStoryboard>
-                    </EventTrigger>
-                </Grid.Triggers>
-
-            </Grid>
-        </DataTemplate>
-
-        <!--TextHistory-->
-        <DataTemplate  DataType="{x:Type Common:TextHistory}">
-            <Grid x:Name="Root" Background="Transparent" >
-                <DockPanel Height="134" Width="100" >
-                    <Grid DockPanel.Dock="Top">
-
-                        <Grid Width="100" Height="100">
-                            <CommonControls:FontAwesome Icon="f894" IconStyle="Solid" Size="70" Color="{StaticResource DefaultForeground}" Opacity=".2" />
-                        </Grid>
-
-                        <UniformGrid Columns="2" Height="24" VerticalAlignment="Bottom" Visibility="{Binding IsMouseOver, ElementName=Root, Converter={StaticResource BooleanToHiddenConverter}}" Background="#8F000000">
-                            <Button
-                                Style="{StaticResource TransparentButton}"
-                                Command="{Binding PreviewItemCommand, RelativeSource={RelativeSource AncestorType=Controls:HistoryControl}}"
-                                CommandParameter="{Binding}">
-                                <CommonControls:FontAwesome Icon="f08e" IconStyle="Solid" Size="16" Color="{StaticResource InfoColour}"  />
-                            </Button>
-                            <Button
-                                Style="{StaticResource TransparentButton}"
-                                Command="{Binding RemoveItemCommand, RelativeSource={RelativeSource AncestorType=Controls:HistoryControl}}"
-                                CommandParameter="{Binding}">
-                                <CommonControls:FontAwesome Icon="e2b4" IconStyle="Solid" Size="16" Color="{StaticResource DangerColour}"  />
-                            </Button>
-                        </UniformGrid>
-                    </Grid>
-
-                    <StackPanel Margin="0,3,0,0">
-                        <TextBlock TextAlignment="Center" LineHeight="14" LineStackingStrategy="BlockLineHeight">
-                            <Run Text="{Binding InputLength}" />
-                            <LineBreak/>
-                            <Run Text="{Binding Source}" />
-                        </TextBlock>
-                    </StackPanel>
-                </DockPanel>
-
-
-                <!-- Popup card -->
-                <Popup x:Name="CardPopup" Style="{StaticResource HistoryPopup}">
-                    <Border Background="#01000000">
-                        <Border Style="{StaticResource HistoryContainer}" >
-                            <StackPanel Margin="6,4,6,6">
-                                <TextBlock Text="{Binding Source}" />
-                                <TextBlock>
-                                    <Run Text="{CommonControls:Localize Model, Append=:}"/>
-                                    <Run Text="{Binding Model}"/>
-                                </TextBlock>
-                                <TextBlock>
-                                        <Run Text="{CommonControls:Localize Length, Append=:}"/>
-                                        <Run Text="{Binding InputLength}"/>
-                                </TextBlock>
-                                <TextBlock Text="{Binding MediaPath}" />
-                            </StackPanel>
-                        </Border>
-                    </Border>
-                </Popup>
-
-
-                <!-- Hover triggers -->
-                <Grid.Triggers>
-                    <EventTrigger RoutedEvent="MouseEnter">
-                        <BeginStoryboard>
-                            <Storyboard>
-                                <BooleanAnimationUsingKeyFrames Storyboard.TargetName="CardPopup" Storyboard.TargetProperty="IsOpen">
-                                    <DiscreteBooleanKeyFrame KeyTime="0:0:0.4" Value="True"/>
-                                </BooleanAnimationUsingKeyFrames>
-                            </Storyboard>
-                        </BeginStoryboard>
-                    </EventTrigger>
-                    <EventTrigger RoutedEvent="MouseLeave">
-                        <BeginStoryboard>
-                            <Storyboard>
-                                <BooleanAnimationUsingKeyFrames Storyboard.TargetName="CardPopup" Storyboard.TargetProperty="IsOpen">
-                                    <DiscreteBooleanKeyFrame KeyTime="0:0:0" Value="False"/>
-                                </BooleanAnimationUsingKeyFrames>
-                            </Storyboard>
-                        </BeginStoryboard>
-                    </EventTrigger>
-                </Grid.Triggers>
-
-            </Grid>
-        </DataTemplate>
-
-
-        <!--ComposeHistory-->
-        <DataTemplate  DataType="{x:Type Common:ComposeHistory}">
-            <Grid x:Name="Root" Background="Transparent" >
-                <DockPanel Height="134" Width="100" >
-                    <Grid DockPanel.Dock="Top">
-                        <CommonControls:TransparentImageElement 
-                            Height="100" 
-                            Stretch="Uniform" 
-                            DecodePixelHeight="100"
-                            UriSource="{Binding ThumbPath, Converter={StaticResource StringToUriConverter}}" />
-
-                        <UniformGrid Columns="2" Height="24" VerticalAlignment="Bottom" Visibility="{Binding IsMouseOver, ElementName=Root, Converter={StaticResource BooleanToHiddenConverter}}" Background="#8F000000">
-                            <Button
-                                Style="{StaticResource TransparentButton}"
-                                Command="{Binding PreviewItemCommand, RelativeSource={RelativeSource AncestorType=Controls:HistoryControl}}"
-                                CommandParameter="{Binding}">
-                                <CommonControls:FontAwesome Icon="f08e" IconStyle="Solid" Size="16" Color="{StaticResource InfoColour}"  />
-                            </Button>
-                            <Button
-                                Style="{StaticResource TransparentButton}"
-                                Command="{Binding RemoveItemCommand, RelativeSource={RelativeSource AncestorType=Controls:HistoryControl}}"
-                                CommandParameter="{Binding}">
-                                <CommonControls:FontAwesome Icon="e2b4" IconStyle="Solid" Size="16" Color="{StaticResource DangerColour}"  />
-                            </Button>
-                        </UniformGrid>
-                    </Grid>
-                    <StackPanel Margin="0,3,0,0">
-                        <TextBlock TextAlignment="Center" LineHeight="14" LineStackingStrategy="BlockLineHeight">
-                           <Run Text="{Binding Width}" />
-                           <Run Text="x" />
-                           <Run Text="{Binding Height}" />
-                           <LineBreak/>
-                           <Run Text="{Binding Source}" />
-                        </TextBlock>
-                    </StackPanel>
-                </DockPanel>
-
-
-                <!-- Popup card -->
-                <Popup x:Name="CardPopup" Style="{StaticResource HistoryPopup}">
-                    <Border Background="#01000000">
-                        <Border Style="{StaticResource HistoryContainer}" >
-                            <StackPanel Margin="6,4,6,6">
-                                <TextBlock Text="{Binding Source}" />
-                                <TextBlock>
-                                    <Run Text="{Binding Width}" />
-                                    <Run Text="x" />
-                                    <Run Text="{Binding Height}" />
-                                </TextBlock>
-                                <TextBlock Text="{Binding MediaPath}" />
-                            </StackPanel>
-                        </Border>
-                    </Border>
-                </Popup>
-
-
-                <!-- Hover triggers -->
-                <Grid.Triggers>
-                    <EventTrigger RoutedEvent="MouseEnter">
-                        <BeginStoryboard>
-                            <Storyboard>
-                                <BooleanAnimationUsingKeyFrames Storyboard.TargetName="CardPopup" Storyboard.TargetProperty="IsOpen">
-                                    <DiscreteBooleanKeyFrame KeyTime="0:0:0.4" Value="True"/>
-                                </BooleanAnimationUsingKeyFrames>
-                            </Storyboard>
-                        </BeginStoryboard>
-                    </EventTrigger>
-                    <EventTrigger RoutedEvent="MouseLeave">
-                        <BeginStoryboard>
-                            <Storyboard>
-                                <BooleanAnimationUsingKeyFrames Storyboard.TargetName="CardPopup" Storyboard.TargetProperty="IsOpen">
-                                    <DiscreteBooleanKeyFrame KeyTime="0:0:0" Value="False"/>
-                                </BooleanAnimationUsingKeyFrames>
-                            </Storyboard>
-                        </BeginStoryboard>
-                    </EventTrigger>
-                </Grid.Triggers>
-
-            </Grid>
-        </DataTemplate>
-
-        <!--RecentHistory-->
-        <DataTemplate  DataType="{x:Type Common:RecentHistory}">
-            <Grid x:Name="Root" Background="Transparent" >
-                <DockPanel Height="134" Width="100" >
-                    <Grid DockPanel.Dock="Top">
-                        <Grid Width="100" Height="100" Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Audio}">
-                            <CommonControls:FontAwesome Icon="f001" IconStyle="Solid" Size="70" Color="{StaticResource DefaultForeground}" Opacity=".2" />
-                        </Grid>
-                        <CommonControls:TransparentImageElement 
-                           Height="100" 
-                           Stretch="Uniform" 
-                           DecodePixelHeight="100"
-                           UriSource="{Binding ThumbPath, Converter={StaticResource StringToUriConverter}}" />
-
-                        <UniformGrid Columns="2" Height="24" VerticalAlignment="Bottom" Visibility="{Binding IsMouseOver, ElementName=Root, Converter={StaticResource BooleanToHiddenConverter}}" Background="#8F000000">
-                            <Button
-                                Style="{StaticResource TransparentButton}"
-                                Command="{Binding PreviewItemCommand, RelativeSource={RelativeSource AncestorType=Controls:HistoryControl}}"
-                                CommandParameter="{Binding}">
-                                <CommonControls:FontAwesome Icon="f08e" IconStyle="Solid" Size="16" Color="{StaticResource InfoColour}"  />
-                            </Button>
-                            <Button
-                                Style="{StaticResource TransparentButton}"
-                                Command="{Binding RemoveItemCommand, RelativeSource={RelativeSource AncestorType=Controls:HistoryControl}}"
-                                CommandParameter="{Binding}">
-                                <CommonControls:FontAwesome Icon="e2b4" IconStyle="Solid" Size="16" Color="{StaticResource DangerColour}"  />
-                            </Button>
-                        </UniformGrid>
-                    </Grid>
-                    <Grid Margin="0,3,0,0">
-                        <StackPanel Visibility="{Binding MediaType, Converter={StaticResource InverseEnumToVisibilityConverter}, ConverterParameter=Audio}">
-                            <TextBlock TextAlignment="Center" LineHeight="14" LineStackingStrategy="BlockLineHeight">
-                                <Run Text="{Binding Width}" />
-                                <Run Text="x" />
-                                <Run Text="{Binding Height}" />
-                                <LineBreak/>
-                                <Run Text="{Binding Source}" />
-                                <Run Text="{Binding MediaType}" />
-                            </TextBlock>
-                        </StackPanel>
-                        <StackPanel Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Audio}">
-                            <TextBlock TextAlignment="Center" LineHeight="14" LineStackingStrategy="BlockLineHeight">
-                                <Run Text="{Binding Duration, FallbackValue=00:00:00, StringFormat={}mm\\:ss\\.ff}" />
-                                <LineBreak/>
-                                <Run Text="{Binding Source}" />
-                            </TextBlock>
-                        </StackPanel>
-                    </Grid>
-
-                </DockPanel>
-
-
-                <!-- Popup card -->
-                <Popup x:Name="CardPopup" Style="{StaticResource HistoryPopup}">
-                    <Border Background="#01000000">
-                        <Border Style="{StaticResource HistoryContainer}" >
-                            <Grid Margin="6,4,6,6">
-                                <StackPanel Visibility="{Binding MediaType, Converter={StaticResource InverseEnumToVisibilityConverter}, ConverterParameter=Audio}">
-                                    <TextBlock >
-                                        <Run Text="{Binding Source}" />
-                                        <Run Text="{Binding MediaType}" />
-                                    </TextBlock>
-                                    <TextBlock>
-                                        <Run Text="{Binding Width}" />
-                                        <Run Text="x" />
-                                        <Run Text="{Binding Height}" />
-                                    </TextBlock>
-                                    <TextBlock Text="{Binding MediaPath}" />
-                                </StackPanel>
-                                <StackPanel Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Audio}">
-                                    <TextBlock Text="{Binding Source}" />
-                                    <TextBlock Text="{Binding Duration, FallbackValue=00:00:00, StringFormat={}mm\\:ss\\.ff}" />
-                                    <TextBlock>
-                                        <Run Text="{CommonControls:Localize SampleRate, Append=:}"/>
-                                        <Run Text="{Binding SampleRate}"/>
-                                    </TextBlock>
-                                    <TextBlock>
-                                        <Run Text="{CommonControls:Localize Model, Append=:}"/>
-                                        <Run Text="{Binding Model}"/>
-                                    </TextBlock>
-                                    <TextBlock Text="{Binding MediaPath}" />
-                                </StackPanel>
-                            </Grid>
-
-                        </Border>
-                    </Border>
-                </Popup>
-
-
-                <!-- Hover triggers -->
-                <Grid.Triggers>
-                    <EventTrigger RoutedEvent="MouseEnter">
-                        <BeginStoryboard>
-                            <Storyboard>
-                                <BooleanAnimationUsingKeyFrames Storyboard.TargetName="CardPopup" Storyboard.TargetProperty="IsOpen">
-                                    <DiscreteBooleanKeyFrame KeyTime="0:0:0.4" Value="True"/>
-                                </BooleanAnimationUsingKeyFrames>
-                            </Storyboard>
-                        </BeginStoryboard>
-                    </EventTrigger>
-                    <EventTrigger RoutedEvent="MouseLeave">
-                        <BeginStoryboard>
-                            <Storyboard>
-                                <BooleanAnimationUsingKeyFrames Storyboard.TargetName="CardPopup" Storyboard.TargetProperty="IsOpen">
-                                    <DiscreteBooleanKeyFrame KeyTime="0:0:0" Value="False"/>
-                                </BooleanAnimationUsingKeyFrames>
-                            </Storyboard>
-                        </BeginStoryboard>
-                    </EventTrigger>
-                </Grid.Triggers>
-
-            </Grid>
-        </DataTemplate>
     </CommonControls:BaseControl.Resources>
 
     <Grid  DataContext="{Binding RelativeSource={RelativeSource AncestorType={x:Type local:HistoryControl}}}">
@@ -850,7 +188,7 @@
                 <CommonControls:ToggleButton Style="{StaticResource HistoryFilterToggleButton}" IconTrue="f03d" IconFalse="f03d" IsChecked="{Binding IsVideoFilter, Mode=TwoWay}" ToolTipTrue="{CommonControls:Localize ToolTip_HistoryFilterVideo}" ToolTipFalse="{CommonControls:Localize ToolTip_HistoryFilterVideo}" />
                 <CommonControls:ToggleButton Style="{StaticResource HistoryFilterToggleButton}" IconTrue="f001" IconFalse="f001" IsChecked="{Binding IsAudioFilter, Mode=TwoWay}" ToolTipTrue="{CommonControls:Localize ToolTip_HistoryFilterAudio}" ToolTipFalse="{CommonControls:Localize ToolTip_HistoryFilterAudio}" />
                 <CommonControls:ToggleButton Style="{StaticResource HistoryFilterToggleButton}" IconTrue="f894" IconFalse="f894" IsChecked="{Binding IsTextFilter, Mode=TwoWay}" ToolTipTrue="{CommonControls:Localize ToolTip_HistoryFilterText}" ToolTipFalse="{CommonControls:Localize ToolTip_HistoryFilterText}" />
-                <CommonControls:IconButton Icon="f00d" IconSize="12" IconStyle="Solid" IconColor="{StaticResource DefaultForeground}" Command="{Binding ClearFilterCommand}" ToolTip="{CommonControls:Localize ToolTip_HistoryFilterClear}" ToolTipService.InitialShowDelay="200" />
+                <CommonControls:IconButton Icon="f00d" IconSize="12" IconStyle="SharpSolid" IconColor="{StaticResource DefaultForeground}" Command="{Binding ClearFilterCommand}" ToolTip="{CommonControls:Localize ToolTip_HistoryFilterClear}" ToolTipService.InitialShowDelay="200" />
             </UniformGrid>
 
             <!--Items-->
@@ -858,8 +196,9 @@
                 ItemsSource="{Binding CollectionView}"
                 VerticalAlignment="Top"
                 SelectedItem="{Binding SelectedItem, Mode=TwoWay}"
-                ItemTemplate="{Binding ItemTemplate}"
+                ItemTemplate="{Binding ItemTemplate, TargetNullValue={StaticResource HistoryItemTemplate}}"
                 ItemsPanel="{Binding ItemsPanelTemplate}"
+                ItemContainerStyle="{StaticResource HistoryItemContainer}"
                 IsSynchronizedWithCurrentItem="True"
                 VirtualizingPanel.IsVirtualizing="True"
                 VirtualizingPanel.VirtualizationMode="Recycling"
@@ -883,25 +222,6 @@
                         </ScrollViewer>
                     </ControlTemplate>
                 </ListBox.Template>
-                <ListBox.ItemContainerStyle>
-                    <Style TargetType="{x:Type ListBoxItem}">
-                        <Setter Property="Padding" Value="0"/>
-                        <Setter Property="Margin" Value="0,1,3,1"/>
-                        <Setter Property="BorderThickness" Value="1" />
-                        <Setter Property="BorderBrush" Value="{StaticResource ContainerBorder}" />
-                        <Setter Property="Background" Value="{StaticResource TransparentBrush}"/>
-                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-                        <Setter Property="Template">
-                            <Setter.Value>
-                                <ControlTemplate TargetType="{x:Type ListBoxItem}">
-                                    <Border Name="Border" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}">
-                                        <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Margin="{TemplateBinding Padding}" />
-                                    </Border>
-                                </ControlTemplate>
-                            </Setter.Value>
-                        </Setter>
-                    </Style>
-                </ListBox.ItemContainerStyle>
             </ListBox>
         </DockPanel>
     </Grid>

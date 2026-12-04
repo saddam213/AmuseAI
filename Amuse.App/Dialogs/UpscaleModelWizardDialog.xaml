@@ -103,8 +103,8 @@
                             </StackPanel>
                         </DockPanel>
 
-                        <!--VAE, video upscalers-->
-                        <StackPanel Margin="0,6,0,0" Visibility="{Binding IsVideoUpscaler, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <!--VAE, diffusion upscalers-->
+                        <StackPanel Margin="0,6,0,0" Visibility="{Binding IsDiffusionUpscaler, Converter={StaticResource BooleanToVisibilityConverter}}">
                             <TextBlock Text="{CommonControls:Localize AutoEncoder}" FontWeight="SemiBold"/>
                             <Controls:CheckpointControl Margin="-4" Settings="{Binding Settings}" Checkpoint="{Binding SelectedVae}" SupportedTypes="{Binding VaeCheckpointTypes, Mode=OneWay}" FileFilter="{Binding FileFilter, Mode=OneWay}">
                                 <Controls:CheckpointControl.Style>

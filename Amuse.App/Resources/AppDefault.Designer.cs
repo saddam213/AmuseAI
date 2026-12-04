@@ -745,15 +745,6 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Composed.
-        /// </summary>
-        public static string Composed {
-            get {
-                return ResourceManager.GetString("Composed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Compute.
         /// </summary>
         public static string Compute {
@@ -894,15 +885,6 @@ namespace Amuse.App.Resources {
         public static string CPUExecution {
             get {
                 return ResourceManager.GetString("CPUExecution", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Created.
-        /// </summary>
-        public static string Created {
-            get {
-                return ResourceManager.GetString("Created", resourceCulture);
             }
         }
         
@@ -1546,15 +1528,6 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Extracted.
-        /// </summary>
-        public static string Extracted {
-            get {
-                return ResourceManager.GetString("Extracted", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Extracting Image.
         /// </summary>
         public static string ExtractingImage {
@@ -1947,15 +1920,6 @@ namespace Amuse.App.Resources {
         public static string General {
             get {
                 return ResourceManager.GetString("General", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Generated.
-        /// </summary>
-        public static string Generated {
-            get {
-                return ResourceManager.GetString("Generated", resourceCulture);
             }
         }
         
@@ -2388,15 +2352,6 @@ namespace Amuse.App.Resources {
         public static string Interpolate {
             get {
                 return ResourceManager.GetString("Interpolate", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Interpolated.
-        /// </summary>
-        public static string Interpolated {
-            get {
-                return ResourceManager.GetString("Interpolated", resourceCulture);
             }
         }
         
@@ -6318,15 +6273,6 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Upscaled.
-        /// </summary>
-        public static string Upscaled {
-            get {
-                return ResourceManager.GetString("Upscaled", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Upscale Options.
         /// </summary>
         public static string UpscaleOptions {
@@ -7209,7 +7155,7 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Image upscalers such as ESRGAN use the Upscale Pipeline, SeedVR2 and RelayVSR are video upscalers..
+        ///   Looks up a localized string similar to Image upscalers such as ESRGAN use the Upscale Pipeline, Kandinsky ImageSR is a diffusion image upscaler, SeedVR2 and RelayVSR are video upscalers..
         /// </summary>
         public static string UpscaleWizardModelDescription {
             get {

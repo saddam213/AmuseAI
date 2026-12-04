@@ -1059,17 +1059,11 @@
   <data name="Detections" xml:space="preserve">
     <value>Détections</value>
   </data>
-  <data name="Created" xml:space="preserve">
-    <value>Créé</value>
-  </data>
   <data name="InfoPath" xml:space="preserve">
     <value>Chemin des infos</value>
   </data>
   <data name="OriginalSize" xml:space="preserve">
     <value>Taille d'origine</value>
-  </data>
-  <data name="Interpolated" xml:space="preserve">
-    <value>Interpolé</value>
   </data>
   <data name="Original" xml:space="preserve">
     <value>Original</value>
@@ -1077,23 +1071,11 @@
   <data name="Multiplier" xml:space="preserve">
     <value>Multiplicateur</value>
   </data>
-  <data name="Composed" xml:space="preserve">
-    <value>Composé</value>
-  </data>
-  <data name="Generated" xml:space="preserve">
-    <value>Généré</value>
-  </data>
   <data name="Score" xml:space="preserve">
     <value>Score</value>
   </data>
   <data name="DeleteItems" xml:space="preserve">
     <value>Supprimer les éléments</value>
-  </data>
-  <data name="Extracted" xml:space="preserve">
-    <value>Extrait</value>
-  </data>
-  <data name="Upscaled" xml:space="preserve">
-    <value>Agrandi</value>
   </data>
   <data name="Recent" xml:space="preserve">
     <value>Récents</value>

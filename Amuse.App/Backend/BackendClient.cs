@@ -1087,8 +1087,8 @@ namespace Amuse.App.Runtime
             {
                 Pipeline = model.Pipeline,
                 DeviceType = Pipeline.Device.Type,
-                ModelPath = model.IsVideoUpscaler ? null : modelPath,
-                DiffusionModelPath = model.IsVideoUpscaler ? modelPath : null,
+                ModelPath = model.IsDiffusionUpscaler ? null : modelPath,
+                DiffusionModelPath = model.IsDiffusionUpscaler ? modelPath : null,
                 VaePath = vaePath,
                 ScaleFactor = model.ScaleFactor,
                 TileSize = model.DefaultOptions?.TileSize ?? 0

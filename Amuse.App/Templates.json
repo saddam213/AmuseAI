@@ -16714,6 +16714,230 @@
     },
     {
       "Backend": "StableDiffusionCpp",
+      "Name": "NucleusImage_Base_CPP",
+      "Template": "NucleusImage_Base",
+      "Pipeline": "NucleusImagePipeline",
+      "ModelType": "Base",
+      "MediaType": "Image",
+      "ProcessTypes": [ "TextToImage" ],
+      "Checkpoints": [
+        {
+          "MemorySize": 28,
+          "Vae": {
+            "Name": "AutoEncoder",
+            "Type": "Component",
+            "Path": "VAE_Qwen_Image"
+          },
+          "TextEncoder": {
+            "Name": "TextEncoder",
+            "Type": "LocalFile"
+          },
+          "Transformer": {
+            "Name": "Transformer",
+            "Type": "LocalFile"
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "Steps": 24,
+        "Width": 1024,
+        "Height": 1024,
+        "GuidanceScale": 4.5,
+        "Sampler": "Euler",
+        "Samplers": [
+          {
+            "Sampler": "Euler",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "EulerAncestral",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "Eta": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "Heun",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "DPM2",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "DPMPlusPlus2SAncestral",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "Eta": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "DPMPlusPlus2M",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "DPMPlusPlus2Mv2",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "IPNDM",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "IPNDMV",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "LCM",
+            "Scheduler": "LCM",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "DDIM",
+            "Scheduler": "Simple",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "TCD",
+            "Scheduler": "LCM",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "ResidualMultistep",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "Residual2S",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "ERSDE",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "Eta": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "EulerCFGPP",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "EulerAncestralCFGPP",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "Eta": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "EulerGE",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDE",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "Eta": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDEBT",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "Eta": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "LMS",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          }
+        ]
+      },
+      "Resolutions": [
+        {
+          "Width": 768,
+          "Height": 1344
+        },
+        {
+          "Width": 832,
+          "Height": 1248
+        },
+        {
+          "Width": 896,
+          "Height": 1184
+        },
+        {
+          "Width": 768,
+          "Height": 768
+        },
+        {
+          "Width": 1024,
+          "Height": 1024,
+          "IsDefault": true
+        },
+        {
+          "Width": 1184,
+          "Height": 896
+        },
+        {
+          "Width": 1248,
+          "Height": 832
+        },
+        {
+          "Width": 1344,
+          "Height": 768
+        }
+      ]
+    },
+    {
+      "Backend": "StableDiffusionCpp",
       "Name": "OvisImage_Base_CPP",
       "Template": "OvisImage_Base",
       "Pipeline": "OvisImagePipeline",
@@ -19896,6 +20120,16 @@
         {
           "Name": "Base",
           "Template": "MossImage_Base_CPP"
+        }
+      ]
+    },
+    {
+      "Name": "Nucleus Image",
+      "Backend": "StableDiffusionCpp",
+      "Options": [
+        {
+          "Name": "17B",
+          "Template": "NucleusImage_Base_CPP"
         }
       ]
     },

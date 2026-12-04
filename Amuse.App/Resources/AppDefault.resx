@@ -1074,17 +1074,11 @@
   <data name="Detections" xml:space="preserve">
     <value>Detections</value>
   </data>
-  <data name="Created" xml:space="preserve">
-    <value>Created</value>
-  </data>
   <data name="InfoPath" xml:space="preserve">
     <value>Info Path</value>
   </data>
   <data name="OriginalSize" xml:space="preserve">
     <value>Original Size</value>
-  </data>
-  <data name="Interpolated" xml:space="preserve">
-    <value>Interpolated</value>
   </data>
   <data name="Original" xml:space="preserve">
     <value>Original</value>
@@ -1092,23 +1086,11 @@
   <data name="Multiplier" xml:space="preserve">
     <value>Multiplier</value>
   </data>
-  <data name="Composed" xml:space="preserve">
-    <value>Composed</value>
-  </data>
-  <data name="Generated" xml:space="preserve">
-    <value>Generated</value>
-  </data>
   <data name="Score" xml:space="preserve">
     <value>Score</value>
   </data>
   <data name="DeleteItems" xml:space="preserve">
     <value>Delete Items</value>
-  </data>
-  <data name="Extracted" xml:space="preserve">
-    <value>Extracted</value>
-  </data>
-  <data name="Upscaled" xml:space="preserve">
-    <value>Upscaled</value>
   </data>
   <data name="Recent" xml:space="preserve">
     <value>Recent</value>
@@ -2307,7 +2289,7 @@ Any shared components they need are queued too.</value>
     <value>Show the ControlNet only in the selected views, with none selected it shows in every view.</value>
   </data>
   <data name="UpscaleWizardModelDescription" xml:space="preserve">
-    <value>Image upscalers such as ESRGAN use the Upscale Pipeline, SeedVR2 and RelayVSR are video upscalers.</value>
+    <value>Image upscalers such as ESRGAN use the Upscale Pipeline, Kandinsky ImageSR is a diffusion image upscaler, SeedVR2 and RelayVSR are video upscalers.</value>
   </data>
   <data name="UpscaleWizardLocalFileDescription" xml:space="preserve">
     <value>An upscaler file already on this PC, such as .pth, .safetensors or .gguf.</value>

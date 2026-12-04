@@ -1059,17 +1059,11 @@
   <data name="Detections" xml:space="preserve">
     <value>감지 수</value>
   </data>
-  <data name="Created" xml:space="preserve">
-    <value>생성일</value>
-  </data>
   <data name="InfoPath" xml:space="preserve">
     <value>정보 경로</value>
   </data>
   <data name="OriginalSize" xml:space="preserve">
     <value>원본 크기</value>
-  </data>
-  <data name="Interpolated" xml:space="preserve">
-    <value>보간됨</value>
   </data>
   <data name="Original" xml:space="preserve">
     <value>원본</value>
@@ -1077,23 +1071,11 @@
   <data name="Multiplier" xml:space="preserve">
     <value>배수</value>
   </data>
-  <data name="Composed" xml:space="preserve">
-    <value>합성됨</value>
-  </data>
-  <data name="Generated" xml:space="preserve">
-    <value>생성됨</value>
-  </data>
   <data name="Score" xml:space="preserve">
     <value>점수</value>
   </data>
   <data name="DeleteItems" xml:space="preserve">
     <value>항목 삭제</value>
-  </data>
-  <data name="Extracted" xml:space="preserve">
-    <value>추출됨</value>
-  </data>
-  <data name="Upscaled" xml:space="preserve">
-    <value>업스케일됨</value>
   </data>
   <data name="Recent" xml:space="preserve">
     <value>최근</value>

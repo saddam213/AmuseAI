@@ -135,11 +135,11 @@ namespace Amuse.App.Controls
             if (newModel is not null)
             {
                 IsVideoOptionsVisible = newModel.IsVideoUpscaler;
-                IsTileSizeOptionVisible = !newModel.IsVideoUpscaler && newModel.Backend == BackendType.StableDiffusionCpp;
+                IsTileSizeOptionVisible = !newModel.IsDiffusionUpscaler && newModel.Backend == BackendType.StableDiffusionCpp;
                 IsTemporalChunkOptionVisible = newModel.Pipeline == PipelineType.SeedVR2Pipeline;
                 IsWindowSizeOptionVisible = newModel.Pipeline == PipelineType.RelayVSRPipeline;
                 // Only the options the model uses, history shows what is set
-                var isImageUpscaler = !newModel.IsVideoUpscaler;
+                var isImageUpscaler = !newModel.IsDiffusionUpscaler;
                 Options = new UpscaleInputOptions
                 {
                     IsTileEnabled = isImageUpscaler && (newOptions?.IsTileEnabled ?? false),

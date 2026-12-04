@@ -245,6 +245,7 @@ namespace Amuse.Host.StableDiffusionCpp
              || pipelineOptions.Pipeline == PipelineType.Flux3KleinPipeline
              || pipelineOptions.Pipeline == PipelineType.ZImagePipeline
              || pipelineOptions.Pipeline == PipelineType.LongCatImagePipeline
+             || pipelineOptions.Pipeline == PipelineType.NucleusImagePipeline
              || pipelineOptions.Pipeline == PipelineType.OvisImagePipeline
              || pipelineOptions.Pipeline == PipelineType.SeFiImagePipeline)
             {
@@ -269,7 +270,7 @@ namespace Amuse.Host.StableDiffusionCpp
         internal static bool IsUpscalePipeline(this PipelineLoadOptions pipelineOptions)
         {
             return pipelineOptions.Pipeline == PipelineType.UpscalePipeline
-                || IsVideoUpscalePipeline(pipelineOptions.Pipeline);
+                || IsDiffusionUpscalePipeline(pipelineOptions.Pipeline);
         }
 
 
@@ -281,6 +282,32 @@ namespace Amuse.Host.StableDiffusionCpp
         {
             return pipeline == PipelineType.SeedVR2Pipeline
                 || pipeline == PipelineType.RelayVSRPipeline;
+        }
+
+
+        /// <summary>
+        /// Determines whether the pipeline is a diffusion upscaler, a diffusion model and VAE, the video upscalers and Kandinsky ImageSR.
+        /// </summary>
+        /// <param name="pipeline">The pipeline.</param>
+        internal static bool IsDiffusionUpscalePipeline(PipelineType pipeline)
+        {
+            return IsVideoUpscalePipeline(pipeline)
+                || pipeline == PipelineType.KandinskyImageSRPipeline;
+        }
+
+
+        /// <summary>
+        /// Gets the diffusion upscaler type of the pipeline.
+        /// </summary>
+        /// <param name="pipeline">The pipeline.</param>
+        private static Pipeline.UpscalerType GetUpscalerType(PipelineType pipeline)
+        {
+            return pipeline switch
+            {
+                PipelineType.RelayVSRPipeline => Pipeline.UpscalerType.RelayVSR,
+                PipelineType.KandinskyImageSRPipeline => Pipeline.UpscalerType.KandinskyImageSR,
+                _ => Pipeline.UpscalerType.SeedVR2
+            };
         }
 
 
@@ -326,13 +353,13 @@ namespace Amuse.Host.StableDiffusionCpp
                 ScaleFactor = upscaleConfig.ScaleFactor
             };
 
-            // Video upscaler, SeedVR2 or RelayVSR, per-component attention and convolution modes
+            // Diffusion upscaler, SeedVR2, RelayVSR or Kandinsky ImageSR, per-component attention and convolution modes
             var executionOptions = pipelineOptions.ExecutionOptions;
-            if (IsVideoUpscalePipeline(upscaleConfig.Pipeline))
+            if (IsDiffusionUpscalePipeline(upscaleConfig.Pipeline))
             {
                 return upscaleOptions with
                 {
-                    UpscalerType = upscaleConfig.Pipeline == PipelineType.RelayVSRPipeline ? Pipeline.UpscalerType.RelayVSR : Pipeline.UpscalerType.SeedVR2,
+                    UpscalerType = GetUpscalerType(upscaleConfig.Pipeline),
                     DiffusionModelPath = upscaleConfig.DiffusionModelPath,
                     VaePath = upscaleConfig.VaePath,
                     FlashAttnMode = executionOptions is null ? null : GetFlashAttention(pipelineOptions),

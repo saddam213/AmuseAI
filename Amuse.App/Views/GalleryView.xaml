@@ -9,6 +9,26 @@
     xmlns:Common="clr-namespace:Amuse.App.Common"
     xmlns:Resources="clr-namespace:Amuse.App.Resources"
     xmlns:Views="clr-namespace:Amuse.App.Views">
+    <Views:ViewBase.Resources>
+
+        <!--Panel-->
+        <Style x:Key="GalleryPanel" TargetType="{x:Type Border}">
+            <Setter Property="Background" Value="{StaticResource ContainerGlassBackground}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource DefaultBorderColor}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <!--Item-->
+        <Style x:Key="GalleryItemContainer" TargetType="{x:Type ListBoxItem}" BasedOn="{StaticResource HistoryListBoxItem}">
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{StaticResource ControlMouseOverBackground}"/>
+                    <Setter Property="BorderBrush" Value="{StaticResource AccentColour2}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+    </Views:ViewBase.Resources>
     <Grid DataContext="{Binding RelativeSource={RelativeSource AncestorType={x:Type local:GalleryView}}}" >
 
         <Grid.ColumnDefinitions>
@@ -23,22 +43,25 @@
             <DockPanel>
 
                 <!--Top Panel-->
-                <Border DockPanel.Dock="Top" BorderBrush="{StaticResource DefaultBorderColor}" BorderThickness="1" Padding="4,0,4,4" >
+                <Border DockPanel.Dock="Top" Style="{StaticResource GalleryPanel}" Padding="6,1,6,6" >
                     <DockPanel>
                         <StackPanel DockPanel.Dock="Right">
                             <TextBlock Text="" Style="{StaticResource FieldTextBlockStyle}"/>
                             <CommonControls:IconButton  Icon="f00d" IconColor="{StaticResource DangerColour}" Text="{CommonControls:Localize Clear}" Command="{Binding RemoveFiltersCommand}" Width="70" Height="22" FontSize="11"/>
                         </StackPanel>
                         <UniformGrid Rows="1">
-                            <StackPanel>
+                            <StackPanel Margin="0,0,6,0">
                                 <TextBlock Text="{CommonControls:Localize Search}" Style="{StaticResource FieldTextBlockStyle}"/>
-                                <TextBox Text="{Binding FilterText, UpdateSourceTrigger=PropertyChanged}" />
+                                <Grid>
+                                    <TextBox Text="{Binding FilterText, UpdateSourceTrigger=PropertyChanged}" Padding="20,2,2,2" />
+                                    <CommonControls:FontAwesome Icon="f002" IconStyle="SharpRegular" Size="11" Color="{StaticResource DefaultForeground}" Opacity=".5" Margin="6,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" IsHitTestVisible="False" />
+                                </Grid>
                             </StackPanel>
-                            <StackPanel>
+                            <StackPanel Margin="0,0,6,0">
                                 <TextBlock Text="{CommonControls:Localize MediaType}" Style="{StaticResource FieldTextBlockStyle}"/>
                                 <CommonControls:NullableComboBox ItemsSource="{Binding Source={StaticResource MediaType}}" SelectedItem="{Binding FilterMediaType}" NullPrefix="{x:Static Resources:AppDefault.AllMedia}" />
                             </StackPanel>
-                            <StackPanel>
+                            <StackPanel Margin="0,0,6,0">
                                 <TextBlock Text="{CommonControls:Localize Model}" Style="{StaticResource FieldTextBlockStyle}"/>
                                 <ComboBox ItemsSource="{Binding FilterModelNames}" SelectedItem="{Binding FilterModelName}">
                                     <ComboBox.ItemTemplate>
@@ -59,7 +82,7 @@
                                     </ComboBox.ItemTemplate>
                                 </ComboBox>
                             </StackPanel>
-                            <StackPanel>
+                            <StackPanel Margin="0,0,6,0">
                                 <TextBlock Text="{CommonControls:Localize ProcessType}" Style="{StaticResource FieldTextBlockStyle}"/>
                                 <CommonControls:NullableComboBox ItemsSource="{Binding FilterProcessTypes}" SelectedItem="{Binding FilterProcessType}" NullPrefix="{x:Static Resources:AppDefault.AllProcesses}" />
                             </StackPanel>
@@ -68,13 +91,14 @@
                 </Border>
 
                 <!--Bottom Panel-->
-                <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource DefaultBorderColor}" BorderThickness="1" Padding="4,0,4,0" >
+                <Border DockPanel.Dock="Bottom" Style="{StaticResource GalleryPanel}" Padding="8,0,4,0" >
                     <DockPanel Height="30">
                         <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
-                            <TextBlock Text="{CommonControls:Localize Items, Append=:}" Margin="0,0,3,0"/>
-                            <TextBlock Text="{Binding HistoryCollection.Count}" />
-                            <TextBlock Text=" / " />
-                            <TextBlock Text="{Binding HistoryCollection.SourceCollection.Count}" />
+                            <CommonControls:FontAwesome Icon="e228" IconStyle="SharpLight" Size="13" Color="{StaticResource AccentColour2}" Margin="0,0,7,0" VerticalAlignment="Center" />
+                            <TextBlock Text="{CommonControls:Localize Items, Append=:}" Margin="0,0,3,0" Opacity=".7"/>
+                            <TextBlock Text="{Binding HistoryCollection.Count}" FontWeight="SemiBold" />
+                            <TextBlock Text=" / " Opacity=".7" />
+                            <TextBlock Text="{Binding HistoryCollection.SourceCollection.Count}" Opacity=".7" />
                         </StackPanel>
                         <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center">
                             <CommonControls:IconButton  Icon="f2ed" IconSize="13" IconColor="{StaticResource DangerColour}" Text="{CommonControls:Localize DeleteItems}" Command="{Binding DeleteItemsCommand}" Width="150" Height="26" />
@@ -84,7 +108,7 @@
                 </Border>
 
                 <!--Middle-->
-                <Border BorderBrush="{StaticResource DefaultBorderColor}" BorderThickness="1" Margin="0,4">
+                <Border Style="{StaticResource GalleryPanel}" Margin="0,4">
                         <Grid>
                             <ListBox x:Name="ListBoxControl"
                                 Padding="0"
@@ -96,193 +120,21 @@
                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                                 IsSynchronizedWithCurrentItem="True"
                                 ItemsSource="{Binding HistoryCollection}"
+                                ItemContainerStyle="{StaticResource GalleryItemContainer}"
                                 VirtualizingPanel.IsVirtualizing="True"
                                 VirtualizingPanel.VirtualizationMode="Standard"
                                 SelectionChanged="ListBoxControl_SelectionChanged"
                                 SelectedItem="{Binding SelectedItem, Mode=OneWayToSource}">
 
-                                <!--DataTemplates-->
-                                <ListBox.Resources>
-
-                                    <DataTemplate DataType="{x:Type Common:DiffusionHistory}">
-                                        <DockPanel Margin="3">
-                                            <Grid DockPanel.Dock="Top">
-                                                <Grid Width="100" Height="100" Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Audio}">
-                                                    <CommonControls:FontAwesome Icon="f001" IconStyle="Solid" Size="80" Color="{StaticResource DefaultForeground}" Opacity=".2" />
-                                                </Grid>
-                                                <Grid Width="100" Height="100" Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Text}">
-                                                    <CommonControls:FontAwesome Icon="f894" IconStyle="Solid" Size="80" Color="{StaticResource DefaultForeground}" Opacity=".2" />
-                                                </Grid>
-                                                <CommonControls:TransparentImageElement 
-                                                    Height="100" 
-                                                    Stretch="Uniform" 
-                                                    DecodePixelHeight="80"
-                                                    UriSource="{Binding ThumbPath, Converter={StaticResource StringToUriConverter}}" />
-                                            </Grid>
-                                            <Grid Margin="0,3,0,0">
-                                                <StackPanel Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Image|Video}">
-                                                    <TextBlock TextAlignment="Center" LineHeight="14" LineStackingStrategy="BlockLineHeight">
-                                                        <Run Text="{Binding Width}" />
-                                                        <Run Text="x" />
-                                                        <Run Text="{Binding Height}" />
-                                                        <LineBreak/>
-                                                        <Run Text="{Binding Source}" />
-                                                    </TextBlock>
-                                                </StackPanel>
-                                                <StackPanel Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Audio}">
-                                                    <TextBlock TextAlignment="Center" LineHeight="14" LineStackingStrategy="BlockLineHeight">
-                                                        <Run Text="{Binding Duration, FallbackValue=00:00:00, StringFormat={}mm\\:ss\\.ff}" />
-                                                        <LineBreak/>
-                                                        <Run Text="{Binding Source}" />
-                                                    </TextBlock>
-                                                </StackPanel>
-                                                <StackPanel Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Text}">
-                                                    <TextBlock TextAlignment="Center" LineHeight="14" LineStackingStrategy="BlockLineHeight">
-                                                        <Run Text="{Binding Options.Task}" />
-                                                        <LineBreak/>
-                                                        <Run Text="{Binding Source}" />
-                                                    </TextBlock>
-                                                </StackPanel>
-                                            </Grid>
+                                <!--ItemTemplate-->
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <DockPanel>
+                                            <ContentPresenter DockPanel.Dock="Top" Height="110" Content="{Binding}" ContentTemplate="{StaticResource HistoryThumbnailTemplate}" />
+                                            <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryCaptionTemplate}" />
                                         </DockPanel>
                                     </DataTemplate>
-
-                                    <DataTemplate DataType="{x:Type Common:ExtractHistory}">
-                                        <DockPanel Margin="3">
-                                            <Grid DockPanel.Dock="Top">
-                                                <CommonControls:TransparentImageElement 
-                                                    Height="100" 
-                                                    Stretch="Uniform" 
-                                                    DecodePixelHeight="80"
-                                                    UriSource="{Binding ThumbPath, Converter={StaticResource StringToUriConverter}}" />
-                                            </Grid>
-                                            <StackPanel Margin="0,3,0,0">
-                                                <TextBlock TextAlignment="Center" LineHeight="14" LineStackingStrategy="BlockLineHeight">
-                                                    <Run Text="{Binding Width}" />
-                                                    <Run Text="x" />
-                                                    <Run Text="{Binding Height}" />
-                                                    <LineBreak/>
-                                                    <Run Text="{Binding Source}" />
-                                                </TextBlock>
-                                            </StackPanel>
-                                        </DockPanel>
-                                    </DataTemplate>
-
-                                    <DataTemplate DataType="{x:Type Common:UpscaleHistory}">
-                                        <DockPanel Margin="3">
-                                            <Grid DockPanel.Dock="Top">
-                                                <CommonControls:TransparentImageElement 
-                                                    Height="100" 
-                                                    Stretch="Uniform" 
-                                                    DecodePixelHeight="80"
-                                                    UriSource="{Binding ThumbPath, Converter={StaticResource StringToUriConverter}}" />
-                                            </Grid>
-                                            <StackPanel Margin="0,3,0,0">
-                                                <TextBlock TextAlignment="Center" LineHeight="14" LineStackingStrategy="BlockLineHeight">
-                                                    <Run Text="{Binding Width}" />
-                                                    <Run Text="x" />
-                                                    <Run Text="{Binding Height}" />
-                                                    <LineBreak/>
-                                                    <Run Text="{Binding Source}" />
-                                                </TextBlock>
-                                            </StackPanel>
-                                        </DockPanel>
-                                    </DataTemplate>
-
-                                    <DataTemplate DataType="{x:Type Common:InterpolateHistory}">
-                                        <DockPanel Margin="3">
-                                            <Grid DockPanel.Dock="Top">
-                                                <CommonControls:TransparentImageElement 
-                                                    Height="100" 
-                                                    Stretch="Uniform" 
-                                                    DecodePixelHeight="80"
-                                                    UriSource="{Binding ThumbPath, Converter={StaticResource StringToUriConverter}}" />
-                                            </Grid>
-                                            <StackPanel Margin="0,3,0,0">
-                                                <TextBlock TextAlignment="Center" LineHeight="14" LineStackingStrategy="BlockLineHeight">
-                                                    <Run Text="{Binding Width}" />
-                                                    <Run Text="x" />
-                                                    <Run Text="{Binding Height}" />
-                                                    <LineBreak/>
-                                                    <Run Text="{Binding Source}" />
-                                                </TextBlock>
-                                            </StackPanel>
-                                        </DockPanel>
-                                    </DataTemplate>
-
-                                    <DataTemplate DataType="{x:Type Common:AudioHistory}">
-                                        <DockPanel Margin="3" Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Audio}">
-                                            <Grid DockPanel.Dock="Top">
-                                                <CommonControls:FontAwesome Icon="f001" IconStyle="Solid" Size="80" Color="{StaticResource DefaultForeground}" Opacity=".2" Width="100" Height="100" />
-                                            </Grid>
-                                            <StackPanel Margin="0,3,0,0">
-                                                <TextBlock TextAlignment="Center" LineHeight="14" LineStackingStrategy="BlockLineHeight">
-                                                    <Run Text="{Binding Duration, FallbackValue=00:00:00, StringFormat={}mm\\:ss\\.ff}" />
-                                                    <LineBreak/>
-                                                    <Run Text="{Binding Source}" />
-                                                </TextBlock>
-                                            </StackPanel>
-                                        </DockPanel>
-                                    </DataTemplate>
-
-                                    <DataTemplate DataType="{x:Type Common:TextHistory}">
-                                        <DockPanel Margin="3" Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Text}">
-                                            <Grid DockPanel.Dock="Top">
-                                                <CommonControls:FontAwesome Icon="f894" IconStyle="Solid" Size="80" Color="{StaticResource DefaultForeground}" Opacity=".2" Width="100" Height="100" />
-                                            </Grid>
-                                            <StackPanel Margin="0,3,0,0">
-                                                <TextBlock TextAlignment="Center" LineHeight="14" LineStackingStrategy="BlockLineHeight">
-                                                    <Run Text="{Binding InputLength}" />
-                                                    <LineBreak/>
-                                                    <Run Text="{Binding Source}" />
-                                                </TextBlock>
-                                            </StackPanel>
-                                        </DockPanel>
-                                    </DataTemplate>
-
-                                    <DataTemplate DataType="{x:Type Common:ComposeHistory}">
-                                        <DockPanel Margin="3">
-                                            <Grid DockPanel.Dock="Top">
-                                                <CommonControls:TransparentImageElement 
-                                                    Height="100" 
-                                                    Stretch="Uniform" 
-                                                    DecodePixelHeight="80"
-                                                    UriSource="{Binding ThumbPath, Converter={StaticResource StringToUriConverter}}" />
-                                            </Grid>
-                                            <StackPanel Margin="0,3,0,0">
-                                                <TextBlock TextAlignment="Center" LineHeight="14" LineStackingStrategy="BlockLineHeight">
-                                                    <Run Text="{Binding Width}" />
-                                                    <Run Text="x" />
-                                                    <Run Text="{Binding Height}" />
-                                                    <LineBreak/>
-                                                    <Run Text="{Binding Source}" />
-                                                </TextBlock>
-                                            </StackPanel>
-                                        </DockPanel>
-                                    </DataTemplate>
-
-                                </ListBox.Resources>
-
-                                <!--ItemContainerStyle-->
-                                <ListBox.ItemContainerStyle>
-                                    <Style TargetType="{x:Type ListBoxItem}">
-                                        <Setter Property="Padding" Value="0"/>
-                                        <Setter Property="Margin" Value="2"/>
-                                        <Setter Property="BorderThickness" Value="1" />
-                                        <Setter Property="BorderBrush" Value="{StaticResource AccentBorderBrush}" />
-                                        <Setter Property="Background" Value="{StaticResource TransparentBrush}"/>
-                                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-                                        <Setter Property="Template">
-                                            <Setter.Value>
-                                                <ControlTemplate TargetType="{x:Type ListBoxItem}">
-                                                    <Border Name="Border" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}">
-                                                        <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Margin="{TemplateBinding Padding}" />
-                                                    </Border>
-                                                </ControlTemplate>
-                                            </Setter.Value>
-                                        </Setter>
-                                    </Style>
-                                </ListBox.ItemContainerStyle>
+                                </ListBox.ItemTemplate>
 
                                 <!--ItemsPanel-->
                                 <ListBox.ItemsPanel>
@@ -295,7 +147,8 @@
 
                             <Grid Visibility="{Binding HistoryCollection.Count, Converter={StaticResource LessOrEqualThanToVisibilityConverter}, ConverterParameter=0}">
                                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <TextBlock Text="{CommonControls:Localize NoItemsFound}" FontSize="18" Opacity="0.6"/>
+                                    <CommonControls:FontAwesome Icon="e228" IconStyle="SharpLight" Size="54" Color="{StaticResource DefaultForeground}" Opacity=".15" />
+                                    <TextBlock Text="{CommonControls:Localize NoItemsFound}" FontSize="16" Opacity="0.6" Margin="0,10,0,0" HorizontalAlignment="Center"/>
                                 </StackPanel>
                             </Grid>
 
@@ -309,7 +162,7 @@
         <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" Width="5" Opacity=".4" Margin="0,20" />
 
         <!--Information-->
-        <Border Grid.Column="2" BorderBrush="{StaticResource DefaultBorderColor}" BorderThickness="1" Margin="5, 10, 10, 10">
+        <Border x:Name="InformationPanel" Grid.Column="2" Style="{StaticResource GalleryPanel}" Margin="5, 10, 10, 10">
             <Grid>
                 <Grid Visibility="{Binding SelectedItem, Converter={StaticResource NullVisibilityConverter}}">
                     <Grid.RowDefinitions>
@@ -373,17 +226,20 @@
 
                     <!--SelectedItem-->
                     <Grid Grid.Row="1" >
-                        <ContentControl Content="{Binding SelectedItem}" Foreground="{StaticResource DefaultForeground}" Margin="0,0,0,20"/>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False" VerticalAlignment="Top" MaxHeight="{Binding ActualHeight, ElementName=InformationPanel, Converter={StaticResource DivideByConverter}, ConverterParameter=2, Mode=OneWay}">
+                            <ContentControl Content="{Binding SelectedItem}" Foreground="{StaticResource DefaultForeground}" Focusable="False" Margin="0,0,0,20"/>
+                        </ScrollViewer>
                     </Grid>
 
                     <DockPanel Grid.Row="2">
-                        <CommonControls:IconButton  Icon="f2ed" Text="{CommonControls:Localize DeleteItem}" IconSize="13" IconColor="{StaticResource DangerColour}" Command="{Binding DeleteItemCommand}" CommandParameter="{Binding SelectedItem}" Width="150" Height="26" HorizontalAlignment="Right" Margin="4,2"/>
+                        <CommonControls:IconButton  Icon="f2ed" Text="{CommonControls:Localize DeleteItem}" IconSize="13" IconColor="{StaticResource DangerColour}" Command="{Binding DeleteItemCommand}" CommandParameter="{Binding SelectedItem}" Width="150" Height="26" HorizontalAlignment="Right" Margin="4,2,4,4"/>
                     </DockPanel>
                 </Grid>
 
                 <Grid Visibility="{Binding SelectedItem, Converter={StaticResource InverseNullVisibilityConverter}}">
                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-                        <TextBlock Text="{CommonControls:Localize NoInformationFound}" FontSize="18" Opacity="0.6"/>
+                        <CommonControls:FontAwesome Icon="f05a" IconStyle="SharpLight" Size="54" Color="{StaticResource DefaultForeground}" Opacity=".15" />
+                        <TextBlock Text="{CommonControls:Localize NoInformationFound}" FontSize="16" Opacity="0.6" Margin="0,10,0,0" HorizontalAlignment="Center"/>
                     </StackPanel>
                 </Grid>
 

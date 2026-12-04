@@ -267,7 +267,7 @@ namespace Amuse.App.Views
 
         private static View[] GetProcessTypes()
         {
-            return Enum.GetValues<View>().Except([View.Home, View.SettingsImage, View.SettingsVideo, View.SettingsAudio, View.SettingsControlNet, View.SettingsLoraAdapter, View.SettingsExtract, View.SettingsUpscale, View.SettingsGeneral, View.SettingsEnvironment, View.SettingsTool, View.Gallery, View.Recent]).ToArray();
+            return Enum.GetValues<View>().Except([View.Home, View.SettingsImage, View.SettingsVideo, View.SettingsAudio, View.SettingsControlNet, View.SettingsLoraAdapter, View.SettingsExtract, View.SettingsUpscale, View.SettingsComponent, View.SettingsLanguage, View.SettingsGeneral, View.SettingsEnvironment, View.SettingsTool, View.Gallery, View.Models, View.Recent]).ToArray();
         }
 
 

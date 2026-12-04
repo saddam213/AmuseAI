@@ -42,7 +42,7 @@ namespace Amuse.App.Common
         public PipelineType Pipeline
         {
             get { return _pipeline; }
-            set { SetProperty(ref _pipeline, value); NotifyPropertyChanged(nameof(IsVideoUpscaler)); }
+            set { SetProperty(ref _pipeline, value); NotifyPropertyChanged(nameof(IsVideoUpscaler)); NotifyPropertyChanged(nameof(IsDiffusionUpscaler)); }
         }
 
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -71,7 +71,7 @@ namespace Amuse.App.Common
         }
 
         /// <summary>
-        /// Gets or sets the VAE checkpoint, used by video upscalers such as SeedVR2.
+        /// Gets or sets the VAE checkpoint, used by diffusion upscalers such as SeedVR2.
         /// </summary>
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public CheckpointComponent Vae
@@ -85,6 +85,12 @@ namespace Amuse.App.Common
         /// </summary>
         [JsonIgnore]
         public bool IsVideoUpscaler => _pipeline == PipelineType.SeedVR2Pipeline || _pipeline == PipelineType.RelayVSRPipeline;
+
+        /// <summary>
+        /// Gets a value indicating whether this is a diffusion upscaler, a diffusion model and VAE, the video upscalers and Kandinsky ImageSR.
+        /// </summary>
+        [JsonIgnore]
+        public bool IsDiffusionUpscaler => IsVideoUpscaler || _pipeline == PipelineType.KandinskyImageSRPipeline;
 
         public UpscaleInputOptions DefaultOptions
         {

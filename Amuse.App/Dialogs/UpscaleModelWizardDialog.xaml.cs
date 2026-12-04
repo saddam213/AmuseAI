@@ -77,14 +77,14 @@ namespace Amuse.App.Dialogs
             {
                 SetProperty(ref _selectedPipeline, value);
                 NotifyPropertyChanged(nameof(FileFilter));
-                NotifyPropertyChanged(nameof(IsVideoUpscaler));
+                NotifyPropertyChanged(nameof(IsDiffusionUpscaler));
                 SelectedScaleFactor = GetTemplate()?.ScaleFactor ?? 2;
                 SelectedVae = GetTemplate()?.Vae?.DeepClone() ?? new CheckpointComponent { Name = "VAE", Type = CheckpointType.Component };
                 SuggestFromFile(GetSourceFile());
             }
         }
 
-        public bool IsVideoUpscaler
+        public bool IsDiffusionUpscaler
         {
             get { return _selectedPipeline.HasValue && _selectedPipeline != PipelineType.UpscalePipeline; }
         }
@@ -175,7 +175,7 @@ namespace Amuse.App.Dialogs
             model.ScaleFactor = _selectedScaleFactor;
             model.Status = _selectedSource == CheckpointType.OnlineFile ? ModelStatusType.Available : ModelStatusType.Unknown;
             model.Checkpoint = CreateCheckpoint();
-            model.Vae = IsVideoUpscaler ? _selectedVae : null;
+            model.Vae = IsDiffusionUpscaler ? _selectedVae : null;
             model.Link = null;
             model.Metadata = null;
             UpscaleModel = model;
@@ -215,7 +215,7 @@ namespace Amuse.App.Dialogs
         /// </summary>
         private string[] GetFileExtensions()
         {
-            return IsVideoUpscaler ? _videoExtensions : _imageExtensions;
+            return IsDiffusionUpscaler ? _videoExtensions : _imageExtensions;
         }
 
 
@@ -330,7 +330,7 @@ namespace Amuse.App.Dialogs
             if (_selectedScaleFactor <= 0)
                 yield return string.Format(AppErrors.ValidationGreaterThanZero, AppDefault.ScaleFactor);
 
-            if (IsVideoUpscaler && _selectedVae?.IsValid(out var vaeValidation) == false)
+            if (IsDiffusionUpscaler && _selectedVae?.IsValid(out var vaeValidation) == false)
                 yield return vaeValidation;
 
             var fileExtensions = GetFileExtensions();

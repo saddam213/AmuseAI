@@ -76,6 +76,9 @@ namespace Amuse.Common
         [Display(Name = "MOSS Image Pipeline", ShortName = "MOSS", Description = "MOSS-Image is a text-to-image model family from OpenMOSS that supports natural-language prompts, tag sequences, and JSON layouts for controlling text placement and object arrangement.")]
         MossImagePipeline = 200,
 
+        [Display(Name = "Nucleus Image Pipeline", ShortName = "Nucleus", Description = "Nucleus-Image is a 17B text-to-image diffusion transformer built on sparse mixture-of-experts layers, with only about 2B parameters active per step. It uses Qwen3-VL as its text encoder for strong prompt understanding.")]
+        NucleusImagePipeline = 205,
+
         [Display(Name = "Ovis Image Pipeline", ShortName = "Ovis", Description = "Ovis-Image is a 7B text-to-image model built on the Ovis 2.5 multimodal backbone, designed specifically for high-quality text rendering in posters, banners, logos and UI mockups while remaining small enough for local inference.")]
         OvisImagePipeline = 210,
 
@@ -233,6 +236,9 @@ namespace Amuse.Common
 
         [Display(Name = "Interpolation Pipeline", ShortName = "Interpolation", Description = "Video frame interpolation pipeline that generates in-between frames to raise the frame rate of a video for smoother motion.")]
         InterpolationPipeline = 40010,
+
+        [Display(Name = "Kandinsky ImageSR Pipeline", ShortName = "KandinskyImageSR", Description = "Kandinsky ImageSR is a one-step diffusion image super-resolution model that upscales an image by 2x or 4x, restoring fine detail and texture tile by tile.")]
+        KandinskyImageSRPipeline = 40015,
 
         [Display(Name = "RelayVSR Pipeline", ShortName = "RelayVSR", Description = "RelayVSR is a diffusion video super-resolution model that upscales a whole video by 2x or 4x, using a window of reference frames to keep detail consistent across the video.")]
         RelayVSRPipeline = 40020,

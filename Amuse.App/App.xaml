@@ -386,6 +386,270 @@
                 </Style.Triggers>
             </Style>
 
+            <Style x:Key="MediaTypeTextBlock" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
+                <Setter Property="Text" Value="{Binding MediaType}"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding MediaType}" Value="Image">
+                        <Setter Property="Text" Value="{CommonControls:Localize Image}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding MediaType}" Value="Video">
+                        <Setter Property="Text" Value="{CommonControls:Localize Video}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding MediaType}" Value="Audio">
+                        <Setter Property="Text" Value="{CommonControls:Localize Audio}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding MediaType}" Value="Text">
+                        <Setter Property="Text" Value="{CommonControls:Localize Text}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+
+            <!--History Item-->
+            <SolidColorBrush x:Key="HistoryThumbnailBrush" Color="#18000000"/>
+            <SolidColorBrush x:Key="HistoryOverlayBrush" Color="#A0000000"/>
+
+            <Style x:Key="HistoryListBoxItem" TargetType="{x:Type ListBoxItem}">
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="Margin" Value="2"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="BorderBrush" Value="{StaticResource AccentBorderBrush}"/>
+                <Setter Property="Background" Value="{StaticResource MediaImageGlowBrush}"/>
+                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                            <Border Name="Border" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" SnapsToDevicePixels="True">
+                                <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Margin="{TemplateBinding Padding}" />
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding MediaType}" Value="Video">
+                        <Setter Property="Background" Value="{StaticResource MediaVideoGlowBrush}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding MediaType}" Value="Audio">
+                        <Setter Property="Background" Value="{StaticResource MediaAudioGlowBrush}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding MediaType}" Value="Text">
+                        <Setter Property="Background" Value="{StaticResource MediaTextGlowBrush}"/>
+                    </DataTrigger>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="{StaticResource ControlBrightDefaultBackground}"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="HistoryPlaceholderFontAwesome" TargetType="{x:Type CommonControls:FontAwesome}" BasedOn="{StaticResource {x:Type CommonControls:FontAwesome}}">
+                <Setter Property="Visibility" Value="Collapsed"/>
+                <Setter Property="IconStyle" Value="SharpLight"/>
+                <Setter Property="Size" Value="42"/>
+                <Setter Property="Opacity" Value=".3"/>
+                <Setter Property="Color" Value="{StaticResource DefaultForeground}"/>
+                <Setter Property="HorizontalAlignment" Value="Center"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding MediaType}" Value="Audio">
+                        <Setter Property="Icon" Value="f001"/>
+                        <Setter Property="Visibility" Value="Visible"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding MediaType}" Value="Text">
+                        <Setter Property="Icon" Value="f894"/>
+                        <Setter Property="Visibility" Value="Visible"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Source}" Value="TextConverse">
+                        <Setter Property="Icon" Value="e1e7"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="HistoryVideoBorder" TargetType="{x:Type Border}">
+                <Setter Property="Visibility" Value="Collapsed"/>
+                <Setter Property="Background" Value="{StaticResource HistoryOverlayBrush}"/>
+                <Setter Property="Width" Value="18"/>
+                <Setter Property="Height" Value="18"/>
+                <Setter Property="Margin" Value="3"/>
+                <Setter Property="HorizontalAlignment" Value="Left"/>
+                <Setter Property="VerticalAlignment" Value="Top"/>
+                <Setter Property="IsHitTestVisible" Value="False"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding MediaType}" Value="Video">
+                        <Setter Property="Visibility" Value="Visible"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="HistoryCaptionTextBlock" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
+                <Setter Property="FontSize" Value="10"/>
+                <Setter Property="Opacity" Value=".6"/>
+                <Setter Property="TextAlignment" Value="Center"/>
+                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+            </Style>
+
+            <!--History Thumbnail-->
+            <DataTemplate x:Key="HistoryThumbnailTemplate">
+                <Grid Background="{StaticResource HistoryThumbnailBrush}">
+                    <CommonControls:FontAwesome Style="{StaticResource HistoryPlaceholderFontAwesome}"/>
+                    <CommonControls:TransparentImageElement Stretch="Uniform" DecodePixelHeight="200" UriSource="{Binding ThumbPath, Converter={StaticResource StringToUriConverter}}"/>
+                    <Border Style="{StaticResource HistoryVideoBorder}">
+                        <CommonControls:FontAwesome Icon="f04b" IconStyle="SharpSolid" Size="8" Color="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </Grid>
+            </DataTemplate>
+
+            <!--History Caption-->
+            <DataTemplate x:Key="HistoryCaptionTemplate">
+                <StackPanel Margin="4,3,4,4">
+                    <TextBlock Text="{Binding Source, Converter={StaticResource EnumDisplayNameConverter}}" FontSize="11" TextAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    <Grid>
+                        <TextBlock Style="{StaticResource HistoryCaptionTextBlock}" Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Image|Video}">
+                            <Run Text="{Binding Width, Mode=OneWay}"/>
+                            <Run Text="×"/>
+                            <Run Text="{Binding Height, Mode=OneWay}"/>
+                        </TextBlock>
+                        <TextBlock Style="{StaticResource HistoryCaptionTextBlock}" Text="{Binding Duration, FallbackValue=00:00:00, StringFormat={}{0:mm\\:ss\\.ff}}" Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Audio}"/>
+                        <TextBlock Style="{StaticResource HistoryCaptionTextBlock}" Text="{Binding Model}" Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Text}"/>
+                    </Grid>
+                </StackPanel>
+            </DataTemplate>
+
+
+            <!--History Information-->
+            <Style x:Key="HistoryTagBorder" TargetType="{x:Type Border}" BasedOn="{StaticResource TagBorder}">
+                <Setter Property="Margin" Value="0,0,4,4"/>
+                <Setter Property="Padding" Value="1,2"/>
+            </Style>
+
+            <Style x:Key="HistoryDurationBorder" TargetType="{x:Type Border}" BasedOn="{StaticResource HistoryTagBorder}">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Duration}" Value="00:00:00">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="HistoryTagTextBlock" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TagTextBlock}">
+                <Setter Property="FontSize" Value="11"/>
+                <Setter Property="Opacity" Value=".85"/>
+            </Style>
+
+            <Style x:Key="HistorySectionTextBlock" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Opacity" Value=".85"/>
+                <Setter Property="Margin" Value="0,12,0,3"/>
+            </Style>
+
+            <Style x:Key="HistorySectionBorder" TargetType="{x:Type Border}">
+                <Setter Property="BorderBrush" Value="{StaticResource ContainerBorder}"/>
+                <Setter Property="BorderThickness" Value="0,1,0,0"/>
+                <Setter Property="Margin" Value="0,0,0,2"/>
+            </Style>
+
+            <Style x:Key="HistoryPromptBorder" TargetType="{x:Type Border}">
+                <Setter Property="Background" Value="{StaticResource TextBoxBackground}"/>
+                <Setter Property="BorderBrush" Value="{StaticResource ContainerBorder}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="Padding" Value="4,3"/>
+            </Style>
+
+            <Style x:Key="HistoryValueTextBox" TargetType="{x:Type TextBox}" BasedOn="{StaticResource TextBlockStyle}">
+                <Setter Property="Margin" Value="-2,0,0,0"/>
+            </Style>
+
+            <!--History Header-->
+            <DataTemplate x:Key="HistoryHeaderTemplate">
+                <DockPanel>
+                    <Grid DockPanel.Dock="Left" Width="38" Height="38" Margin="0,0,10,0" VerticalAlignment="Center">
+                        <Border Style="{StaticResource MediaTypeBorder}"/>
+                        <CommonControls:FontAwesome Style="{StaticResource MediaTypeFontAwesome}" IconStyle="SharpRegular" Size="17" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Source, Converter={StaticResource EnumDisplayNameConverter}}" FontSize="18" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                        <StackPanel Orientation="Horizontal" Opacity=".6" Margin="0,-1,0,0">
+                            <TextBlock Style="{StaticResource MediaTypeTextBlock}" FontSize="11"/>
+                            <TextBlock Text="{Binding Timestamp, StringFormat={} · {0:g}}" FontSize="11"/>
+                        </StackPanel>
+                    </StackPanel>
+                </DockPanel>
+            </DataTemplate>
+
+            <!--History Tags-->
+            <DataTemplate x:Key="HistoryTagsTemplate">
+                <WrapPanel>
+                    <Border Style="{StaticResource HistoryTagBorder}" Visibility="{Binding Width, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
+                        <TextBlock Style="{StaticResource HistoryTagTextBlock}">
+                            <Run Text="{Binding Width, Mode=OneWay}"/>
+                            <Run Text="×"/>
+                            <Run Text="{Binding Height, Mode=OneWay}"/>
+                        </TextBlock>
+                    </Border>
+                    <Border Style="{StaticResource HistoryTagBorder}" Visibility="{Binding FrameRate, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
+                        <TextBlock Style="{StaticResource HistoryTagTextBlock}">
+                            <Run Text="{Binding FrameRate, Mode=OneWay}"/>
+                            <Run Text="fps"/>
+                        </TextBlock>
+                    </Border>
+                    <Border Style="{StaticResource HistoryTagBorder}" Visibility="{Binding FrameCount, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
+                        <TextBlock Style="{StaticResource HistoryTagTextBlock}">
+                            <Run Text="{Binding FrameCount, Mode=OneWay}"/>
+                            <Run Text="{CommonControls:Localize Frames}"/>
+                        </TextBlock>
+                    </Border>
+                    <Border Style="{StaticResource HistoryDurationBorder}">
+                        <TextBlock Style="{StaticResource HistoryTagTextBlock}" Text="{Binding Duration, FallbackValue=00:00:00, StringFormat={}{0:mm\\:ss\\.ff}}"/>
+                    </Border>
+                    <Border Style="{StaticResource HistoryTagBorder}" Visibility="{Binding SampleRate, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
+                        <TextBlock Style="{StaticResource HistoryTagTextBlock}">
+                            <Run Text="{Binding SampleRate, Mode=OneWay}"/>
+                            <Run Text="hz"/>
+                        </TextBlock>
+                    </Border>
+                    <Border Style="{StaticResource HistoryTagBorder}" Visibility="{Binding Extension, Converter={StaticResource NullOrEmptyVisibilityConverter}}">
+                        <TextBlock Style="{StaticResource HistoryTagTextBlock}" Text="{Binding Extension, Converter={StaticResource StringCaseConverter}, ConverterParameter=Upper}"/>
+                    </Border>
+                </WrapPanel>
+            </DataTemplate>
+
+            <!--History Inputs-->
+            <DataTemplate x:Key="HistoryInputsTemplate">
+                <StackPanel Margin="0,4,0,0" Visibility="{Binding Inputs, Converter={StaticResource NullVisibilityConverter}, FallbackValue=Collapsed}">
+                    <TextBlock Text="{CommonControls:Localize Inputs}" Style="{StaticResource FieldTextBlockStyle}" />
+                    <ItemsControl ItemsSource="{Binding Inputs}" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <DockPanel>
+                                    <CommonControls:FontAwesome DockPanel.Dock="Left" Style="{StaticResource MediaTypeFontAwesome}" IconStyle="SharpRegular" Size="11" Margin="0,0,6,0" VerticalAlignment="Center" />
+                                    <CommonControls:HyperlinkControl Label="{Binding Path, Converter={StaticResource FullPathToFileNameConverter}}" Link="{Binding Path, Converter={StaticResource FullPathToFolderConverter}}" IsUnderlineEnabled="False" ToolTip="{Binding Path}" ToolTipService.InitialShowDelay="200" />
+                                </DockPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </DataTemplate>
+
+            <!--History Files-->
+            <DataTemplate x:Key="HistoryFilesTemplate">
+                <StackPanel Margin="0,10,0,0">
+                    <Border Style="{StaticResource HistorySectionBorder}"/>
+                    <UniformGrid Columns="2">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Style="{StaticResource MediaTypeTextBlock}" FontSize="11" FontStyle="Italic" Opacity=".7" Margin="0,3,3,1"/>
+                                <TextBlock Text="{CommonControls:Localize Path}" Style="{StaticResource FieldTextBlockStyle}"/>
+                            </StackPanel>
+                            <CommonControls:HyperlinkControl Label="{Binding MediaPath, Converter={StaticResource FullPathToFileNameConverter}}" Link="{Binding MediaPath, Converter={StaticResource FullPathToFolderConverter}}" IsUnderlineEnabled="False" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize InfoPath}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <CommonControls:HyperlinkControl Label="{Binding FilePath, Converter={StaticResource FullPathToFileNameConverter}}" Link="{Binding FilePath}" IsUnderlineEnabled="False" />
+                        </StackPanel>
+                    </UniformGrid>
+                </StackPanel>
+            </DataTemplate>
+
 
             <Style x:Key="ImageDropZoneStyle" TargetType="{x:Type Border}">
                 <Setter Property="AllowDrop" Value="False"/>
@@ -851,22 +1115,136 @@
 
 
             <DataTemplate DataType="{x:Type Common:DiffusionHistory}">
-                <DockPanel Margin="10,0,0,0">
-                    <TextBlock DockPanel.Dock="Top" FontSize="20">
-                        <Run Text="{CommonControls:Localize Diffusion}"/>
-                        <Run Text="{Binding MediaType}"/>
-                    </TextBlock>
-                    <StackPanel>
-                        <Separator Opacity=".7"/>
+                <StackPanel Margin="10,0,10,0">
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryHeaderTemplate}"/>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryTagsTemplate}" Margin="0,8,0,0"/>
 
-                        <!--Models-->
-                        <StackPanel Margin="0,4,0,0">
-                            <TextBlock DockPanel.Dock="Left"  Text="{CommonControls:Localize Model}" Style="{StaticResource FieldTextBlockStyle}" />
-                            <TextBox Text="{Binding Model}" Style="{StaticResource TextBlockStyle}" IsReadOnly="True" />
+                    <!--Models-->
+                    <StackPanel>
+                        <TextBlock Text="{CommonControls:Localize Model}" Style="{StaticResource FieldTextBlockStyle}" />
+                        <TextBox Text="{Binding Model}" Style="{StaticResource HistoryValueTextBox}" />
+                    </StackPanel>
+                    <StackPanel Margin="0,4,0,0" Visibility="{Binding LoraModels, Converter={StaticResource NullVisibilityConverter}, Mode=OneWay}">
+                        <TextBlock Text="{CommonControls:Localize LoraModel}" Style="{StaticResource FieldTextBlockStyle}" />
+                        <ItemsControl ItemsSource="{Binding LoraModels, Mode=OneWay}" Margin="0,1,0,-4" Focusable="False">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel IsItemsHost="True" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource HistoryTagBorder}">
+                                        <TextBlock Style="{StaticResource HistoryTagTextBlock}" Text="{Binding ., Mode=OneWay}" />
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                    <StackPanel Margin="0,4,0,0" Visibility="{Binding ControlNetModel, Converter={StaticResource NullOrEmptyVisibilityConverter}}">
+                        <TextBlock Text="{CommonControls:Localize ControlNetModel}" Style="{StaticResource FieldTextBlockStyle}" />
+                        <TextBox Text="{Binding ControlNetModel}" Style="{StaticResource HistoryValueTextBox}" />
+                    </StackPanel>
+
+                    <!--Inputs-->
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryInputsTemplate}"/>
+
+                    <!--Prompts-->
+                    <StackPanel Margin="0,4,0,0" Visibility="{Binding Options.Prompt, Converter={StaticResource NullOrEmptyVisibilityConverter}, FallbackValue=Collapsed}">
+                        <TextBlock Text="{CommonControls:Localize Prompt}" Style="{StaticResource FieldTextBlockStyle}" />
+                        <Border Style="{StaticResource HistoryPromptBorder}">
+                            <TextBox Text="{Binding Options.Prompt}" Style="{StaticResource TextBlockStyle}" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MaxHeight="200"/>
+                        </Border>
+                    </StackPanel>
+                    <StackPanel Visibility="{Binding Source, Converter={StaticResource InverseEnumToVisibilityConverter}, ConverterParameter=TextConverse}">
+                        <StackPanel Margin="0,4,0,0" Visibility="{Binding Options.Conversation[0].Content, Converter={StaticResource NullOrEmptyVisibilityConverter}, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize Prompt}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <Border Style="{StaticResource HistoryPromptBorder}">
+                                <TextBox Text="{Binding Options.Conversation[0].Content, Mode=OneWay}" Style="{StaticResource TextBlockStyle}" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MaxHeight="200"/>
+                            </Border>
                         </StackPanel>
-                        <StackPanel Margin="0,4,0,0" Visibility="{Binding LoraModels, Converter={StaticResource NullVisibilityConverter}, Mode=OneWay}">
-                            <TextBlock DockPanel.Dock="Left"  Text="{CommonControls:Localize LoraModel}" Style="{StaticResource FieldTextBlockStyle}" />
-                            <ItemsControl ItemsSource="{Binding LoraModels, Mode=OneWay}">
+                    </StackPanel>
+                    <StackPanel Margin="0,4,0,0" Visibility="{Binding Options.NegativePrompt, Converter={StaticResource NullOrEmptyVisibilityConverter}, FallbackValue=Collapsed}">
+                        <TextBlock Text="{CommonControls:Localize NegativePrompt}" Style="{StaticResource FieldTextBlockStyle}" />
+                        <Border Style="{StaticResource HistoryPromptBorder}">
+                            <TextBox Text="{Binding Options.NegativePrompt}" Style="{StaticResource TextBlockStyle}" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MaxHeight="200"/>
+                        </Border>
+                    </StackPanel>
+                    <StackPanel Margin="0,4,0,0" Visibility="{Binding Options.Prompt2, Converter={StaticResource NullOrEmptyVisibilityConverter}, FallbackValue=Collapsed}">
+                        <Grid>
+                            <TextBlock Text="{CommonControls:Localize Prompt2}" Style="{StaticResource FieldTextBlockStyle}" Visibility="{Binding MediaType, Converter={StaticResource InverseEnumToVisibilityConverter}, ConverterParameter=Audio}" />
+                            <TextBlock Text="{CommonControls:Localize Lyrics}" Style="{StaticResource FieldTextBlockStyle}" Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Audio}" />
+                        </Grid>
+                        <Border Style="{StaticResource HistoryPromptBorder}">
+                            <TextBox Text="{Binding Options.Prompt2}" Style="{StaticResource TextBlockStyle}" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MaxHeight="200"/>
+                        </Border>
+                    </StackPanel>
+
+                    <!--Text Settings-->
+                    <UniformGrid Columns="3" Margin="0,4,0,0" Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Text}">
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize Seed}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBox Text="{Binding Options.Seed}" Style="{StaticResource HistoryValueTextBox}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Length, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
+                            <TextBlock Text="{CommonControls:Localize Length}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Length}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.MaxLength, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize MaxLength}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.MaxLength}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.Temperature, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize Temperature}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.Temperature}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.TopK, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize TopK}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.TopK}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.TopP, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize TopP}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.TopP}" />
+                        </StackPanel>
+                    </UniformGrid>
+
+                    <!--Settings-->
+                    <UniformGrid Columns="3" Margin="0,4,0,0">
+                        <StackPanel Visibility="{Binding MediaType, Converter={StaticResource InverseEnumToVisibilityConverter}, ConverterParameter=Text}">
+                            <TextBlock Text="{CommonControls:Localize Seed}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBox Text="{Binding Options.Seed}" Style="{StaticResource HistoryValueTextBox}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.Steps, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize Steps}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.Steps}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.GuidanceScale, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize Guidance}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.GuidanceScale}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.SamplerOptions, Converter={StaticResource NullVisibilityConverter}, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize Sampler}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.SamplerOptions.Sampler, Converter={StaticResource EnumDisplayNameConverter}}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.SamplerOptions, Converter={StaticResource NullVisibilityConverter}, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize Scheduler}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.SamplerOptions.Scheduler, Converter={StaticResource EnumDisplayNameConverter}}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.SamplerOptions.FlowShift, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize FlowShift}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.SamplerOptions.FlowShift}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.Strength, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize Strength}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.Strength}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.ClipSkip, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize ClipSkip}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.ClipSkip}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding LoraModels, Converter={StaticResource NullVisibilityConverter}}">
+                            <TextBlock Text="{CommonControls:Localize LoraStrength}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <ItemsControl ItemsSource="{Binding Options.LoraOptions}" Focusable="False">
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>
                                         <StackPanel IsItemsHost="True" Orientation="Horizontal" />
@@ -874,711 +1252,332 @@
                                 </ItemsControl.ItemsPanel>
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
-                                        <TextBox Text="{Binding ., Mode=OneWay}" Style="{StaticResource TextBlockStyle}" IsReadOnly="True" Margin="0,0,4,0" />
+                                        <TextBlock Text="{Binding Strength, Mode=OneWay}" Margin="0,0,8,0" />
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
                         </StackPanel>
-                        <StackPanel Margin="0,4,0,0" Visibility="{Binding ControlNetModel, Converter={StaticResource NullOrEmptyVisibilityConverter}}">
-                            <TextBlock DockPanel.Dock="Left"  Text="{CommonControls:Localize ControlNetModel}" Style="{StaticResource FieldTextBlockStyle}" />
-                            <TextBox Text="{Binding ControlNetModel}" Style="{StaticResource TextBlockStyle}" IsReadOnly="True" />
+                        <StackPanel Visibility="{Binding ControlNetModel, Converter={StaticResource NullOrEmptyVisibilityConverter}}">
+                            <TextBlock Text="{CommonControls:Localize ControlNetStrength}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.ControlNetStrength}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.Language, Converter={StaticResource InverseEnumToVisibilityConverter}, ConverterParameter=None, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize Language}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.Language, Converter={StaticResource EnumDisplayNameConverter}}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.Task, Converter={StaticResource NullOrEmptyVisibilityConverter}, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize Task}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.Task}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.Bpm, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize BPM}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.Bpm}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.Keyscale, Converter={StaticResource NullOrEmptyVisibilityConverter}, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize Keyscale}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.Keyscale}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.Speed, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize Speed}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.Speed, StringFormat={}{0}x}" />
+                        </StackPanel>
+                    </UniformGrid>
+
+                    <!--Extract Settings-->
+                    <StackPanel Visibility="{Binding ExtractModel, Converter={StaticResource NullVisibilityConverter}}">
+                        <TextBlock Text="{CommonControls:Localize ExtractSettings}" Style="{StaticResource HistorySectionTextBlock}" />
+                        <Border Style="{StaticResource HistorySectionBorder}"/>
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize Model}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBox Text="{Binding ExtractModel}" Style="{StaticResource HistoryValueTextBox}" />
+                        </StackPanel>
+                        <UniformGrid Columns="3" Visibility="{Binding ExtractOptions.TileSize, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
+                            <StackPanel>
+                                <TextBlock Text="{CommonControls:Localize Tiled}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBlock Text="{Binding ExtractOptions.IsTileEnabled}" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{CommonControls:Localize TileSize}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBlock Text="{Binding ExtractOptions.TileSize, StringFormat={}{0} px}" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{CommonControls:Localize TileOverlap}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBlock Text="{Binding ExtractOptions.TileOverlap, StringFormat={}{0} px}" />
+                            </StackPanel>
+                        </UniformGrid>
+                        <UniformGrid Columns="3" Visibility="{Binding ExtractorType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Background}">
+                            <StackPanel>
+                                <TextBlock Text="{CommonControls:Localize BackgroundMode}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBlock Text="{Binding ExtractOptions.Mode, Converter={StaticResource EnumDisplayNameConverter}}" />
+                            </StackPanel>
+                        </UniformGrid>
+                        <UniformGrid Columns="3" Visibility="{Binding ExtractorType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Pose}">
+                            <StackPanel>
+                                <TextBlock Text="{CommonControls:Localize Detections}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBlock Text="{Binding ExtractOptions.Detections}" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{CommonControls:Localize JointConfidence}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBlock Text="{Binding ExtractOptions.JointConfidence, StringFormat={}{0:N2}}" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{CommonControls:Localize JointRadius}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBlock Text="{Binding ExtractOptions.JointRadius, StringFormat={}{0:N2}}" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{CommonControls:Localize BodyConfidence}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBlock Text="{Binding ExtractOptions.BodyConfidence, StringFormat={}{0:N2}}" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{CommonControls:Localize BoneRadius}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBlock Text="{Binding ExtractOptions.BoneRadius, StringFormat={}{0:N2} px}" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{CommonControls:Localize BoneThickness}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBlock Text="{Binding ExtractOptions.BoneThickness, StringFormat={}{0:N2} px}" />
+                            </StackPanel>
+                        </UniformGrid>
+                    </StackPanel>
+
+                    <!--Upscale Settings-->
+                    <StackPanel Visibility="{Binding UpscaleModel, Converter={StaticResource NullVisibilityConverter}}">
+                        <TextBlock Text="{CommonControls:Localize UpscaleSettings}" Style="{StaticResource HistorySectionTextBlock}" />
+                        <Border Style="{StaticResource HistorySectionBorder}"/>
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize Model}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBox Text="{Binding UpscaleModel}" Style="{StaticResource HistoryValueTextBox}" />
                         </StackPanel>
 
-                        <!--Details-->
-                        <UniformGrid Columns="3" Margin="0,4,0,0" Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Image|Video}">
+                        <!--Image Upscaler-->
+                        <UniformGrid Columns="3" Visibility="{Binding UpscaleOptions.TileSize, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
                             <StackPanel>
-                                <TextBlock Text="{CommonControls:Localize Size}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBlock>
-                                   <Run Text="{Binding Width}" />
-                                   <Run Text="x" />
-                                   <Run Text="{Binding Height}" />
-                                   <Run Text="px" />
-                                </TextBlock>
+                                <TextBlock Text="{CommonControls:Localize Tiled}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBlock Text="{Binding UpscaleOptions.IsTileEnabled}" />
                             </StackPanel>
-                            <StackPanel Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Video}">
-                                <TextBlock Text="{CommonControls:Localize FrameRate}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBlock>
-                                   <Run Text="{Binding FrameRate}" />
-                                   <Run Text="fps" />
-                                </TextBlock>
-                            </StackPanel>
-                            <StackPanel Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Video}">
-                                <TextBlock Text="{CommonControls:Localize Frames}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBlock Text="{Binding FrameCount}" />
+                            <StackPanel>
+                                <TextBlock Text="{CommonControls:Localize TileSize}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBlock Text="{Binding UpscaleOptions.TileSize, StringFormat={}{0} px}" />
                             </StackPanel>
                         </UniformGrid>
 
-                        <UniformGrid Columns="3" Margin="0,4,0,0" Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Audio}">
-                            <StackPanel>
-                                <TextBlock Text="{CommonControls:Localize Duration}" Style="{StaticResource FieldTextBlockStyle}"/>
-                                <TextBlock Text="{Binding Duration, FallbackValue=00:00:00, StringFormat={}mm\\:ss\\.ff}" />
-                            </StackPanel>
-                            <StackPanel>
-                                <TextBlock Text="{CommonControls:Localize SampleRate}" Style="{StaticResource FieldTextBlockStyle}"/>
-                                <TextBlock Text="{Binding SampleRate, FallbackValue=0hz, StringFormat={}{0}hz}" />
-                            </StackPanel>
-                        </UniformGrid>
-
-                        <UniformGrid Columns="3" Margin="0,4,0,0" Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Text}">
-                            <!--<StackPanel>
-                                <TextBlock Text="{CommonControls:Localize Duration}" Style="{StaticResource FieldTextBlockStyle}"/>
-                                <TextBlock Text="{Binding Duration, FallbackValue=00:00:00, StringFormat={}mm\\:ss\\.ff}" />
-                            </StackPanel>
-                            <StackPanel>
-                                <TextBlock Text="{CommonControls:Localize SampleRate}" Style="{StaticResource FieldTextBlockStyle}"/>
-                                <TextBlock Text="{Binding SampleRate, FallbackValue=0hz, StringFormat={}{0}hz}" />
-                            </StackPanel>-->
-                        </UniformGrid>
-
-
-                        <!--Prompts-->
-                        <StackPanel Visibility="{Binding MediaType, Converter={StaticResource InverseEnumToVisibilityConverter}, ConverterParameter=Text}">
-                            <StackPanel Margin="0,4,0,0">
-                                <TextBlock Text="{CommonControls:Localize Prompt}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBox Text="{Binding Options.Prompt}" Style="{StaticResource TextBlockStyle}" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MaxHeight="200"/>
-                            </StackPanel>
-                            <StackPanel Margin="0,4,0,0" Visibility="{Binding Options.NegativePrompt, Converter={StaticResource NullOrEmptyVisibilityConverter}}">
-                                <TextBlock Text="{CommonControls:Localize NegativePrompt}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBox Text="{Binding Options.NegativePrompt}" Style="{StaticResource TextBlockStyle}" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MaxHeight="200"/>
-                            </StackPanel>
-                            <StackPanel Margin="0,4,0,0" Visibility="{Binding Options.Prompt2, Converter={StaticResource NullOrEmptyVisibilityConverter}}">
-                                <TextBlock Text="{CommonControls:Localize Prompt2}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBox Text="{Binding Options.Prompt2}" Style="{StaticResource TextBlockStyle}" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MaxHeight="200"/>
-                            </StackPanel>
-                        </StackPanel>
-
-
-                        <!--Sampler Settings-->
-                        <UniformGrid Columns="3" Margin="0,4,0,0" Visibility="{Binding MediaType, Converter={StaticResource InverseEnumToVisibilityConverter}, ConverterParameter=Text}">
+                        <!--Video Upscaler-->
+                        <UniformGrid Columns="3" Visibility="{Binding UpscaleOptions.TileSize, Converter={StaticResource LessOrEqualThanToVisibilityConverter}, ConverterParameter=0}">
                             <StackPanel>
                                 <TextBlock Text="{CommonControls:Localize Seed}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBox Text="{Binding Options.Seed}" Style="{StaticResource TextBlockStyle}" />
+                                <TextBlock Text="{Binding UpscaleOptions.Seed}" />
                             </StackPanel>
-                            <StackPanel>
-                                <TextBlock Text="{CommonControls:Localize Sampler}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBlock Text="{Binding Options.SamplerOptions.Sampler, Converter={StaticResource EnumDisplayNameConverter}}" />
+                            <StackPanel Visibility="{Binding UpscaleOptions.TemporalChunkSize, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
+                                <TextBlock Text="{CommonControls:Localize UpscaleTemporalChunkSize}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBlock Text="{Binding UpscaleOptions.TemporalChunkSize}" />
                             </StackPanel>
-                            <StackPanel Margin="0,3,0,0">
-                                <TextBlock Text="{CommonControls:Localize Steps}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBlock Text="{Binding Options.Steps}" />
-                            </StackPanel>
-                            <StackPanel>
-                                <TextBlock Text="{CommonControls:Localize Guidance}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBlock Text="{Binding Options.GuidanceScale}" />
-                            </StackPanel>
-                            <StackPanel Margin="0,3,0,0">
-                                <TextBlock Text="{CommonControls:Localize Strength}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBlock Text="{Binding Options.Strength}" />
-                            </StackPanel>
-                            <StackPanel Visibility="{Binding LoraModels, Converter={StaticResource NullVisibilityConverter}}">
-                                <TextBlock Text="{CommonControls:Localize LoraStrength}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <ItemsControl ItemsSource="{Binding Options.LoraOptions}">
-                                    <ItemsControl.ItemsPanel>
-                                        <ItemsPanelTemplate>
-                                            <StackPanel IsItemsHost="True" Orientation="Horizontal" />
-                                        </ItemsPanelTemplate>
-                                    </ItemsControl.ItemsPanel>
-                                    <ItemsControl.ItemTemplate>
-                                        <DataTemplate>
-                                            <TextBox Text="{Binding Strength, Mode=OneWay}" Style="{StaticResource TextBlockStyle}" IsReadOnly="True" Margin="0,0,4,0" />
-                                        </DataTemplate>
-                                    </ItemsControl.ItemTemplate>
-                                </ItemsControl>
-                            </StackPanel>
-                            <StackPanel Visibility="{Binding ControlNetModel, Converter={StaticResource NullOrEmptyVisibilityConverter}}">
-                                <TextBlock Text="{CommonControls:Localize ControlNetStrength}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBlock Text="{Binding Options.ControlNetStrength}" />
+                            <StackPanel Visibility="{Binding UpscaleOptions.WindowSize, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
+                                <TextBlock Text="{CommonControls:Localize UpscaleWindowSize}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBlock Text="{Binding UpscaleOptions.WindowSize}" />
                             </StackPanel>
                         </UniformGrid>
-
-                        <!--Extract Settings-->
-                        <StackPanel Margin="0,10,0,0" Visibility="{Binding ExtractModel, Converter={StaticResource NullVisibilityConverter}}">
-                            <TextBlock Text="{CommonControls:Localize ExtractSettings}"  FontSize="13" />
-                            <Separator Opacity=".7"/>
-                            <StackPanel Margin="0,3,0,0">
-                                <TextBlock DockPanel.Dock="Left"  Text="{CommonControls:Localize Model}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBox Text="{Binding ExtractModel}" Style="{StaticResource TextBlockStyle}" IsReadOnly="True" />
-                            </StackPanel>
-                            <UniformGrid Columns="3" Visibility="{Binding ExtractOptions.TileSize, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
-                                <StackPanel>
-                                    <TextBlock Text="{CommonControls:Localize Tiled}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding ExtractOptions.IsTileEnabled}" />
-                                </StackPanel>
-                                <StackPanel>
-                                    <TextBlock Text="{CommonControls:Localize TileSize}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding ExtractOptions.TileSize, StringFormat={}{0} px}" />
-                                </StackPanel>
-                                <StackPanel>
-                                    <TextBlock Text="{CommonControls:Localize TileOverlap}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding ExtractOptions.TileOverlap, StringFormat={}{0} px}" />
-                                </StackPanel>
-                            </UniformGrid>
-                            <UniformGrid Columns="3" Visibility="{Binding ExtractorType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Background}">
-                                <StackPanel>
-                                    <TextBlock Text="{CommonControls:Localize BackgroundMode}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding ExtractOptions.Mode, Converter={StaticResource EnumDisplayNameConverter}}" />
-                                </StackPanel>
-                            </UniformGrid>
-                            <UniformGrid Columns="3" Visibility="{Binding ExtractorType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Pose}">
-                                <StackPanel>
-                                    <TextBlock Text="{CommonControls:Localize Detections}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding ExtractOptions.Detections}" />
-                                </StackPanel>
-                                <StackPanel>
-                                    <TextBlock Text="{CommonControls:Localize JointConfidence}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding ExtractOptions.JointConfidence, StringFormat={}{0:N2}}" />
-                                </StackPanel>
-                                <StackPanel>
-                                    <TextBlock Text="{CommonControls:Localize JointRadius}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding ExtractOptions.JointRadius, StringFormat={}{0:N2}}" />
-                                </StackPanel>
-                                <StackPanel>
-                                    <TextBlock Text="{CommonControls:Localize BodyConfidence}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding ExtractOptions.BodyConfidence, StringFormat={}{0:N2}}" />
-                                </StackPanel>
-                                <StackPanel>
-                                    <TextBlock Text="{CommonControls:Localize BoneRadius}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding ExtractOptions.BoneRadius, StringFormat={}{0:N2} px}" />
-                                </StackPanel>
-                                <StackPanel>
-                                    <TextBlock Text="{CommonControls:Localize BoneThickness}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding ExtractOptions.BoneThickness, StringFormat={}{0:N2} px}" />
-                                </StackPanel>
-                            </UniformGrid>
-                        </StackPanel>
-
-                        <!--Upscale Settings-->
-                        <StackPanel Margin="0,10,0,0" Visibility="{Binding UpscaleModel, Converter={StaticResource NullVisibilityConverter}}">
-                            <TextBlock Text="{CommonControls:Localize UpscaleSettings}"  FontSize="13" />
-                            <Separator Opacity=".7"/>
-                            <StackPanel Margin="0,3,0,0">
-                                <TextBlock DockPanel.Dock="Left"  Text="{CommonControls:Localize Model}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBox Text="{Binding UpscaleModel}" Style="{StaticResource TextBlockStyle}" IsReadOnly="True" />
-                            </StackPanel>
-                            <!--Image Upscaler-->
-                            <UniformGrid Columns="3" Margin="0,0,0,0" Visibility="{Binding UpscaleOptions.TileSize, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
-                                <StackPanel>
-                                    <TextBlock Text="{CommonControls:Localize Tiled}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding UpscaleOptions.IsTileEnabled}" />
-                                </StackPanel>
-                                <StackPanel>
-                                    <TextBlock Text="{CommonControls:Localize TileSize}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding UpscaleOptions.TileSize, StringFormat={}{0} px}" />
-                                </StackPanel>
-                            </UniformGrid>
-
-                            <!--Video Upscaler-->
-                            <UniformGrid Columns="3" Margin="0,0,0,0" Visibility="{Binding UpscaleOptions.TileSize, Converter={StaticResource LessOrEqualThanToVisibilityConverter}, ConverterParameter=0}">
-                                <StackPanel>
-                                    <TextBlock Text="{CommonControls:Localize Seed}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding UpscaleOptions.Seed}" />
-                                </StackPanel>
-                                <StackPanel Visibility="{Binding UpscaleOptions.TemporalChunkSize, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
-                                    <TextBlock Text="{CommonControls:Localize UpscaleTemporalChunkSize}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding UpscaleOptions.TemporalChunkSize}" />
-                                </StackPanel>
-                                <StackPanel Visibility="{Binding UpscaleOptions.WindowSize, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
-                                    <TextBlock Text="{CommonControls:Localize UpscaleWindowSize}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding UpscaleOptions.WindowSize}" />
-                                </StackPanel>
-                            </UniformGrid>
-                        </StackPanel>
-
-                        <!--General-->
-                        <StackPanel Margin="0,6,0,0" >
-                            <TextBlock Text="{CommonControls:Localize Created}" Style="{StaticResource FieldTextBlockStyle}" />
-                            <TextBlock Text="{Binding Timestamp}" />
-                        </StackPanel>
-                        <UniformGrid Columns="2" Margin="0,6,0,0">
-                            <StackPanel>
-                                <TextBlock Style="{StaticResource FieldTextBlockStyle}">
-                                    <Run Text="{Binding MediaType}"/>
-                                    <Run Text="{CommonControls:Localize Path}"/>
-                                </TextBlock>
-                                <CommonControls:HyperlinkControl Label="{Binding MediaPath, Converter={StaticResource FullPathToFileNameConverter}}" Link="{Binding MediaPath, Converter={StaticResource FullPathToFolderConverter}}" IsUnderlineEnabled="False" />
-                            </StackPanel>
-                            <StackPanel>
-                                <TextBlock Text="{CommonControls:Localize InfoPath}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <CommonControls:HyperlinkControl Label="{Binding FilePath, Converter={StaticResource FullPathToFileNameConverter}}" Link="{Binding FilePath}" IsUnderlineEnabled="False" />
-                            </StackPanel>
-                        </UniformGrid>
-
                     </StackPanel>
-                </DockPanel>
+
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryFilesTemplate}"/>
+                </StackPanel>
             </DataTemplate>
 
 
             <DataTemplate DataType="{x:Type Common:ExtractHistory}">
-                <DockPanel Margin="10,0,0,0">
-                    <TextBlock DockPanel.Dock="Top" FontSize="20">
-                        <Run Text="{CommonControls:Localize Extracted}"/>
-                        <Run Text="{Binding MediaType}"/>
-                    </TextBlock>
+                <StackPanel Margin="10,0,10,0">
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryHeaderTemplate}"/>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryTagsTemplate}" Margin="0,8,0,0"/>
                     <StackPanel>
-                        <Separator Opacity=".7"/>
-                        <StackPanel Margin="0,3,0,0">
-                            <TextBlock DockPanel.Dock="Left"  Text="{CommonControls:Localize Model}" Style="{StaticResource FieldTextBlockStyle}" />
-                            <TextBox Text="{Binding Model}" Style="{StaticResource TextBlockStyle}" IsReadOnly="True" />
-                        </StackPanel>
-
-                        <UniformGrid Columns="3" Margin="0,6,0,0">
-                            <StackPanel>
-                                <TextBlock Text="{CommonControls:Localize Size}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBlock>
-                                    <Run Text="{Binding Width}" />
-                                    <Run Text="x" />
-                                    <Run Text="{Binding Height}" />
-                                    <Run Text="px" />
-                                </TextBlock>
-                            </StackPanel>
-                            <StackPanel Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Video}">
-                                <TextBlock Text="{CommonControls:Localize FrameRate}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBlock>
-                                    <Run Text="{Binding FrameRate}" />
-                                    <Run Text="fps" />
-                                </TextBlock>
-                            </StackPanel>
-                            <StackPanel Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Video}">
-                                <TextBlock Text="{CommonControls:Localize Frames}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBlock Text="{Binding FrameCount}" />
-                            </StackPanel>
-                        </UniformGrid>
-
-                        <StackPanel Margin="0,10,0,0">
-                            <TextBlock Text="{CommonControls:Localize ExtractOptions}" />
-                            <Separator Opacity=".7"/>
-                            <UniformGrid Columns="3" Visibility="{Binding Options.TileSize, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
-                                <StackPanel>
-                                    <TextBlock Text="{CommonControls:Localize Tiled}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding Options.IsTileEnabled}" />
-                                </StackPanel>
-                                <StackPanel>
-                                    <TextBlock Text="{CommonControls:Localize TileSize}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding Options.TileSize, StringFormat={}{0} px}" />
-                                </StackPanel>
-                                <StackPanel>
-                                    <TextBlock Text="{CommonControls:Localize TileOverlap}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding Options.TileOverlap, StringFormat={}{0} px}" />
-                                </StackPanel>
-                            </UniformGrid>
-                            <UniformGrid Columns="3" Visibility="{Binding ExtractorType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Background}">
-                                <StackPanel>
-                                    <TextBlock Text="{CommonControls:Localize BackgroundMode}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding Options.Mode, Converter={StaticResource EnumDisplayNameConverter}}" />
-                                </StackPanel>
-                            </UniformGrid>
-                            <UniformGrid Columns="3" Visibility="{Binding ExtractorType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Pose}">
-                                <StackPanel>
-                                    <TextBlock Text="{CommonControls:Localize Detections}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding Options.Detections}" />
-                                </StackPanel>
-                                <StackPanel>
-                                    <TextBlock Text="{CommonControls:Localize JointConfidence}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding Options.JointConfidence, StringFormat={}{0:N2}}" />
-                                </StackPanel>
-                                <StackPanel>
-                                    <TextBlock Text="{CommonControls:Localize JointRadius}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding Options.JointRadius, StringFormat={}{0:N2}}" />
-                                </StackPanel>
-                                <StackPanel>
-                                    <TextBlock Text="{CommonControls:Localize BodyConfidence}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding Options.BodyConfidence, StringFormat={}{0:N2}}" />
-                                </StackPanel>
-                                <StackPanel>
-                                    <TextBlock Text="{CommonControls:Localize BoneRadius}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding Options.BoneRadius, StringFormat={}{0:N2} px}" />
-                                </StackPanel>
-                                <StackPanel>
-                                    <TextBlock Text="{CommonControls:Localize BoneThickness}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding Options.BoneThickness, StringFormat={}{0:N2} px}" />
-                                </StackPanel>
-                            </UniformGrid>
-                        </StackPanel>
-                        <StackPanel Margin="0,6,0,0" >
-                            <TextBlock Text="{CommonControls:Localize Created}" Style="{StaticResource FieldTextBlockStyle}" />
-                            <TextBlock Text="{Binding Timestamp}" />
-                        </StackPanel>
-                        <UniformGrid Columns="2" Margin="0,6,0,0">
-                            <StackPanel>
-                                <TextBlock Style="{StaticResource FieldTextBlockStyle}">
-                                    <Run Text="{Binding MediaType}"/>
-                                    <Run Text="{CommonControls:Localize Path}"/>
-                                </TextBlock>
-                                <CommonControls:HyperlinkControl Label="{Binding MediaPath, Converter={StaticResource FullPathToFileNameConverter}}" Link="{Binding MediaPath, Converter={StaticResource FullPathToFolderConverter}}" IsUnderlineEnabled="False" />
-                            </StackPanel>
-                            <StackPanel>
-                                <TextBlock Text="{CommonControls:Localize InfoPath}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <CommonControls:HyperlinkControl Label="{Binding FilePath, Converter={StaticResource FullPathToFileNameConverter}}" Link="{Binding FilePath}" IsUnderlineEnabled="False" />
-                            </StackPanel>
-                        </UniformGrid>
+                        <TextBlock Text="{CommonControls:Localize Model}" Style="{StaticResource FieldTextBlockStyle}" />
+                        <TextBox Text="{Binding Model}" Style="{StaticResource HistoryValueTextBox}" />
                     </StackPanel>
-                </DockPanel>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryInputsTemplate}"/>
+
+                    <!--Extract Options-->
+                    <TextBlock Text="{CommonControls:Localize ExtractOptions}" Style="{StaticResource HistorySectionTextBlock}" />
+                    <Border Style="{StaticResource HistorySectionBorder}"/>
+                    <UniformGrid Columns="3" Visibility="{Binding Options.TileSize, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize Tiled}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.IsTileEnabled}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize TileSize}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.TileSize, StringFormat={}{0} px}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize TileOverlap}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.TileOverlap, StringFormat={}{0} px}" />
+                        </StackPanel>
+                    </UniformGrid>
+                    <UniformGrid Columns="3" Visibility="{Binding ExtractorType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Background}">
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize BackgroundMode}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.Mode, Converter={StaticResource EnumDisplayNameConverter}}" />
+                        </StackPanel>
+                    </UniformGrid>
+                    <UniformGrid Columns="3" Visibility="{Binding ExtractorType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Pose}">
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize Detections}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.Detections}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize JointConfidence}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.JointConfidence, StringFormat={}{0:N2}}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize JointRadius}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.JointRadius, StringFormat={}{0:N2}}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize BodyConfidence}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.BodyConfidence, StringFormat={}{0:N2}}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize BoneRadius}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.BoneRadius, StringFormat={}{0:N2} px}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize BoneThickness}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.BoneThickness, StringFormat={}{0:N2} px}" />
+                        </StackPanel>
+                    </UniformGrid>
+
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryFilesTemplate}"/>
+                </StackPanel>
             </DataTemplate>
 
 
             <DataTemplate DataType="{x:Type Common:UpscaleHistory}">
-                <DockPanel Margin="10,0,0,0">
-                    <TextBlock DockPanel.Dock="Top" FontSize="20">
-                        <Run Text="{CommonControls:Localize Upscaled}"/>
-                        <Run Text="{Binding MediaType}"/>
-                    </TextBlock>
+                <StackPanel Margin="10,0,10,0">
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryHeaderTemplate}"/>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryTagsTemplate}" Margin="0,8,0,0"/>
                     <StackPanel>
-                        <Separator Opacity=".7"/>
-                        <StackPanel Margin="0,3,0,0">
-                            <TextBlock DockPanel.Dock="Left"  Text="{CommonControls:Localize Model}" Style="{StaticResource FieldTextBlockStyle}" />
-                            <TextBox Text="{Binding Model}" Style="{StaticResource TextBlockStyle}" IsReadOnly="True" />
-                        </StackPanel>
-
-                        <UniformGrid Columns="3" Margin="0,6,0,0">
-                            <StackPanel>
-                                <TextBlock Text="{CommonControls:Localize Size}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBlock>
-                                    <Run Text="{Binding Width}" />
-                                    <Run Text="x" />
-                                    <Run Text="{Binding Height}" />
-                                    <Run Text="px" />
-                                </TextBlock>
-                            </StackPanel>
-                            <StackPanel Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Video}">
-                                <TextBlock Text="{CommonControls:Localize FrameRate}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBlock>
-                                   <Run Text="{Binding FrameRate}" />
-                                   <Run Text="fps" />
-                                </TextBlock>
-                            </StackPanel>
-                            <StackPanel Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Video}">
-                                <TextBlock Text="{CommonControls:Localize Frames}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBlock Text="{Binding FrameCount}" />
-                            </StackPanel>
-                        </UniformGrid>
-
-                        <UniformGrid Columns="3" Margin="0,6,0,0">
-                            <StackPanel>
-                                <TextBlock Text="{CommonControls:Localize OriginalSize}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBlock>
-                                    <Run Text="{Binding OriginalWidth}" />
-                                    <Run Text="x" />
-                                    <Run Text="{Binding OriginalHeight}" /> 
-                                    <Run Text="px" />
-                                </TextBlock>
-                            </StackPanel>
-                            <StackPanel>
-                                <TextBlock Text="{CommonControls:Localize ScaleFactor}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBlock Text="{Binding ScaleFactor, StringFormat={}{0}x}" />
-                            </StackPanel>
-                        </UniformGrid>
-                        <StackPanel Margin="0,10,0,0">
-                            <TextBlock Text="{CommonControls:Localize UpscaleOptions}" />
-                            <Separator Opacity=".7"/>
-                            <!--Image Upscaler-->
-                            <UniformGrid Columns="3" Margin="0,0,0,0" Visibility="{Binding Options.TileSize, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
-                                <StackPanel>
-                                    <TextBlock Text="{CommonControls:Localize Tiled}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding Options.IsTileEnabled}" />
-                                </StackPanel>
-                                <StackPanel>
-                                    <TextBlock Text="{CommonControls:Localize TileSize}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding Options.TileSize, StringFormat={}{0} px}" />
-                                </StackPanel>
-                            </UniformGrid>
-
-                            <!--Video Upscaler-->
-                            <UniformGrid Columns="3" Margin="0,0,0,0" Visibility="{Binding Options.TileSize, Converter={StaticResource LessOrEqualThanToVisibilityConverter}, ConverterParameter=0}">
-                                <StackPanel>
-                                    <TextBlock Text="{CommonControls:Localize Seed}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding Options.Seed}" />
-                                </StackPanel>
-                                <StackPanel Visibility="{Binding Options.TemporalChunkSize, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
-                                    <TextBlock Text="{CommonControls:Localize UpscaleTemporalChunkSize}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding Options.TemporalChunkSize}" />
-                                </StackPanel>
-                                <StackPanel Visibility="{Binding Options.WindowSize, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
-                                    <TextBlock Text="{CommonControls:Localize UpscaleWindowSize}" Style="{StaticResource FieldTextBlockStyle}" />
-                                    <TextBlock Text="{Binding Options.WindowSize}" />
-                                </StackPanel>
-                            </UniformGrid>
-                        </StackPanel>
-                        <StackPanel Margin="0,6,0,0" >
-                            <TextBlock Text="{CommonControls:Localize Created}" Style="{StaticResource FieldTextBlockStyle}" />
-                            <TextBlock Text="{Binding Timestamp}" />
-                        </StackPanel>
-                        <UniformGrid Columns="2" Margin="0,6,0,0">
-                            <StackPanel>
-                                <TextBlock Style="{StaticResource FieldTextBlockStyle}">
-                                    <Run Text="{Binding MediaType}"/>
-                                    <Run Text="{CommonControls:Localize Path}"/>
-                                </TextBlock>
-                                <CommonControls:HyperlinkControl Label="{Binding MediaPath, Converter={StaticResource FullPathToFileNameConverter}}" Link="{Binding MediaPath, Converter={StaticResource FullPathToFolderConverter}}" IsUnderlineEnabled="False" />
-                            </StackPanel>
-                            <StackPanel>
-                                <TextBlock Text="{CommonControls:Localize InfoPath}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <CommonControls:HyperlinkControl Label="{Binding FilePath, Converter={StaticResource FullPathToFileNameConverter}}" Link="{Binding FilePath}" IsUnderlineEnabled="False" />
-                            </StackPanel>
-                        </UniformGrid>
+                        <TextBlock Text="{CommonControls:Localize Model}" Style="{StaticResource FieldTextBlockStyle}" />
+                        <TextBox Text="{Binding Model}" Style="{StaticResource HistoryValueTextBox}" />
                     </StackPanel>
-                </DockPanel>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryInputsTemplate}"/>
+                    <UniformGrid Columns="3" Margin="0,4,0,0">
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize OriginalSize}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock>
+                                <Run Text="{Binding OriginalWidth, Mode=OneWay}" />
+                                <Run Text="×" />
+                                <Run Text="{Binding OriginalHeight, Mode=OneWay}" />
+                            </TextBlock>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize ScaleFactor}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding ScaleFactor, StringFormat={}{0}x}" />
+                        </StackPanel>
+                    </UniformGrid>
+
+                    <!--Upscale Options-->
+                    <TextBlock Text="{CommonControls:Localize UpscaleOptions}" Style="{StaticResource HistorySectionTextBlock}" />
+                    <Border Style="{StaticResource HistorySectionBorder}"/>
+
+                    <!--Image Upscaler-->
+                    <UniformGrid Columns="3" Visibility="{Binding Options.TileSize, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize Tiled}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.IsTileEnabled}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize TileSize}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.TileSize, StringFormat={}{0} px}" />
+                        </StackPanel>
+                    </UniformGrid>
+
+                    <!--Video Upscaler-->
+                    <UniformGrid Columns="3" Visibility="{Binding Options.TileSize, Converter={StaticResource LessOrEqualThanToVisibilityConverter}, ConverterParameter=0}">
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize Seed}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.Seed}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.TemporalChunkSize, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
+                            <TextBlock Text="{CommonControls:Localize UpscaleTemporalChunkSize}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.TemporalChunkSize}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.WindowSize, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
+                            <TextBlock Text="{CommonControls:Localize UpscaleWindowSize}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.WindowSize}" />
+                        </StackPanel>
+                    </UniformGrid>
+
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryFilesTemplate}"/>
+                </StackPanel>
             </DataTemplate>
 
 
             <DataTemplate DataType="{x:Type Common:InterpolateHistory}">
-                <DockPanel Margin="10,0,0,0">
-                    <TextBlock DockPanel.Dock="Top" FontSize="20">
-                        <Run Text="{CommonControls:Localize Interpolated}"/>
-                        <Run Text="{Binding MediaType}"/>
-                    </TextBlock>
-                    <StackPanel>
-                        <Separator Opacity=".7"/>
-                        <UniformGrid Columns="3" Margin="0,6,0,0">
-                            <StackPanel>
-                                <TextBlock Text="{CommonControls:Localize Size}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBlock>
-                                    <Run Text="{Binding Width}" />
-                                    <Run Text="x" />
-                                    <Run Text="{Binding Height}" />
-                                    <Run Text="px" />
-                                </TextBlock>
-                            </StackPanel>
-                            <StackPanel Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Video}">
-                                <TextBlock Text="{CommonControls:Localize FrameRate}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBlock>
-                                    <Run Text="{Binding FrameRate}" />
-                                    <Run Text="fps" />
-                                </TextBlock>
-                            </StackPanel>
-                            <StackPanel Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Video}">
-                                <TextBlock Text="{CommonControls:Localize Frames}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBlock Text="{Binding FrameCount}" />
-                            </StackPanel>
-                        </UniformGrid>
-                        <UniformGrid Columns="3" Margin="0,6,0,0">
-                            <StackPanel>
-                                <TextBlock Text="{CommonControls:Localize Original}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBlock>
-                                    <Run Text="{Binding OriginalFrameRate}" />
-                                    <Run Text="fps" />
-                                </TextBlock>
-                            </StackPanel>
-                            <StackPanel>
-                                <TextBlock Text="{CommonControls:Localize Multiplier}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBlock Text="{Binding Multiplier, StringFormat={}{0}x}" />
-                            </StackPanel>
-                            <TextBlock />
-                        </UniformGrid>
-                        <StackPanel Margin="0,6,0,0" >
-                            <TextBlock Text="{CommonControls:Localize Created}" Style="{StaticResource FieldTextBlockStyle}" />
-                            <TextBlock Text="{Binding Timestamp}" />
+                <StackPanel Margin="10,0,10,0">
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryHeaderTemplate}"/>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryTagsTemplate}" Margin="0,8,0,0"/>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryInputsTemplate}"/>
+                    <UniformGrid Columns="3">
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize Original}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock>
+                                <Run Text="{Binding OriginalFrameRate, Mode=OneWay}" />
+                                <Run Text="fps" />
+                            </TextBlock>
                         </StackPanel>
-                        <UniformGrid Columns="2" Margin="0,6,0,0">
-                            <StackPanel>
-                                <TextBlock Style="{StaticResource FieldTextBlockStyle}">
-                                    <Run Text="{Binding MediaType}"/>
-                                    <Run Text="{CommonControls:Localize Path}"/>
-                                </TextBlock>
-                                <CommonControls:HyperlinkControl Label="{Binding MediaPath, Converter={StaticResource FullPathToFileNameConverter}}" Link="{Binding MediaPath, Converter={StaticResource FullPathToFolderConverter}}" IsUnderlineEnabled="False" />
-                            </StackPanel>
-                            <StackPanel>
-                                <TextBlock Text="{CommonControls:Localize InfoPath}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <CommonControls:HyperlinkControl Label="{Binding FilePath, Converter={StaticResource FullPathToFileNameConverter}}" Link="{Binding FilePath}" IsUnderlineEnabled="False" />
-                            </StackPanel>
-                        </UniformGrid>
-                    </StackPanel>
-                </DockPanel>
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize Multiplier}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Multiplier, StringFormat={}{0}x}" />
+                        </StackPanel>
+                    </UniformGrid>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryFilesTemplate}"/>
+                </StackPanel>
             </DataTemplate>
 
 
             <DataTemplate DataType="{x:Type Common:AudioHistory}">
-                <DockPanel Margin="10,0,0,0">
-                    <TextBlock DockPanel.Dock="Top" FontSize="20">
-                        <Run Text="{CommonControls:Localize Generated}"/>
-                        <Run Text="{Binding MediaType}"/>
-                    </TextBlock>
-                    <StackPanel>
-                        <Separator Opacity=".7"/>
-                        <UniformGrid Columns="3" Margin="0,6,0,0" >
-                            <StackPanel>
-                                <TextBlock Text="{CommonControls:Localize Duration}" Style="{StaticResource FieldTextBlockStyle}"/>
-                                <TextBlock Text="{Binding Duration, FallbackValue=00:00:00, StringFormat={}mm\\:ss\\.ff}" />
-                            </StackPanel>
-                            <StackPanel>
-                                <TextBlock Text="{CommonControls:Localize SampleRate}" Style="{StaticResource FieldTextBlockStyle}"/>
-                                <TextBlock Text="{Binding SampleRate, FallbackValue=0hz, StringFormat={}{0}hz}" />
-                            </StackPanel>
-                        </UniformGrid>
-                        <UniformGrid Columns="3" Margin="0,4,0,0">
-                            <StackPanel>
-                                <TextBlock Text="{CommonControls:Localize Duration}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBlock>
-                                    <Run Text="{Binding Duration, FallbackValue=00:00:00, StringFormat={}mm\\:ss\\.ff}" />
-                                    <Run Text="ms" />
-                                </TextBlock>
-                            </StackPanel>
-                            <StackPanel>
-                                <TextBlock Text="{CommonControls:Localize SampleRate}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBlock>
-                                    <Run Text="{Binding SampleRate}" />
-                                    <Run Text="hz" />
-                                </TextBlock>
-                            </StackPanel>
-                        </UniformGrid>
-
-                        <StackPanel Margin="0,6,0,0" >
-                            <TextBlock Text="{CommonControls:Localize Created}" Style="{StaticResource FieldTextBlockStyle}" />
-                            <TextBlock Text="{Binding Timestamp}" />
-                        </StackPanel>
-                        <UniformGrid Columns="2" Margin="0,6,0,0">
-                            <StackPanel>
-                                <TextBlock Style="{StaticResource FieldTextBlockStyle}">
-                                    <Run Text="{Binding MediaType}"/>
-                                    <Run Text="{CommonControls:Localize Path}"/>
-                                </TextBlock>
-                                <CommonControls:HyperlinkControl Label="{Binding MediaPath, Converter={StaticResource FullPathToFileNameConverter}}" Link="{Binding MediaPath, Converter={StaticResource FullPathToFolderConverter}}" IsUnderlineEnabled="False" />
-                            </StackPanel>
-                            <StackPanel>
-                                <TextBlock Text="{CommonControls:Localize InfoPath}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <CommonControls:HyperlinkControl Label="{Binding FilePath, Converter={StaticResource FullPathToFileNameConverter}}" Link="{Binding FilePath}" IsUnderlineEnabled="False" />
-                            </StackPanel>
-                        </UniformGrid>
+                <StackPanel Margin="10,0,10,0">
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryHeaderTemplate}"/>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryTagsTemplate}" Margin="0,8,0,0"/>
+                    <StackPanel Visibility="{Binding Model, Converter={StaticResource NullOrEmptyVisibilityConverter}}">
+                        <TextBlock Text="{CommonControls:Localize Model}" Style="{StaticResource FieldTextBlockStyle}" />
+                        <TextBox Text="{Binding Model}" Style="{StaticResource HistoryValueTextBox}" />
                     </StackPanel>
-                </DockPanel>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryFilesTemplate}"/>
+                </StackPanel>
             </DataTemplate>
 
 
             <DataTemplate DataType="{x:Type Common:TextHistory}">
-                <DockPanel Margin="10,0,0,0">
-                    <TextBlock DockPanel.Dock="Top" FontSize="20">
-                        <Run Text="{CommonControls:Localize Generated}"/>
-                        <Run Text="{Binding MediaType}"/>
-                    </TextBlock>
-                    <StackPanel>
-                        <Separator Opacity=".7"/>
-                        <UniformGrid Columns="3" Margin="0,6,0,0">
-                            <StackPanel>
-                                <TextBlock Text="{CommonControls:Localize Length}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBlock>
-                                    <Run Text="{Binding InputLength}" />
-                                </TextBlock>
-                            </StackPanel>
-                        </UniformGrid>
-
-                        <StackPanel Margin="0,6,0,0" >
-                            <TextBlock Text="{CommonControls:Localize Created}" Style="{StaticResource FieldTextBlockStyle}" />
-                            <TextBlock Text="{Binding Timestamp}" />
-                        </StackPanel>
-                        <UniformGrid Columns="2" Margin="0,6,0,0">
-                            <StackPanel>
-                                <TextBlock Style="{StaticResource FieldTextBlockStyle}">
-                                    <Run Text="{Binding MediaType}"/>
-                                    <Run Text="{CommonControls:Localize Path}"/>
-                                </TextBlock>
-                                <CommonControls:HyperlinkControl Label="{Binding MediaPath, Converter={StaticResource FullPathToFileNameConverter}}" Link="{Binding MediaPath, Converter={StaticResource FullPathToFolderConverter}}" IsUnderlineEnabled="False" />
-                            </StackPanel>
-                            <StackPanel>
-                                <TextBlock Text="{CommonControls:Localize InfoPath}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <CommonControls:HyperlinkControl Label="{Binding FilePath, Converter={StaticResource FullPathToFileNameConverter}}" Link="{Binding FilePath}" IsUnderlineEnabled="False" />
-                            </StackPanel>
-                        </UniformGrid>
+                <StackPanel Margin="10,0,10,0">
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryHeaderTemplate}"/>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryTagsTemplate}" Margin="0,8,0,0"/>
+                    <StackPanel Visibility="{Binding Model, Converter={StaticResource NullOrEmptyVisibilityConverter}}">
+                        <TextBlock Text="{CommonControls:Localize Model}" Style="{StaticResource FieldTextBlockStyle}" />
+                        <TextBox Text="{Binding Model}" Style="{StaticResource HistoryValueTextBox}" />
                     </StackPanel>
-                </DockPanel>
+                    <UniformGrid Columns="3" Margin="0,4,0,0">
+                        <StackPanel>
+                            <TextBlock Text="{CommonControls:Localize Length}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding InputLength}" />
+                        </StackPanel>
+                    </UniformGrid>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryFilesTemplate}"/>
+                </StackPanel>
             </DataTemplate>
 
 
             <DataTemplate DataType="{x:Type Common:ComposeHistory}">
-                <DockPanel Margin="10,0,0,0">
-                    <TextBlock DockPanel.Dock="Top" FontSize="20">
-                        <Run Text="{CommonControls:Localize Composed}"/>
-                        <Run Text="{Binding MediaType}"/>
-                    </TextBlock>
-                    <StackPanel>
-                        <Separator Opacity=".7"/>
-
-                        <UniformGrid Columns="3" Margin="0,6,0,0">
-                            <StackPanel>
-                                <TextBlock Text="{CommonControls:Localize Size}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBlock>
-                                    <Run Text="{Binding Width}" />
-                                    <Run Text="x" />
-                                    <Run Text="{Binding Height}" />
-                                    <Run Text="px" />
-                                </TextBlock>
-                            </StackPanel>
-                        </UniformGrid>
-
-                        <StackPanel Margin="0,6,0,0" >
-                            <TextBlock Text="{CommonControls:Localize Created}" Style="{StaticResource FieldTextBlockStyle}" />
-                            <TextBlock Text="{Binding Timestamp}" />
-                        </StackPanel>
-                        <UniformGrid Columns="2" Margin="0,6,0,0">
-                            <StackPanel>
-                                <TextBlock Style="{StaticResource FieldTextBlockStyle}">
-                                    <Run Text="{Binding MediaType}"/>
-                                    <Run Text="{CommonControls:Localize Path}"/>
-                                </TextBlock>
-                                <CommonControls:HyperlinkControl Label="{Binding MediaPath, Converter={StaticResource FullPathToFileNameConverter}}" Link="{Binding MediaPath, Converter={StaticResource FullPathToFolderConverter}}" IsUnderlineEnabled="False" />
-                            </StackPanel>
-                            <StackPanel>
-                                <TextBlock Text="{CommonControls:Localize InfoPath}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <CommonControls:HyperlinkControl Label="{Binding FilePath, Converter={StaticResource FullPathToFileNameConverter}}" Link="{Binding FilePath}" IsUnderlineEnabled="False" />
-                            </StackPanel>
-                        </UniformGrid>
-                    </StackPanel>
-                </DockPanel>
+                <StackPanel Margin="10,0,10,0">
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryHeaderTemplate}"/>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryTagsTemplate}" Margin="0,8,0,0"/>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryFilesTemplate}"/>
+                </StackPanel>
             </DataTemplate>
 
 
             <DataTemplate DataType="{x:Type Common:RecentHistory}">
-                <DockPanel Margin="10,0,0,0">
-                    <TextBlock DockPanel.Dock="Top" FontSize="20">
-                        <Run Text="{CommonControls:Localize Recent}"/>
-                        <Run Text="{Binding MediaType}"/>
-                    </TextBlock>
-                    <StackPanel>
-                        <Separator Opacity=".7"/>
-                        <UniformGrid Columns="3" Margin="0,3,0,0">
-                            <StackPanel Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Image|Video}">
-                                <TextBlock Text="{CommonControls:Localize Size}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBlock>
-                                   <Run Text="{Binding Width}" />
-                                   <Run Text="x" />
-                                   <Run Text="{Binding Height}" />
-                                   <Run Text="px" />
-                                </TextBlock>
-                            </StackPanel>
-                            <StackPanel Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Video}">
-                                <TextBlock Text="{CommonControls:Localize FrameRate}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBlock>
-                                    <Run Text="{Binding FrameRate}" />
-                                    <Run Text="fps" />
-                                </TextBlock>
-                            </StackPanel>
-                            <StackPanel Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Video}">
-                                <TextBlock Text="{CommonControls:Localize Frames}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBlock Text="{Binding FrameCount}" />
-                            </StackPanel>
-                            <StackPanel Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Audio}">
-                                <TextBlock Text="{CommonControls:Localize SampleRate}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <TextBlock Text="{Binding SampleRate}" />
-                            </StackPanel>
-                        </UniformGrid>
-
-                        <StackPanel Margin="0,6,0,0" >
-                            <TextBlock Text="{CommonControls:Localize Created}" Style="{StaticResource FieldTextBlockStyle}" />
-                            <TextBlock Text="{Binding Timestamp}" />
-                        </StackPanel>
-                        <UniformGrid Columns="2" Margin="0,6,0,0">
-                            <StackPanel>
-                                <TextBlock Style="{StaticResource FieldTextBlockStyle}">
-                                    <Run Text="{Binding MediaType}"/>
-                                    <Run Text="{CommonControls:Localize Path}"/>
-                                </TextBlock>
-                                <CommonControls:HyperlinkControl Label="{Binding MediaPath, Converter={StaticResource FullPathToFileNameConverter}}" Link="{Binding MediaPath, Converter={StaticResource FullPathToFolderConverter}}" IsUnderlineEnabled="False" />
-                            </StackPanel>
-                            <StackPanel>
-                                <TextBlock Text="{CommonControls:Localize InfoPath}" Style="{StaticResource FieldTextBlockStyle}" />
-                                <CommonControls:HyperlinkControl Label="{Binding FilePath, Converter={StaticResource FullPathToFileNameConverter}}" Link="{Binding FilePath}" IsUnderlineEnabled="False" />
-                            </StackPanel>
-                        </UniformGrid>
-                    </StackPanel>
-                </DockPanel>
+                <StackPanel Margin="10,0,10,0">
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryHeaderTemplate}"/>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryTagsTemplate}" Margin="0,8,0,0"/>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryFilesTemplate}"/>
+                </StackPanel>
             </DataTemplate>
 
 

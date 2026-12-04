@@ -1059,17 +1059,11 @@
   <data name="Detections" xml:space="preserve">
     <value>Обнаружения</value>
   </data>
-  <data name="Created" xml:space="preserve">
-    <value>Создано</value>
-  </data>
   <data name="InfoPath" xml:space="preserve">
     <value>Путь к сведениям</value>
   </data>
   <data name="OriginalSize" xml:space="preserve">
     <value>Исходный размер</value>
-  </data>
-  <data name="Interpolated" xml:space="preserve">
-    <value>Интерполировано</value>
   </data>
   <data name="Original" xml:space="preserve">
     <value>Оригинал</value>
@@ -1077,23 +1071,11 @@
   <data name="Multiplier" xml:space="preserve">
     <value>Множитель</value>
   </data>
-  <data name="Composed" xml:space="preserve">
-    <value>Скомпоновано</value>
-  </data>
-  <data name="Generated" xml:space="preserve">
-    <value>Сгенерировано</value>
-  </data>
   <data name="Score" xml:space="preserve">
     <value>Оценка</value>
   </data>
   <data name="DeleteItems" xml:space="preserve">
     <value>Удалить элементы</value>
-  </data>
-  <data name="Extracted" xml:space="preserve">
-    <value>Извлечено</value>
-  </data>
-  <data name="Upscaled" xml:space="preserve">
-    <value>Увеличено</value>
   </data>
   <data name="Recent" xml:space="preserve">
     <value>Недавние</value>

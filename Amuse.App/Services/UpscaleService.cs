@@ -440,7 +440,7 @@ namespace Amuse.App.Services
             return model is not null
                 && model.DefaultOptions is not null
                 && model.Backend == BackendType.StableDiffusionCpp
-                && !model.IsVideoUpscaler;
+                && !model.IsDiffusionUpscaler;
         }
 
 

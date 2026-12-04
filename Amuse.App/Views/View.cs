@@ -1,6 +1,8 @@
 ﻿using Amuse.App.Common;
+using Amuse.App.Resources;
 using Amuse.Common;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace Amuse.App.Views
 {
@@ -20,37 +22,64 @@ namespace Amuse.App.Views
         SettingsAudio = 61,
         SettingsTool = 62,
 
+        [Display(Name = nameof(AppDefault.Menu_TextToImage), ResourceType = typeof(AppDefault))]
         TextToImage = 100,
+        [Display(Name = nameof(AppDefault.Menu_ImageToImage), ResourceType = typeof(AppDefault))]
         ImageToImage = 101,
+        [Display(Name = nameof(AppDefault.Menu_ImageEdit), ResourceType = typeof(AppDefault))]
         ImageEdit = 102,
+        [Display(Name = nameof(AppDefault.Menu_ImageInpaint), ResourceType = typeof(AppDefault))]
         ImageInpaint = 103,
+        [Display(Name = nameof(AppDefault.Menu_PaintToImage), ResourceType = typeof(AppDefault))]
         PaintToImage = 104,
 
+        [Display(Name = nameof(AppDefault.Menu_ImageUpscale), ResourceType = typeof(AppDefault))]
         ImageUpscale = 150,
+        [Display(Name = nameof(AppDefault.Menu_ImageExtract), ResourceType = typeof(AppDefault))]
         ImageExtract = 151,
+        [Display(Name = nameof(AppDefault.Menu_ImageCompose), ResourceType = typeof(AppDefault))]
         ImageCompose = 152,
 
+        [Display(Name = nameof(AppDefault.Menu_TextToVideo), ResourceType = typeof(AppDefault))]
         TextToVideo = 200,
+        [Display(Name = nameof(AppDefault.Menu_ImageToVideo), ResourceType = typeof(AppDefault))]
         ImageToVideo = 201,
+        [Display(Name = nameof(AppDefault.Menu_VideoToVideo), ResourceType = typeof(AppDefault))]
         VideoToVideo = 202,
+        [Display(Name = nameof(AppDefault.Menu_FrameToFrame), ResourceType = typeof(AppDefault))]
         FrameToFrame = 203,
+        [Display(Name = nameof(AppDefault.Menu_MediaToVideo), ResourceType = typeof(AppDefault))]
         MediaToVideo = 204,
+        [Display(Name = nameof(AppDefault.Menu_VideoUpscale), ResourceType = typeof(AppDefault))]
         VideoUpscale = 250,
+        [Display(Name = nameof(AppDefault.Menu_VideoExtract), ResourceType = typeof(AppDefault))]
         VideoExtract = 251,
+        [Display(Name = nameof(AppDefault.Menu_VideoInterpolate), ResourceType = typeof(AppDefault))]
         VideoInterpolate = 252,
+        [Display(Name = nameof(AppDefault.Menu_VideoCompose), ResourceType = typeof(AppDefault))]
         VideoCompose = 253,
 
+        [Display(Name = nameof(AppDefault.Menu_TextToAudio), ResourceType = typeof(AppDefault))]
         TextToAudio = 300,
+        [Display(Name = nameof(AppDefault.Menu_AudioToText), ResourceType = typeof(AppDefault))]
         AudioToText = 301,
+        [Display(Name = nameof(AppDefault.Menu_TextToMusic), ResourceType = typeof(AppDefault))]
         TextToMusic = 302,
+        [Display(Name = nameof(AppDefault.Menu_AudioToMusic), ResourceType = typeof(AppDefault))]
         AudioToMusic = 303,
+        [Display(Name = nameof(AppDefault.Menu_VoiceClone), ResourceType = typeof(AppDefault))]
         VoiceClone = 304,
+        [Display(Name = nameof(AppDefault.Menu_AudioCompose), ResourceType = typeof(AppDefault))]
         AudioCompose = 350,
 
+        [Display(Name = nameof(AppDefault.Menu_TextInstruct), ResourceType = typeof(AppDefault))]
         TextInstruct = 400,
+        [Display(Name = nameof(AppDefault.Menu_TextConverse), ResourceType = typeof(AppDefault))]
         TextConverse = 401,
+        [Display(Name = nameof(AppDefault.Menu_ImageToText), ResourceType = typeof(AppDefault))]
         ImageToText = 410,
 
+        [Display(Name = nameof(AppDefault.Recent), ResourceType = typeof(AppDefault))]
         Recent = 1000,
         Gallery = 1001,
         Models = 1002

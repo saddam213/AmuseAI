@@ -51,11 +51,11 @@
       "Backend": "StableDiffusionCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 1171,
+      "Version": 1187,
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1171-f93d45b/sd-master-f93d45b-bin-win-vulkan-x64.zip"
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1187-5fdf590/sd-master-5fdf590-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -68,12 +68,12 @@
       "Backend": "StableDiffusionCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 1171,
+      "Version": 1187,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1171-f93d45b/sd-master-f93d45b-bin-win-vulkan-x64.zip"
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1187-5fdf590/sd-master-5fdf590-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -86,12 +86,12 @@
       "Backend": "StableDiffusionCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 1171,
+      "Version": 1187,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1171-f93d45b/sd-master-f93d45b-bin-win-vulkan-x64.zip"
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1187-5fdf590/sd-master-5fdf590-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -104,13 +104,13 @@
       "Backend": "StableDiffusionCpp",
       "Environment": "cuda",
       "HostVersion": "CUDA",
-      "Version": 1171,
+      "Version": 1187,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1171-f93d45b/cudart-sd-bin-win-cu12-x64.zip",
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1171-f93d45b/sd-master-f93d45b-bin-win-cuda12-x64.zip"
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1187-5fdf590/cudart-sd-bin-win-cu12-x64.zip",
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1187-5fdf590/sd-master-5fdf590-bin-win-cuda12-x64.zip"
       ]
     },
     {
@@ -123,11 +123,11 @@
       "Backend": "StableDiffusionCpp",
       "Environment": "rocm",
       "HostVersion": "ROCM",
-      "Version": 1171,
+      "Version": 1187,
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1171-f93d45b/sd-master-f93d45b-bin-win-rocm-10.1.0-x64.zip",
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1187-5fdf590/sd-master-5fdf590-bin-win-rocm-10.1.0-x64.zip",
         "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-multiarch-10.1.0.tar.gz"
       ]
     },
@@ -962,6 +962,11 @@
       "Link": "https://huggingface.co/Kandoo"
     },
     {
+      "Key": "kandinskylab",
+      "Name": "Kandinsky Lab",
+      "Link": "https://huggingface.co/kandinskylab"
+    },
+    {
       "Key": "KBlueLeaf",
       "Name": "Shih-Ying Yeh",
       "Link": "https://huggingface.co/KBlueLeaf",
@@ -1195,6 +1200,11 @@
       "Key": "NoiseToNova",
       "Name": "Maxim Kan",
       "Link": "https://huggingface.co/NoiseToNova"
+    },
+    {
+      "Key": "NucleusAI",
+      "Name": "Nucleus AI",
+      "Link": "https://huggingface.co/NucleusAI"
     },
     {
       "Key": "nomadoor",
@@ -15160,6 +15170,264 @@
         "License": "Apache 2.0",
         "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
         "SourceLink": "https://huggingface.co/leejet/MOSS-Image-SFT-GGUF"
+      }
+    },
+    {
+      "Id": 226,
+      "Backend": "StableDiffusionCpp",
+      "Name": "Nucleus Image",
+      "Template": "NucleusImage_Base",
+      "Pipeline": "NucleusImagePipeline",
+      "ModelType": "Base",
+      "MediaType": "Image",
+      "ProcessTypes": [ "TextToImage" ],
+      "Checkpoints": [
+        {
+          "Type": "Q8_0",
+          "MemorySize": 28,
+          "Vae": {
+            "Name": "AutoEncoder",
+            "Type": "Component",
+            "Path": "VAE_Qwen_Image"
+          },
+          "TextEncoder": {
+            "Name": "TextEncoder",
+            "Type": "Component",
+            "Path": "TE_Qwen3_8B_VL_GGUF"
+          },
+          "Transformer": {
+            "Name": "Transformer",
+            "Type": "OnlineFile",
+            "DownloadFiles": [
+              "https://huggingface.co/stduhpf/Nucleus-Image-sdcpp/resolve/main/Nucleus-Image-Q8_0.gguf"
+            ]
+          }
+        },
+        {
+          "Type": "Q5_1",
+          "MemorySize": 22,
+          "Vae": {
+            "Name": "AutoEncoder",
+            "Type": "Component",
+            "Path": "VAE_Qwen_Image"
+          },
+          "TextEncoder": {
+            "Name": "TextEncoder",
+            "Type": "Component",
+            "Path": "TE_Qwen3_8B_VL_GGUF"
+          },
+          "Transformer": {
+            "Name": "Transformer",
+            "Type": "OnlineFile",
+            "DownloadFiles": [
+              "https://huggingface.co/stduhpf/Nucleus-Image-sdcpp/resolve/main/Nucleus-Image-Q5_1.gguf"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "Steps": 24,
+        "Width": 1024,
+        "Height": 1024,
+        "GuidanceScale": 4.5,
+        "Sampler": "Euler",
+        "Samplers": [
+          {
+            "Sampler": "Euler",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "EulerAncestral",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "Eta": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "Heun",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "DPM2",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "DPMPlusPlus2SAncestral",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "Eta": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "DPMPlusPlus2M",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "DPMPlusPlus2Mv2",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "IPNDM",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "IPNDMV",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "LCM",
+            "Scheduler": "LCM",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "DDIM",
+            "Scheduler": "Simple",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "TCD",
+            "Scheduler": "LCM",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "ResidualMultistep",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "Residual2S",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "ERSDE",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "Eta": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "EulerCFGPP",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "EulerAncestralCFGPP",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "Eta": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "EulerGE",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDE",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "Eta": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDEBT",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "Eta": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "LMS",
+            "Scheduler": "Discrete",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          }
+        ]
+      },
+      "Resolutions": [
+        {
+          "Width": 768,
+          "Height": 1344
+        },
+        {
+          "Width": 832,
+          "Height": 1248
+        },
+        {
+          "Width": 896,
+          "Height": 1184
+        },
+        {
+          "Width": 768,
+          "Height": 768
+        },
+        {
+          "Width": 1024,
+          "Height": 1024,
+          "IsDefault": true
+        },
+        {
+          "Width": 1184,
+          "Height": 896
+        },
+        {
+          "Width": 1248,
+          "Height": 832
+        },
+        {
+          "Width": 1344,
+          "Height": 768
+        }
+      ],
+      "Link": "https://huggingface.co/NucleusAI/Nucleus-Image",
+      "Metadata": {
+        "Publisher": "NucleusAI",
+        "License": "Apache 2.0",
+        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
+        "SourceLink": "https://huggingface.co/stduhpf/Nucleus-Image-sdcpp"
       }
     },
     {
@@ -42247,6 +42515,80 @@
         "License": "Apache 2.0",
         "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0"
       }
+    },
+    {
+      "Id": 242,
+      "Backend": "StableDiffusionCpp",
+      "Name": "Kandinsky ImageSR 2x",
+      "Pipeline": "KandinskyImageSRPipeline",
+      "ViewFilter": [
+        "TextToImage",
+        "ImageToImage",
+        "ImageEdit",
+        "ImageInpaint",
+        "PaintToImage",
+        "ImageUpscale"
+      ],
+      "ScaleFactor": 2,
+      "Checkpoint": {
+        "Name": "Diffusion Model",
+        "Type": "OnlineFile",
+        "Folder": "Kandinsky-ImageSR-2.0",
+        "DownloadFiles": [
+          "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0/resolve/main/transformer/diffusion_pytorch_model.safetensors"
+        ]
+      },
+      "Vae": {
+        "Name": "VAE",
+        "Type": "Component",
+        "Path": "VAE_Flux1"
+      },
+      "DefaultOptions": {},
+      "MemorySize": 12,
+      "Link": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",
+      "Metadata": {
+        "Publisher": "kandinskylab",
+        "License": "MIT",
+        "LicenseLink": "https://opensource.org/license/mit",
+        "SourceLink": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0"
+      }
+    },
+    {
+      "Id": 243,
+      "Backend": "StableDiffusionCpp",
+      "Name": "Kandinsky ImageSR 4x",
+      "Pipeline": "KandinskyImageSRPipeline",
+      "ViewFilter": [
+        "TextToImage",
+        "ImageToImage",
+        "ImageEdit",
+        "ImageInpaint",
+        "PaintToImage",
+        "ImageUpscale"
+      ],
+      "ScaleFactor": 4,
+      "Checkpoint": {
+        "Name": "Diffusion Model",
+        "Type": "OnlineFile",
+        "Folder": "Kandinsky-ImageSR-2.0",
+        "DownloadFiles": [
+          "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0/resolve/main/transformer/diffusion_pytorch_model.safetensors"
+        ]
+      },
+      "Vae": {
+        "Name": "VAE",
+        "Type": "Component",
+        "Path": "VAE_Flux1"
+      },
+      "DefaultOptions": {},
+      "MemorySize": 12,
+      "Link": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0",
+      "Metadata": {
+        "Publisher": "kandinskylab",
+        "License": "MIT",
+        "LicenseLink": "https://opensource.org/license/mit",
+        "SourceLink": "https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0"
+      }
     }
   ],
   "ExtractModels": [
@@ -43647,62 +43989,68 @@
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
             "Folder": "Qwen4-35B-A3B-GGUF",
-            "MainFile": "Qwen4-35B-A3B-Q8_0.gguf",
+            "MainFile": "Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf",
             "DownloadFiles": [
-              "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/Qwen4-35B-A3B-Q8_0.gguf"
+              "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf",
+              "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/Qwen4-35B-A3B-Q8_0-00002-of-00003.gguf",
+              "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/Qwen4-35B-A3B-Q8_0-00003-of-00003.gguf"
             ]
           },
           "TextModel2": {
             "Name": "TextEncoder2",
             "Type": "OnlineFolder",
             "Folder": "Qwen4-35B-A3B-GGUF",
-            "MainFile": "mmproj-Qwen4-35B-A3B-BF16.gguf",
+            "MainFile": "mmproj-Qwen4-35B-A3B-Q8_0.gguf",
             "DownloadFiles": [
-              "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-Qwen4-35B-A3B-BF16.gguf"
-            ]
-          }
-        },
-        {
-          "Type": "Q6_K",
-          "MemorySize": 30,
-          "TextModel": {
-            "Name": "TextEncoder",
-            "Type": "OnlineFolder",
-            "Folder": "Qwen4-35B-A3B-GGUF",
-            "MainFile": "Qwen4-35B-A3B-Q6_K.gguf",
-            "DownloadFiles": [
-              "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/Qwen4-35B-A3B-Q6_K.gguf"
-            ]
-          },
-          "TextModel2": {
-            "Name": "TextEncoder2",
-            "Type": "OnlineFolder",
-            "Folder": "Qwen4-35B-A3B-GGUF",
-            "MainFile": "mmproj-Qwen4-35B-A3B-BF16.gguf",
-            "DownloadFiles": [
-              "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-Qwen4-35B-A3B-Q8_0.gguf"
             ]
           }
         },
         {
           "Type": "Q4_K",
-          "MemorySize": 22,
+          "MemorySize": 30,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
             "Folder": "Qwen4-35B-A3B-GGUF",
-            "MainFile": "Qwen4-35B-A3B-Q4_K_M.gguf",
+            "MainFile": "Qwen4-35B-A3B-Q4_K-00001-of-00003.gguf",
             "DownloadFiles": [
-              "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/Qwen4-35B-A3B-Q4_K_M.gguf"
+              "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/Qwen4-35B-A3B-Q4_K-00001-of-00003.gguf",
+              "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/Qwen4-35B-A3B-Q4_K-00002-of-00003.gguf",
+              "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/Qwen4-35B-A3B-Q4_K-00003-of-00003.gguf"
             ]
           },
           "TextModel2": {
             "Name": "TextEncoder2",
             "Type": "OnlineFolder",
             "Folder": "Qwen4-35B-A3B-GGUF",
-            "MainFile": "mmproj-Qwen4-35B-A3B-BF16.gguf",
+            "MainFile": "mmproj-Qwen4-35B-A3B-Q8_0.gguf",
             "DownloadFiles": [
-              "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-Qwen4-35B-A3B-BF16.gguf"
+              "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-Qwen4-35B-A3B-Q8_0.gguf"
+            ]
+          }
+        },
+        {
+          "Type": "Q2_K",
+          "MemorySize": 22,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Qwen4-35B-A3B-GGUF",
+            "MainFile": "Qwen4-35B-A3B-Q2_K-00001-of-00003.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/Qwen4-35B-A3B-Q2_K-00001-of-00003.gguf",
+              "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/Qwen4-35B-A3B-Q2_K-00002-of-00003.gguf",
+              "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/Qwen4-35B-A3B-Q2_K-00003-of-00003.gguf"
+            ]
+          },
+          "TextModel2": {
+            "Name": "TextEncoder2",
+            "Type": "OnlineFolder",
+            "Folder": "Qwen4-35B-A3B-GGUF",
+            "MainFile": "mmproj-Qwen4-35B-A3B-Q8_0.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-Qwen4-35B-A3B-Q8_0.gguf"
             ]
           }
         }

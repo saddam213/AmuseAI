@@ -184,11 +184,11 @@ namespace Amuse.App.Dialogs
 
 
         /// <summary>
-        /// Gives a video upscaler a VAE to fill in when it has none.
+        /// Gives a diffusion upscaler a VAE to fill in when it has none.
         /// </summary>
         private void Populate()
         {
-            if (UpscaleModel.IsVideoUpscaler && UpscaleModel.Vae is null)
+            if (UpscaleModel.IsDiffusionUpscaler && UpscaleModel.Vae is null)
             {
                 UpscaleModel.Vae = new CheckpointComponent
                 {
@@ -239,7 +239,7 @@ namespace Amuse.App.Dialogs
         /// <param name="model">The model.</param>
         private static string[] GetSupportedExtensions(UpscaleModel model)
         {
-            if (model.IsVideoUpscaler)
+            if (model.IsDiffusionUpscaler)
                 return [".safetensors", ".gguf"];
 
             return [".gguf", ".pth", ".safetensors"];
