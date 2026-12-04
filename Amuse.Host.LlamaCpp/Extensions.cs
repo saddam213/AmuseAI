@@ -147,6 +147,8 @@ namespace Amuse.Host.LlamaCpp
                 return PromptTemplate.Qwen36;
             if (template.StartsWith("Qwen38", StringComparison.OrdinalIgnoreCase))
                 return PromptTemplate.Qwen38;
+            if (template.StartsWith("Qwen4", StringComparison.OrdinalIgnoreCase))
+                return PromptTemplate.Qwen4;
             if (template.StartsWith("Gemma4", StringComparison.OrdinalIgnoreCase))
                 return PromptTemplate.Gemma4;
 
@@ -154,6 +156,7 @@ namespace Amuse.Host.LlamaCpp
             {
                 PipelineType.Gemma4Pipeline => PromptTemplate.Gemma4,
                 PipelineType.Qwen3Pipeline => PromptTemplate.Qwen35,
+                PipelineType.Qwen4Pipeline => PromptTemplate.Qwen4,
                 _ => throw new NotSupportedException($"Template '{template}' is not supported by llama.cpp.")
             };
         }

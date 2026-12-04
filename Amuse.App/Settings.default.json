@@ -235,11 +235,11 @@
       "Backend": "LlamaCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 12904,
+      "Version": 12973,
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12904/llama-b12904-bin-win-vulkan-x64.zip"
+        "https://github.com/ggml-org/llama.cpp/releases/download/b12973/llama-b12973-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -252,12 +252,12 @@
       "Backend": "LlamaCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 12904,
+      "Version": 12973,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12904/llama-b12904-bin-win-vulkan-x64.zip"
+        "https://github.com/ggml-org/llama.cpp/releases/download/b12973/llama-b12973-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -270,12 +270,12 @@
       "Backend": "LlamaCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 12904,
+      "Version": 12973,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12904/llama-b12904-bin-win-vulkan-x64.zip"
+        "https://github.com/ggml-org/llama.cpp/releases/download/b12973/llama-b12973-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -288,12 +288,12 @@
       "Backend": "LlamaCpp",
       "Environment": "cuda-12",
       "HostVersion": "CUDA",
-      "Version": 12904,
+      "Version": 12973,
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12904/cudart-llama-bin-win-cuda-12.4-x64.zip",
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12904/llama-b12904-bin-win-cuda-12.4-x64.zip"
+        "https://github.com/ggml-org/llama.cpp/releases/download/b12973/cudart-llama-bin-win-cuda-12.4-x64.zip",
+        "https://github.com/ggml-org/llama.cpp/releases/download/b12973/llama-b12973-bin-win-cuda-12.4-x64.zip"
       ]
     },
     {
@@ -306,13 +306,13 @@
       "Backend": "LlamaCpp",
       "Environment": "cuda-13",
       "HostVersion": "CUDA",
-      "Version": 12904,
+      "Version": 12973,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12904/cudart-llama-bin-win-cuda-13.5-x64.zip",
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12904/llama-b12904-bin-win-cuda-13.5-x64.zip"
+        "https://github.com/ggml-org/llama.cpp/releases/download/b12973/cudart-llama-bin-win-cuda-13.5-x64.zip",
+        "https://github.com/ggml-org/llama.cpp/releases/download/b12973/llama-b12973-bin-win-cuda-13.5-x64.zip"
       ]
     },
     {
@@ -325,11 +325,11 @@
       "Backend": "LlamaCpp",
       "Environment": "rocm",
       "HostVersion": "ROCM",
-      "Version": 12904,
+      "Version": 12973,
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12904/llama-b12904-bin-win-rocm-10.0-x64.zip",
+        "https://github.com/ggml-org/llama.cpp/releases/download/b12973/llama-b12973-bin-win-rocm-10.0-x64.zip",
         "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-multiarch-10.1.0.tar.gz"
       ]
     },
@@ -43626,6 +43626,108 @@
         "License": "Apache 2.0",
         "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
         "SourceLink": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF"
+      }
+    },
+    {
+      "Id": 869,
+      "Backend": "LlamaCpp",
+      "Name": "Qwen 4 35B A3B",
+      "Template": "Qwen4_IT",
+      "Pipeline": "Qwen4Pipeline",
+      "ModelType": "Vision",
+      "ModelSize": 59,
+      "ModelParams": 35,
+      "MediaType": "Text",
+      "ProcessTypes": [ "TextToText", "ImageToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q8_0",
+          "MemorySize": 38,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Qwen4-35B-A3B-GGUF",
+            "MainFile": "Qwen4-35B-A3B-Q8_0.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/Qwen4-35B-A3B-Q8_0.gguf"
+            ]
+          },
+          "TextModel2": {
+            "Name": "TextEncoder2",
+            "Type": "OnlineFolder",
+            "Folder": "Qwen4-35B-A3B-GGUF",
+            "MainFile": "mmproj-Qwen4-35B-A3B-BF16.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-Qwen4-35B-A3B-BF16.gguf"
+            ]
+          }
+        },
+        {
+          "Type": "Q6_K",
+          "MemorySize": 30,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Qwen4-35B-A3B-GGUF",
+            "MainFile": "Qwen4-35B-A3B-Q6_K.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/Qwen4-35B-A3B-Q6_K.gguf"
+            ]
+          },
+          "TextModel2": {
+            "Name": "TextEncoder2",
+            "Type": "OnlineFolder",
+            "Folder": "Qwen4-35B-A3B-GGUF",
+            "MainFile": "mmproj-Qwen4-35B-A3B-BF16.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-Qwen4-35B-A3B-BF16.gguf"
+            ]
+          }
+        },
+        {
+          "Type": "Q4_K",
+          "MemorySize": 22,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Qwen4-35B-A3B-GGUF",
+            "MainFile": "Qwen4-35B-A3B-Q4_K_M.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/Qwen4-35B-A3B-Q4_K_M.gguf"
+            ]
+          },
+          "TextModel2": {
+            "Name": "TextEncoder2",
+            "Type": "OnlineFolder",
+            "Folder": "Qwen4-35B-A3B-GGUF",
+            "MainFile": "mmproj-Qwen4-35B-A3B-BF16.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-Qwen4-35B-A3B-BF16.gguf"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 262144,
+        "Beams": 1,
+        "TopK": 20,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 1,
+        "IsSamplingEnabled": false,
+        "NoRepeatNgramSize": 0,
+        "InputImageMaxCount": 32,
+        "IsToolCallsSupported": true
+      },
+      "Link": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "Metadata": {
+        "Publisher": "Qwen",
+        "License": "Apache 2.0",
+        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
+        "SourceLink": "https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF"
       }
     },
     {

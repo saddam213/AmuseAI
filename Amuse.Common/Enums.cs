@@ -223,6 +223,9 @@ namespace Amuse.Common
         [Display(Name = "Qwen3 Pipeline", ShortName = "Qwen3", Description = "Qwen3 is Alibaba's next-generation open-weight language model family, designed for strong reasoning, instruction following, coding, multilingual understanding, and general-purpose text generation. It supports both efficient everyday tasks and more complex reasoning workflows, making it suitable for conversational AI, analysis, coding, and agentic applications.")]
         Qwen3Pipeline = 30020,
 
+        [Display(Name = "Qwen4 Pipeline", ShortName = "Qwen4", Description = "Qwen4 is Alibaba's fourth-generation open-weight language model family, a hybrid mixture-of-experts design with image input, adjustable reasoning effort, tool calling and a very long native context window. It is suited to conversational AI, analysis, coding and agentic applications.")]
+        Qwen4Pipeline = 30030,
+
 
         // Other (40000 - 49999)
         [Display(Name = "Extract Pipeline", ShortName = "Extract", Description = "General-purpose feature extraction pipeline for extracting useful representations, embeddings, metadata, or other features from supported inputs.")]

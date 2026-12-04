@@ -20230,6 +20230,45 @@
     },
     {
       "Backend": "LlamaCpp",
+      "Name": "Qwen4_GGUF",
+      "Template": "Qwen4_IT",
+      "Pipeline": "Qwen4Pipeline",
+      "ModelType": "Vision",
+      "MediaType": "Text",
+      "ProcessTypes": [ "TextToText", "ImageToText" ],
+      "Checkpoints": [
+        {
+          "MemorySize": 0,
+          "TextModel": {
+            "Name": "TextModel",
+            "Type": "LocalFile",
+            "Path": ""
+          },
+          "TextModel2": {
+            "Name": "TextModel2",
+            "Type": "LocalFile",
+            "Path": ""
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 262144,
+        "Beams": 1,
+        "TopK": 20,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 1,
+        "IsSamplingEnabled": false,
+        "NoRepeatNgramSize": 0,
+        "InputImageMaxCount": 32,
+        "IsToolCallsSupported": true
+      }
+    },
+    {
+      "Backend": "LlamaCpp",
       "Name": "Gemma4_GGUF_E",
       "Template": "Gemma4_IT_E",
       "Pipeline": "Gemma4Pipeline",
@@ -20441,6 +20480,42 @@
           "Name": "Qwen 3.8 27B",
           "Template": "Qwen38_GGUF",
           "ModelParams": 27,
+          "ModelMaxLength": 262144
+        }
+      ]
+    },
+    {
+      "Name": "Qwen 4",
+      "Backend": "LlamaCpp",
+      "Options": [
+        {
+          "Name": "Qwen 4 4B",
+          "Template": "Qwen4_GGUF",
+          "ModelParams": 4,
+          "ModelMaxLength": 262144
+        },
+        {
+          "Name": "Qwen 4 9B",
+          "Template": "Qwen4_GGUF",
+          "ModelParams": 9,
+          "ModelMaxLength": 262144
+        },
+        {
+          "Name": "Qwen 4 14B",
+          "Template": "Qwen4_GGUF",
+          "ModelParams": 14,
+          "ModelMaxLength": 262144
+        },
+        {
+          "Name": "Qwen 4 27B",
+          "Template": "Qwen4_GGUF",
+          "ModelParams": 27,
+          "ModelMaxLength": 262144
+        },
+        {
+          "Name": "Qwen 4 35B A3B",
+          "Template": "Qwen4_GGUF",
+          "ModelParams": 35,
           "ModelMaxLength": 262144
         }
       ]

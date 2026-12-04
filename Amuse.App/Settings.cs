@@ -36,7 +36,7 @@ namespace Amuse.App
         {
             Pipelines = [.. Enum.GetValues<PipelineType>().OrderBy(x => x.GetDisplayName())];
             DiffusionPipelines = [.. Pipelines.Where(x => (int)x < 500)];
-            LanguagePipelines = [PipelineType.AutoTextPipeline, PipelineType.Gemma4Pipeline, PipelineType.Qwen3Pipeline];
+            LanguagePipelines = [PipelineType.AutoTextPipeline, PipelineType.Gemma4Pipeline, PipelineType.Qwen3Pipeline, PipelineType.Qwen4Pipeline];
         }
 
         [AppDefault]
