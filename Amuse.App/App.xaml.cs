@@ -46,6 +46,7 @@ namespace Amuse.App
         private static IHost _appHost;
         private static Mutex _appMutex;
         private static int _isShutdown;
+        private bool _isUpdateLaunched;
 
         private static string _directoryBase;
         private static string _directoryData;
@@ -300,10 +301,17 @@ namespace Amuse.App
             using (_appHost)
             {
                 await RunShutdownStepAsync("StopBackends", StopBackendsAsync);
-                Log.Logger.Information($"[AppShutdown] Deleting Temp Directory.");
-                if (!_settings.DeleteTempDirectory())
+                if (_isUpdateLaunched)
                 {
-                    Log.Logger.Information($"[AppShutdown] Failed to delete Temp Directory");
+                    Log.Logger.Information("[AppShutdown] Keeping Temp Directory, it holds the downloaded update.");
+                }
+                else
+                {
+                    Log.Logger.Information("[AppShutdown] Deleting Temp Directory.");
+                    if (!_settings.DeleteTempDirectory())
+                    {
+                        Log.Logger.Information("[AppShutdown] Failed to delete Temp Directory");
+                    }
                 }
 
                 // Run each step even if an earlier one fails, so settings are always saved
@@ -817,6 +825,7 @@ namespace Amuse.App
                     }
 
                     Log.Logger.Information($"[UpdateAsync] - Launched Amuse installer, closing application...");
+                    _isUpdateLaunched = true;
                     Current.Shutdown();
                     return;
                 }

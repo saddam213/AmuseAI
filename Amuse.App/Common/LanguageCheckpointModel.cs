@@ -84,5 +84,38 @@ namespace Amuse.App.Common
             };
         }
 
+
+        /// <summary>
+        /// Gets the memory the checkpoint needs on the device for a context size, from the header and the sizes of its installed GGUF files,
+        /// <c>null</c> when its text model is not installed or is not a GGUF file.
+        /// </summary>
+        /// <param name="settings">The settings.</param>
+        /// <param name="modelDirectory">The model directory.</param>
+        /// <param name="contextSize">The context size in tokens, 0 for the trained context.</param>
+        public LanguageMemorySize GetMemorySize(Settings settings, string modelDirectory, int contextSize)
+        {
+            var modelFile = GetInstalledFile(TextModel, settings, modelDirectory);
+            var metadata = GgufMetadata.Read(modelFile);
+            if (metadata is null)
+                return null;
+
+            var fileSize = GgufMetadata.GetFileSize(modelFile) + GgufMetadata.GetFileSize(GetInstalledFile(TextModel2, settings, modelDirectory));
+            return LanguageMemorySize.Create(fileSize, metadata.GetCacheSize(contextSize));
+        }
+
+
+        /// <summary>
+        /// Gets the main file of an installed component, <c>null</c> when the component is not installed.
+        /// </summary>
+        /// <param name="component">The component.</param>
+        /// <param name="settings">The settings.</param>
+        /// <param name="modelDirectory">The model directory.</param>
+        private static string GetInstalledFile(CheckpointComponent component, Settings settings, string modelDirectory)
+        {
+            if (component is null || !component.IsInstalled(settings, modelDirectory))
+                return null;
+
+            return component.Resolve(settings, modelDirectory, true);
+        }
     }
 }

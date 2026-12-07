@@ -148,7 +148,7 @@ namespace Amuse.App.Controls
         public ExecutionOptionsModel SelectedExecutionOptions
         {
             get { return _selectedExecutionOptions; }
-            set { SetProperty(ref _selectedExecutionOptions, value); ValidateSelection(); }
+            set { SetProperty(ref _selectedExecutionOptions, value); RefreshMemoryProfile(); ValidateSelection(); }
         }
 
         public ListCollectionView DeviceCollectionView
@@ -403,10 +403,14 @@ namespace Amuse.App.Controls
             foreach (var memoryMode in MemoryModes)
                 memoryMode.Description = memoryMode.MemoryMode.GetDescription(_selectedModel?.Backend);
 
-            if (_selectedDevice is null || _selectedModel is null)
+            if (_selectedDevice is null || _selectedModel is null || Settings is null)
                 return;
 
-            MemoryModes[0].DetectedMode = Extensions.ResolveMemoryMode(_selectedCheckpoint?.MemorySize ?? _selectedModel.MemorySize, _selectedDevice.MemoryGB);
+            var contextSize = _selectedExecutionOptions?.ContextSize ?? ExecutionOptionsModel.DefaultContextSize;
+            var memorySize = _selectedCheckpoint?.GetMemorySize(Settings, Settings.DirectoryLangaugeModel, contextSize);
+            MemoryModes[0].DetectedMode = memorySize is null
+                ? Extensions.ResolveMemoryMode(_selectedCheckpoint?.MemorySize ?? _selectedModel.MemorySize, _selectedDevice.MemoryGB)
+                : Extensions.ResolveMemoryMode(memorySize.ModelSize, memorySize.CacheSize, _selectedDevice.MemoryGB);
         }
 
 

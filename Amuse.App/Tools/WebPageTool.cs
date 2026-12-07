@@ -1,5 +1,6 @@
 ﻿using Amuse.App.Resources;
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
@@ -10,6 +11,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using TensorStack.LlamaCpp.Tools;
 using TensorStack.WPF.Controls;
 
 namespace Amuse.App.Tools
@@ -18,6 +20,14 @@ namespace Amuse.App.Tools
     {
         private const string TavilyExtractUrl = "https://api.tavily.com/extract";
         private const int MaxDownloadChars = 4_000_000;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="WebPageTool"/> class.
+        /// </summary>
+        /// <param name="settings">The settings.</param>
+        /// <param name="httpClient">The HTTP client.</param>
+        public WebPageTool(Settings settings, HttpClient httpClient)
+            : base(settings, httpClient) { }
 
         /// <summary>
         /// Gets the tool name.
@@ -55,48 +65,34 @@ namespace Amuse.App.Tools
         public override int DisplayOrder => 31;
 
         /// <summary>
-        /// Gets the tool schema.
+        /// Gets the instructions on when to use the tool.
         /// </summary>
-        public override string Schema => $$"""
-        {
-            "type": "function",
-            "function": {
-                "name": "{{Name}}",
-                "description": "{{Description}} Use this tool to open a link from web_search results or a url the user provides, when you need the full page content rather than a snippet.",
-                "parameters": {
-                    "type": "object",
-                    "properties": {
-                        "url": {
-                            "type": "string",
-                            "description": "The absolute http or https url of the page."
-                        },
-                        "max_chars": {
-                            "type": "integer",
-                            "description": "The maximum number of characters of page content to return.",
-                            "default": 16000
-                        }
-                    },
-                    "required": ["url"]
-                }
-            }
-        }
-        """;
+        public override string Instructions => "Use this tool to open a link from web_search results or a url the user provides, when you need the full page content rather than a snippet.";
+
+        /// <summary>
+        /// Gets the parameters of the tool.
+        /// </summary>
+        public override IReadOnlyList<ToolParameter> Parameters { get; } =
+        [
+            new ToolParameter("url", ToolParameterType.String, "The absolute http or https url of the page.", true),
+            new ToolParameter("max_chars", ToolParameterType.Integer, "The maximum number of characters of page content to return.") { DefaultValue = 16000 }
+        ];
 
         /// <summary>
         /// Executes the tool.
         /// </summary>
-        /// <param name="settings">The settings.</param>
+        /// <param name="call">The call with the arguments of the model.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
-        public override async Task<string> ExecuteAsync(Settings settings, CancellationToken cancellationToken = default)
+        public override async Task<string> ExecuteAsync(ToolCall call, CancellationToken cancellationToken = default)
         {
             try
             {
-                await CheckExternalAccess(settings);
-                var uri = ToolHelper.GetWebUri(GetArgument<string>("url"));
-                var maxChars = Math.Clamp(GetArgumentOrDefault("max_chars", 16000), 1000, 100000);
+                await CheckExternalAccess();
+                var uri = ToolHelper.GetWebUri(call.GetArgument<string>("url"));
+                var maxChars = Math.Clamp(call.GetArgumentOrDefault("max_chars", 16000), 1000, 100000);
 
                 // Tavily (markdown)
-                var tavilyToken = settings.AccessTokens?.FirstOrDefault(x => x.Name.Equals("Tavily", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrEmpty(x.Token))?.Token;
+                var tavilyToken = Settings.AccessTokens?.FirstOrDefault(x => x.Name.Equals("Tavily", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrEmpty(x.Token))?.Token;
                 if (!string.IsNullOrEmpty(tavilyToken))
                 {
                     var tavilyResult = await ExtractTavilyAsync(uri, tavilyToken, maxChars, cancellationToken);

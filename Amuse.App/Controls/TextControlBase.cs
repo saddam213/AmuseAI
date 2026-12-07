@@ -49,6 +49,7 @@ namespace Amuse.App.Controls
         public static readonly DependencyProperty IsMarkdownEnabledProperty = DependencyProperty.Register(nameof(IsMarkdownEnabled), typeof(bool), typeof(TextControlBase), new PropertyMetadata(true));
         public static readonly DependencyProperty IsStreamUpdateEnabledProperty = DependencyProperty.Register(nameof(IsStreamUpdateEnabled), typeof(bool), typeof(TextControlBase), new PropertyMetadata(true));
         public static readonly DependencyProperty IsThinkingVisibleProperty = DependencyProperty.Register(nameof(IsThinkingVisible), typeof(bool), typeof(TextControlBase), new PropertyMetadata(false));
+        public static readonly DependencyProperty IsThinkingPanelVisibleProperty = DependencyProperty.Register(nameof(IsThinkingPanelVisible), typeof(bool), typeof(TextControlBase), new PropertyMetadata(true));
         public static readonly DependencyProperty MaxTokenLengthProperty = DependencyProperty.Register(nameof(MaxTokenLength), typeof(int), typeof(TextControlBase), new PropertyMetadata(0));
         public event EventHandler OnConversationClear;
         public AsyncRelayCommand ClearCommand { get; }
@@ -109,6 +110,12 @@ namespace Amuse.App.Controls
         {
             get { return (bool)GetValue(IsThinkingVisibleProperty); }
             set { SetValue(IsThinkingVisibleProperty, value); }
+        }
+
+        public bool IsThinkingPanelVisible
+        {
+            get { return (bool)GetValue(IsThinkingPanelVisibleProperty); }
+            set { SetValue(IsThinkingPanelVisibleProperty, value); }
         }
 
         public int MaxTokenLength

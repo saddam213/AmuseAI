@@ -19,7 +19,7 @@
 
         <!--Prev / Next / Close-->
         <Grid DockPanel.Dock="Bottom" Height="30"  Margin="0,15,0,0">
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Visibility="{Binding IsHistory, Converter={StaticResource BooleanToVisibilityConverter}}">
                 <UniformGrid Columns="2">
                     <Button Command="{Binding PrevCommand}" Width="100">
                         <StackPanel Orientation="Horizontal">
@@ -44,7 +44,7 @@
         <DockPanel>
 
             <!--Information-->
-            <Border DockPanel.Dock="Right" Width="400" Margin="10,0,0,0" Background="{StaticResource ContainerGlassBackground}" BorderBrush="{StaticResource DefaultBorderColor}" BorderThickness="1">
+            <Border DockPanel.Dock="Right" Width="400" Margin="10,0,0,0" Background="{StaticResource ContainerGlassBackground}" BorderBrush="{StaticResource DefaultBorderColor}" BorderThickness="1" Visibility="{Binding IsHistory, Converter={StaticResource BooleanToVisibilityConverter}}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
                     <ContentControl Content="{Binding HistoryCollection.CurrentItem}" Focusable="False" Margin="0,10,0,10" />
                 </ScrollViewer>
@@ -59,7 +59,7 @@
                     IsRemoveEnabled="False"
                     Source="{Binding CurrentImage}"
                     Progress="{Binding Progress}"
-                    Visibility="{Binding HistoryCollection.CurrentItem.MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Image}"/>
+                    Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Image}"/>
 
                 <CommonControls:VideoStreamElement
                     IsReplayEnabled="True"
@@ -74,7 +74,7 @@
                     Progress="{Binding Progress}"
                     Volume="{Binding Settings.VolumeOutput, Mode=TwoWay}"
                     IsVolumeMute="{Binding Settings.IsVolumeOutputMute, Mode=TwoWay}"
-                    Visibility="{Binding HistoryCollection.CurrentItem.MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Video}"/>
+                    Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Video}"/>
 
                 <CommonControls:AudioStreamElement
                     IsReplayEnabled="True"
@@ -86,7 +86,7 @@
                     Source="{Binding CurrentAudioStream}"
                     Volume="{Binding Settings.VolumeOutput, Mode=TwoWay}"
                     IsVolumeMute="{Binding Settings.IsVolumeOutputMute, Mode=TwoWay}"
-                    Visibility="{Binding HistoryCollection.CurrentItem.MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Audio}"/>
+                    Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Audio}"/>
 
                 <CommonControls:MarkdownElement
                     x:Name="TextControl"
@@ -96,7 +96,7 @@
                     IsScrollToBottomEnabled="False"
                     Settings="{Binding Settings, Mode=OneWay}"
                     Markdown="{Binding CurrentText.Text, Mode=OneWay}"
-                    Visibility="{Binding HistoryCollection.CurrentItem.MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Text}"/>
+                    Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Text}"/>
 
             </Grid>
 

@@ -324,4 +324,19 @@
   <data name="ModelSourceType4_Description" xml:space="preserve">
     <value>模型文件和视觉投影器（mmproj）文件</value>
   </data>
+  <data name="SlideshowTransition0" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="SlideshowTransition1" xml:space="preserve">
+    <value>交叉淡化</value>
+  </data>
+  <data name="SlideshowTransition2" xml:space="preserve">
+    <value>淡入黑场</value>
+  </data>
+  <data name="SlideshowTransition3" xml:space="preserve">
+    <value>滑动</value>
+  </data>
+  <data name="SlideshowTransition4" xml:space="preserve">
+    <value>缩放</value>
+  </data>
 </root>

@@ -418,4 +418,25 @@
   <data name="PromptLayoutEmpty" xml:space="preserve">
     <value>言語モデルがレイアウトを生成しませんでした。もう一度試すか、より大きなモデルを使用してください。</value>
   </data>
+  <data name="DownloadTokenRequired" xml:space="preserve">
+    <value>このモデルにはアクセストークンが必要です。設定の「アクセストークン」にサイトのトークンを追加してから、再試行してください。</value>
+  </data>
+  <data name="DownloadAccessDenied" xml:space="preserve">
+    <value>このモデルへのアクセスが拒否されました。モデルのページでライセンスに同意するかアクセスを申請し、設定のアクセストークンを確認してから、再試行してください。</value>
+  </data>
+  <data name="DownloadNotFound" xml:space="preserve">
+    <value>モデルファイルがサーバー上に見つかりませんでした。移動または削除された可能性があります。</value>
+  </data>
+  <data name="DownloadRateLimited" xml:space="preserve">
+    <value>サーバーが現在ダウンロードを制限しています。数分待ってから再試行してください。設定でアクセストークンを追加すると、制限が緩和される場合があります。</value>
+  </data>
+  <data name="DownloadServerError" xml:space="preserve">
+    <value>ダウンロードサーバーで問題が発生しています。しばらくしてから再試行してください。</value>
+  </data>
+  <data name="DownloadDiskFull" xml:space="preserve">
+    <value>このモデルをダウンロードするためのディスク容量が不足しています。モデルフォルダーがあるドライブの空き容量を増やしてから、再試行してください。</value>
+  </data>
+  <data name="DownloadConnectionFailed" xml:space="preserve">
+    <value>ダウンロードサーバーへの接続に失敗しました。インターネット接続を確認してから再試行してください。ダウンロードは中断した位置から再開されます。</value>
+  </data>
 </root>

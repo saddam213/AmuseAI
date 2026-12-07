@@ -14,6 +14,7 @@
             <!--Layer Surface-->
             <Viewbox Margin="4">
                 <Grid>
+                    <Image Source="{Binding Backdrop}" Stretch="{Binding BackdropStretch}" Width="{Binding FrameWidth}" Height="{Binding FrameHeight}" IsHitTestVisible="False" />
                     <Canvas x:Name="Surface" Width="{Binding FrameWidth}" Height="{Binding FrameHeight}"/>
                     <Border BorderBrush="Black" BorderThickness="1" >
                         <Rectangle Width="{Binding FrameWidth}" Height="{Binding FrameHeight}" IsHitTestVisible="False" />

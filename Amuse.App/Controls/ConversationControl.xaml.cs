@@ -170,6 +170,42 @@ namespace Amuse.App.Controls
 
 
         /// <summary>
+        /// Adds the files saved by tool calls to the end of the response being streamed: a row of image previews, then a row of buttons that each show a file in its folder.
+        /// </summary>
+        /// <param name="files">The files.</param>
+        public void AddResponseFiles(IReadOnlyList<string> files)
+        {
+            if (files.IsNullOrEmpty())
+                return;
+
+            var previews = new List<string>();
+            var buttons = new List<string>();
+            foreach (var file in files)
+            {
+                var fileUrl = MarkdownConverter.GetFileUrl(file);
+                if (fileUrl == null || !File.Exists(file))
+                    continue;
+
+                var name = EscapeMarkdown(Path.GetFileName(file));
+                if (MarkdownConverter.GetResourceContentType(file).StartsWith("image/", StringComparison.Ordinal))
+                    previews.Add($"![{name}]({fileUrl})");
+
+                buttons.Add($"[{name}]({fileUrl} \"{GetFileDescription(file)}\")");
+            }
+
+            if (buttons.Count == 0)
+                return;
+
+            var markdown = new StringBuilder();
+            if (previews.Count > 0)
+                markdown.Append("\n\n").AppendJoin(' ', previews);
+
+            markdown.Append("\n\n").AppendJoin(' ', buttons).Append('\n');
+            UpdateStreamResponse(markdown.ToString(), TokenCount);
+        }
+
+
+        /// <summary>
         /// End stream response
         /// </summary>
         public override async Task<string> EndStreamResponseAsync()
@@ -363,6 +399,42 @@ namespace Amuse.App.Controls
                 return null;
 
             return mediaUrl;
+        }
+
+
+        /// <summary>
+        /// Gets the line shown below a file name, its type and size (e.g. SVG · 2 KB).
+        /// </summary>
+        /// <param name="filename">The filename.</param>
+        private static string GetFileDescription(string filename)
+        {
+            var length = new FileInfo(filename).Length;
+            var size = length < 1024
+                ? $"{length} B"
+                : length < 1024 * 1024
+                    ? $"{length / 1024d:0.#} KB"
+                    : $"{length / 1024d / 1024d:0.#} MB";
+
+            var type = new string(Path.GetExtension(filename).TrimStart('.').ToUpperInvariant().Where(char.IsLetterOrDigit).ToArray());
+            return type.Length == 0 ? size : $"{type} · {size}";
+        }
+
+
+        /// <summary>
+        /// Escapes text so markdown shows it as written.
+        /// </summary>
+        /// <param name="text">The text.</param>
+        private static string EscapeMarkdown(string text)
+        {
+            var escaped = new StringBuilder(text.Length);
+            foreach (var character in text)
+            {
+                if (char.IsAscii(character) && (char.IsPunctuation(character) || char.IsSymbol(character)))
+                    escaped.Append('\\');
+
+                escaped.Append(character);
+            }
+            return escaped.ToString();
         }
 
 

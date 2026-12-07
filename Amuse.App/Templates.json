@@ -20583,6 +20583,333 @@
         "InputImageMaxCount": 8,
         "IsToolCallsSupported": true
       }
+    },
+    {
+      "Backend": "LlamaCpp",
+      "Name": "GptOss_GGUF",
+      "Template": "GptOss_IT",
+      "Pipeline": "GptOssPipeline",
+      "ModelType": "Base",
+      "MediaType": "Text",
+      "ProcessTypes": [ "TextToText" ],
+      "Checkpoints": [
+        {
+          "MemorySize": 0,
+          "TextModel": {
+            "Name": "TextModel",
+            "Type": "LocalFile",
+            "Path": ""
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 131072,
+        "Beams": 1,
+        "TopK": 50,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 1,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "IsToolCallsSupported": true
+      }
+    },
+    {
+      "Backend": "LlamaCpp",
+      "Name": "Granite42_GGUF",
+      "Template": "Granite42_IT",
+      "Pipeline": "Granite4Pipeline",
+      "ModelType": "Base",
+      "MediaType": "Text",
+      "ProcessTypes": [ "TextToText" ],
+      "Checkpoints": [
+        {
+          "MemorySize": 0,
+          "TextModel": {
+            "Name": "TextModel",
+            "Type": "LocalFile",
+            "Path": ""
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 131072,
+        "Beams": 1,
+        "TopK": 50,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 1,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "IsToolCallsSupported": true
+      }
+    },
+    {
+      "Backend": "LlamaCpp",
+      "Name": "Inkling2_GGUF",
+      "Template": "Inkling2_IT",
+      "Pipeline": "Inkling2Pipeline",
+      "ModelType": "Vision",
+      "MediaType": "Text",
+      "ProcessTypes": [ "TextToText", "ImageToText" ],
+      "Checkpoints": [
+        {
+          "MemorySize": 0,
+          "TextModel": {
+            "Name": "TextModel",
+            "Type": "LocalFile",
+            "Path": ""
+          },
+          "TextModel2": {
+            "Name": "TextModel2",
+            "Type": "LocalFile",
+            "Path": ""
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 1048576,
+        "Beams": 1,
+        "TopK": 50,
+        "TopP": 1,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 1,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "InputImageMaxCount": 8,
+        "IsToolCallsSupported": true
+      }
+    },
+    {
+      "Backend": "LlamaCpp",
+      "Name": "LFM3_GGUF",
+      "Template": "LFM3_IT",
+      "Pipeline": "LFM3Pipeline",
+      "ModelType": "Base",
+      "MediaType": "Text",
+      "ProcessTypes": [ "TextToText" ],
+      "Checkpoints": [
+        {
+          "MemorySize": 0,
+          "TextModel": {
+            "Name": "TextModel",
+            "Type": "LocalFile",
+            "Path": ""
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 262144,
+        "Beams": 1,
+        "TopK": 50,
+        "TopP": 1,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1.1,
+        "Temperature": 0.1,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "IsToolCallsSupported": true
+      }
+    },
+    {
+      "Backend": "LlamaCpp",
+      "Name": "LFM3_GGUF_VL",
+      "Template": "LFM3_VL",
+      "Pipeline": "LFM3Pipeline",
+      "ModelType": "Vision",
+      "MediaType": "Text",
+      "ProcessTypes": [ "TextToText", "ImageToText" ],
+      "Checkpoints": [
+        {
+          "MemorySize": 0,
+          "TextModel": {
+            "Name": "TextModel",
+            "Type": "LocalFile",
+            "Path": ""
+          },
+          "TextModel2": {
+            "Name": "TextModel2",
+            "Type": "LocalFile",
+            "Path": ""
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 128000,
+        "Beams": 1,
+        "TopK": 50,
+        "TopP": 1,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1.1,
+        "Temperature": 0.1,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "InputImageMaxCount": 8,
+        "IsToolCallsSupported": true
+      }
+    },
+    {
+      "Backend": "LlamaCpp",
+      "Name": "Mistral4_GGUF",
+      "Template": "Mistral4_IT",
+      "Pipeline": "Mistral4Pipeline",
+      "ModelType": "Vision",
+      "MediaType": "Text",
+      "ProcessTypes": [ "TextToText", "ImageToText" ],
+      "Checkpoints": [
+        {
+          "MemorySize": 0,
+          "TextModel": {
+            "Name": "TextModel",
+            "Type": "LocalFile",
+            "Path": ""
+          },
+          "TextModel2": {
+            "Name": "TextModel2",
+            "Type": "LocalFile",
+            "Path": ""
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 262144,
+        "Beams": 1,
+        "TopK": 50,
+        "TopP": 1,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 0.7,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "InputImageMaxCount": 8,
+        "IsToolCallsSupported": true
+      }
+    },
+    {
+      "Backend": "LlamaCpp",
+      "Name": "MuseGlimmer_GGUF",
+      "Template": "MuseGlimmer_IT",
+      "Pipeline": "MusePipeline",
+      "ModelType": "Vision",
+      "MediaType": "Text",
+      "ProcessTypes": [ "TextToText", "ImageToText" ],
+      "Checkpoints": [
+        {
+          "MemorySize": 0,
+          "TextModel": {
+            "Name": "TextModel",
+            "Type": "LocalFile",
+            "Path": ""
+          },
+          "TextModel2": {
+            "Name": "TextModel2",
+            "Type": "LocalFile",
+            "Path": ""
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 131072,
+        "Beams": 1,
+        "TopK": 64,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 1,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "InputImageMaxCount": 8,
+        "IsToolCallsSupported": true
+      }
+    },
+    {
+      "Backend": "LlamaCpp",
+      "Name": "Nemotron35_GGUF",
+      "Template": "Nemotron35_IT",
+      "Pipeline": "Nemotron3Pipeline",
+      "ModelType": "Base",
+      "MediaType": "Text",
+      "ProcessTypes": [ "TextToText" ],
+      "Checkpoints": [
+        {
+          "MemorySize": 0,
+          "TextModel": {
+            "Name": "TextModel",
+            "Type": "LocalFile",
+            "Path": ""
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 262144,
+        "Beams": 1,
+        "TopK": 50,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 1,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "IsToolCallsSupported": true
+      }
+    },
+    {
+      "Backend": "LlamaCpp",
+      "Name": "Nemotron35_GGUF_VL",
+      "Template": "Nemotron35_VL",
+      "Pipeline": "Nemotron3Pipeline",
+      "ModelType": "Vision",
+      "MediaType": "Text",
+      "ProcessTypes": [ "TextToText", "ImageToText" ],
+      "Checkpoints": [
+        {
+          "MemorySize": 0,
+          "TextModel": {
+            "Name": "TextModel",
+            "Type": "LocalFile",
+            "Path": ""
+          },
+          "TextModel2": {
+            "Name": "TextModel2",
+            "Type": "LocalFile",
+            "Path": ""
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 262144,
+        "Beams": 1,
+        "TopK": 50,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 1,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "InputImageMaxCount": 8,
+        "IsToolCallsSupported": true
+      }
     }
   ],
   "LanguageTemplateMap": [
@@ -20618,6 +20945,120 @@
           "Name": "Gemma 4 31B",
           "Template": "Gemma4_GGUF",
           "ModelParams": 31,
+          "ModelMaxLength": 262144
+        }
+      ]
+    },
+    {
+      "Name": "gpt-oss",
+      "Backend": "LlamaCpp",
+      "Options": [
+        {
+          "Name": "gpt-oss 20B",
+          "Template": "GptOss_GGUF",
+          "ModelParams": 20,
+          "ModelMaxLength": 131072
+        },
+        {
+          "Name": "gpt-oss 120B",
+          "Template": "GptOss_GGUF",
+          "ModelParams": 120,
+          "ModelMaxLength": 131072
+        }
+      ]
+    },
+    {
+      "Name": "Granite 4.2",
+      "Backend": "LlamaCpp",
+      "Options": [
+        {
+          "Name": "Granite 4.2 3B",
+          "Template": "Granite42_GGUF",
+          "ModelParams": 3,
+          "ModelMaxLength": 131072
+        },
+        {
+          "Name": "Granite 4.2 8B",
+          "Template": "Granite42_GGUF",
+          "ModelParams": 8,
+          "ModelMaxLength": 131072
+        },
+        {
+          "Name": "Granite 4.2 30B",
+          "Template": "Granite42_GGUF",
+          "ModelParams": 30,
+          "ModelMaxLength": 131072
+        }
+      ]
+    },
+    {
+      "Name": "Inkling 2",
+      "Backend": "LlamaCpp",
+      "Options": [
+        {
+          "Name": "Inkling 2 Mini 26B A3B",
+          "Template": "Inkling2_GGUF",
+          "ModelParams": 26,
+          "ModelMaxLength": 1048576
+        }
+      ]
+    },
+    {
+      "Name": "LFM3",
+      "Backend": "LlamaCpp",
+      "Options": [
+        {
+          "Name": "LFM3 1.7B",
+          "Template": "LFM3_GGUF",
+          "ModelParams": 1.7,
+          "ModelMaxLength": 262144
+        },
+        {
+          "Name": "LFM3 VL 2B",
+          "Template": "LFM3_GGUF_VL",
+          "ModelParams": 2,
+          "ModelMaxLength": 128000
+        }
+      ]
+    },
+    {
+      "Name": "Mistral Small 4",
+      "Backend": "LlamaCpp",
+      "Options": [
+        {
+          "Name": "Mistral Small 4 119B A6B",
+          "Template": "Mistral4_GGUF",
+          "ModelParams": 119,
+          "ModelMaxLength": 262144
+        }
+      ]
+    },
+    {
+      "Name": "Muse Glimmer",
+      "Backend": "LlamaCpp",
+      "Options": [
+        {
+          "Name": "Muse Glimmer 30B",
+          "Template": "MuseGlimmer_GGUF",
+          "ModelParams": 30,
+          "ModelMaxLength": 131072
+        }
+      ]
+    },
+    {
+      "Name": "Nemotron 3.5",
+      "Backend": "LlamaCpp",
+      "Options": [
+        {
+          "Name": "Nemotron 3.5 Lightning 30B A3B",
+          "Template": "Nemotron35_GGUF",
+          "ModelParams": 30,
+          "ModelMaxLength": 262144
+        },
+        {
+          "Name": "Nemotron 3.5 Bolt 74B A9B",
+          "Template": "Nemotron35_GGUF_VL",
+          "ModelParams": 74,
           "ModelMaxLength": 262144
         }
       ]

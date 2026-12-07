@@ -80,14 +80,14 @@ namespace Amuse.App.Views
                     Prompt2 = null,
                     InputAudios = promptInputs.AudioContext,
                     InputImages = promptInputs.ImageContext.AsImageTensors(),
-                    Conversation = ConversationElement.Conversation
+                    Conversation = ConversationElement.Conversation,
+                    OutputFiles = []
                 };
 
                 // Generate
-                var textResult = await ExecuteLanguageModelAsync(currentOptions);
+                await ExecuteLanguageModelAsync(currentOptions);
 
                 // Result
-                await ConversationElement.EndStreamResponseAsync();
                 Statistics.Stop();
 
                 // History
@@ -108,6 +108,7 @@ namespace Amuse.App.Views
             finally
             {
                 Progress.Clear();
+                ConversationElement.AddResponseFiles(currentOptions?.OutputFiles);
                 await ConversationElement.EndStreamResponseAsync();
                 await SaveHistoryAsync(currentOptions);
             }

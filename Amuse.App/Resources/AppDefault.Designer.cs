@@ -520,6 +520,15 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Blocked File Types.
+        /// </summary>
+        public static string BlockedFileTypes {
+            get {
+                return ResourceManager.GetString("BlockedFileTypes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Body Confidence.
         /// </summary>
         public static string BodyConfidence {
@@ -5967,6 +5976,15 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Write file: {0}.
+        /// </summary>
+        public static string ToolActionWriteFile {
+            get {
+                return ResourceManager.GetString("ToolActionWriteFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Run program or script: {0}.
         /// </summary>
         public static string ToolActionRunProgram {
@@ -6062,6 +6080,15 @@ namespace Amuse.App.Resources {
         public static string ToolFileRead {
             get {
                 return ResourceManager.GetString("ToolFileRead", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to File Write Tool.
+        /// </summary>
+        public static string ToolFileWrite {
+            get {
+                return ResourceManager.GetString("ToolFileWrite", resourceCulture);
             }
         }
         
@@ -7528,7 +7555,7 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Tokens for gated models and online services, saved in your Amuse settings..
+        ///   Looks up a localized string similar to Tokens for gated models and online services, saved encrypted for your Windows user in your Amuse settings..
         /// </summary>
         public static string GeneralAccessTokensDescription {
             get {
@@ -7938,6 +7965,150 @@ namespace Amuse.App.Resources {
         public static string HistoryRestoreJustSettings {
             get {
                 return ResourceManager.GetString("HistoryRestoreJustSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Slideshow.
+        /// </summary>
+        public static string Menu_ImageSlideshow {
+            get {
+                return ResourceManager.GetString("Menu_ImageSlideshow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Slides.
+        /// </summary>
+        public static string Slides {
+            get {
+                return ResourceManager.GetString("Slides", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add images or drop them here.
+        /// </summary>
+        public static string SlidesDrop {
+            get {
+                return ResourceManager.GetString("SlidesDrop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add Images.
+        /// </summary>
+        public static string AddImages {
+            get {
+                return ResourceManager.GetString("AddImages", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Slide Duration.
+        /// </summary>
+        public static string SlideDuration {
+            get {
+                return ResourceManager.GetString("SlideDuration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fit to audio.
+        /// </summary>
+        public static string FitToAudio {
+            get {
+                return ResourceManager.GetString("FitToAudio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fade out audio.
+        /// </summary>
+        public static string FadeOutAudio {
+            get {
+                return ResourceManager.GetString("FadeOutAudio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Transition.
+        /// </summary>
+        public static string Transition {
+            get {
+                return ResourceManager.GetString("Transition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Transition Duration.
+        /// </summary>
+        public static string TransitionDuration {
+            get {
+                return ResourceManager.GetString("TransitionDuration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Crop images to fill the frame.
+        /// </summary>
+        public static string CropToFill {
+            get {
+                return ResourceManager.GetString("CropToFill", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Timeline Length.
+        /// </summary>
+        public static string TimelineLength {
+            get {
+                return ResourceManager.GetString("TimelineLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Default.
+        /// </summary>
+        public static string SlideTransitionDefault {
+            get {
+                return ResourceManager.GetString("SlideTransitionDefault", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Auto (seconds).
+        /// </summary>
+        public static string SlideDurationAuto {
+            get {
+                return ResourceManager.GetString("SlideDurationAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add Color.
+        /// </summary>
+        public static string AddColor {
+            get {
+                return ResourceManager.GetString("AddColor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add Overlay.
+        /// </summary>
+        public static string AddOverlay {
+            get {
+                return ResourceManager.GetString("AddOverlay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Preview.
+        /// </summary>
+        public static string Preview {
+            get {
+                return ResourceManager.GetString("Preview", resourceCulture);
             }
         }
     }

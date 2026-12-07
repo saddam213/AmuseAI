@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -1512,6 +1512,9 @@
   <data name="ToolActionReadFile" xml:space="preserve">
     <value>ファイルを読み取る: {0}</value>
   </data>
+  <data name="ToolActionWriteFile" xml:space="preserve">
+    <value>ファイルを書き込む: {0}</value>
+  </data>
   <data name="ToolActionOpenLink" xml:space="preserve">
     <value>リンクを開く: {0}</value>
   </data>
@@ -1805,6 +1808,9 @@
   </data>
   <data name="ToolFileRead" xml:space="preserve">
     <value>ファイル読み取りツール</value>
+  </data>
+  <data name="ToolFileWrite" xml:space="preserve">
+    <value>ファイル書き込みツール</value>
   </data>
   <data name="ToolFileSearch" xml:space="preserve">
     <value>ファイル検索ツール</value>
@@ -2416,7 +2422,7 @@
     <value>テスト中の機能です。変更または削除される可能性があります。</value>
   </data>
   <data name="GeneralAccessTokensDescription" xml:space="preserve">
-    <value>制限付きモデルやオンラインサービス用のトークン。Amuseの設定に保存されます。</value>
+    <value>制限付きモデルやオンラインサービス用のトークン。Windowsユーザーごとに暗号化してAmuseの設定に保存されます。</value>
   </data>
   <data name="TextSettings" xml:space="preserve">
     <value>テキスト設定</value>
@@ -2761,5 +2767,56 @@ npx で起動するサーバーには Node.js が、uvx で起動するサーバ
   </data>
   <data name="PromptProfile_SenseNova" xml:space="preserve">
     <value>SenseNova</value>
+  </data>
+  <data name="Menu_ImageSlideshow" xml:space="preserve">
+    <value>スライドショー</value>
+  </data>
+  <data name="Slides" xml:space="preserve">
+    <value>スライド</value>
+  </data>
+  <data name="SlidesDrop" xml:space="preserve">
+    <value>画像を追加するか、ここにドロップ</value>
+  </data>
+  <data name="AddImages" xml:space="preserve">
+    <value>画像を追加</value>
+  </data>
+  <data name="SlideDuration" xml:space="preserve">
+    <value>スライドの長さ</value>
+  </data>
+  <data name="FitToAudio" xml:space="preserve">
+    <value>オーディオに合わせる</value>
+  </data>
+  <data name="FadeOutAudio" xml:space="preserve">
+    <value>オーディオをフェードアウト</value>
+  </data>
+  <data name="Transition" xml:space="preserve">
+    <value>トランジション</value>
+  </data>
+  <data name="TransitionDuration" xml:space="preserve">
+    <value>トランジションの長さ</value>
+  </data>
+  <data name="CropToFill" xml:space="preserve">
+    <value>フレームに合わせて画像を切り抜く</value>
+  </data>
+  <data name="TimelineLength" xml:space="preserve">
+    <value>タイムラインの長さ</value>
+  </data>
+  <data name="SlideTransitionDefault" xml:space="preserve">
+    <value>デフォルト</value>
+  </data>
+  <data name="SlideDurationAuto" xml:space="preserve">
+    <value>自動 (秒)</value>
+  </data>
+  <data name="AddColor" xml:space="preserve">
+    <value>カラーを追加</value>
+  </data>
+  <data name="AddOverlay" xml:space="preserve">
+    <value>オーバーレイを追加</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>プレビュー</value>
+  </data>
+  <data name="BlockedFileTypes" xml:space="preserve">
+    <value>ブロックするファイルの種類</value>
   </data>
 </root>

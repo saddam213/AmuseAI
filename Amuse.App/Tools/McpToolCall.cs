@@ -11,6 +11,7 @@ using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
 using TensorStack.Common.Common;
+using TensorStack.LlamaCpp.Tools;
 using TensorStack.WPF.Controls;
 
 namespace Amuse.App.Tools
@@ -30,10 +31,12 @@ namespace Amuse.App.Tools
         /// <summary>
         /// Initializes a new instance of the <see cref="McpToolCall"/> class.
         /// </summary>
+        /// <param name="settings">The settings.</param>
         /// <param name="serverName">The name of the server.</param>
         /// <param name="serverKey">The server key, the prefix of the tool name the model sees.</param>
         /// <param name="tool">The server tool.</param>
-        public McpToolCall(string serverName, string serverKey, McpClientTool tool)
+        public McpToolCall(Settings settings, string serverName, string serverKey, McpClientTool tool)
+            : base(settings, default)
         {
             _tool = tool;
             _name = $"{serverKey}_{SanitizeName(tool.Name)}";
@@ -42,21 +45,6 @@ namespace Amuse.App.Tools
             ServerName = serverName;
         }
 
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="McpToolCall"/> class, a call of the tool with its arguments.
-        /// </summary>
-        /// <param name="toolCall">The tool.</param>
-        /// <param name="arguments">The arguments.</param>
-        private McpToolCall(McpToolCall toolCall, Dictionary<string, JsonElement> arguments)
-        {
-            _tool = toolCall._tool;
-            _name = toolCall._name;
-            _schema = toolCall._schema;
-            _isReadOnly = toolCall._isReadOnly;
-            ServerName = toolCall.ServerName;
-            Arguments = arguments;
-        }
 
         /// <summary>
         /// Gets the name of the server the tool belongs to.
@@ -108,44 +96,30 @@ namespace Amuse.App.Tools
         /// </summary>
         public override string Schema => _schema;
 
-
         /// <summary>
-        /// Creates a call of the tool from the tool call JSON of the model.
+        /// Gets the other names a call of the tool is accepted by, the name of the tool on its server.
         /// </summary>
-        /// <param name="toolCall">The tool call, a JSON object with name and arguments.</param>
-        public override ToolCallBase CreateCall(string toolCall)
-        {
-            var arguments = new Dictionary<string, JsonElement>();
-            using (var document = JsonDocument.Parse(toolCall))
-            {
-                if (document.RootElement.TryGetProperty("arguments", out var element) && element.ValueKind == JsonValueKind.Object)
-                {
-                    foreach (var property in element.EnumerateObject())
-                        arguments[property.Name] = property.Value.Clone();
-                }
-            }
-            return new McpToolCall(this, arguments);
-        }
+        public override IReadOnlyList<string> Aliases => [ToolName];
 
 
         /// <summary>
         /// Executes the tool.
         /// </summary>
-        /// <param name="settings">The settings.</param>
+        /// <param name="call">The call with the arguments of the model.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
-        public override async Task<string> ExecuteAsync(Settings settings, CancellationToken cancellationToken = default)
+        public override async Task<string> ExecuteAsync(ToolCall call, CancellationToken cancellationToken = default)
         {
             try
             {
                 if (!_isReadOnly)
-                    await CheckDangerousAccess(settings, string.Format(AppDefault.ToolActionMcpTool, ToolName, ServerName));
+                    await CheckDangerousAccess(string.Format(AppDefault.ToolActionMcpTool, ToolName, ServerName));
 
                 using (var timeoutSource = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken))
                 {
                     timeoutSource.CancelAfter(_callTimeout);
-                    var arguments = (Arguments ?? []).ToDictionary(x => x.Key, x => (object)x.Value);
+                    var arguments = call.Arguments.ToDictionary(x => x.Key, x => (object)x.Value);
                     var result = await _tool.CallAsync(arguments, cancellationToken: timeoutSource.Token);
-                    var content = ToolHelper.Truncate(GetContent(result, settings), MaxResultChars, out _);
+                    var content = ToolHelper.Truncate(GetContent(result, Settings), MaxResultChars, out _);
                     if (result.IsError == true)
                         return $"[Error] {Name} tool failed to execute, Error: {content}";
 
@@ -184,7 +158,7 @@ namespace Amuse.App.Tools
             }
 
             if (builder.Length == 0 && result.StructuredContent != null)
-                builder.Append(JsonSerializer.Serialize(result.StructuredContent));
+                builder.Append(JsonSerializer.Serialize(result.StructuredContent, Json.ToolResultOptions));
 
             return builder.ToString();
         }

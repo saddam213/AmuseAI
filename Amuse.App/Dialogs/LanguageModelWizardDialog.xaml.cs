@@ -213,11 +213,25 @@ namespace Amuse.App.Dialogs
             _selectedTemplate.ModelParams = _selectedTemplateOption.ModelParams;
             _selectedTemplate.DefaultOptions.MaxLength = _selectedTemplateOption.ModelMaxLength;
             _selectedTemplate.Checkpoint.Type = _selectedCheckpointType.Value;
-            _selectedTemplate.Checkpoint.MemorySize = Utils.GetMemorySize(_selectedTemplate.ModelParams, _selectedCheckpointType.Value);
+            _selectedTemplate.Checkpoint.MemorySize = GetMemorySize();
             _selectedTemplate.Initialize(Settings);
             Settings.LanguageModels.Add(_selectedTemplate);
             await _downloadService.PromptDownloadAsync(_selectedTemplate);
             await base.SaveAsync();
+        }
+
+
+        /// <summary>
+        /// Gets the memory size in GB of the new model, from the header of its GGUF file for a local file, otherwise from the parameter count
+        /// and data type of the selected template option.
+        /// </summary>
+        private float GetMemorySize()
+        {
+            var memorySize = _selectedTemplate.Checkpoint.GetMemorySize(Settings, Settings.DirectoryLangaugeModel, LanguageMemorySize.CatalogContextSize);
+            if (memorySize is null)
+                return Utils.GetMemorySize(_selectedTemplate.ModelParams, _selectedCheckpointType.Value);
+
+            return MathF.Ceiling(memorySize.TotalSize);
         }
 
 

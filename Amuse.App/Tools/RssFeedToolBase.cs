@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Xml.Linq;
@@ -11,6 +12,14 @@ namespace Amuse.App.Tools
     public abstract class RssFeedToolBase : ToolCallBase
     {
         private const int MaxDescriptionLength = 500;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RssFeedToolBase"/> class.
+        /// </summary>
+        /// <param name="settings">The settings.</param>
+        /// <param name="httpClient">The HTTP client.</param>
+        protected RssFeedToolBase(Settings settings, HttpClient httpClient)
+            : base(settings, httpClient) { }
 
         /// <summary>
         /// Gets the feed items.

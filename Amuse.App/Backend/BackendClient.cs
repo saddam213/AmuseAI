@@ -1,6 +1,7 @@
 ﻿using Amuse.App.Common;
 using Amuse.App.Resources;
 using Amuse.App.Services;
+using Amuse.App.Tools;
 using Amuse.Common;
 using Amuse.Common.Config;
 using Amuse.Common.Message;
@@ -16,6 +17,7 @@ using System.Threading.Tasks;
 using TensorStack.Common;
 using TensorStack.Common.Tensor;
 using TensorStack.Common.Video;
+using TensorStack.LlamaCpp.Tools;
 using TensorStack.Media;
 using TensorStack.Media.Audio;
 using TensorStack.Media.Video;
@@ -338,16 +340,13 @@ namespace Amuse.App.Runtime
                     generateOptions.InputAudios.Add(await inputAudios.GetAsync(DefaultOptions.SampleRate, DefaultOptions.Channels));
                 }
 
-                var selectedTools = Array.Empty<string>();
+                var tools = Array.Empty<ToolCallBase>();
                 if (DefaultOptions.IsToolCallsSupported && options.IsToolCallsEnabled)
-                {
-                    selectedTools = options.SelectedTools.ToArray();
-                    generateOptions.Tools = ToolService.GetTools(options);
-                }
+                    tools = ToolService.GetTools(options);
 
                 using (CancellationTokenSource = new CancellationTokenSource())
                 {
-                    var pipelineResult = await GenerateTextLoopAsync(generateOptions, selectedTools, CancellationTokenSource.Token);
+                    var pipelineResult = await GenerateTextLoopAsync(generateOptions, tools, options.OutputFiles ?? [], CancellationTokenSource.Token);
                     foreach (var beamResult in pipelineResult)
                     {
                         textResult.Results.Add(beamResult);
@@ -444,37 +443,35 @@ namespace Amuse.App.Runtime
 
 
         /// <summary>
-        /// Generate text with tool loop
+        /// Generate text with tool loop, the loop of the <see cref="ToolPipeline"/> with each generation a request to the host.
         /// </summary>
         /// <param name="options">The options.</param>
-        /// <param name="selectedTools">The tools the user enabled.</param>
+        /// <param name="tools">The tools the user enabled.</param>
+        /// <param name="files">The list the files saved by the tool calls are added to.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
-        private async Task<IReadOnlyList<TextInput>> GenerateTextLoopAsync(Amuse.Common.GenerateTextOptions options, IReadOnlyCollection<string> selectedTools, CancellationToken cancellationToken)
+        private async Task<IReadOnlyList<TextInput>> GenerateTextLoopAsync(Amuse.Common.GenerateTextOptions options, IReadOnlyList<ToolCallBase> tools, List<string> files, CancellationToken cancellationToken)
         {
-            var textResult = await PipelineClient.GenerateTextAsync(options);
-            var maxToolRounds = Math.Max(1, Settings.MaxToolRounds);
-            for (int round = 0; round < maxToolRounds; round++)
+            if (tools.Count == 0)
+                return await PipelineClient.GenerateTextAsync(options);
+
+            var textResult = default(IReadOnlyList<TextInput>);
+            var toolPipeline = new ToolPipeline(tools, Logger)
             {
-                if (selectedTools.Count == 0 || !ToolService.IsToolResponse(textResult))
-                    return textResult;
-
-                var toolResponse = ToolService.ParseResponse(textResult, selectedTools);
-                if (toolResponse == null || toolResponse.IsEmpty)
-                    return textResult;
-
-                options.Conversation.Add(new ConversationMessage(ConversationRole.Assistant, "", default, default, toolResponse.ToolCalls));
-                foreach (var tool in toolResponse.Tools)
+                MaxRounds = Settings.MaxToolRounds,
+                ContextSize = Pipeline?.ExecutionOptions?.ContextSize ?? 0
+            };
+            var toolResult = await toolPipeline.RunAsync(async (request, token) =>
+            {
+                foreach (var message in request.Messages)
                 {
-                    cancellationToken.ThrowIfCancellationRequested();
-                    var content = await tool.ExecuteAsync(Settings, cancellationToken);
-                    options.Conversation.Add(new ConversationMessage(ConversationRole.Tool, content, default, default, default));
+                    options.Conversation.Add(new ConversationMessage((ConversationRole)(int)message.Role, message.Content, default, default, message.ToolCalls));
                 }
 
-                cancellationToken.ThrowIfCancellationRequested();
+                options.Tools = request.Tools;
                 textResult = await PipelineClient.GenerateTextAsync(options);
-            }
-
-            Logger.LogWarning("[BackendClient] [GenerateText] Tool call limit reached, Rounds: {Rounds}", maxToolRounds);
+                return textResult.FirstOrDefault();
+            }, cancellationToken);
+            files.AddRange(toolResult?.OutputFiles ?? []);
             return textResult;
         }
 
@@ -1123,7 +1120,7 @@ namespace Amuse.App.Runtime
                 Pipeline = model.Pipeline,
                 ModelType = model.ModelType,
                 ProcessType = Pipeline.ProcessType,
-                MemoryMode = GetMemoryMode(model.GetMemorySize(Pipeline.CheckpointType)),
+                MemoryMode = GetMemoryMode(model),
                 LoraAdapters = GetLoraAdapters(),
                 CheckpointConfig = GetCheckpoint(model.GetCheckpoint(Pipeline.CheckpointType), Settings.DirectoryLangaugeModel),
                 ExecutionOptions = GetExecutionOptions()
@@ -1169,14 +1166,31 @@ namespace Amuse.App.Runtime
 
 
         /// <summary>
-        /// Gets the backend memory mode, resolving Auto from the model memory size and device memory.
+        /// Gets the backend memory mode of a language model, resolving Auto from the memory of its installed files and of the llama.cpp cache
+        /// for the context size, or from its memory size when its files can not be read.
+        /// </summary>
+        /// <param name="model">The language model.</param>
+        private MemoryModeType GetMemoryMode(LanguageModel model)
+        {
+            var contextSize = Pipeline.ExecutionOptions?.ContextSize ?? ExecutionOptionsModel.DefaultContextSize;
+            var memorySize = model.GetCheckpoint(Pipeline.CheckpointType)?.GetMemorySize(Settings, Settings.DirectoryLangaugeModel, contextSize);
+            if (memorySize is null)
+                return GetMemoryMode(model.GetMemorySize(Pipeline.CheckpointType));
+
+            return GetMemoryMode(memorySize.ModelSize, memorySize.CacheSize);
+        }
+
+
+        /// <summary>
+        /// Gets the backend memory mode, resolving Auto from the model memory size, the cache memory size and device memory.
         /// </summary>
         /// <param name="memorySize">The model memory size in GB.</param>
-        private MemoryModeType GetMemoryMode(float memorySize)
+        /// <param name="cacheSize">The size in GB of a cache that Medium keeps in system memory.</param>
+        private MemoryModeType GetMemoryMode(float memorySize, float cacheSize = 0)
         {
             var memoryMode = Pipeline.MemoryMode;
             if (memoryMode == MemoryMode.Auto)
-                memoryMode = Extensions.ResolveMemoryMode(memorySize, Pipeline.Device.MemoryGB);
+                memoryMode = Extensions.ResolveMemoryMode(memorySize, cacheSize, Pipeline.Device.MemoryGB);
 
             return memoryMode switch
             {

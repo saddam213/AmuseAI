@@ -261,6 +261,12 @@
   <data name="ToolTip_Text_ThinkingShow" xml:space="preserve">
     <value>Mostrar conteúdo do raciocínio</value>
   </data>
+  <data name="ToolTip_Text_ThinkingPanelHide" xml:space="preserve">
+    <value>Ocultar raciocínio e chamadas de ferramentas</value>
+  </data>
+  <data name="ToolTip_Text_ThinkingPanelShow" xml:space="preserve">
+    <value>Mostrar raciocínio e chamadas de ferramentas</value>
+  </data>
   <data name="ToolTip_Theme" xml:space="preserve">
     <value>Reinicie o Amuse para aplicar o tema.</value>
   </data>
@@ -515,5 +521,29 @@
   </data>
   <data name="ToolTip_PresetCancel" xml:space="preserve">
     <value>Cancelar</value>
+  </data>
+  <data name="ToolTip_Slideshow_MoveLeft" xml:space="preserve">
+    <value>Mover slide para antes</value>
+  </data>
+  <data name="ToolTip_Slideshow_MoveRight" xml:space="preserve">
+    <value>Mover slide para depois</value>
+  </data>
+  <data name="ToolTip_Slideshow_Remove" xml:space="preserve">
+    <value>Remover slides selecionados</value>
+  </data>
+  <data name="ToolTip_Slideshow_RemoveAudio" xml:space="preserve">
+    <value>Remover áudio</value>
+  </data>
+  <data name="ToolTip_Slideshow_AudioTrack" xml:space="preserve">
+    <value>Faixa de áudio</value>
+  </data>
+  <data name="ToolTip_Slideshow_ImageTrack" xml:space="preserve">
+    <value>Faixa de imagens</value>
+  </data>
+  <data name="ToolTip_Slideshow_OverlayTrack" xml:space="preserve">
+    <value>Faixa de sobreposição</value>
+  </data>
+  <data name="ToolTip_BlockedFileTypes" xml:space="preserve">
+    <value>Tipos de arquivo que o botão Abrir de um arquivo salvo não abrirá, separados por vírgulas</value>
   </data>
 </root>

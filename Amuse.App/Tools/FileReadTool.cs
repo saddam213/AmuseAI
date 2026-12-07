@@ -1,10 +1,13 @@
 ﻿using Amuse.App.Resources;
 using Amuse.App.Services;
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Net.Http;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using TensorStack.LlamaCpp.Tools;
 using TensorStack.WPF.Controls;
 
 namespace Amuse.App.Tools
@@ -14,6 +17,14 @@ namespace Amuse.App.Tools
         private const long MaxTextFileSize = 20 * 1024 * 1024;
         private const long MaxDocumentFileSize = 100 * 1024 * 1024;
         private const int BinaryCheckSize = 8192;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="FileReadTool"/> class.
+        /// </summary>
+        /// <param name="settings">The settings.</param>
+        /// <param name="httpClient">The HTTP client.</param>
+        public FileReadTool(Settings settings, HttpClient httpClient)
+            : base(settings, httpClient) { }
 
         /// <summary>
         /// Gets the tool name.
@@ -51,58 +62,40 @@ namespace Amuse.App.Tools
         public override int DisplayOrder => 11;
 
         /// <summary>
-        /// Gets the tool schema.
+        /// Gets the instructions on when to use the tool.
         /// </summary>
-        public override string Schema => $$"""
-        {
-            "type": "function",
-            "function": {
-                "name": "{{Name}}",
-                "description": "{{Description}} Use this tool when you need to read, summarize or answer questions about a file. Use file_search first if you do not know the full path. For long files, read further by passing the returned NextOffset as offset.",
-                "parameters": {
-                    "type": "object",
-                    "properties": {
-                        "path": {
-                            "type": "string",
-                            "description": "The full path of the file to read."
-                        },
-                        "offset": {
-                            "type": "integer",
-                            "description": "The character offset to start reading from.",
-                            "default": 0
-                        },
-                        "max_chars": {
-                            "type": "integer",
-                            "description": "The maximum number of characters to return.",
-                            "default": 16000
-                        }
-                    },
-                    "required": ["path"]
-                }
-            }
-        }
-        """;
+        public override string Instructions => "Use this tool when you need to read, summarize or answer questions about a file. Use file_search first if you do not know the full path. For long files, read further by passing the returned NextOffset as offset.";
+
+        /// <summary>
+        /// Gets the parameters of the tool.
+        /// </summary>
+        public override IReadOnlyList<ToolParameter> Parameters { get; } =
+        [
+            new ToolParameter("path", ToolParameterType.String, "The full path of the file to read.", true),
+            new ToolParameter("offset", ToolParameterType.Integer, "The character offset to start reading from.") { DefaultValue = 0 },
+            new ToolParameter("max_chars", ToolParameterType.Integer, "The maximum number of characters to return.") { DefaultValue = 16000 }
+        ];
 
         /// <summary>
         /// Executes the tool.
         /// </summary>
-        /// <param name="settings">The settings.</param>
+        /// <param name="call">The call with the arguments of the model.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
-        public override async Task<string> ExecuteAsync(Settings settings, CancellationToken cancellationToken = default)
+        public override async Task<string> ExecuteAsync(ToolCall call, CancellationToken cancellationToken = default)
         {
             try
             {
                 // Arguments
-                var path = ToolHelper.GetLocalPath(GetArgument<string>("path"));
-                var offset = Math.Max(0, GetArgumentOrDefault("offset", 0));
-                var maxChars = Math.Clamp(GetArgumentOrDefault("max_chars", 16000), 500, 100000);
+                var path = ToolHelper.GetLocalPath(call.GetArgument<string>("path"));
+                var offset = Math.Max(0, call.GetArgumentOrDefault("offset", 0));
+                var maxChars = Math.Clamp(call.GetArgumentOrDefault("max_chars", 16000), 500, 100000);
 
                 var fileInfo = new FileInfo(path);
                 if (!fileInfo.Exists)
                     throw new FileNotFoundException($"File '{path}' not found.");
 
                 // Access, file contents can be sent on by other tools
-                await CheckDangerousAccess(settings, string.Format(AppDefault.ToolActionReadFile, fileInfo.FullName));
+                await CheckDangerousAccess(string.Format(AppDefault.ToolActionReadFile, fileInfo.FullName));
 
                 // Read
                 var text = await ReadTextAsync(fileInfo, cancellationToken);

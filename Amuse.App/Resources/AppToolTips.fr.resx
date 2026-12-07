@@ -261,6 +261,12 @@
   <data name="ToolTip_Text_ThinkingShow" xml:space="preserve">
     <value>Afficher la réflexion</value>
   </data>
+  <data name="ToolTip_Text_ThinkingPanelHide" xml:space="preserve">
+    <value>Masquer la réflexion et les appels d'outils</value>
+  </data>
+  <data name="ToolTip_Text_ThinkingPanelShow" xml:space="preserve">
+    <value>Afficher la réflexion et les appels d'outils</value>
+  </data>
   <data name="ToolTip_Theme" xml:space="preserve">
     <value>Redémarrez Amuse pour appliquer le thème.</value>
   </data>
@@ -515,5 +521,29 @@
   </data>
   <data name="ToolTip_PresetCancel" xml:space="preserve">
     <value>Annuler</value>
+  </data>
+  <data name="ToolTip_Slideshow_MoveLeft" xml:space="preserve">
+    <value>Déplacer la diapositive avant</value>
+  </data>
+  <data name="ToolTip_Slideshow_MoveRight" xml:space="preserve">
+    <value>Déplacer la diapositive après</value>
+  </data>
+  <data name="ToolTip_Slideshow_Remove" xml:space="preserve">
+    <value>Supprimer les diapositives sélectionnées</value>
+  </data>
+  <data name="ToolTip_Slideshow_RemoveAudio" xml:space="preserve">
+    <value>Supprimer l'audio</value>
+  </data>
+  <data name="ToolTip_Slideshow_AudioTrack" xml:space="preserve">
+    <value>Piste audio</value>
+  </data>
+  <data name="ToolTip_Slideshow_ImageTrack" xml:space="preserve">
+    <value>Piste d'images</value>
+  </data>
+  <data name="ToolTip_Slideshow_OverlayTrack" xml:space="preserve">
+    <value>Piste de superposition</value>
+  </data>
+  <data name="ToolTip_BlockedFileTypes" xml:space="preserve">
+    <value>Types de fichiers que le bouton Ouvrir d'un fichier enregistré n'ouvrira pas, séparés par des virgules</value>
   </data>
 </root>

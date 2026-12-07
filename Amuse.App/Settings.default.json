@@ -51,11 +51,11 @@
       "Backend": "StableDiffusionCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 1187,
+      "Version": 1198,
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1187-5fdf590/sd-master-5fdf590-bin-win-vulkan-x64.zip"
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1198-c7e2aaa/sd-master-c7e2aaa-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -68,12 +68,12 @@
       "Backend": "StableDiffusionCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 1187,
+      "Version": 1198,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1187-5fdf590/sd-master-5fdf590-bin-win-vulkan-x64.zip"
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1198-c7e2aaa/sd-master-c7e2aaa-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -86,12 +86,12 @@
       "Backend": "StableDiffusionCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 1187,
+      "Version": 1198,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1187-5fdf590/sd-master-5fdf590-bin-win-vulkan-x64.zip"
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1198-c7e2aaa/sd-master-c7e2aaa-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -104,13 +104,13 @@
       "Backend": "StableDiffusionCpp",
       "Environment": "cuda",
       "HostVersion": "CUDA",
-      "Version": 1187,
+      "Version": 1198,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1187-5fdf590/cudart-sd-bin-win-cu12-x64.zip",
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1187-5fdf590/sd-master-5fdf590-bin-win-cuda12-x64.zip"
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1198-c7e2aaa/cudart-sd-bin-win-cu12-x64.zip",
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1198-c7e2aaa/sd-master-c7e2aaa-bin-win-cuda12-x64.zip"
       ]
     },
     {
@@ -123,11 +123,11 @@
       "Backend": "StableDiffusionCpp",
       "Environment": "rocm",
       "HostVersion": "ROCM",
-      "Version": 1187,
+      "Version": 1198,
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1187-5fdf590/sd-master-5fdf590-bin-win-rocm-10.1.0-x64.zip",
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1198-c7e2aaa/sd-master-c7e2aaa-bin-win-rocm-10.1.0-x64.zip",
         "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-multiarch-10.1.0.tar.gz"
       ]
     },
@@ -1056,6 +1056,12 @@
       "Link": "https://huggingface.co/linoyts"
     },
     {
+      "Key": "LiquidAI",
+      "Name": "Liquid AI",
+      "Link": "https://huggingface.co/LiquidAI",
+      "Icon": "LiquidAI.png"
+    },
+    {
       "Key": "lodestones",
       "Name": "rock",
       "Link": "https://huggingface.co/lodestones",
@@ -1093,6 +1099,12 @@
       "Name": "LongCat",
       "Link": "https://huggingface.co/meituan-longcat",
       "Icon": "meituan-longcat.png"
+    },
+    {
+      "Key": "meta-models",
+      "Name": "Meta",
+      "Link": "https://huggingface.co/meta-models",
+      "Icon": "meta-models.png"
     },
     {
       "Key": "MicksHF",
@@ -1551,6 +1563,12 @@
       "Name": "TheMisto.ai",
       "Link": "https://huggingface.co/TheMistoAI",
       "Icon": "TheMistoAI.png"
+    },
+    {
+      "Key": "thinkingmachines",
+      "Name": "Thinking Machines Lab",
+      "Link": "https://huggingface.co/thinkingmachines",
+      "Icon": "thinkingmachines.png"
     },
     {
       "Key": "tianweiy",
@@ -43148,7 +43166,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 10,
+          "MemorySize": 11,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43400,7 +43418,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 6,
+          "MemorySize": 7,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43422,7 +43440,7 @@
         },
         {
           "Type": "Q4_K",
-          "MemorySize": 4,
+          "MemorySize": 5,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43480,7 +43498,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 9,
+          "MemorySize": 10,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43493,7 +43511,7 @@
         },
         {
           "Type": "Q4_K",
-          "MemorySize": 6,
+          "MemorySize": 7,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43541,7 +43559,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 9,
+          "MemorySize": 11,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43563,7 +43581,7 @@
         },
         {
           "Type": "Q4_K",
-          "MemorySize": 6,
+          "MemorySize": 8,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43621,7 +43639,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 16,
+          "MemorySize": 17,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43634,7 +43652,7 @@
         },
         {
           "Type": "Q4_K",
-          "MemorySize": 10,
+          "MemorySize": 11,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43682,7 +43700,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 36,
+          "MemorySize": 35,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43743,7 +43761,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 30,
+          "MemorySize": 29,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43823,7 +43841,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 30,
+          "MemorySize": 29,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43926,7 +43944,7 @@
         },
         {
           "Type": "Q4_0",
-          "MemorySize": 18,
+          "MemorySize": 17,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43984,7 +44002,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 38,
+          "MemorySize": 47,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44008,7 +44026,7 @@
         },
         {
           "Type": "Q4_K",
-          "MemorySize": 30,
+          "MemorySize": 32,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44032,7 +44050,7 @@
         },
         {
           "Type": "Q2_K",
-          "MemorySize": 22,
+          "MemorySize": 28,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44092,7 +44110,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 14,
+          "MemorySize": 16,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44114,7 +44132,7 @@
         },
         {
           "Type": "Q4_0",
-          "MemorySize": 9,
+          "MemorySize": 10,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44176,7 +44194,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 35,
+          "MemorySize": 39,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44198,7 +44216,7 @@
         },
         {
           "Type": "Q4_0",
-          "MemorySize": 20,
+          "MemorySize": 25,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44283,7 +44301,7 @@
         },
         {
           "Type": "Q4_0",
-          "MemorySize": 16,
+          "MemorySize": 17,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44345,7 +44363,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 34,
+          "MemorySize": 32,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44358,7 +44376,7 @@
         },
         {
           "Type": "Q6_K",
-          "MemorySize": 27,
+          "MemorySize": 25,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44371,7 +44389,7 @@
         },
         {
           "Type": "Q4_K",
-          "MemorySize": 20,
+          "MemorySize": 19,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44419,7 +44437,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 39,
+          "MemorySize": 36,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44441,7 +44459,7 @@
         },
         {
           "Type": "Q6_K",
-          "MemorySize": 31,
+          "MemorySize": 29,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44463,7 +44481,7 @@
         },
         {
           "Type": "Q4_K",
-          "MemorySize": 24,
+          "MemorySize": 23,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44521,7 +44539,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 39,
+          "MemorySize": 36,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44543,7 +44561,7 @@
         },
         {
           "Type": "Q6_K",
-          "MemorySize": 32,
+          "MemorySize": 29,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44565,7 +44583,7 @@
         },
         {
           "Type": "Q4_K",
-          "MemorySize": 24,
+          "MemorySize": 23,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44607,6 +44625,789 @@
         "License": "Apache 2.0",
         "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
         "SourceLink": "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF"
+      }
+    },
+    {
+      "Id": 870,
+      "Backend": "LlamaCpp",
+      "Name": "Granite 4.2 3B",
+      "Template": "Granite42_IT",
+      "Pipeline": "Granite4Pipeline",
+      "ModelType": "Base",
+      "ModelSize": 4,
+      "ModelParams": 3,
+      "MediaType": "Text",
+      "ProcessTypes": [ "TextToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q8_0",
+          "MemorySize": 5,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Granite-4.2-3B-GGUF",
+            "MainFile": "granite-4.2-3b-Q8_0.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF/resolve/main/granite-4.2-3b-Q8_0.gguf"
+            ]
+          }
+        },
+        {
+          "Type": "Q4_K",
+          "MemorySize": 4,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Granite-4.2-3B-GGUF",
+            "MainFile": "granite-4.2-3b-Q4_K_M.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF/resolve/main/granite-4.2-3b-Q4_K_M.gguf"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 131072,
+        "Beams": 1,
+        "TopK": 50,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 1,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "IsToolCallsSupported": true
+      },
+      "Link": "https://huggingface.co/ibm-granite/granite-4.2-3b",
+      "Metadata": {
+        "Publisher": "ibm-granite",
+        "License": "Apache 2.0",
+        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
+        "SourceLink": "https://huggingface.co/ibm-granite/granite-4.2-3b-GGUF"
+      }
+    },
+    {
+      "Id": 871,
+      "Backend": "LlamaCpp",
+      "Name": "Granite 4.2 8B",
+      "Template": "Granite42_IT",
+      "Pipeline": "Granite4Pipeline",
+      "ModelType": "Base",
+      "ModelSize": 10,
+      "ModelParams": 8,
+      "MediaType": "Text",
+      "ProcessTypes": [ "TextToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q8_0",
+          "MemorySize": 11,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Granite-4.2-8B-GGUF",
+            "MainFile": "granite-4.2-8b-Q8_0.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/ibm-granite/granite-4.2-8b-GGUF/resolve/main/granite-4.2-8b-Q8_0.gguf"
+            ]
+          }
+        },
+        {
+          "Type": "Q4_K",
+          "MemorySize": 7,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Granite-4.2-8B-GGUF",
+            "MainFile": "granite-4.2-8b-Q4_K_M.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/ibm-granite/granite-4.2-8b-GGUF/resolve/main/granite-4.2-8b-Q4_K_M.gguf"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 131072,
+        "Beams": 1,
+        "TopK": 50,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 1,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "IsToolCallsSupported": true
+      },
+      "Link": "https://huggingface.co/ibm-granite/granite-4.2-8b",
+      "Metadata": {
+        "Publisher": "ibm-granite",
+        "License": "Apache 2.0",
+        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
+        "SourceLink": "https://huggingface.co/ibm-granite/granite-4.2-8b-GGUF"
+      }
+    },
+    {
+      "Id": 872,
+      "Backend": "LlamaCpp",
+      "Name": "Granite 4.2 30B",
+      "Template": "Granite42_IT",
+      "Pipeline": "Granite4Pipeline",
+      "ModelType": "Base",
+      "ModelSize": 32,
+      "ModelParams": 30,
+      "MediaType": "Text",
+      "ProcessTypes": [ "TextToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q8_0",
+          "MemorySize": 32,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Granite-4.2-30B-GGUF",
+            "MainFile": "granite-4.2-30b-Q8_0.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/ibm-granite/granite-4.2-30b-GGUF/resolve/main/granite-4.2-30b-Q8_0.gguf"
+            ]
+          }
+        },
+        {
+          "Type": "Q4_K",
+          "MemorySize": 20,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Granite-4.2-30B-GGUF",
+            "MainFile": "granite-4.2-30b-Q4_K_M.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/ibm-granite/granite-4.2-30b-GGUF/resolve/main/granite-4.2-30b-Q4_K_M.gguf"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 131072,
+        "Beams": 1,
+        "TopK": 50,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 1,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "IsToolCallsSupported": true
+      },
+      "Link": "https://huggingface.co/ibm-granite/granite-4.2-30b",
+      "Metadata": {
+        "Publisher": "ibm-granite",
+        "License": "Apache 2.0",
+        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
+        "SourceLink": "https://huggingface.co/ibm-granite/granite-4.2-30b-GGUF"
+      }
+    },
+    {
+      "Id": 873,
+      "Backend": "LlamaCpp",
+      "Name": "Nemotron 3.5 Lightning 30B A3B",
+      "Template": "Nemotron35_IT",
+      "Pipeline": "Nemotron3Pipeline",
+      "ModelType": "Base",
+      "ModelSize": 34,
+      "ModelParams": 30,
+      "MediaType": "Text",
+      "ProcessTypes": [ "TextToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q8_0",
+          "MemorySize": 32,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Nemotron-3.5-Lightning-30B-A3B-GGUF",
+            "MainFile": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q8_0.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q8_0.gguf"
+            ]
+          }
+        },
+        {
+          "Type": "Q4_0",
+          "MemorySize": 19,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Nemotron-3.5-Lightning-30B-A3B-GGUF",
+            "MainFile": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q4_0.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q4_0.gguf"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 262144,
+        "Beams": 1,
+        "TopK": 50,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 1,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "IsToolCallsSupported": true
+      },
+      "Link": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+      "Metadata": {
+        "Publisher": "nvidia",
+        "License": "OpenMDW 1.1",
+        "LicenseLink": "https://openmdw.ai/license/1-1/",
+        "SourceLink": "https://huggingface.co/ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF"
+      }
+    },
+    {
+      "Id": 874,
+      "Backend": "LlamaCpp",
+      "Name": "Nemotron 3.5 Bolt 74B A9B",
+      "Template": "Nemotron35_VL",
+      "Pipeline": "Nemotron3Pipeline",
+      "ModelType": "Vision",
+      "ModelSize": 23,
+      "ModelParams": 74,
+      "MediaType": "Text",
+      "ProcessTypes": [ "TextToText", "ImageToText" ],
+      "Checkpoints": [
+        {
+          "Type": "IQ2_XXS",
+          "MemorySize": 23,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Nemotron-3.5-Bolt-74B-A9B-GGUF",
+            "MainFile": "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF/resolve/main/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.gguf"
+            ]
+          },
+          "TextModel2": {
+            "Name": "TextEncoder2",
+            "Type": "OnlineFolder",
+            "Folder": "Nemotron-3.5-Bolt-74B-A9B-GGUF",
+            "MainFile": "mmproj-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF/resolve/main/mmproj-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.gguf"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 262144,
+        "Beams": 1,
+        "TopK": 50,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 1,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "InputImageMaxCount": 8,
+        "IsToolCallsSupported": true
+      },
+      "Link": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16",
+      "Metadata": {
+        "Publisher": "nvidia",
+        "License": "OpenMDW 1.1",
+        "LicenseLink": "https://openmdw.ai/license/1-1/",
+        "SourceLink": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF"
+      }
+    },
+    {
+      "Id": 875,
+      "Backend": "LlamaCpp",
+      "Name": "LFM3 1.7B",
+      "Template": "LFM3_IT",
+      "Pipeline": "LFM3Pipeline",
+      "ModelType": "Base",
+      "ModelSize": 2,
+      "ModelParams": 1.7,
+      "MediaType": "Text",
+      "ProcessTypes": [ "TextToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q8_0",
+          "MemorySize": 3,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "LFM3-1.7B-GGUF",
+            "MainFile": "LFM3-1.7B-Q8_0.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-Q8_0.gguf"
+            ]
+          }
+        },
+        {
+          "Type": "Q4_K",
+          "MemorySize": 2,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "LFM3-1.7B-GGUF",
+            "MainFile": "LFM3-1.7B-Q4_K_M.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/main/LFM3-1.7B-Q4_K_M.gguf"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 262144,
+        "Beams": 1,
+        "TopK": 50,
+        "TopP": 1,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1.1,
+        "Temperature": 0.1,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "IsToolCallsSupported": true
+      },
+      "Link": "https://huggingface.co/LiquidAI/LFM3-1.7B",
+      "Metadata": {
+        "Publisher": "LiquidAI",
+        "License": "LFM Open License 1.0",
+        "LicenseLink": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/main/LICENSE",
+        "SourceLink": "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF"
+      }
+    },
+    {
+      "Id": 876,
+      "Backend": "LlamaCpp",
+      "Name": "LFM3 VL 2B",
+      "Template": "LFM3_VL",
+      "Pipeline": "LFM3Pipeline",
+      "ModelType": "Vision",
+      "ModelSize": 2,
+      "ModelParams": 2,
+      "MediaType": "Text",
+      "ProcessTypes": [ "TextToText", "ImageToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q8_0",
+          "MemorySize": 3,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "LFM3-VL-2B-GGUF",
+            "MainFile": "LFM3-VL-2B-Q8_0.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/resolve/main/LFM3-VL-2B-Q8_0.gguf"
+            ]
+          },
+          "TextModel2": {
+            "Name": "TextEncoder2",
+            "Type": "OnlineFolder",
+            "Folder": "LFM3-VL-2B-GGUF",
+            "MainFile": "mmproj-LFM3-VL-2B-Q8_0.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/resolve/main/mmproj-LFM3-VL-2B-Q8_0.gguf"
+            ]
+          }
+        },
+        {
+          "Type": "Q4_K",
+          "MemorySize": 2,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "LFM3-VL-2B-GGUF",
+            "MainFile": "LFM3-VL-2B-Q4_K_M.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/resolve/main/LFM3-VL-2B-Q4_K_M.gguf"
+            ]
+          },
+          "TextModel2": {
+            "Name": "TextEncoder2",
+            "Type": "OnlineFolder",
+            "Folder": "LFM3-VL-2B-GGUF",
+            "MainFile": "mmproj-LFM3-VL-2B-Q8_0.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/resolve/main/mmproj-LFM3-VL-2B-Q8_0.gguf"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 128000,
+        "Beams": 1,
+        "TopK": 50,
+        "TopP": 1,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1.1,
+        "Temperature": 0.1,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "InputImageMaxCount": 8,
+        "IsToolCallsSupported": true
+      },
+      "Link": "https://huggingface.co/LiquidAI/LFM3-VL-2B",
+      "Metadata": {
+        "Publisher": "LiquidAI",
+        "License": "LFM Open License 1.0",
+        "LicenseLink": "https://huggingface.co/LiquidAI/LFM3-1.7B/blob/main/LICENSE",
+        "SourceLink": "https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF"
+      }
+    },
+    {
+      "Id": 877,
+      "Backend": "LlamaCpp",
+      "Name": "gpt-oss 20B",
+      "Template": "GptOss_IT",
+      "Pipeline": "GptOssPipeline",
+      "ModelType": "Base",
+      "ModelSize": 13,
+      "ModelParams": 20,
+      "MediaType": "Text",
+      "ProcessTypes": [ "TextToText" ],
+      "Checkpoints": [
+        {
+          "Type": "MXFP4",
+          "MemorySize": 13,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "gpt-oss-20b-GGUF",
+            "MainFile": "gpt-oss-20b-MXFP4.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/ggml-org/gpt-oss-20b-GGUF/resolve/main/gpt-oss-20b-MXFP4.gguf"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 131072,
+        "Beams": 1,
+        "TopK": 50,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 1,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "IsToolCallsSupported": true
+      },
+      "Link": "https://huggingface.co/openai/gpt-oss-20b",
+      "Metadata": {
+        "Publisher": "openai",
+        "License": "Apache 2.0",
+        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
+        "SourceLink": "https://huggingface.co/ggml-org/gpt-oss-20b-GGUF"
+      }
+    },
+    {
+      "Id": 878,
+      "Backend": "LlamaCpp",
+      "Name": "gpt-oss 120B",
+      "Template": "GptOss_IT",
+      "Pipeline": "GptOssPipeline",
+      "ModelType": "Base",
+      "ModelSize": 64,
+      "ModelParams": 120,
+      "MediaType": "Text",
+      "ProcessTypes": [ "TextToText" ],
+      "Checkpoints": [
+        {
+          "Type": "MXFP4",
+          "MemorySize": 61,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "gpt-oss-120b-GGUF",
+            "MainFile": "gpt-oss-120b-MXFP4.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/ggml-org/gpt-oss-120b-GGUF/resolve/main/gpt-oss-120b-MXFP4.gguf"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 131072,
+        "Beams": 1,
+        "TopK": 50,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 1,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "IsToolCallsSupported": true
+      },
+      "Link": "https://huggingface.co/openai/gpt-oss-120b",
+      "Metadata": {
+        "Publisher": "openai",
+        "License": "Apache 2.0",
+        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
+        "SourceLink": "https://huggingface.co/ggml-org/gpt-oss-120b-GGUF"
+      }
+    },
+    {
+      "Id": 879,
+      "Backend": "LlamaCpp",
+      "Name": "Muse Glimmer 30B",
+      "Template": "MuseGlimmer_IT",
+      "Pipeline": "MusePipeline",
+      "ModelType": "Vision",
+      "ModelSize": 30,
+      "ModelParams": 30,
+      "MediaType": "Text",
+      "ProcessTypes": [ "TextToText", "ImageToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q8_0",
+          "MemorySize": 31,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Muse-Glimmer-30B-GGUF",
+            "MainFile": "Muse-Glimmer-30B-Q8_0.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/unsloth/Muse-Glimmer-30B-GGUF/resolve/main/Muse-Glimmer-30B-Q8_0.gguf"
+            ]
+          },
+          "TextModel2": {
+            "Name": "TextEncoder2",
+            "Type": "OnlineFolder",
+            "Folder": "Muse-Glimmer-30B-GGUF",
+            "MainFile": "mmproj-Muse-Glimmer-30B-Q8_0.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/unsloth/Muse-Glimmer-30B-GGUF/resolve/main/mmproj-Muse-Glimmer-30B-Q8_0.gguf"
+            ]
+          }
+        },
+        {
+          "Type": "Q4_K",
+          "MemorySize": 18,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Muse-Glimmer-30B-GGUF",
+            "MainFile": "Muse-Glimmer-30B-KQuant-17GB-Q4_K_M.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/meta-models/Muse-Glimmer-30B-GGUF/resolve/main/Muse-Glimmer-30B-KQuant-17GB-Q4_K_M.gguf"
+            ]
+          },
+          "TextModel2": {
+            "Name": "TextEncoder2",
+            "Type": "OnlineFolder",
+            "Folder": "Muse-Glimmer-30B-GGUF",
+            "MainFile": "mmproj-Muse-Glimmer-30B-Q4_K_M.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/meta-models/Muse-Glimmer-30B-GGUF/resolve/main/mmproj-Muse-Glimmer-30B-Q4_K_M.gguf"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 131072,
+        "Beams": 1,
+        "TopK": 64,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 1,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "InputImageMaxCount": 8,
+        "IsToolCallsSupported": true
+      },
+      "Link": "https://huggingface.co/meta-models/Muse-Glimmer-30B",
+      "Metadata": {
+        "Publisher": "meta-models",
+        "License": "Apache 2.0",
+        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
+        "SourceLink": "https://huggingface.co/meta-models/Muse-Glimmer-30B-GGUF"
+      }
+    },
+    {
+      "Id": 880,
+      "Backend": "LlamaCpp",
+      "Name": "Inkling 2 Mini 26B A3B",
+      "Template": "Inkling2_IT",
+      "Pipeline": "Inkling2Pipeline",
+      "ModelType": "Vision",
+      "ModelSize": 28,
+      "ModelParams": 26,
+      "MediaType": "Text",
+      "ProcessTypes": [ "TextToText", "ImageToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q8_0",
+          "MemorySize": 29,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Inkling-2-Mini-GGUF",
+            "MainFile": "Inkling-2-Mini-Q8_0.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-Q8_0.gguf"
+            ]
+          },
+          "TextModel2": {
+            "Name": "TextEncoder2",
+            "Type": "OnlineFolder",
+            "Folder": "Inkling-2-Mini-GGUF",
+            "MainFile": "mmproj-Inkling-2-Mini-Q8_0.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF/resolve/main/mmproj-Inkling-2-Mini-Q8_0.gguf"
+            ]
+          }
+        },
+        {
+          "Type": "IQ4_NL",
+          "MemorySize": 19,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Inkling-2-Mini-GGUF",
+            "MainFile": "Inkling-2-Mini-IQ4_NL.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF/resolve/main/Inkling-2-Mini-IQ4_NL.gguf"
+            ]
+          },
+          "TextModel2": {
+            "Name": "TextEncoder2",
+            "Type": "OnlineFolder",
+            "Folder": "Inkling-2-Mini-GGUF",
+            "MainFile": "mmproj-Inkling-2-Mini-Q8_0.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF/resolve/main/mmproj-Inkling-2-Mini-Q8_0.gguf"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 1048576,
+        "Beams": 1,
+        "TopK": 50,
+        "TopP": 1,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 1,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "InputImageMaxCount": 8,
+        "IsToolCallsSupported": true
+      },
+      "Link": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "Metadata": {
+        "Publisher": "thinkingmachines",
+        "License": "Apache 2.0",
+        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
+        "SourceLink": "https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF"
+      }
+    },
+    {
+      "Id": 881,
+      "Backend": "LlamaCpp",
+      "Name": "Mistral Small 4 119B A6B",
+      "Template": "Mistral4_IT",
+      "Pipeline": "Mistral4Pipeline",
+      "ModelType": "Vision",
+      "ModelSize": 74,
+      "ModelParams": 119,
+      "MediaType": "Text",
+      "ProcessTypes": [ "TextToText", "ImageToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q4_K",
+          "MemorySize": 71,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Mistral-Small-4-119B-GGUF",
+            "MainFile": "Mistral-Small-4-119B-2603-UD-Q4_K_M-00001-of-00003.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q4_K_M/Mistral-Small-4-119B-2603-UD-Q4_K_M-00001-of-00003.gguf",
+              "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q4_K_M/Mistral-Small-4-119B-2603-UD-Q4_K_M-00002-of-00003.gguf",
+              "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q4_K_M/Mistral-Small-4-119B-2603-UD-Q4_K_M-00003-of-00003.gguf"
+            ]
+          },
+          "TextModel2": {
+            "Name": "TextEncoder2",
+            "Type": "OnlineFolder",
+            "Folder": "Mistral-Small-4-119B-GGUF",
+            "MainFile": "mmproj-F16.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/mmproj-F16.gguf"
+            ]
+          }
+        },
+        {
+          "Type": "Q3_K",
+          "MemorySize": 53,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Mistral-Small-4-119B-GGUF",
+            "MainFile": "Mistral-Small-4-119B-2603-UD-Q3_K_M-00001-of-00003.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q3_K_M/Mistral-Small-4-119B-2603-UD-Q3_K_M-00001-of-00003.gguf",
+              "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q3_K_M/Mistral-Small-4-119B-2603-UD-Q3_K_M-00002-of-00003.gguf",
+              "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/UD-Q3_K_M/Mistral-Small-4-119B-2603-UD-Q3_K_M-00003-of-00003.gguf"
+            ]
+          },
+          "TextModel2": {
+            "Name": "TextEncoder2",
+            "Type": "OnlineFolder",
+            "Folder": "Mistral-Small-4-119B-GGUF",
+            "MainFile": "mmproj-F16.gguf",
+            "DownloadFiles": [
+              "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF/resolve/main/mmproj-F16.gguf"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 262144,
+        "Beams": 1,
+        "TopK": 50,
+        "TopP": 1,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 0.7,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "InputImageMaxCount": 8,
+        "IsToolCallsSupported": true
+      },
+      "Link": "https://huggingface.co/mistralai/Mistral-Small-4-119B-2603",
+      "Metadata": {
+        "Publisher": "mistralai",
+        "License": "Apache 2.0",
+        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
+        "SourceLink": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF"
       }
     }
   ]

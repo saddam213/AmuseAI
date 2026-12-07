@@ -2,9 +2,11 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Net.Http;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using TensorStack.LlamaCpp.Tools;
 using TensorStack.WPF.Controls;
 
 namespace Amuse.App.Tools
@@ -13,6 +15,14 @@ namespace Amuse.App.Tools
     {
         private const string GeocodingUrl = "https://geocoding-api.open-meteo.com/v1/search";
         private const string ForecastUrl = "https://api.open-meteo.com/v1/forecast";
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="WeatherTool"/> class.
+        /// </summary>
+        /// <param name="settings">The settings.</param>
+        /// <param name="httpClient">The HTTP client.</param>
+        public WeatherTool(Settings settings, HttpClient httpClient)
+            : base(settings, httpClient) { }
 
         /// <summary>
         /// Gets the tool name.
@@ -50,52 +60,33 @@ namespace Amuse.App.Tools
         public override int DisplayOrder => 41;
 
         /// <summary>
-        /// Gets the tool schema.
+        /// Gets the instructions on when to use the tool.
         /// </summary>
-        public override string Schema => $$"""
-        {
-            "type": "function",
-            "function": {
-                "name": "{{Name}}",
-                "description": "{{Description}} Use this tool for questions about current weather conditions, temperature, rain or the forecast for the coming days.",
-                "parameters": {
-                    "type": "object",
-                    "properties": {
-                        "location": {
-                            "type": "string",
-                            "description": "The city or place name, e.g. 'Auckland' or 'Paris, France'."
-                        },
-                        "days": {
-                            "type": "integer",
-                            "description": "The number of forecast days (1-7).",
-                            "default": 3
-                        },
-                        "units": {
-                            "type": "string",
-                            "enum": ["metric", "imperial"],
-                            "description": "The unit system: metric (°C, km/h, mm) or imperial (°F, mph, inch).",
-                            "default": "metric"
-                        }
-                    },
-                    "required": ["location"]
-                }
-            }
-        }
-        """;
+        public override string Instructions => "Use this tool for questions about current weather conditions, temperature, rain or the forecast for the coming days.";
+
+        /// <summary>
+        /// Gets the parameters of the tool.
+        /// </summary>
+        public override IReadOnlyList<ToolParameter> Parameters { get; } =
+        [
+            new ToolParameter("location", ToolParameterType.String, "The city or place name, e.g. 'Auckland' or 'Paris, France'.", true),
+            new ToolParameter("days", ToolParameterType.Integer, "The number of forecast days (1-7).") { DefaultValue = 3 },
+            new ToolParameter("units", ToolParameterType.String, "The unit system: metric (°C, km/h, mm) or imperial (°F, mph, inch).") { Values = ["metric", "imperial"], DefaultValue = "metric" }
+        ];
 
         /// <summary>
         /// Executes the tool.
         /// </summary>
-        /// <param name="settings">The settings.</param>
+        /// <param name="call">The call with the arguments of the model.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
-        public override async Task<string> ExecuteAsync(Settings settings, CancellationToken cancellationToken = default)
+        public override async Task<string> ExecuteAsync(ToolCall call, CancellationToken cancellationToken = default)
         {
             try
             {
-                await CheckExternalAccess(settings);
-                var location = GetArgument<string>("location");
-                var days = Math.Clamp(GetArgumentOrDefault("days", 3), 1, 7);
-                var isImperial = GetArgumentOrDefault("units", "metric").Equals("imperial", StringComparison.OrdinalIgnoreCase);
+                await CheckExternalAccess();
+                var location = call.GetArgument<string>("location");
+                var days = Math.Clamp(call.GetArgumentOrDefault("days", 3), 1, 7);
+                var isImperial = call.GetArgumentOrDefault("units", "metric").Equals("imperial", StringComparison.OrdinalIgnoreCase);
 
                 // Geocode
                 var place = await GeocodeAsync(location, cancellationToken);

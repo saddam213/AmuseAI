@@ -151,10 +151,31 @@ namespace Amuse.Host.LlamaCpp
                 return PromptTemplate.Qwen4;
             if (template.StartsWith("Gemma4", StringComparison.OrdinalIgnoreCase))
                 return PromptTemplate.Gemma4;
+            if (template.StartsWith("Granite42", StringComparison.OrdinalIgnoreCase))
+                return PromptTemplate.Granite42;
+            if (template.StartsWith("Nemotron35", StringComparison.OrdinalIgnoreCase))
+                return PromptTemplate.Nemotron35;
+            if (template.StartsWith("LFM3", StringComparison.OrdinalIgnoreCase))
+                return PromptTemplate.LFM3;
+            if (template.StartsWith("GptOss", StringComparison.OrdinalIgnoreCase))
+                return PromptTemplate.GptOss;
+            if (template.StartsWith("MuseGlimmer", StringComparison.OrdinalIgnoreCase))
+                return PromptTemplate.MuseGlimmer;
+            if (template.StartsWith("Inkling2", StringComparison.OrdinalIgnoreCase))
+                return PromptTemplate.Inkling2;
+            if (template.StartsWith("Mistral4", StringComparison.OrdinalIgnoreCase))
+                return PromptTemplate.Mistral4;
 
             return pipelineOptions.Pipeline switch
             {
                 PipelineType.Gemma4Pipeline => PromptTemplate.Gemma4,
+                PipelineType.GptOssPipeline => PromptTemplate.GptOss,
+                PipelineType.Granite4Pipeline => PromptTemplate.Granite42,
+                PipelineType.Inkling2Pipeline => PromptTemplate.Inkling2,
+                PipelineType.LFM3Pipeline => PromptTemplate.LFM3,
+                PipelineType.Mistral4Pipeline => PromptTemplate.Mistral4,
+                PipelineType.MusePipeline => PromptTemplate.MuseGlimmer,
+                PipelineType.Nemotron3Pipeline => PromptTemplate.Nemotron35,
                 PipelineType.Qwen3Pipeline => PromptTemplate.Qwen35,
                 PipelineType.Qwen4Pipeline => PromptTemplate.Qwen4,
                 _ => throw new NotSupportedException($"Template '{template}' is not supported by llama.cpp.")

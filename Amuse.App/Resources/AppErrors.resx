@@ -418,4 +418,25 @@ If problems persist please try again later.</value>
   <data name="PromptLayoutEmpty" xml:space="preserve">
     <value>The language model did not write a layout. Try again, or use a larger model.</value>
   </data>
+  <data name="DownloadTokenRequired" xml:space="preserve">
+    <value>This model needs an access token. Add your token for its site under Access Tokens in Settings, then retry.</value>
+  </data>
+  <data name="DownloadAccessDenied" xml:space="preserve">
+    <value>Access to this model was refused. Accept its license or request access on the model's page, check your access token in Settings, then retry.</value>
+  </data>
+  <data name="DownloadNotFound" xml:space="preserve">
+    <value>The model file was not found on the server. It may have been moved or removed.</value>
+  </data>
+  <data name="DownloadRateLimited" xml:space="preserve">
+    <value>The server is limiting downloads right now. Wait a few minutes, then retry. An access token in Settings can raise the limit.</value>
+  </data>
+  <data name="DownloadServerError" xml:space="preserve">
+    <value>The download server is having problems. Try again later.</value>
+  </data>
+  <data name="DownloadDiskFull" xml:space="preserve">
+    <value>Not enough disk space for this model. Free up space on the drive with your models folder, then retry.</value>
+  </data>
+  <data name="DownloadConnectionFailed" xml:space="preserve">
+    <value>The connection to the download server failed. Check your internet connection, then retry. The download continues where it stopped.</value>
+  </data>
 </root>

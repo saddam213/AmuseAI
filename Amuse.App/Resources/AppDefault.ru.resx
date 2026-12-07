@@ -1494,6 +1494,9 @@
   <data name="ToolActionReadFile" xml:space="preserve">
     <value>Чтение файла: {0}</value>
   </data>
+  <data name="ToolActionWriteFile" xml:space="preserve">
+    <value>Запись файла: {0}</value>
+  </data>
   <data name="ToolActionOpenLink" xml:space="preserve">
     <value>Открытие ссылки: {0}</value>
   </data>
@@ -1781,6 +1784,9 @@
   </data>
   <data name="ToolFileRead" xml:space="preserve">
     <value>Чтение файлов</value>
+  </data>
+  <data name="ToolFileWrite" xml:space="preserve">
+    <value>Запись файлов</value>
   </data>
   <data name="ToolFileSearch" xml:space="preserve">
     <value>Поиск файлов</value>
@@ -2560,5 +2566,56 @@
   </data>
   <data name="HistoryRestoreJustSettings" xml:space="preserve">
     <value>Только настройки</value>
+  </data>
+  <data name="Menu_ImageSlideshow" xml:space="preserve">
+    <value>Слайд-шоу</value>
+  </data>
+  <data name="Slides" xml:space="preserve">
+    <value>Слайды</value>
+  </data>
+  <data name="SlidesDrop" xml:space="preserve">
+    <value>Добавьте изображения или перетащите их сюда</value>
+  </data>
+  <data name="AddImages" xml:space="preserve">
+    <value>Добавить изображения</value>
+  </data>
+  <data name="SlideDuration" xml:space="preserve">
+    <value>Длительность слайда</value>
+  </data>
+  <data name="FitToAudio" xml:space="preserve">
+    <value>По длине аудио</value>
+  </data>
+  <data name="FadeOutAudio" xml:space="preserve">
+    <value>Затухание аудио</value>
+  </data>
+  <data name="Transition" xml:space="preserve">
+    <value>Переход</value>
+  </data>
+  <data name="TransitionDuration" xml:space="preserve">
+    <value>Длительность перехода</value>
+  </data>
+  <data name="CropToFill" xml:space="preserve">
+    <value>Обрезать изображения по размеру кадра</value>
+  </data>
+  <data name="TimelineLength" xml:space="preserve">
+    <value>Длина таймлайна</value>
+  </data>
+  <data name="SlideTransitionDefault" xml:space="preserve">
+    <value>По умолчанию</value>
+  </data>
+  <data name="SlideDurationAuto" xml:space="preserve">
+    <value>Авто (секунды)</value>
+  </data>
+  <data name="AddColor" xml:space="preserve">
+    <value>Добавить цвет</value>
+  </data>
+  <data name="AddOverlay" xml:space="preserve">
+    <value>Добавить наложение</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Предпросмотр</value>
+  </data>
+  <data name="BlockedFileTypes" xml:space="preserve">
+    <value>Заблокированные типы файлов</value>
   </data>
 </root>

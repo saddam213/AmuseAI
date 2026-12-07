@@ -32,6 +32,8 @@ namespace Amuse.App.Controls
         private Layer _selectedLayer;
         private ResizeAdorner _moveResizeAdorner;
         private Color _canvasColor = Colors.White;
+        private BitmapSource _backdrop;
+        private Stretch _backdropStretch = Stretch.UniformToFill;
 
         public LayerControl()
         {
@@ -81,6 +83,21 @@ namespace Amuse.App.Controls
                     Surface.Background = new SolidColorBrush(_canvasColor);
                 }
             }
+        }
+
+        /// <summary>
+        /// Gets or sets the image shown behind the layers as a guide, it is not part of the saved image.
+        /// </summary>
+        public BitmapSource Backdrop
+        {
+            get { return _backdrop; }
+            set { SetProperty(ref _backdrop, value); }
+        }
+
+        public Stretch BackdropStretch
+        {
+            get { return _backdropStretch; }
+            set { SetProperty(ref _backdropStretch, value); }
         }
 
         public Layer SelectedLayer

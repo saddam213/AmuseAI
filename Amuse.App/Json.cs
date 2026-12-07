@@ -2,6 +2,7 @@
 using Serilog;
 using System;
 using System.IO;
+using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
@@ -12,6 +13,7 @@ namespace Amuse.App
     public static class Json
     {
         public readonly static JsonSerializerOptions DefaultOptions;
+        public readonly static JsonSerializerOptions ToolResultOptions;
 
         static Json()
         {
@@ -20,6 +22,12 @@ namespace Amuse.App
                 WriteIndented = true,
                 Converters = { new ViewJsonConverter(), new JsonStringEnumConverter() },
                 PropertyNameCaseInsensitive = true
+            };
+
+            ToolResultOptions = new JsonSerializerOptions
+            {
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+                Converters = { new JsonStringEnumConverter() }
             };
         }
 

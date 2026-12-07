@@ -6,11 +6,9 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
-using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Media;
-using System.Xml.Linq;
 using TensorStack.Common;
 using TensorStack.Common.Tensor;
 using TensorStack.Media.Audio;
@@ -65,7 +63,20 @@ namespace Amuse.App
         /// <param name="deviceMemory">The device memory in GB.</param>
         public static MemoryMode ResolveMemoryMode(float memorySize, int deviceMemory)
         {
-            if (memorySize <= 0 || memorySize <= deviceMemory)
+            return ResolveMemoryMode(memorySize, 0, deviceMemory);
+        }
+
+
+        /// <summary>
+        /// Resolves the Auto memory mode from the model memory size, the size of a cache that Medium keeps in system memory, and the device memory.
+        /// High needs room on the device for the model and the cache, Medium only for the model.
+        /// </summary>
+        /// <param name="memorySize">The model memory size in GB, 0 if unknown.</param>
+        /// <param name="cacheSize">The cache memory size in GB.</param>
+        /// <param name="deviceMemory">The device memory in GB.</param>
+        public static MemoryMode ResolveMemoryMode(float memorySize, float cacheSize, int deviceMemory)
+        {
+            if (memorySize <= 0 || memorySize + cacheSize <= deviceMemory)
                 return MemoryMode.High;
             if (memorySize * 0.6f <= deviceMemory)
                 return MemoryMode.Medium;
@@ -426,23 +437,6 @@ namespace Amuse.App
         }
 
 
-        public static JsonElement ToJsonElement(this XElement element)
-        {
-            var value = element.Value.Trim();
-            try
-            {
-                using (var doc = JsonDocument.Parse(value))
-                {
-                    return doc.RootElement.Clone();
-                }
-            }
-            catch (JsonException)
-            {
-                return JsonSerializer.SerializeToElement(value);
-            }
-        }
-
-
         /// <summary>
         /// Determines whether the progress is a file download progress.
         /// </summary>
@@ -572,34 +566,10 @@ namespace Amuse.App
         [GeneratedRegex(@"^```", RegexOptions.Multiline)]
         private static partial Regex UnclosedFence { get; }
 
-        [GeneratedRegex(@"(?<=\{|,)\s*([a-zA-Z_][a-zA-Z0-9_*]*)\s*:", RegexOptions.Compiled)]
-        private static partial Regex UnquotedKeyRegex { get; }
-
-        [GeneratedRegex(@"<(function|parameter)=([^>]+)>", RegexOptions.Compiled)]
-        private static partial Regex UnNamedXmlKeyRegex { get; }
-
-        [GeneratedRegex(@"^call:(?<name>[\w\-]+)(?<args>\{.*\}?)$", RegexOptions.Compiled | RegexOptions.Singleline)]
-        private static partial Regex ParseGemma4ToolCallRegex { get; }
-
         public static bool HasUnclosedFence(string markdown)
         {
             int count = UnclosedFence.Count(markdown);
             return count % 2 != 0;
-        }
-
-        public static string ReplaceUnquotedKeys(string input)
-        {
-            return UnquotedKeyRegex.Replace(input.Replace("\\", "\\\\"), "\"$1\":");
-        }
-
-        public static string ReplaceUnNamedXmlKeys(string input)
-        {
-            return UnNamedXmlKeyRegex.Replace(input, "<$1 name=\"$2\">");
-        }
-
-        public static Match ParseGemma4ToolCall(string input)
-        {
-            return ParseGemma4ToolCallRegex.Match(input);
         }
     }
 }

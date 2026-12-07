@@ -1,10 +1,13 @@
 ﻿using Amuse.App.Resources;
 using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Globalization;
+using System.Net.Http;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
+using TensorStack.LlamaCpp.Tools;
 using TensorStack.WPF.Controls;
 
 namespace Amuse.App.Tools
@@ -13,6 +16,14 @@ namespace Amuse.App.Tools
     {
         private static readonly Regex _allowedRegex = new Regex(@"^[0-9\.\s\+\-\*/\(\)]+$", RegexOptions.Compiled);
         private static readonly Regex _integerRegex = new Regex(@"(?<![\d\.])(\d+)(?![\d\.])", RegexOptions.Compiled);
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CalculatorTool"/> class.
+        /// </summary>
+        /// <param name="settings">The settings.</param>
+        /// <param name="httpClient">The HTTP client.</param>
+        public CalculatorTool(Settings settings, HttpClient httpClient)
+            : base(settings, httpClient) { }
 
         /// <summary>
         /// Gets the tool name.
@@ -50,39 +61,29 @@ namespace Amuse.App.Tools
         public override int DisplayOrder => 2;
 
         /// <summary>
-        /// Gets the tool schema.
+        /// Gets the instructions on when to use the tool.
         /// </summary>
-        public override string Schema => $$"""
-        {
-            "type": "function",
-            "function": {
-                "name": "{{Name}}",
-                "description": "{{Description}} Use this tool whenever an exact numeric result is required instead of calculating it yourself. Write percentages as multiplication, e.g. 15% of 200 is '0.15 * 200'.",
-                "parameters": {
-                    "type": "object",
-                    "properties": {
-                        "expression": {
-                            "type": "string",
-                            "description": "The arithmetic expression to evaluate, using only numbers, + - * / and parentheses, e.g. '(12.5 * 4) / 3'."
-                        }
-                    },
-                    "required": ["expression"]
-                }
-            }
-        }
-        """;
+        public override string Instructions => "Use this tool whenever an exact numeric result is required instead of calculating it yourself. Write percentages as multiplication, e.g. 15% of 200 is '0.15 * 200'.";
+
+        /// <summary>
+        /// Gets the parameters of the tool.
+        /// </summary>
+        public override IReadOnlyList<ToolParameter> Parameters { get; } =
+        [
+            new ToolParameter("expression", ToolParameterType.String, "The arithmetic expression to evaluate, using only numbers, + - * / and parentheses, e.g. '(12.5 * 4) / 3'.", true)
+        ];
 
         /// <summary>
         /// Executes the tool.
         /// </summary>
-        /// <param name="settings">The settings.</param>
+        /// <param name="call">The call with the arguments of the model.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
-        public override Task<string> ExecuteAsync(Settings settings, CancellationToken cancellationToken = default)
+        public override Task<string> ExecuteAsync(ToolCall call, CancellationToken cancellationToken = default)
         {
             try
             {
                 // Validate
-                var expression = GetArgument<string>("expression")?.Replace("×", "*").Replace("÷", "/").Trim();
+                var expression = call.GetArgument<string>("expression")?.Replace("×", "*").Replace("÷", "/").Trim();
                 if (string.IsNullOrEmpty(expression) || !_allowedRegex.IsMatch(expression))
                     throw new FormatException("The expression may only contain numbers, + - * /, parentheses and spaces.");
 

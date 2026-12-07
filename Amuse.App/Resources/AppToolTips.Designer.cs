@@ -88,6 +88,15 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to File types the Open button on a saved file will not open, separated by commas.
+        /// </summary>
+        public static string ToolTip_BlockedFileTypes {
+            get {
+                return ResourceManager.GetString("ToolTip_BlockedFileTypes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Reuses results between sampling steps to speed up generation. EasyCache, DBCache, TaylorSeer and Cache-DiT suit DiT models, UCache suits UNet models and Spectrum suits both.
         /// </summary>
         public static string ToolTip_CacheMode {
@@ -857,6 +866,24 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Hide Thinking and Tool Calls.
+        /// </summary>
+        public static string ToolTip_Text_ThinkingPanelHide {
+            get {
+                return ResourceManager.GetString("ToolTip_Text_ThinkingPanelHide", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show Thinking and Tool Calls.
+        /// </summary>
+        public static string ToolTip_Text_ThinkingPanelShow {
+            get {
+                return ResourceManager.GetString("ToolTip_Text_ThinkingPanelShow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Show Thinking Content.
         /// </summary>
         public static string ToolTip_Text_ThinkingShow {
@@ -1447,6 +1474,69 @@ namespace Amuse.App.Resources {
         public static string ToolTip_PresetCancel {
             get {
                 return ResourceManager.GetString("ToolTip_PresetCancel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Move Slide Earlier.
+        /// </summary>
+        public static string ToolTip_Slideshow_MoveLeft {
+            get {
+                return ResourceManager.GetString("ToolTip_Slideshow_MoveLeft", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Move Slide Later.
+        /// </summary>
+        public static string ToolTip_Slideshow_MoveRight {
+            get {
+                return ResourceManager.GetString("ToolTip_Slideshow_MoveRight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove Selected Slides.
+        /// </summary>
+        public static string ToolTip_Slideshow_Remove {
+            get {
+                return ResourceManager.GetString("ToolTip_Slideshow_Remove", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove Audio.
+        /// </summary>
+        public static string ToolTip_Slideshow_RemoveAudio {
+            get {
+                return ResourceManager.GetString("ToolTip_Slideshow_RemoveAudio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Audio Track.
+        /// </summary>
+        public static string ToolTip_Slideshow_AudioTrack {
+            get {
+                return ResourceManager.GetString("ToolTip_Slideshow_AudioTrack", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Image Track.
+        /// </summary>
+        public static string ToolTip_Slideshow_ImageTrack {
+            get {
+                return ResourceManager.GetString("ToolTip_Slideshow_ImageTrack", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Overlay Track.
+        /// </summary>
+        public static string ToolTip_Slideshow_OverlayTrack {
+            get {
+                return ResourceManager.GetString("ToolTip_Slideshow_OverlayTrack", resourceCulture);
             }
         }
     }

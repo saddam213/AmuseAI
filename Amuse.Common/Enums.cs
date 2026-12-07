@@ -223,6 +223,27 @@ namespace Amuse.Common
         [Display(Name = "Gemma4 Pipeline", ShortName = "Gemma4", Description = "Gemma 4 is Google's latest open model family designed for efficient, high-quality text and multimodal generation. It provides strong instruction following, reasoning, coding, and general-purpose language capabilities while offering model sizes suitable for both local and resource-constrained inference.")]
         Gemma4Pipeline = 30010,
 
+        [Display(Name = "gpt-oss Pipeline", ShortName = "gpt-oss", Description = "gpt-oss is OpenAI's open-weight reasoning model family, built for agentic tasks with adjustable reasoning effort and tool calling. The 20B model runs on a single consumer GPU, while the 120B model targets high-memory systems.")]
+        GptOssPipeline = 30011,
+
+        [Display(Name = "Granite4 Pipeline", ShortName = "Granite4", Description = "Granite 4 is IBM's open enterprise language model family, with built-in step-by-step reasoning that can be switched off, tool calling and a long context window, in sizes from small on-device models to larger general-purpose ones.")]
+        Granite4Pipeline = 30012,
+
+        [Display(Name = "Inkling2 Pipeline", ShortName = "Inkling2", Description = "Inkling 2 is Thinking Machines' multimodal model family. Inkling 2 Mini is a mixture-of-experts model whose middle layers run several times per token, with image input, adjustable thinking effort, tool calling and a very long native context window.")]
+        Inkling2Pipeline = 30013,
+
+        [Display(Name = "LFM3 Pipeline", ShortName = "LFM3", Description = "LFM3 is Liquid AI's third-generation family of small, fast language models designed for on-device use, with reasoning, tool calling and a vision-language variant that accepts image input.")]
+        LFM3Pipeline = 30014,
+
+        [Display(Name = "Mistral4 Pipeline", ShortName = "Mistral4", Description = "Mistral Small 4 is Mistral AI's large mixture-of-experts model with image input, optional step-by-step reasoning, tool calling and a long context window, suited to conversational AI, analysis and agentic applications on high-memory systems.")]
+        Mistral4Pipeline = 30015,
+
+        [Display(Name = "Muse Pipeline", ShortName = "Muse", Description = "Muse Glimmer is Meta's open model distilled from Muse Spark for agentic tasks on consumer hardware, combining multi-step reasoning with adjustable strength, tool calling and image understanding.")]
+        MusePipeline = 30016,
+
+        [Display(Name = "Nemotron3 Pipeline", ShortName = "Nemotron3", Description = "Nemotron 3.5 is NVIDIA's open family of hybrid Mamba-Transformer mixture-of-experts models for reasoning and agentic work, with switchable thinking and tool calling. The Bolt models add image input.")]
+        Nemotron3Pipeline = 30017,
+
         [Display(Name = "Qwen3 Pipeline", ShortName = "Qwen3", Description = "Qwen3 is Alibaba's next-generation open-weight language model family, designed for strong reasoning, instruction following, coding, multilingual understanding, and general-purpose text generation. It supports both efficient everyday tasks and more complex reasoning workflows, making it suitable for conversational AI, analysis, coding, and agentic applications.")]
         Qwen3Pipeline = 30020,
 

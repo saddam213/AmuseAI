@@ -29,6 +29,8 @@ namespace Amuse.App.Dialogs
         private AudioInputStream _currentAudioStream;
         private TextInput _currentText;
         private string _position;
+        private bool _isHistory = true;
+        private MediaType _mediaType;
         private readonly ILogger<MediaPreviewDialog> _logger;
 
         /// <summary>
@@ -100,6 +102,18 @@ namespace Amuse.App.Dialogs
             set { SetProperty(ref _position, value); }
         }
 
+        public bool IsHistory
+        {
+            get { return _isHistory; }
+            set { SetProperty(ref _isHistory, value); }
+        }
+
+        public MediaType MediaType
+        {
+            get { return _mediaType; }
+            set { SetProperty(ref _mediaType, value); }
+        }
+
 
         /// <summary>
         /// Shows the dialog with an item of the history selected.
@@ -109,6 +123,20 @@ namespace Amuse.App.Dialogs
         {
             HistoryCollection.MoveCurrentTo(selectedItem);
             await SetCurrentImage();
+            return await base.ShowDialogAsync();
+        }
+
+
+        /// <summary>
+        /// Shows the dialog with a video that is not in the history, without the history details and navigation.
+        /// </summary>
+        /// <param name="video">The video to show.</param>
+        public async Task<bool> ShowDialogAsync(VideoInputStream video)
+        {
+            IsHistory = false;
+            HistoryCollection.MoveCurrentToPosition(-1);
+            MediaType = MediaType.Video;
+            CurrentVideoStream = video;
             return await base.ShowDialogAsync();
         }
 
@@ -131,7 +159,8 @@ namespace Amuse.App.Dialogs
         /// </summary>
         private bool CanMovePrev()
         {
-            return !HistoryCollection.IsCurrentBeforeFirst
+            return _isHistory
+                 && !HistoryCollection.IsCurrentBeforeFirst
                  && HistoryCollection.CurrentPosition > 0;
         }
 
@@ -154,7 +183,8 @@ namespace Amuse.App.Dialogs
         /// </summary>
         private bool CanMoveNext()
         {
-            return !HistoryCollection.IsCurrentAfterLast
+            return _isHistory
+                 && !HistoryCollection.IsCurrentAfterLast
                  && HistoryCollection.CurrentPosition < HistoryCollection.Count - 1;
         }
 
@@ -173,6 +203,7 @@ namespace Amuse.App.Dialogs
                 Progress.Indeterminate();
                 ClearMedia();
                 Position = $"{HistoryCollection.CurrentPosition + 1} / {HistoryCollection.Count}";
+                MediaType = currentItem.MediaType;
                 if (currentItem.MediaType == MediaType.Text)
                     CurrentText = await TensorStack.Common.TextInput.CreateAsync(currentItem.MediaPath, Encoding.UTF8);
                 if (currentItem.MediaType == MediaType.Image)

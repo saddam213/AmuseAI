@@ -5,10 +5,12 @@ using System.Diagnostics;
 using System.IO;
 using System.IO.Enumeration;
 using System.Linq;
+using System.Net.Http;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using TensorStack.LlamaCpp.Tools;
 using TensorStack.WPF.Controls;
 
 namespace Amuse.App.Tools
@@ -32,6 +34,14 @@ namespace Amuse.App.Tools
             { "archive", [".zip", ".7z", ".rar", ".tar", ".gz"] },
             { "model", [".onnx", ".safetensors", ".gguf", ".ckpt", ".pt", ".pth", ".bin"] }
         };
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="FileSearchTool"/> class.
+        /// </summary>
+        /// <param name="settings">The settings.</param>
+        /// <param name="httpClient">The HTTP client.</param>
+        public FileSearchTool(Settings settings, HttpClient httpClient)
+            : base(settings, httpClient) { }
 
         /// <summary>
         /// Gets the tool name.
@@ -69,67 +79,38 @@ namespace Amuse.App.Tools
         public override int DisplayOrder => 10;
 
         /// <summary>
-        /// Gets the tool schema.
+        /// Gets the instructions on when to use the tool.
         /// </summary>
-        public override string Schema => $$"""
-        {
-            "type": "function",
-            "function": {
-                "name": "{{Name}}",
-                "description": "{{Description}} Use this tool to find files the user mentions. Returns full paths that can be passed to the file_read tool, or to the application tool to open or reveal them. Results are ranked best match first, then most recently modified.",
-                "parameters": {
-                    "type": "object",
-                    "properties": {
-                        "query": {
-                            "type": "string",
-                            "description": "Words that must all appear in the file name (e.g. 'holiday invoice'), or a wildcard pattern (e.g. '*.pdf', 'report_202?*'). Use an empty string to match any name when filtering by type or extension."
-                        },
-                        "type": {
-                            "type": "string",
-                            "enum": ["any", "image", "video", "audio", "document", "code", "archive", "model"],
-                            "description": "Restrict results to a file type.",
-                            "default": "any"
-                        },
-                        "extensions": {
-                            "type": "string",
-                            "description": "Optional comma separated list of file extensions to include, e.g. 'pdf,docx'."
-                        },
-                        "content": {
-                            "type": "boolean",
-                            "description": "Also match the query against the text inside files (uses the Windows Search index).",
-                            "default": false
-                        },
-                        "path": {
-                            "type": "string",
-                            "description": "The directory to search. If omitted, the user's folders (Desktop, Documents, Downloads, Pictures, Videos, Music, OneDrive) are searched."
-                        },
-                        "count": {
-                            "type": "integer",
-                            "description": "The maximum number of results to return.",
-                            "default": 10
-                        }
-                    },
-                    "required": ["query"]
-                }
-            }
-        }
-        """;
+        public override string Instructions => "Use this tool to find files the user mentions. Returns full paths that can be passed to the file_read tool, or to the application tool to open or reveal them. Results are ranked best match first, then most recently modified.";
+
+        /// <summary>
+        /// Gets the parameters of the tool.
+        /// </summary>
+        public override IReadOnlyList<ToolParameter> Parameters { get; } =
+        [
+            new ToolParameter("query", ToolParameterType.String, "Words that must all appear in the file name (e.g. 'holiday invoice'), or a wildcard pattern (e.g. '*.pdf', 'report_202?*'). Use an empty string to match any name when filtering by type or extension.", true),
+            new ToolParameter("type", ToolParameterType.String, "Restrict results to a file type.") { Values = ["any", "image", "video", "audio", "document", "code", "archive", "model"], DefaultValue = "any" },
+            new ToolParameter("extensions", ToolParameterType.String, "Optional comma separated list of file extensions to include, e.g. 'pdf,docx'."),
+            new ToolParameter("content", ToolParameterType.Boolean, "Also match the query against the text inside files (uses the Windows Search index).") { DefaultValue = false },
+            new ToolParameter("path", ToolParameterType.String, "The directory to search. If omitted, the user's folders (Desktop, Documents, Downloads, Pictures, Videos, Music, OneDrive) are searched."),
+            new ToolParameter("count", ToolParameterType.Integer, "The maximum number of results to return.") { DefaultValue = 10 }
+        ];
 
         /// <summary>
         /// Executes the tool.
         /// </summary>
-        /// <param name="settings">The settings.</param>
+        /// <param name="call">The call with the arguments of the model.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
-        public override async Task<string> ExecuteAsync(Settings settings, CancellationToken cancellationToken = default)
+        public override async Task<string> ExecuteAsync(ToolCall call, CancellationToken cancellationToken = default)
         {
             try
             {
                 // Arguments
-                var query = GetArgumentOrDefault("query", string.Empty)?.Trim() ?? string.Empty;
-                var count = Math.Clamp(GetArgumentOrDefault("count", 10), 1, MaxCount);
-                var path = GetArgumentOrDefault<string>("path");
-                var content = GetArgumentOrDefault("content", false);
-                var extensions = GetExtensions(GetArgumentOrDefault("type", "any"), GetArgumentOrDefault<string>("extensions"));
+                var query = call.GetArgumentOrDefault("query", string.Empty)?.Trim() ?? string.Empty;
+                var count = Math.Clamp(call.GetArgumentOrDefault("count", 10), 1, MaxCount);
+                var path = call.GetArgumentOrDefault<string>("path");
+                var content = call.GetArgumentOrDefault("content", false);
+                var extensions = GetExtensions(call.GetArgumentOrDefault("type", "any"), call.GetArgumentOrDefault<string>("extensions"));
                 if (query.Length == 0 && extensions.Length == 0)
                     throw new ArgumentException("A query, type or extensions filter is required.");
 

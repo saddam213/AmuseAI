@@ -535,6 +535,16 @@
                                 </CommonControls:IconButton>
                                 <Rectangle Style="{StaticResource LoadedViewIndicator}" Visibility="{Binding LoadedViews[ImageCompose], Converter={StaticResource BooleanToVisibilityConverter}}" />
                             </Grid>
+                            <Grid>
+                                <CommonControls:IconButton
+                                    Text="{CommonControls:Localize Menu_ImageSlideshow}"
+                                    Icon="f87c"
+                                    Style="{StaticResource SubmenuIconButton}"
+                                    Command="{Binding NavigateCommand}"
+                                    CommandParameter="{x:Static Views:View.ImageSlideshow}"
+                                    IsSelected="{Binding View, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=ImageSlideshow}">
+                                </CommonControls:IconButton>
+                            </Grid>
                         </UniformGrid>
                     </Grid>
 

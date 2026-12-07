@@ -1,19 +1,36 @@
 ﻿using Amuse.App.Resources;
 using Amuse.App.Services;
 using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
+using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using TensorStack.Common.Common;
+using TensorStack.LlamaCpp.Tools;
 using TensorStack.WPF.Controls;
 
 namespace Amuse.App.Tools
 {
     public sealed class ScreenshotTool : ToolCallBase
     {
+        private readonly IHistoryService _historyService;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ScreenshotTool"/> class.
+        /// </summary>
+        /// <param name="settings">The settings.</param>
+        /// <param name="httpClient">The HTTP client.</param>
+        /// <param name="historyService">The history service.</param>
+        public ScreenshotTool(Settings settings, HttpClient httpClient, IHistoryService historyService)
+            : base(settings, httpClient)
+        {
+            _historyService = historyService;
+        }
+
         /// <summary>
         /// Gets the tool name.
         /// </summary>
@@ -51,42 +68,30 @@ namespace Amuse.App.Tools
         public override int DisplayOrder => 4;
 
         /// <summary>
-        /// Gets the tool schema.
+        /// Gets the instructions on when to use the tool.
         /// </summary>
-        public override string Schema => $$"""
-        {
-            "type": "function",
-            "function": {
-                "name": "{{Name}}",
-                "description": "{{Description}} Use this tool when you need a snapshot image of the users screen, Default: All",
-                "parameters": {
-                    "type": "object",
-                    "properties": { 
-                        "screen": {
-                            "type": "string",
-                            "enum": ["All", "Primary", "Secondary"],
-                            "description": "The screen to snapshot",
-                            "default": "all"
-                        }
-                    }
-                }
-            }
-        }
-        """;
+        public override string Instructions => "Use this tool when you need a snapshot image of the users screen, Default: All";
+
+        /// <summary>
+        /// Gets the parameters of the tool.
+        /// </summary>
+        public override IReadOnlyList<ToolParameter> Parameters { get; } =
+        [
+            new ToolParameter("screen", ToolParameterType.String, "The screen to snapshot") { Values = ["All", "Primary", "Secondary"], DefaultValue = "all" }
+        ];
 
         /// <summary>
         /// Executes the tool.
         /// </summary>
-        /// <param name="settings">The settings.</param>
+        /// <param name="call">The call with the arguments of the model.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
-        public override async Task<string> ExecuteAsync(Settings settings, CancellationToken cancellationToken)
+        public override async Task<string> ExecuteAsync(ToolCall call, CancellationToken cancellationToken)
         {
             try
             {
-                var screen = GetArgumentOrDefault("screen", "all");
-                var result = CaptureSnapshot(settings.DirectoryHistory, screen);
-                var historyService = App.GetService<IHistoryService>();
-                await historyService.AddAsync(result);
+                var screen = call.GetArgumentOrDefault("screen", "all");
+                var result = CaptureSnapshot(Settings.DirectoryHistory, screen);
+                await _historyService.AddAsync(result);
                 return SuccessResult(result.MediaFile);
             }
             catch (Exception ex)

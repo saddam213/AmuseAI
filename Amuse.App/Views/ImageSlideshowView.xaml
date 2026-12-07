@@ -1,0 +1,475 @@
+﻿<Views:ViewBase x:Class="Amuse.App.Views.ImageSlideshowView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:Amuse.App.Views"
+    xmlns:CommonControls="clr-namespace:TensorStack.WPF.Controls;assembly=TensorStack.WPF"
+    xmlns:Views="clr-namespace:Amuse.App.Views"
+    xmlns:Common="clr-namespace:Amuse.App.Common"
+    xmlns:Resources="clr-namespace:Amuse.App.Resources"
+    xmlns:Base="clr-namespace:Amuse.App">
+    <Grid DataContext="{Binding RelativeSource={RelativeSource AncestorType={x:Type local:ImageSlideshowView}}}">
+        <DockPanel Margin="8,8,4,4">
+
+            <!--Details-->
+            <Grid DockPanel.Dock="Bottom" Height="200" Margin="0,8,0,4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="440" />
+                </Grid.ColumnDefinitions>
+
+                <!--Preview-->
+                <DockPanel Grid.Column="0" HorizontalAlignment="Left">
+                    <Border DockPanel.Dock="Left" BorderBrush="{StaticResource ContainerBorder}" BorderThickness="1" Background="{Binding PreviewColor, Converter={StaticResource ColorToBrushConverter}}">
+                        <Viewbox>
+                            <Grid Width="{Binding FrameWidth}" Height="{Binding FrameHeight}" MinWidth="16" MinHeight="16" ClipToBounds="True">
+                                <Image Source="{Binding PreviewImage}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <Image.Style>
+                                        <Style TargetType="{x:Type Image}">
+                                            <Setter Property="Stretch" Value="Uniform"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsCropEnabled}" Value="True">
+                                                    <Setter Property="Stretch" Value="UniformToFill"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Image.Style>
+                                </Image>
+                                <ItemsControl ItemsSource="{Binding PreviewOverlays}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="{x:Type Common:SlideshowOverlay}">
+                                            <Image Source="{Binding Image}" Stretch="Fill" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <Grid IsItemsHost="True"/>
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                </ItemsControl>
+                            </Grid>
+                        </Viewbox>
+                    </Border>
+
+                    <!--Timeline Details-->
+                    <DockPanel Margin="8,0,0,0" Width="210">
+                        <UniformGrid DockPanel.Dock="Top" Columns="2">
+                            <TextBlock Text="{CommonControls:Localize TimelineTime, Append=:}" Opacity=".7" VerticalAlignment="Center" FontStyle="Italic"/>
+                            <TextBlock Text="{Binding Duration, FallbackValue=00:00:00, StringFormat={}hh\\:mm\\:ss\\.ff}" FontSize="16" Opacity=".9"/>
+                        </UniformGrid>
+                        <UniformGrid Columns="2" VerticalAlignment="Bottom">
+                            <TextBlock Text="{CommonControls:Localize Slides, Append=:}" Opacity=".7" FontStyle="Italic"/>
+                            <TextBlock Text="{Binding Slides.Count, Mode=OneWay}" Opacity=".9"/>
+                            <TextBlock Text="{CommonControls:Localize Overlay, Append=:}" Opacity=".7" FontStyle="Italic"/>
+                            <TextBlock Text="{Binding Overlays.Count, Mode=OneWay}" Opacity=".9"/>
+                            <TextBlock Text="{CommonControls:Localize Width, Append=:}" Opacity=".7" FontStyle="Italic"/>
+                            <TextBlock Text="{Binding FrameWidth, StringFormat={}{0} px}" Opacity=".9"/>
+                            <TextBlock Text="{CommonControls:Localize Height, Append=:}" Opacity=".7" FontStyle="Italic"/>
+                            <TextBlock Text="{Binding FrameHeight, StringFormat={}{0} px}" Opacity=".9"/>
+                            <TextBlock Text="{CommonControls:Localize Audio, Append=:}" Opacity=".7" FontStyle="Italic"/>
+                            <TextBlock Text="{Binding SourceAudio.Duration, FallbackValue=00:00:00, StringFormat={}hh\\:mm\\:ss\\.ff}" Opacity=".9"/>
+                        </UniformGrid>
+                    </DockPanel>
+                </DockPanel>
+
+
+                <!--Selected Slide / Overlay-->
+                <DockPanel Grid.Column="1" Margin="40,0,40,0" MaxWidth="560" IsEnabled="{Binding IsViewBusy, Converter={StaticResource InverseBoolConverter}}">
+
+                    <!--Add Buttons-->
+                    <UniformGrid DockPanel.Dock="Bottom" Columns="4">
+                        <Border Style="{StaticResource ImageDropZoneStyle}">
+                            <CommonControls:IconButton Text="{CommonControls:Localize AddImages}" Icon="f302" Command="{Binding AddImagesCommand}" Drop="OnSlidesDrop" Style="{StaticResource TimelineDropButton}"/>
+                        </Border>
+                        <Border BorderThickness="1" BorderBrush="Transparent">
+                            <CommonControls:IconButton Text="{CommonControls:Localize AddColor}" Icon="f53f" Command="{Binding AddColorCommand}" Style="{StaticResource TimelineDropButton}"/>
+                        </Border>
+                        <Border BorderThickness="1" BorderBrush="Transparent">
+                            <CommonControls:IconButton Text="{CommonControls:Localize AddOverlay}" Icon="f5fd" Command="{Binding AddOverlayCommand}" Style="{StaticResource TimelineDropButton}"/>
+                        </Border>
+                        <Border Style="{StaticResource AudioDropZoneStyle}">
+                            <CommonControls:IconButton Text="{CommonControls:Localize Audio}" Icon="f001" Command="{Binding LoadAudioCommand}" Drop="OnAudioDrop" Style="{StaticResource TimelineDropButton}"/>
+                        </Border>
+                    </UniformGrid>
+
+                    <Grid>
+
+                        <!--Selected Slide-->
+                        <StackPanel>
+                            <StackPanel.Style>
+                                <Style TargetType="{x:Type StackPanel}">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Setter Property="IsEnabled" Value="True"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding SelectedOverlay}" Value="{x:Null}">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding SelectedSlide}" Value="{x:Null}">
+                                            <Setter Property="IsEnabled" Value="False"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </StackPanel.Style>
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Left" Text="{Binding SelectedSlide.Index, StringFormat={}#{0}, FallbackValue=''}" FontWeight="DemiBold" Margin="0,0,6,0" />
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding SelectedSlide.StartTime, StringFormat={}{0:mm\\:ss\\.ff}, FallbackValue=''}" Opacity=".6" />
+                                <TextBlock Text="{Binding SelectedSlide.Name}" Opacity=".7" TextTrimming="CharacterEllipsis" />
+                            </DockPanel>
+                            <Grid Margin="0,6,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*" />
+                                    <ColumnDefinition Width="2*" />
+                                    <ColumnDefinition Width="1*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0" Margin="0,0,6,0">
+                                    <TextBlock Text="{CommonControls:Localize Transition}" Style="{StaticResource FieldTextBlockStyle}" />
+                                    <CommonControls:NullableComboBox ItemsSource="{Binding Transitions}" SelectedItem="{Binding SelectedSlide.Transition, Mode=TwoWay}" NullPrefix="{x:Static Resources:AppDefault.SlideTransitionDefault}" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="0,0,6,0">
+                                    <TextBlock Text="{CommonControls:Localize SlideDuration}" Style="{StaticResource FieldTextBlockStyle}" />
+                                    <CommonControls:PlaceholderTextBox Text="{Binding SelectedDuration, Mode=TwoWay, UpdateSourceTrigger=LostFocus, TargetNullValue=''}" Placeholder="{CommonControls:Localize SlideDurationAuto}" />
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" IsEnabled="{Binding SelectedSlide.IsColor, FallbackValue=False}">
+                                    <TextBlock Text="{CommonControls:Localize Color}" Style="{StaticResource FieldTextBlockStyle}" />
+                                    <CommonControls:ColorPicker SelectedColor="{Binding SelectedSlide.Color, Mode=TwoWay, FallbackValue=Black}" Height="22" />
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+
+                        <!--Selected Overlay-->
+                        <DockPanel Visibility="{Binding SelectedOverlay, Converter={StaticResource NullVisibilityConverter}}" VerticalAlignment="Top">
+                            <Border DockPanel.Dock="Left" Width="140" Height="80" Margin="0,0,10,0" BorderBrush="{StaticResource ContainerBorder}" BorderThickness="1" Background="#FF181818">
+                                <Image Source="{Binding SelectedOverlay.Image}" Stretch="Uniform" />
+                            </Border>
+                            <UniformGrid Columns="3" VerticalAlignment="Top">
+                                <StackPanel>
+                                    <TextBlock Text="{CommonControls:Localize Start}" Style="{StaticResource FieldTextBlockStyle}" />
+                                    <TextBox Text="{Binding SelectedOverlay.Start, StringFormat={}{0:0.##}}" />
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text="{CommonControls:Localize Length}" Style="{StaticResource FieldTextBlockStyle}" />
+                                    <TextBox Text="{Binding SelectedOverlay.Duration, StringFormat={}{0:0.##}}" />
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock Text=" " Style="{StaticResource FieldTextBlockStyle}" />
+                                    <Button Content="{CommonControls:Localize Edit}" Command="{Binding EditOverlayCommand}" Height="22" />
+                                </StackPanel>
+                            </UniformGrid>
+                        </DockPanel>
+                    </Grid>
+                </DockPanel>
+
+
+                <!--Options - Cancel/Preview/Save-->
+                <DockPanel Grid.Column="2">
+                    <UniformGrid DockPanel.Dock="Bottom" Columns="3" Height="30">
+                        <Button Content="{CommonControls:Localize Cancel}" Command="{Binding CancelCommand}"/>
+                        <Button Content="{CommonControls:Localize Preview}" Command="{Binding PreviewCommand}"/>
+                        <Button Content="{CommonControls:Localize Save}" Command="{Binding SaveCommand}"/>
+                    </UniformGrid>
+                    <StackPanel IsEnabled="{Binding IsViewBusy, Converter={StaticResource InverseBoolConverter}}">
+
+                        <!--Timeline Length-->
+                        <DockPanel>
+                            <Grid DockPanel.Dock="Right" Margin="10,0,0,0" VerticalAlignment="Bottom" IsEnabled="{Binding HasAudio}">
+                                <CheckBox Content="{CommonControls:Localize FitToAudio}" IsChecked="{Binding IsFitToAudio}" Margin="0,0,0,4" />
+                            </Grid>
+                            <Grid IsEnabled="{Binding IsFitToAudio, Converter={StaticResource InverseBoolConverter}}">
+                                <CommonControls:SliderControl Text="{CommonControls:Localize TimelineLength}" Value="{Binding TimelineDuration, Mode=TwoWay}" Minimum="1" Maximum="600" TickFrequency="1" ValueFormat="F0" ValuePostFix="s" />
+                            </Grid>
+                        </DockPanel>
+
+                        <!--Default Transition-->
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1*" />
+                                <ColumnDefinition Width="2*" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Margin="0,0,6,0">
+                                <TextBlock Text="{CommonControls:Localize Transition}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <ComboBox ItemsSource="{Binding Transitions}" SelectedItem="{Binding Transition}" Style="{StaticResource EnumComboBox}" />
+                            </StackPanel>
+                            <CommonControls:SliderControl Grid.Column="1" Text="{CommonControls:Localize TransitionDuration}" Value="{Binding TransitionDuration, Mode=TwoWay}" Minimum="0.1" Maximum="3" TickFrequency="0.1" ValueFormat="F1" ValuePostFix="s" />
+                        </Grid>
+
+                        <!--Frame-->
+                        <UniformGrid Columns="3">
+                            <StackPanel>
+                                <TextBlock Text="{CommonControls:Localize Width}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBox Text="{Binding FrameWidth}" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{CommonControls:Localize Height}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBox Text="{Binding FrameHeight}" />
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="{CommonControls:Localize FrameRate}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <TextBox Text="{Binding FrameRate}" />
+                            </StackPanel>
+                        </UniformGrid>
+                        <UniformGrid Columns="2" Margin="0,6,0,0">
+                            <CheckBox Content="{CommonControls:Localize CropToFill}" IsChecked="{Binding IsCropEnabled}" />
+                            <Grid IsEnabled="{Binding HasAudio}" HorizontalAlignment="Right">
+                                <CheckBox Content="{CommonControls:Localize FadeOutAudio}" IsChecked="{Binding IsAudioFadeEnabled}" />
+                            </Grid>
+                        </UniformGrid>
+                    </StackPanel>
+                </DockPanel>
+
+            </Grid>
+
+            <!--Timeline-->
+            <Border BorderBrush="{StaticResource ContainerBorder}" BorderThickness="1" IsHitTestVisible="{Binding IsViewBusy, Converter={StaticResource InverseBoolConverter}}" KeyUp="OnTimelineKeyUp">
+                <DockPanel>
+                    <Border DockPanel.Dock="Bottom" Background="{StaticResource ContainerBackground}" BorderBrush="{StaticResource ContainerBorder}" BorderThickness="0,1,0,0" Padding="4">
+                        <DockPanel Height="22">
+
+                            <!--Timeline Controls-->
+                            <UniformGrid DockPanel.Dock="Left" Rows="1">
+                                <Button Command="{Binding ClearCommand}" Width="50" Style="{StaticResource TimelineOptionButton}" ToolTip="{CommonControls:Localize ToolTip_VideoTimeline_Clear}">
+                                    <CommonControls:FontAwesome Icon="e2ab" Size="12" Color="{StaticResource DangerColour}" Opacity=".8"/>
+                                </Button>
+                                <Button Command="{Binding RemoveAudioCommand}" Style="{StaticResource TimelineOptionButton}" ToolTip="{CommonControls:Localize ToolTip_Slideshow_RemoveAudio}">
+                                    <CommonControls:FontAwesome Icon="f6a9" Size="12"/>
+                                </Button>
+                                <Button Command="{Binding ZoomInCommand}" Style="{StaticResource TimelineOptionButton}" ToolTip="{CommonControls:Localize ToolTip_VideoTimeline_ZoomIn}">
+                                    <CommonControls:FontAwesome Icon="f00e" Size="12"/>
+                                </Button>
+                                <Button Command="{Binding ZoomOutCommand}" Style="{StaticResource TimelineOptionButton}" ToolTip="{CommonControls:Localize ToolTip_VideoTimeline_ZoomOut}">
+                                    <CommonControls:FontAwesome Icon="f010" Size="12"/>
+                                </Button>
+                            </UniformGrid>
+
+                            <!--Selection Controls-->
+                            <UniformGrid DockPanel.Dock="Right" Rows="1">
+                                <Button Command="{Binding MoveLeftCommand}" Width="50" Style="{StaticResource TimelineOptionButton}" ToolTip="{CommonControls:Localize ToolTip_Slideshow_MoveLeft}">
+                                    <CommonControls:FontAwesome Icon="f104" Size="12"/>
+                                </Button>
+                                <Button Command="{Binding MoveRightCommand}" Style="{StaticResource TimelineOptionButton}" ToolTip="{CommonControls:Localize ToolTip_Slideshow_MoveRight}">
+                                    <CommonControls:FontAwesome Icon="f105" Size="12"/>
+                                </Button>
+                                <Button Command="{Binding RemoveCommand}" Style="{StaticResource TimelineOptionButton}" ToolTip="{CommonControls:Localize ToolTip_Slideshow_Remove}">
+                                    <CommonControls:FontAwesome Icon="f2ed" Size="12" Color="{StaticResource DangerColour}" Opacity=".8"/>
+                                </Button>
+                            </UniformGrid>
+
+                            <CommonControls:ProgressElement Margin="20,0" Progress="{Binding Progress}" />
+                        </DockPanel>
+                    </Border>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="34" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!--Track Headers-->
+                        <Grid Grid.Column="0" Background="{StaticResource ContainerBackground}">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="20" />
+                                <RowDefinition Height="50" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="60" />
+                                <RowDefinition Height="18" />
+                            </Grid.RowDefinitions>
+                            <CommonControls:FontAwesome Grid.Row="1" Icon="f001" Size="14" Opacity=".7" ToolTip="{CommonControls:Localize ToolTip_Slideshow_AudioTrack}" ToolTipService.InitialShowDelay="200"/>
+                            <CommonControls:FontAwesome Grid.Row="2" Icon="f302" Size="14" Opacity=".7" ToolTip="{CommonControls:Localize ToolTip_Slideshow_ImageTrack}" ToolTipService.InitialShowDelay="200"/>
+                            <CommonControls:FontAwesome Grid.Row="3" Icon="f5fd" Size="14" Opacity=".7" ToolTip="{CommonControls:Localize ToolTip_Slideshow_OverlayTrack}" ToolTipService.InitialShowDelay="200"/>
+                        </Grid>
+
+                        <!--Tracks-->
+                        <Border Grid.Column="1" Style="{StaticResource ImageDropZoneStyle}">
+                            <ScrollViewer x:Name="TimelineViewer"
+                                HorizontalScrollBarVisibility="Visible"
+                                VerticalScrollBarVisibility="Disabled"
+                                AllowDrop="True"
+                                Drop="OnSlidesDrop"
+                                PreviewMouseWheel="OnTimelineMouseWheel">
+                                <Grid MinWidth="{Binding ViewportWidth, ElementName=TimelineViewer}" HorizontalAlignment="Left">
+                                    <Grid MinWidth="{Binding TimelineWidth}">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="20" />
+                                            <RowDefinition Height="50" />
+                                            <RowDefinition Height="*" />
+                                            <RowDefinition Height="60" />
+                                        </Grid.RowDefinitions>
+
+                                        <!--Time Markers-->
+                                        <ItemsControl Grid.Row="0" ItemsSource="{Binding Markers}" Opacity=".8">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border Width="{Binding MarkerWidth, RelativeSource={RelativeSource AncestorType={x:Type local:ImageSlideshowView}}}" BorderBrush="{StaticResource ContainerBorder}" BorderThickness="1,0,0,0">
+                                                        <TextBlock Text="{Binding StringFormat={}{0:mm\\:ss\\.f}}" FontSize="9" Margin="3,0,0,0"/>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <StackPanel Orientation="Horizontal"/>
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                        </ItemsControl>
+
+                                        <!--Audio Track-->
+                                        <Border Grid.Row="1" BorderBrush="{StaticResource ContainerBorder}" BorderThickness="0,1,0,0">
+                                            <Border Style="{StaticResource AudioDropZoneStyle}" Background="{StaticResource TransparentBrush}" Drop="OnAudioDrop">
+                                                <Grid Width="{Binding AudioWidth}" HorizontalAlignment="Left" Margin="0,2">
+                                                    <ItemsControl ItemsSource="{Binding AudioLevels}">
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <Border Background="{StaticResource AccentColour2}" Opacity=".7" RenderTransformOrigin="0.5,0.5">
+                                                                    <Border.RenderTransform>
+                                                                        <ScaleTransform ScaleY="{Binding}"/>
+                                                                    </Border.RenderTransform>
+                                                                </Border>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                        <ItemsControl.ItemsPanel>
+                                                            <ItemsPanelTemplate>
+                                                                <UniformGrid IsItemsHost="True" Rows="1"/>
+                                                            </ItemsPanelTemplate>
+                                                        </ItemsControl.ItemsPanel>
+                                                    </ItemsControl>
+                                                    <DockPanel>
+                                                        <Border DockPanel.Dock="Left" Width="{Binding SlidesWidth}" />
+                                                        <Border Background="#B0000000" />
+                                                    </DockPanel>
+                                                    <TextBlock Text="{Binding SourceAudio.SourceFile, Converter={StaticResource FullPathToFileNameConverter}, FallbackValue=''}" FontSize="10" Margin="4,0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                                </Grid>
+                                            </Border>
+                                        </Border>
+
+                                        <!--Image Track-->
+                                        <Border Grid.Row="2" BorderBrush="{StaticResource ContainerBorder}" BorderThickness="0,1,0,0">
+                                            <ListBox
+                                                x:Name="SlideList"
+                                                ItemsSource="{Binding Slides}"
+                                                SelectedItem="{Binding SelectedSlide}"
+                                                SelectionMode="Extended"
+                                                Background="{StaticResource TransparentBrush}"
+                                                BorderThickness="0"
+                                                Padding="0"
+                                                HorizontalAlignment="Left"
+                                                ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                                ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                                                AllowDrop="True"
+                                                Drop="OnSlidesDrop"
+                                                PreviewMouseLeftButtonDown="OnSlidesMouseDown"
+                                                MouseMove="OnSlidesMouseMove">
+                                                <ListBox.ItemTemplate>
+                                                    <DataTemplate DataType="{x:Type Common:SlideshowSlide}">
+                                                        <Grid Background="{Binding Color, Converter={StaticResource ColorToBrushConverter}}" ClipToBounds="True">
+                                                            <Image Source="{Binding Thumbnail}" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="LowQuality" />
+                                                            <Border Background="#A0000000" VerticalAlignment="Bottom" Padding="3,1">
+                                                                <DockPanel>
+                                                                    <TextBlock DockPanel.Dock="Left" Text="{Binding Index}" FontSize="10" FontWeight="DemiBold" Foreground="White" />
+                                                                    <TextBlock Text="{Binding StartTime, StringFormat={}{0:mm\\:ss\\.ff}}" FontSize="10" Foreground="White" Opacity=".8" HorizontalAlignment="Left" Margin="6,0,0,0" />
+                                                                </DockPanel>
+                                                            </Border>
+                                                        </Grid>
+                                                    </DataTemplate>
+                                                </ListBox.ItemTemplate>
+                                                <ListBox.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <StackPanel Orientation="Horizontal" IsItemsHost="True"/>
+                                                    </ItemsPanelTemplate>
+                                                </ListBox.ItemsPanel>
+                                                <ListBox.ItemContainerStyle>
+                                                    <Style TargetType="{x:Type ListBoxItem}">
+                                                        <Setter Property="Padding" Value="0"/>
+                                                        <Setter Property="Margin" Value="0"/>
+                                                        <Setter Property="Width" Value="{Binding TimelineWidth}"/>
+                                                        <Setter Property="BorderThickness" Value="1,2"/>
+                                                        <Setter Property="BorderBrush" Value="{StaticResource ContainerBorder}"/>
+                                                        <Setter Property="Template">
+                                                            <Setter.Value>
+                                                                <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                                                    <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                                                        <ContentPresenter/>
+                                                                    </Border>
+                                                                </ControlTemplate>
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                        <Style.Triggers>
+                                                            <Trigger Property="IsMouseOver" Value="True">
+                                                                <Setter Property="BorderBrush" Value="{StaticResource AccentColour2}"/>
+                                                            </Trigger>
+                                                            <Trigger Property="IsSelected" Value="True">
+                                                                <Setter Property="BorderBrush" Value="{StaticResource AccentColour1}"/>
+                                                            </Trigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </ListBox.ItemContainerStyle>
+                                            </ListBox>
+                                        </Border>
+
+                                        <!--Overlay Track-->
+                                        <Border Grid.Row="3" BorderBrush="{StaticResource ContainerBorder}" BorderThickness="0,1,0,0">
+                                            <ListBox
+                                                x:Name="OverlayList"
+                                                ItemsSource="{Binding Overlays}"
+                                                SelectedItem="{Binding SelectedOverlay}"
+                                                Background="{StaticResource TransparentBrush}"
+                                                BorderThickness="0"
+                                                Padding="0"
+                                                ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                                ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                                                PreviewMouseLeftButtonDown="OnOverlaysMouseDown"
+                                                MouseMove="OnOverlaysMouseMove"
+                                                PreviewMouseLeftButtonUp="OnOverlaysMouseUp"
+                                                MouseDoubleClick="OnOverlaysMouseDoubleClick">
+                                                <ListBox.ItemTemplate>
+                                                    <DataTemplate DataType="{x:Type Common:SlideshowOverlay}">
+                                                        <Image Source="{Binding Image}" Stretch="Uniform" HorizontalAlignment="Left" RenderOptions.BitmapScalingMode="LowQuality" />
+                                                    </DataTemplate>
+                                                </ListBox.ItemTemplate>
+                                                <ListBox.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <Canvas IsItemsHost="True"/>
+                                                    </ItemsPanelTemplate>
+                                                </ListBox.ItemsPanel>
+                                                <ListBox.ItemContainerStyle>
+                                                    <Style TargetType="{x:Type ListBoxItem}">
+                                                        <Setter Property="Canvas.Left" Value="{Binding Left}"/>
+                                                        <Setter Property="Canvas.Top" Value="4"/>
+                                                        <Setter Property="Width" Value="{Binding Width}"/>
+                                                        <Setter Property="Height" Value="50"/>
+                                                        <Setter Property="Cursor" Value="SizeWE"/>
+                                                        <Setter Property="BorderThickness" Value="1"/>
+                                                        <Setter Property="BorderBrush" Value="{StaticResource AccentColour2}"/>
+                                                        <Setter Property="Template">
+                                                            <Setter.Value>
+                                                                <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                                                    <Border Background="#FF181818" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" ClipToBounds="True">
+                                                                        <ContentPresenter/>
+                                                                    </Border>
+                                                                </ControlTemplate>
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                        <Style.Triggers>
+                                                            <Trigger Property="IsSelected" Value="True">
+                                                                <Setter Property="BorderBrush" Value="{StaticResource AccentColour1}"/>
+                                                                <Setter Property="BorderThickness" Value="2"/>
+                                                            </Trigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </ListBox.ItemContainerStyle>
+                                            </ListBox>
+                                        </Border>
+                                    </Grid>
+                                </Grid>
+                            </ScrollViewer>
+                        </Border>
+
+                        <!--Placeholder-->
+                        <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" Visibility="{Binding Slides.Count, Converter={StaticResource LessOrEqualThanToVisibilityConverter}, ConverterParameter=0}">
+                            <TextBlock Text="{CommonControls:Localize SlidesDrop}" Opacity=".5" HorizontalAlignment="Center" Margin="0,30,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </DockPanel>
+            </Border>
+        </DockPanel>
+    </Grid>
+</Views:ViewBase>

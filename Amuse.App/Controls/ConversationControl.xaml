@@ -126,6 +126,19 @@
                             ToolTipPlacement="Top"
                             ToolTipInitialDelay="600"
                             IsChecked="{Binding IsThinkingVisible, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"/>
+                        <CommonControls:ToggleButton
+                            Width="30"
+                            IconTrue="f06e"
+                            IconFalse="f070"
+                            SizeTrue="11"
+                            SizeFalse="11"
+                            ColorTrue="{StaticResource ToggleIconOnColour}"
+                            ColorFalse="{StaticResource ToggleIconOffColour}"
+                            ToolTipTrue="{CommonControls:Localize ToolTip_Text_ThinkingPanelHide}"
+                            ToolTipFalse="{CommonControls:Localize ToolTip_Text_ThinkingPanelShow}"
+                            ToolTipPlacement="Top"
+                            ToolTipInitialDelay="600"
+                            IsChecked="{Binding IsThinkingPanelVisible, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"/>
 
                         <TextBlock />
                         <CommonControls:IconButton
@@ -171,6 +184,7 @@
                             Settings="{Binding Settings, Mode=OneWay}"
                             IsConversationMode="True"
                             IsThinkingVisible="{Binding IsThinkingVisible, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
+                            IsThinkingPanelVisible="{Binding IsThinkingPanelVisible, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}"
                             IsMarkdownEnabled="{Binding IsMarkdownEnabled, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}"
                             IsInputEnabled="{Binding IsInputEnabled, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}"
                             IsContextMenuEnabled="{Binding IsContextMenuEnabled, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}"

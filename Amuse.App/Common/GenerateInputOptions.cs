@@ -586,6 +586,9 @@ namespace Amuse.App.Common
         }
 
         [JsonIgnore]
+        public List<string> OutputFiles { get; init; }
+
+        [JsonIgnore]
         public List<string> SelectedTools
         {
             get { return _selectedTools; }

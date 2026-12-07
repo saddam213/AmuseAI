@@ -525,7 +525,7 @@ namespace Amuse.App.Services
                 if (includeTools.Count > 0 && !includeTools.Contains(clientTool.Name, StringComparer.OrdinalIgnoreCase))
                     continue;
 
-                var tool = new McpToolCall(config.Name, connection.Key, clientTool);
+                var tool = new McpToolCall(_settings, config.Name, connection.Key, clientTool);
                 if (tools.Any(x => x.Name == tool.Name))
                 {
                     _logger.LogWarning("[McpService] [Connect] Skipped tool with a duplicate name, Server: {Server}, Tool: {Tool}", config.Name, clientTool.Name);

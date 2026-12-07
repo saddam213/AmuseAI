@@ -39,6 +39,8 @@ namespace Amuse.App.Views
         ImageExtract = 151,
         [Display(Name = nameof(AppDefault.Menu_ImageCompose), ResourceType = typeof(AppDefault))]
         ImageCompose = 152,
+        [Display(Name = nameof(AppDefault.Menu_ImageSlideshow), ResourceType = typeof(AppDefault))]
+        ImageSlideshow = 153,
 
         [Display(Name = nameof(AppDefault.Menu_TextToVideo), ResourceType = typeof(AppDefault))]
         TextToVideo = 200,
@@ -139,6 +141,7 @@ namespace Amuse.App.Views
             { View.ImageExtract, ViewCategory.Image  },
             { View.ImageUpscale, ViewCategory.Image  },
             { View.ImageCompose, ViewCategory.Image  },
+            { View.ImageSlideshow, ViewCategory.Image  },
 
             // Video
             { View.TextToVideo, ViewCategory.Video  },

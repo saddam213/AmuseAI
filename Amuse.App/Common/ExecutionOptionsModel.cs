@@ -7,11 +7,13 @@ namespace Amuse.App.Common
 {
     public class ExecutionOptionsModel : BaseModel
     {
+        public const int DefaultContextSize = 16384;
+
         private bool _isPrefetchEnabled = true;
         private bool _isSegmentedComputeEnabled = true;
         private int _memoryReserve = 1;
         private int _gpuLayers = -1;
-        private int _contextSize = 16384;
+        private int _contextSize = DefaultContextSize;
         private int _threads;
         private bool _isCacheOffloadEnabled = true;
         private bool _isControlNetCpuEnabled;

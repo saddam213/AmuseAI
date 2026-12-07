@@ -265,6 +265,12 @@ Download again to complete it.</value>
   <data name="ToolTip_Text_ThinkingShow" xml:space="preserve">
     <value>Show Thinking Content</value>
   </data>
+  <data name="ToolTip_Text_ThinkingPanelHide" xml:space="preserve">
+    <value>Hide Thinking and Tool Calls</value>
+  </data>
+  <data name="ToolTip_Text_ThinkingPanelShow" xml:space="preserve">
+    <value>Show Thinking and Tool Calls</value>
+  </data>
   <data name="ToolTip_Theme" xml:space="preserve">
     <value>Restart Amuse to apply the theme.</value>
   </data>
@@ -582,5 +588,29 @@ Download again to complete it.</value>
   </data>
   <data name="ToolTip_PromptReferenceCrop" xml:space="preserve">
     <value>Crop this input, the crop is made from the image or audio as it was added</value>
+  </data>
+  <data name="ToolTip_Slideshow_MoveLeft" xml:space="preserve">
+    <value>Move Slide Earlier</value>
+  </data>
+  <data name="ToolTip_Slideshow_MoveRight" xml:space="preserve">
+    <value>Move Slide Later</value>
+  </data>
+  <data name="ToolTip_Slideshow_Remove" xml:space="preserve">
+    <value>Remove Selected Slides</value>
+  </data>
+  <data name="ToolTip_Slideshow_RemoveAudio" xml:space="preserve">
+    <value>Remove Audio</value>
+  </data>
+  <data name="ToolTip_Slideshow_AudioTrack" xml:space="preserve">
+    <value>Audio Track</value>
+  </data>
+  <data name="ToolTip_Slideshow_ImageTrack" xml:space="preserve">
+    <value>Image Track</value>
+  </data>
+  <data name="ToolTip_Slideshow_OverlayTrack" xml:space="preserve">
+    <value>Overlay Track</value>
+  </data>
+  <data name="ToolTip_BlockedFileTypes" xml:space="preserve">
+    <value>File types the Open button on a saved file will not open, separated by commas</value>
   </data>
 </root>

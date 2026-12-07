@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -264,6 +264,12 @@
   </data>
   <data name="ToolTip_Text_ThinkingShow" xml:space="preserve">
     <value>思考内容を表示</value>
+  </data>
+  <data name="ToolTip_Text_ThinkingPanelHide" xml:space="preserve">
+    <value>思考とツール呼び出しを非表示</value>
+  </data>
+  <data name="ToolTip_Text_ThinkingPanelShow" xml:space="preserve">
+    <value>思考とツール呼び出しを表示</value>
   </data>
   <data name="ToolTip_Theme" xml:space="preserve">
     <value>テーマを適用するにはAmuseを再起動してください。</value>
@@ -582,5 +588,29 @@
   </data>
   <data name="ToolTip_PromptReferenceCrop" xml:space="preserve">
     <value>この入力を切り抜きます。追加した元の画像または音声から切り抜きます</value>
+  </data>
+  <data name="ToolTip_Slideshow_MoveLeft" xml:space="preserve">
+    <value>スライドを前へ移動</value>
+  </data>
+  <data name="ToolTip_Slideshow_MoveRight" xml:space="preserve">
+    <value>スライドを後ろへ移動</value>
+  </data>
+  <data name="ToolTip_Slideshow_Remove" xml:space="preserve">
+    <value>選択したスライドを削除</value>
+  </data>
+  <data name="ToolTip_Slideshow_RemoveAudio" xml:space="preserve">
+    <value>オーディオを削除</value>
+  </data>
+  <data name="ToolTip_Slideshow_AudioTrack" xml:space="preserve">
+    <value>オーディオトラック</value>
+  </data>
+  <data name="ToolTip_Slideshow_ImageTrack" xml:space="preserve">
+    <value>画像トラック</value>
+  </data>
+  <data name="ToolTip_Slideshow_OverlayTrack" xml:space="preserve">
+    <value>オーバーレイトラック</value>
+  </data>
+  <data name="ToolTip_BlockedFileTypes" xml:space="preserve">
+    <value>保存されたファイルの「開く」ボタンで開かないファイルの種類（カンマ区切り）</value>
   </data>
 </root>

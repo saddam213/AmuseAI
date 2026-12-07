@@ -9,6 +9,8 @@ using System.Collections.ObjectModel;
 using System.Collections.Specialized;
 using System.Diagnostics;
 using System.Linq;
+using System.Net.Http;
+using System.Net.Sockets;
 using System.Threading;
 using System.Threading.Channels;
 using System.Threading.Tasks;
@@ -23,6 +25,8 @@ namespace Amuse.App.Services
     /// </summary>
     public sealed class ModelDownloadService : ServiceBase, IModelDownloadService
     {
+        private const int DiskFullResult = unchecked((int)0x80070070);
+        private const int HandleDiskFullResult = unchecked((int)0x80070027);
         private readonly ILogger _logger;
         private readonly Settings _settings;
         private readonly Channel<DownloadQueueItem> _downloadQueue;
@@ -477,7 +481,7 @@ namespace Amuse.App.Services
             {
                 _logger.LogError(ex, "[ModelDownload] [Download] An exception occurred downloading {Name}, Elapsed: {Elapsed:c}", queueItem.Name, Stopwatch.GetElapsedTime(timestamp));
                 queueItem.Progress.Clear();
-                queueItem.ErrorMessage = ex.Message;
+                queueItem.ErrorMessage = GetErrorMessage(ex);
                 queueItem.IsFailed = true;
                 await UpdateStatusAsync(queueItem, ModelStatusType.DownloadFailed);
             }
@@ -561,6 +565,36 @@ namespace Amuse.App.Services
             {
                 await _downloadService.DownloadAsync(checkpointFiles, queueItem.ProgressCallback, queueItem.CancellationToken);
             }
+        }
+
+
+        /// <summary>
+        /// Gets the message shown for a failed download: what to do about an access token, a missing file, disk space or the connection,
+        /// otherwise the exception message. The exception itself is logged.
+        /// </summary>
+        /// <param name="exception">The exception.</param>
+        private static string GetErrorMessage(Exception exception)
+        {
+            if (exception is HttpRequestException httpException && httpException.StatusCode.HasValue)
+            {
+                return (int)httpException.StatusCode.Value switch
+                {
+                    401 => AppErrors.DownloadTokenRequired,
+                    403 => AppErrors.DownloadAccessDenied,
+                    404 => AppErrors.DownloadNotFound,
+                    429 => AppErrors.DownloadRateLimited,
+                    >= 500 => AppErrors.DownloadServerError,
+                    _ => exception.Message
+                };
+            }
+
+            if (exception.HResult == DiskFullResult || exception.HResult == HandleDiskFullResult)
+                return AppErrors.DownloadDiskFull;
+
+            if (exception is HttpRequestException || exception is HttpIOException || exception is OperationCanceledException || exception.InnerException is SocketException)
+                return AppErrors.DownloadConnectionFailed;
+
+            return exception.Message;
         }
 
 

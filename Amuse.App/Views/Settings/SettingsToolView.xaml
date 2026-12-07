@@ -42,6 +42,10 @@
                                     <CheckBox Content="{CommonControls:Localize EnableDangerousTools}" IsChecked="{Binding Settings.IsDangerousToolsEnabled}" Margin="0,2"/>
                                     <CheckBox Content="{CommonControls:Localize EnableExecuteTools}" IsChecked="{Binding Settings.IsExecuteToolsEnabled}" Margin="0,2"/>
                                 </UniformGrid>
+                                <StackPanel Margin="0,6,0,0">
+                                    <TextBlock Text="{CommonControls:Localize BlockedFileTypes}" Style="{StaticResource FieldTextBlockStyle}"/>
+                                    <TextBox Text="{Binding Settings.BlockedFileTypes, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" ToolTip="{CommonControls:Localize ToolTip_BlockedFileTypes}" ToolTipService.InitialShowDelay="200"/>
+                                </StackPanel>
                             </StackPanel>
                         </DockPanel>
                     </Border>

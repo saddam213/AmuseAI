@@ -324,4 +324,19 @@
   <data name="ModelSourceType4_Description" xml:space="preserve">
     <value>Fichier de modèle et fichier de projecteur de vision (mmproj)</value>
   </data>
+  <data name="SlideshowTransition0" xml:space="preserve">
+    <value>Aucune</value>
+  </data>
+  <data name="SlideshowTransition1" xml:space="preserve">
+    <value>Fondu enchaîné</value>
+  </data>
+  <data name="SlideshowTransition2" xml:space="preserve">
+    <value>Fondu au noir</value>
+  </data>
+  <data name="SlideshowTransition3" xml:space="preserve">
+    <value>Glissement</value>
+  </data>
+  <data name="SlideshowTransition4" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
 </root>

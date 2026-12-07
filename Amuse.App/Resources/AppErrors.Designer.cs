@@ -960,5 +960,68 @@ namespace Amuse.App.Resources {
                 return ResourceManager.GetString("HistoryRestoreTitle", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This model needs an access token. Add your token for its site under Access Tokens in Settings, then retry..
+        /// </summary>
+        public static string DownloadTokenRequired {
+            get {
+                return ResourceManager.GetString("DownloadTokenRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Access to this model was refused. Accept its license or request access on the model's page, check your access token in Settings, then retry..
+        /// </summary>
+        public static string DownloadAccessDenied {
+            get {
+                return ResourceManager.GetString("DownloadAccessDenied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The model file was not found on the server. It may have been moved or removed..
+        /// </summary>
+        public static string DownloadNotFound {
+            get {
+                return ResourceManager.GetString("DownloadNotFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The server is limiting downloads right now. Wait a few minutes, then retry. An access token in Settings can raise the limit..
+        /// </summary>
+        public static string DownloadRateLimited {
+            get {
+                return ResourceManager.GetString("DownloadRateLimited", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The download server is having problems. Try again later..
+        /// </summary>
+        public static string DownloadServerError {
+            get {
+                return ResourceManager.GetString("DownloadServerError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not enough disk space for this model. Free up space on the drive with your models folder, then retry..
+        /// </summary>
+        public static string DownloadDiskFull {
+            get {
+                return ResourceManager.GetString("DownloadDiskFull", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The connection to the download server failed. Check your internet connection, then retry. The download continues where it stopped..
+        /// </summary>
+        public static string DownloadConnectionFailed {
+            get {
+                return ResourceManager.GetString("DownloadConnectionFailed", resourceCulture);
+            }
+        }
     }
 }

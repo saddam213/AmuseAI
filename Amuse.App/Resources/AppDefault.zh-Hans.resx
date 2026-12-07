@@ -1494,6 +1494,9 @@
   <data name="ToolActionReadFile" xml:space="preserve">
     <value>读取文件：{0}</value>
   </data>
+  <data name="ToolActionWriteFile" xml:space="preserve">
+    <value>写入文件：{0}</value>
+  </data>
   <data name="ToolActionOpenLink" xml:space="preserve">
     <value>打开链接：{0}</value>
   </data>
@@ -1781,6 +1784,9 @@
   </data>
   <data name="ToolFileRead" xml:space="preserve">
     <value>文件读取工具</value>
+  </data>
+  <data name="ToolFileWrite" xml:space="preserve">
+    <value>文件写入工具</value>
   </data>
   <data name="ToolFileSearch" xml:space="preserve">
     <value>文件搜索工具</value>
@@ -2560,5 +2566,56 @@
   </data>
   <data name="HistoryRestoreJustSettings" xml:space="preserve">
     <value>仅设置</value>
+  </data>
+  <data name="Menu_ImageSlideshow" xml:space="preserve">
+    <value>幻灯片</value>
+  </data>
+  <data name="Slides" xml:space="preserve">
+    <value>幻灯片</value>
+  </data>
+  <data name="SlidesDrop" xml:space="preserve">
+    <value>添加图像或拖放到此处</value>
+  </data>
+  <data name="AddImages" xml:space="preserve">
+    <value>添加图像</value>
+  </data>
+  <data name="SlideDuration" xml:space="preserve">
+    <value>幻灯片时长</value>
+  </data>
+  <data name="FitToAudio" xml:space="preserve">
+    <value>适应音频</value>
+  </data>
+  <data name="FadeOutAudio" xml:space="preserve">
+    <value>音频淡出</value>
+  </data>
+  <data name="Transition" xml:space="preserve">
+    <value>转场</value>
+  </data>
+  <data name="TransitionDuration" xml:space="preserve">
+    <value>转场时长</value>
+  </data>
+  <data name="CropToFill" xml:space="preserve">
+    <value>裁剪图像以填满画面</value>
+  </data>
+  <data name="TimelineLength" xml:space="preserve">
+    <value>时间轴长度</value>
+  </data>
+  <data name="SlideTransitionDefault" xml:space="preserve">
+    <value>默认</value>
+  </data>
+  <data name="SlideDurationAuto" xml:space="preserve">
+    <value>自动（秒）</value>
+  </data>
+  <data name="AddColor" xml:space="preserve">
+    <value>添加颜色</value>
+  </data>
+  <data name="AddOverlay" xml:space="preserve">
+    <value>添加叠加层</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>预览</value>
+  </data>
+  <data name="BlockedFileTypes" xml:space="preserve">
+    <value>阻止的文件类型</value>
   </data>
 </root>

@@ -3,18 +3,34 @@ using Amuse.App.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Http;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using TensorStack.Common;
 using TensorStack.Common.Hardware;
+using TensorStack.LlamaCpp.Tools;
 using TensorStack.WPF.Controls;
 
 namespace Amuse.App.Tools
 {
     public sealed class SystemInfoTool : ToolCallBase
     {
+        private readonly IHardwareService _hardwareService;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SystemInfoTool"/> class.
+        /// </summary>
+        /// <param name="settings">The settings.</param>
+        /// <param name="httpClient">The HTTP client.</param>
+        /// <param name="hardwareService">The hardware service.</param>
+        public SystemInfoTool(Settings settings, HttpClient httpClient, IHardwareService hardwareService)
+            : base(settings, httpClient)
+        {
+            _hardwareService = hardwareService;
+        }
+
         /// <summary>
         /// Gets the tool name.
         /// </summary>
@@ -51,32 +67,20 @@ namespace Amuse.App.Tools
         public override int DisplayOrder => 3;
 
         /// <summary>
-        /// Gets the tool schema.
+        /// Gets the instructions on when to use the tool.
         /// </summary>
-        public override string Schema => $$"""
-        {
-            "type": "function",
-            "function": {
-                "name": "{{Name}}",
-                "description": "{{Description}} Use this tool for questions about the user's hardware, memory or disk usage, or whether the computer can run a model or application. Memory and disk values are in GB.",
-                "parameters": {
-                    "type": "object",
-                    "properties": {}
-                }
-            }
-        }
-        """;
+        public override string Instructions => "Use this tool for questions about the user's hardware, memory or disk usage, or whether the computer can run a model or application. Memory and disk values are in GB.";
 
         /// <summary>
         /// Executes the tool.
         /// </summary>
-        /// <param name="settings">The settings.</param>
+        /// <param name="call">The call with the arguments of the model.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
-        public override Task<string> ExecuteAsync(Settings settings, CancellationToken cancellationToken = default)
+        public override Task<string> ExecuteAsync(ToolCall call, CancellationToken cancellationToken = default)
         {
             try
             {
-                var hardwareService = App.GetService<IHardwareService>();
+                var hardwareService = _hardwareService;
 
                 // Operating system
                 var osVersion = Environment.OSVersion.Version;
@@ -92,7 +96,7 @@ namespace Amuse.App.Tools
                 // GPU
                 var gpuStatus = hardwareService.GPUStatus;
                 var gpus = hardwareService.GPUDevices
-                    .Where(device => IsDetectedDevice(settings, device))
+                    .Where(device => IsDetectedDevice(device))
                     .Select(device =>
                     {
                         var status = gpuStatus.FirstOrDefault(x => x.Id == device.Id);
@@ -135,14 +139,13 @@ namespace Amuse.App.Tools
         /// <summary>
         /// Determines whether the adapter is one of the devices Amuse detected, Windows can list the same graphics card as more than one adapter.
         /// </summary>
-        /// <param name="settings">The settings.</param>
         /// <param name="device">The adapter.</param>
-        private static bool IsDetectedDevice(Settings settings, GPUDevice device)
+        private bool IsDetectedDevice(GPUDevice device)
         {
-            if (settings.Devices.IsNullOrEmpty())
+            if (Settings.Devices.IsNullOrEmpty())
                 return true;
 
-            return settings.Devices.Any(x => x.HardwareLUID == device.HardwareLUID);
+            return Settings.Devices.Any(x => x.HardwareLUID == device.HardwareLUID);
         }
 
 

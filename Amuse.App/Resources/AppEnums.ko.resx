@@ -324,4 +324,19 @@
   <data name="ModelSourceType4_Description" xml:space="preserve">
     <value>모델 파일과 비전 프로젝터(mmproj) 파일</value>
   </data>
+  <data name="SlideshowTransition0" xml:space="preserve">
+    <value>없음</value>
+  </data>
+  <data name="SlideshowTransition1" xml:space="preserve">
+    <value>크로스페이드</value>
+  </data>
+  <data name="SlideshowTransition2" xml:space="preserve">
+    <value>검은색으로 페이드</value>
+  </data>
+  <data name="SlideshowTransition3" xml:space="preserve">
+    <value>밀어내기</value>
+  </data>
+  <data name="SlideshowTransition4" xml:space="preserve">
+    <value>줌</value>
+  </data>
 </root>

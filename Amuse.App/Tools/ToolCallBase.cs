@@ -1,22 +1,30 @@
 ﻿using Amuse.App.Resources;
 using System;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.Net.Http;
-using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using TensorStack.LlamaCpp.Tools;
 using TensorStack.WPF.Controls;
 using TensorStack.WPF.Services;
 
 namespace Amuse.App.Tools
 {
-    public abstract class ToolCallBase
+    /// <summary>
+    /// A tool of the app, a <see cref="ToolBase"/> with what the app shows for it and the access the user has to give before it runs.
+    /// </summary>
+    public abstract class ToolCallBase : ToolBase
     {
         /// <summary>
-        /// Gets the tool name.
+        /// Initializes a new instance of the <see cref="ToolCallBase"/> class.
         /// </summary>
-        public abstract string Name { get; }
+        /// <param name="settings">The settings.</param>
+        /// <param name="httpClient">The HTTP client.</param>
+        protected ToolCallBase(Settings settings, HttpClient httpClient)
+        {
+            Settings = settings;
+            HttpClient = httpClient;
+        }
 
         /// <summary>
         /// Gets the tool icon.
@@ -27,11 +35,6 @@ namespace Amuse.App.Tools
         ///  Gets the tool icon style.
         /// </summary>
         public abstract FontAwesomeIconStyle DisplayIconStyle { get; }
-
-        /// <summary>
-        /// Gets the tool description.
-        /// </summary>
-        public abstract string Description { get; }
 
         /// <summary>
         /// Gets the is default enabled.
@@ -49,88 +52,14 @@ namespace Amuse.App.Tools
         public abstract int DisplayOrder { get; }
 
         /// <summary>
-        /// Gets the tool schema.
+        /// Gets the settings.
         /// </summary>
-        public abstract string Schema { get; }
+        protected Settings Settings { get; }
 
         /// <summary>
-        /// Gets the arguments.
+        /// Gets the HTTP client.
         /// </summary>
-        public Dictionary<string, JsonElement> Arguments { get; init; }
-
-        /// <summary>
-        /// Gets or sets the HTTP client.
-        /// </summary>
-        public HttpClient HttpClient { get; set; }
-
-        /// <summary>
-        /// Executes the tool.
-        /// </summary>
-        /// <param name="settings">The settings.</param>
-        /// <param name="cancellationToken">The cancellation token.</param>
-        public abstract Task<string> ExecuteAsync(Settings settings, CancellationToken cancellationToken = default);
-
-
-        /// <summary>
-        /// Creates a call of the tool from the tool call JSON of the model, a new instance holding its arguments.
-        /// </summary>
-        /// <param name="toolCall">The tool call, a JSON object with name and arguments.</param>
-        public virtual ToolCallBase CreateCall(string toolCall)
-        {
-            return (ToolCallBase)JsonSerializer.Deserialize(toolCall, GetType(), Json.DefaultOptions);
-        }
-
-
-        /// <summary>
-        /// Gets the result.
-        /// </summary>
-        /// <param name="result">The result.</param>
-        protected string SuccessResult(object result)
-        {
-            var content = JsonSerializer.Serialize(result, Json.DefaultOptions);
-            Debug.WriteLine(content);
-            return content;
-        }
-
-
-        /// <summary>
-        /// Error result.
-        /// </summary>
-        /// <param name="exception">The exception.</param>
-        protected string ErrorResult(Exception exception)
-        {
-            var content = $"[Error] {Name} tool failed to execute, Exception: {exception.Message}";
-            Debug.WriteLine(content);
-            return content;
-        }
-
-
-        /// <summary>
-        /// Gets the argument.
-        /// </summary>
-        /// <param name="name">The name.</param>
-        /// <exception cref="System.ArgumentNullException"></exception>
-        protected T GetArgument<T>(string name)
-        {
-            if (Arguments.TryGetValue(name, out var argument))
-                return argument.Deserialize<T>();
-            throw new ArgumentNullException(name);
-        }
-
-
-        /// <summary>
-        /// Gets the argument or default.
-        /// </summary>
-        /// <param name="name">The name.</param>
-        /// <param name="defaultValue">The default value.</param>
-        protected T GetArgumentOrDefault<T>(string name, T defaultValue = default)
-        {
-            if (Arguments.TryGetValue(name, out var argument))
-            {
-                return argument.Deserialize<T>();
-            }
-            return defaultValue;
-        }
+        protected HttpClient HttpClient { get; }
 
 
         /// <summary>
@@ -174,19 +103,18 @@ namespace Amuse.App.Tools
         /// <summary>
         /// Checks the extenal access.
         /// </summary>
-        /// <param name="settings">The settings.</param>
         /// <exception cref="System.Exception">ToolCall external access denied.</exception>
-        protected async Task CheckExternalAccess(Settings settings)
+        protected async Task CheckExternalAccess()
         {
-            if (!settings.IsExternalToolsAcknowledged)
+            if (!Settings.IsExternalToolsAcknowledged)
             {
                 var dialogResult = await DialogService.ShowMessageAsync(AppDefault.ToolExternalAccessTitle, string.Format(AppDefault.ToolExternalAccessMessage, DisplayName), TensorStack.WPF.Dialogs.MessageDialogType.YesNo, TensorStack.WPF.Dialogs.MessageBoxIconType.Warning, TensorStack.WPF.Dialogs.MessageBoxStyleType.Warning, true);
-                settings.IsExternalToolsEnabled = dialogResult;
-                settings.IsExternalToolsAcknowledged = dialogResult.DontAskAgain;
-                await settings.SaveAsync();
+                Settings.IsExternalToolsEnabled = dialogResult;
+                Settings.IsExternalToolsAcknowledged = dialogResult.DontAskAgain;
+                await Settings.SaveAsync();
             }
 
-            if (!settings.IsExternalToolsEnabled)
+            if (!Settings.IsExternalToolsEnabled)
                 throw new Exception("ToolCall external access denied.");
         }
 
@@ -194,20 +122,19 @@ namespace Amuse.App.Tools
         /// <summary>
         /// Checks the dangerous access, e.g. running programs or scripts.
         /// </summary>
-        /// <param name="settings">The settings.</param>
         /// <param name="action">The action description shown to the user.</param>
         /// <exception cref="System.Exception">ToolCall dangerous access denied.</exception>
-        protected async Task CheckDangerousAccess(Settings settings, string action)
+        protected async Task CheckDangerousAccess(string action)
         {
-            if (!settings.IsDangerousToolsAcknowledged)
+            if (!Settings.IsDangerousToolsAcknowledged)
             {
                 var dialogResult = await DialogService.ShowMessageAsync(AppDefault.ToolDangerousAccessTitle, string.Format(AppDefault.ToolDangerousAccessMessage, DisplayName, action), TensorStack.WPF.Dialogs.MessageDialogType.YesNo, TensorStack.WPF.Dialogs.MessageBoxIconType.Warning, TensorStack.WPF.Dialogs.MessageBoxStyleType.Warning, true);
-                settings.IsDangerousToolsEnabled = dialogResult;
-                settings.IsDangerousToolsAcknowledged = dialogResult.DontAskAgain;
-                await settings.SaveAsync();
+                Settings.IsDangerousToolsEnabled = dialogResult;
+                Settings.IsDangerousToolsAcknowledged = dialogResult.DontAskAgain;
+                await Settings.SaveAsync();
             }
 
-            if (!settings.IsDangerousToolsEnabled)
+            if (!Settings.IsDangerousToolsEnabled)
                 throw new Exception("ToolCall dangerous access denied by the user.");
         }
 
@@ -215,20 +142,19 @@ namespace Amuse.App.Tools
         /// <summary>
         /// Checks the execute access, e.g. starting applications or opening links, remembered separately from dangerous access.
         /// </summary>
-        /// <param name="settings">The settings.</param>
         /// <param name="action">The action description shown to the user.</param>
         /// <exception cref="System.Exception">ToolCall execute access denied.</exception>
-        protected async Task CheckExecuteAccess(Settings settings, string action)
+        protected async Task CheckExecuteAccess(string action)
         {
-            if (!settings.IsExecuteToolsAcknowledged)
+            if (!Settings.IsExecuteToolsAcknowledged)
             {
                 var dialogResult = await DialogService.ShowMessageAsync(AppDefault.ToolDangerousAccessTitle, string.Format(AppDefault.ToolDangerousAccessMessage, DisplayName, action), TensorStack.WPF.Dialogs.MessageDialogType.YesNo, TensorStack.WPF.Dialogs.MessageBoxIconType.Warning, TensorStack.WPF.Dialogs.MessageBoxStyleType.Warning, true);
-                settings.IsExecuteToolsEnabled = dialogResult;
-                settings.IsExecuteToolsAcknowledged = dialogResult.DontAskAgain;
-                await settings.SaveAsync();
+                Settings.IsExecuteToolsEnabled = dialogResult;
+                Settings.IsExecuteToolsAcknowledged = dialogResult.DontAskAgain;
+                await Settings.SaveAsync();
             }
 
-            if (!settings.IsExecuteToolsEnabled)
+            if (!Settings.IsExecuteToolsEnabled)
                 throw new Exception("ToolCall execute access denied by the user.");
         }
     }

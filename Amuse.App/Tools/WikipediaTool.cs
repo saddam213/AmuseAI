@@ -7,6 +7,7 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
+using TensorStack.LlamaCpp.Tools;
 using TensorStack.WPF.Controls;
 
 namespace Amuse.App.Tools
@@ -14,6 +15,14 @@ namespace Amuse.App.Tools
     public sealed class WikipediaTool : ToolCallBase
     {
         private static readonly Regex _languageRegex = new Regex("^[a-z]{2,3}(-[a-z]+)?$", RegexOptions.Compiled);
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="WikipediaTool"/> class.
+        /// </summary>
+        /// <param name="settings">The settings.</param>
+        /// <param name="httpClient">The HTTP client.</param>
+        public WikipediaTool(Settings settings, HttpClient httpClient)
+            : base(settings, httpClient) { }
 
         /// <summary>
         /// Gets the tool name.
@@ -51,51 +60,33 @@ namespace Amuse.App.Tools
         public override int DisplayOrder => 42;
 
         /// <summary>
-        /// Gets the tool schema.
+        /// Gets the instructions on when to use the tool.
         /// </summary>
-        public override string Schema => $$"""
-        {
-            "type": "function",
-            "function": {
-                "name": "{{Name}}",
-                "description": "{{Description}} Use this tool for factual, encyclopedic information about people, places, events, concepts or things. Use web_page with the returned url to read the full article.",
-                "parameters": {
-                    "type": "object",
-                    "properties": {
-                        "query": {
-                            "type": "string",
-                            "description": "The topic or article title to look up."
-                        },
-                        "count": {
-                            "type": "integer",
-                            "description": "The maximum number of articles to return.",
-                            "default": 3
-                        },
-                        "language": {
-                            "type": "string",
-                            "description": "The Wikipedia language code, e.g. 'en', 'ja', 'de'.",
-                            "default": "en"
-                        }
-                    },
-                    "required": ["query"]
-                }
-            }
-        }
-        """;
+        public override string Instructions => "Use this tool for factual, encyclopedic information about people, places, events, concepts or things. Use web_page with the returned url to read the full article.";
+
+        /// <summary>
+        /// Gets the parameters of the tool.
+        /// </summary>
+        public override IReadOnlyList<ToolParameter> Parameters { get; } =
+        [
+            new ToolParameter("query", ToolParameterType.String, "The topic or article title to look up.", true),
+            new ToolParameter("count", ToolParameterType.Integer, "The maximum number of articles to return.") { DefaultValue = 3 },
+            new ToolParameter("language", ToolParameterType.String, "The Wikipedia language code, e.g. 'en', 'ja', 'de'.") { DefaultValue = "en" }
+        ];
 
         /// <summary>
         /// Executes the tool.
         /// </summary>
-        /// <param name="settings">The settings.</param>
+        /// <param name="call">The call with the arguments of the model.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
-        public override async Task<string> ExecuteAsync(Settings settings, CancellationToken cancellationToken = default)
+        public override async Task<string> ExecuteAsync(ToolCall call, CancellationToken cancellationToken = default)
         {
             try
             {
-                await CheckExternalAccess(settings);
-                var query = GetArgument<string>("query");
-                var count = Math.Clamp(GetArgumentOrDefault("count", 3), 1, 10);
-                var language = GetArgumentOrDefault("language", "en")?.Trim().ToLowerInvariant();
+                await CheckExternalAccess();
+                var query = call.GetArgument<string>("query");
+                var count = Math.Clamp(call.GetArgumentOrDefault("count", 3), 1, 10);
+                var language = call.GetArgumentOrDefault("language", "en")?.Trim().ToLowerInvariant();
                 if (string.IsNullOrEmpty(language) || !_languageRegex.IsMatch(language))
                     language = "en";
 

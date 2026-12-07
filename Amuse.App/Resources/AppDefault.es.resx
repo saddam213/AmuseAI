@@ -1494,6 +1494,9 @@
   <data name="ToolActionReadFile" xml:space="preserve">
     <value>Leer archivo: {0}</value>
   </data>
+  <data name="ToolActionWriteFile" xml:space="preserve">
+    <value>Escribir archivo: {0}</value>
+  </data>
   <data name="ToolActionOpenLink" xml:space="preserve">
     <value>Abrir enlace: {0}</value>
   </data>
@@ -1781,6 +1784,9 @@ Continúe solo si confía en esta acción y la ha solicitado.
   </data>
   <data name="ToolFileRead" xml:space="preserve">
     <value>Herramienta de lectura de archivos</value>
+  </data>
+  <data name="ToolFileWrite" xml:space="preserve">
+    <value>Herramienta de escritura de archivos</value>
   </data>
   <data name="ToolFileSearch" xml:space="preserve">
     <value>Herramienta de búsqueda de archivos</value>
@@ -2560,5 +2566,56 @@ Cargado: {1}
   </data>
   <data name="HistoryRestoreJustSettings" xml:space="preserve">
     <value>Solo configuración</value>
+  </data>
+  <data name="Menu_ImageSlideshow" xml:space="preserve">
+    <value>Presentación</value>
+  </data>
+  <data name="Slides" xml:space="preserve">
+    <value>Diapositivas</value>
+  </data>
+  <data name="SlidesDrop" xml:space="preserve">
+    <value>Agrega imágenes o suéltalas aquí</value>
+  </data>
+  <data name="AddImages" xml:space="preserve">
+    <value>Agregar imágenes</value>
+  </data>
+  <data name="SlideDuration" xml:space="preserve">
+    <value>Duración de diapositiva</value>
+  </data>
+  <data name="FitToAudio" xml:space="preserve">
+    <value>Ajustar al audio</value>
+  </data>
+  <data name="FadeOutAudio" xml:space="preserve">
+    <value>Atenuar audio al final</value>
+  </data>
+  <data name="Transition" xml:space="preserve">
+    <value>Transición</value>
+  </data>
+  <data name="TransitionDuration" xml:space="preserve">
+    <value>Duración de transición</value>
+  </data>
+  <data name="CropToFill" xml:space="preserve">
+    <value>Recortar imágenes para llenar el cuadro</value>
+  </data>
+  <data name="TimelineLength" xml:space="preserve">
+    <value>Duración de la línea de tiempo</value>
+  </data>
+  <data name="SlideTransitionDefault" xml:space="preserve">
+    <value>Predeterminada</value>
+  </data>
+  <data name="SlideDurationAuto" xml:space="preserve">
+    <value>Auto (segundos)</value>
+  </data>
+  <data name="AddColor" xml:space="preserve">
+    <value>Agregar color</value>
+  </data>
+  <data name="AddOverlay" xml:space="preserve">
+    <value>Agregar superposición</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Vista previa</value>
+  </data>
+  <data name="BlockedFileTypes" xml:space="preserve">
+    <value>Tipos de archivo bloqueados</value>
   </data>
 </root>

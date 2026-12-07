@@ -752,5 +752,50 @@ namespace Amuse.App.Resources {
                 return ResourceManager.GetString("McpTransportType1_Description", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to None.
+        /// </summary>
+        public static string SlideshowTransition0 {
+            get {
+                return ResourceManager.GetString("SlideshowTransition0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Crossfade.
+        /// </summary>
+        public static string SlideshowTransition1 {
+            get {
+                return ResourceManager.GetString("SlideshowTransition1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fade to Black.
+        /// </summary>
+        public static string SlideshowTransition2 {
+            get {
+                return ResourceManager.GetString("SlideshowTransition2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Slide.
+        /// </summary>
+        public static string SlideshowTransition3 {
+            get {
+                return ResourceManager.GetString("SlideshowTransition3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zoom.
+        /// </summary>
+        public static string SlideshowTransition4 {
+            get {
+                return ResourceManager.GetString("SlideshowTransition4", resourceCulture);
+            }
+        }
     }
 }

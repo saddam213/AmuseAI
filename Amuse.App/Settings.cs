@@ -36,7 +36,11 @@ namespace Amuse.App
         {
             Pipelines = [.. Enum.GetValues<PipelineType>().OrderBy(x => x.GetDisplayName())];
             DiffusionPipelines = [.. Pipelines.Where(x => (int)x < 500)];
-            LanguagePipelines = [PipelineType.AutoTextPipeline, PipelineType.Gemma4Pipeline, PipelineType.Qwen3Pipeline, PipelineType.Qwen4Pipeline];
+            LanguagePipelines =
+            [
+                PipelineType.AutoTextPipeline, PipelineType.Gemma4Pipeline, PipelineType.GptOssPipeline, PipelineType.Granite4Pipeline, PipelineType.Inkling2Pipeline, PipelineType.LFM3Pipeline,
+                PipelineType.Mistral4Pipeline, PipelineType.MusePipeline, PipelineType.Nemotron3Pipeline, PipelineType.Qwen3Pipeline, PipelineType.Qwen4Pipeline
+            ];
         }
 
         [AppDefault]
@@ -53,6 +57,10 @@ namespace Amuse.App
         public int DefaultDeviceId { get; set; }
         public string DirectoryTemp { get; set; }
         public string DirectoryHistory { get; set; }
+
+        [JsonIgnore]
+        public string DirectoryFiles => Path.Combine(DirectoryHistory, "Files");
+
         public string DirectoryModel { get; set; }
 
         [JsonIgnore]
@@ -93,6 +101,7 @@ namespace Amuse.App
         public bool IsExecuteToolsEnabled { get; set; }
         public bool IsExecuteToolsAcknowledged { get; set; }
         public int MaxToolRounds { get; set; } = 16;
+        public string BlockedFileTypes { get; set; } = TensorStack.WPF.Common.DefaultBlockedFileTypes;
         public List<McpServerConfig> McpServers { get; set; }
         public bool IsAppSetupAcknowledged { get; set; }
         public bool IsDisclaimerAccepted { get; set; }
@@ -439,11 +448,28 @@ namespace Amuse.App
         }
 
 
+        /// <summary>
+        /// Deletes the contents of the temp directory, keeping the audio.cpp model cache folders.
+        /// </summary>
+        /// <returns><c>true</c> if everything was deleted, <c>false</c> otherwise.</returns>
         public bool DeleteTempDirectory()
         {
             try
             {
-                return FileHelper.DeleteDirectory(Path.Combine(DirectoryTemp, "EBWebView"));
+                var result = true;
+                var directory = new DirectoryInfo(DirectoryTemp);
+                foreach (var file in directory.GetFiles())
+                {
+                    result &= FileHelper.DeleteFile(file.FullName);
+                }
+                foreach (var subDirectory in directory.GetDirectories())
+                {
+                    if (subDirectory.Name.StartsWith("audiocpp", StringComparison.OrdinalIgnoreCase))
+                        continue;
+
+                    result &= FileHelper.DeleteDirectory(subDirectory.FullName);
+                }
+                return result;
             }
             catch (Exception)
             {

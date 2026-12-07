@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
     Microsoft ResX Schema 
@@ -347,5 +347,20 @@
   </data>
   <data name="PromptStructure4" xml:space="preserve">
     <value>FLUX.3 Klein</value>
+  </data>
+  <data name="SlideshowTransition0" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="SlideshowTransition1" xml:space="preserve">
+    <value>クロスフェード</value>
+  </data>
+  <data name="SlideshowTransition2" xml:space="preserve">
+    <value>ブラックフェード</value>
+  </data>
+  <data name="SlideshowTransition3" xml:space="preserve">
+    <value>スライド</value>
+  </data>
+  <data name="SlideshowTransition4" xml:space="preserve">
+    <value>ズーム</value>
   </data>
 </root>
