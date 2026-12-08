@@ -83,7 +83,7 @@ Models are downloaded from the **Models** page inside Amuse. You can also instal
 | Chroma | Chroma, Chroma Radiance, Chroma2 Kaleidoscope |
 | MiniMax | MiniMax H3 Image |
 | MOSS | MOSS Base, MOSS SFT, MOSS Image Heal |
-| More | Anima · Boogu · Ernie Image · Fibo 2.0 · HiDream O1 · Ideogram 4 · Iris · Krea2 · Lens · LLaDA-Image · LongCat Image · Mage-Flow · Ming Image · Ovis Image · P-H3 Image · PixArt · SenseNova U1.5 |
+| More | Anima · Boogu · Ernie Image · Fibo 2.0 · HiDream O1 · Ideogram 4 · Iris · Krea2 · Lens · LLaDA-Image · LongCat Image · Mage-Flow · Ming Image · Nucleus Image · Ovis Image · P-H3 Image · PixArt · SenseNova U1.5 |
 
 ### Video
 | Family | Models |
@@ -104,11 +104,18 @@ Models are downloaded from the **Models** page inside Amuse. You can also instal
 ### Text
 | Family | Models |
 |---|---|
-| Qwen | Qwen 3.0, 3.5, 3.6 and 3.8, from 4B to 35B, with vision |
+| Qwen | Qwen 3.0, 3.5, 3.6 and 3.8, from 4B to 35B, with vision · Qwen 4 35B A3B, with vision |
 | Gemma | Gemma 4, from E2B to 31B, with vision |
+| gpt-oss | gpt-oss 20B and 120B |
+| Granite | Granite 4.2 3B, 8B and 30B |
+| Inkling | Inkling 2 Mini 26B A3B, with vision |
+| LFM | LFM3 1.7B and 2B VL, with vision |
+| Mistral | Mistral Small 4 119B A6B, with vision |
+| Muse | Muse Glimmer 30B, with vision |
+| Nemotron | Nemotron 3.5 Lightning 30B A3B · Nemotron 3.5 Bolt 74B A9B, with vision |
 
 ### Upscale and extract
-More than 80 upscalers, including SeedVR2 and RelayVSR, plus depth, edge, pose and background removal extractors.
+More than 80 upscalers, including SeedVR2, RelayVSR and Kandinsky ImageSR, plus depth, edge, pose and background removal extractors.
 
 ---
 
