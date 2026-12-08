@@ -26,6 +26,8 @@ namespace Amuse.Host.StableDiffusionCpp
         private PipelineLoadOptions _pipelineOptions;
         private StableDiffusionOptions _contextOptions;
         private int _deviceIndex;
+        private int _chunk;
+        private int _chunkCount;
         private StableDiffusionPipeline _pipeline;
 
         /// <summary>
@@ -71,8 +73,6 @@ namespace Amuse.Host.StableDiffusionCpp
         {
             try
             {
-                await SendLoadingProgress("Creating Environment...");
-
                 var timestamp = Stopwatch.GetTimestamp();
                 var configuration = new TensorStack.Common.BackendConfig
                 {
@@ -106,7 +106,7 @@ namespace Amuse.Host.StableDiffusionCpp
         {
             try
             {
-                await SendLoadingProgress();
+                await SendLoadingProgress("Initialize");
                 _pipelineOptions = request.LoadOptions;
                 _contextOptions = null;
 
@@ -149,7 +149,7 @@ namespace Amuse.Host.StableDiffusionCpp
         {
             try
             {
-                await SendLoadingProgress();
+                await SendLoadingProgress("Components");
                 var timestamp = Stopwatch.GetTimestamp();
                 var reloadOptions = request.ReloadOptions;
                 _pipelineOptions.LoraAdapters = reloadOptions.LoraAdapters;
@@ -204,7 +204,7 @@ namespace Amuse.Host.StableDiffusionCpp
         {
             try
             {
-                await SendLoadingProgress();
+                await SendLoadingProgress("Components");
                 using (PipelineCancellation = new CancellationTokenSource())
                 {
                     ReadTensorRequest(request);
@@ -243,8 +243,15 @@ namespace Amuse.Host.StableDiffusionCpp
                         var generateVideoOptions = _pipeline.DefaultVideoOptions.CreateVideoOptions(options, _pipelineOptions);
                         if (options.IsChunkedVideo(_pipelineOptions))
                         {
-                            var generator = new ChunkedVideoGenerator(_pipeline, VideoFrameRule.Get(_pipelineOptions.Pipeline), SendChunkProgress, Logger);
-                            await generator.GenerateAsync(generateVideoOptions, new ChunkOptions(options.FrameChunk, options.EnableFrameChunkColorMatch, options.FrameChunkStrength), options.TempFileName, PipelineCancellation.Token);
+                            try
+                            {
+                                var generator = new ChunkedVideoGenerator(_pipeline, VideoFrameRule.Get(_pipelineOptions.Pipeline), SetChunk, Logger);
+                                await generator.GenerateAsync(generateVideoOptions, new ChunkOptions(options.FrameChunk, options.EnableFrameChunkColorMatch, options.FrameChunkStrength), options.TempFileName, PipelineCancellation.Token);
+                            }
+                            finally
+                            {
+                                SetChunk(0, 0);
+                            }
                             await SendTensorResponse(cancellationToken, Array.Empty<VideoSequence>());
                         }
                         else
@@ -306,26 +313,30 @@ namespace Amuse.Host.StableDiffusionCpp
 
 
         /// <summary>
-        /// Updates the progress.
+        /// Updates the progress, during a chunked video the progress carries the chunk number and count in its batch values.
         /// </summary>
         /// <param name="progress">The progress.</param>
         private void UpdateProgress(IRunProgress progress)
         {
             if (progress is TensorStack.Common.Pipeline.PipelineProgress pipelineProgress)
             {
+                if (_chunkCount > 0)
+                    pipelineProgress = pipelineProgress with { BatchValue = _chunk, BatchMaximum = _chunkCount };
+
                 EnqueueProgress(pipelineProgress.ToProgress());
             }
         }
 
 
         /// <summary>
-        /// Sends the progress of a chunked video as each chunk starts.
+        /// Sets the chunk of a chunked video as each chunk starts, zero when the video is complete.
         /// </summary>
         /// <param name="chunk">The chunk number.</param>
         /// <param name="chunkCount">The chunk count.</param>
-        private void SendChunkProgress(int chunk, int chunkCount)
+        private void SetChunk(int chunk, int chunkCount)
         {
-            EnqueueProgress(new PipelineProgress { Key = "Generate", Subkey = "Chunk", BatchValue = chunk, BatchMaximum = chunkCount });
+            _chunk = chunk;
+            _chunkCount = chunkCount;
         }
 
 
@@ -350,11 +361,12 @@ namespace Amuse.Host.StableDiffusionCpp
 
 
         /// <summary>
-        /// Sends loading the progress.
+        /// Sends the loading progress, the app shows the localized message of the subkey.
         /// </summary>
-        private async Task SendLoadingProgress(string message = null)
+        /// <param name="subkey">The subkey.</param>
+        private async Task SendLoadingProgress(string subkey)
         {
-            await QueueProgress(new PipelineProgress { Key = "Load", Subkey = "Pipeline", Message = message ?? "Loading Pipeline Components..." });
+            await QueueProgress(new PipelineProgress { Key = "Load", Subkey = subkey });
         }
     }
 }

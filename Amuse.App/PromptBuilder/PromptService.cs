@@ -258,10 +258,12 @@ namespace Amuse.App.PromptBuilder
                     MaxLength = request.MaxLength,
                     IsSamplingEnabled = true,
                     Temperature = request.Temperature,
-                    TopK = defaultOptions?.TopK > 0 ? defaultOptions.TopK : 40,
+                    TopK = defaultOptions?.TopK ?? 40,
                     TopP = defaultOptions?.TopP > 0 ? defaultOptions.TopP : 0.95f,
+                    MinP = defaultOptions?.MinP ?? 0f,
                     TypicalP = 1f,
                     RepetitionPenalty = 1f,
+                    PresencePenalty = defaultOptions?.PresencePenalty ?? 0f,
                     IsThinkingEnabled = false,
                     IsToolCallsEnabled = false,
                     InputImages = images.AsImageTensors(),
@@ -274,7 +276,7 @@ namespace Amuse.App.PromptBuilder
                 };
 
                 // Generate
-                var textResult = await _languageHost.GenerateTextAsync(options, _progressRelay);
+                var textResult = await _languageHost.GenerateTextAsync(options, [], _progressRelay);
                 var response = textResult?.Result?.Text ?? string.Empty;
                 _logger.LogInformation("[PromptStudio] [Generate] Reply written, Model: {Model}, Images: {Images}, Audios: {Audios}, Length: {Length}, Elapsed: {Elapsed:c}", request.Model.Name, images.Count, audios.Count, response.Length, Stopwatch.GetElapsedTime(timestamp));
                 return response;

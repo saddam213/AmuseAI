@@ -25,6 +25,7 @@ namespace Amuse.App.Dialogs
         private AutoOption? _selectedConvDirect;
         private AutoOption? _selectedFlashAttention;
         private DataType[] _weightTypes;
+        private DataType[] _cacheTypes;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ExecutionOptionsDialog"/> class.
@@ -62,6 +63,12 @@ namespace Amuse.App.Dialogs
         {
             get { return _weightTypes; }
             set { SetProperty(ref _weightTypes, value); }
+        }
+
+        public DataType[] CacheTypes
+        {
+            get { return _cacheTypes; }
+            set { SetProperty(ref _cacheTypes, value); }
         }
 
         public AutoOption? SelectedConvDirect
@@ -106,6 +113,7 @@ namespace Amuse.App.Dialogs
         {
             Backend = backend;
             WeightTypes = backend.GetWeightTypes();
+            CacheTypes = backend.GetCacheTypes();
             ExecutionOptions = executionOptions.DeepClone();
             return base.ShowDialogAsync();
         }
@@ -242,6 +250,10 @@ namespace Amuse.App.Dialogs
                     yield return string.Format(AppErrors.ValidationMinimum, AppDefault.GpuLayers, -1);
                 if (_executionOptions.ContextSize < 0)
                     yield return string.Format(AppErrors.ValidationZeroOrGreater, AppDefault.ContextSize);
+                if (_executionOptions.InitialContextSize < ExecutionOptionsModel.MinimumInitialContextSize)
+                    yield return string.Format(AppErrors.ValidationMinimum, AppDefault.InitialContextSize, ExecutionOptionsModel.MinimumInitialContextSize);
+                if (_executionOptions.ContextGrowthSize < ExecutionOptionsModel.MinimumContextGrowthSize)
+                    yield return string.Format(AppErrors.ValidationMinimum, AppDefault.ContextGrowthSize, ExecutionOptionsModel.MinimumContextGrowthSize);
             }
             else if (_backend == BackendType.StableDiffusionCpp)
             {

@@ -207,12 +207,12 @@ namespace Amuse.App.Controls
         /// <summary>
         /// Formats the length in the unit that is not being entered, the duration in frame mode and the frame count in seconds mode.
         /// </summary>
-        private string FormatDetail()
+        private string FormatDetail(int value)
         {
             if (!IsFrameMode || FrameRate <= 0)
-                return Frames.ToString(CultureInfo.CurrentCulture);
+                return value.ToString(CultureInfo.CurrentCulture);
 
-            var duration = TimeSpan.FromSeconds(Frames / FrameRate);
+            var duration = TimeSpan.FromSeconds(value / FrameRate);
             return duration.TotalHours >= 1
                 ? duration.ToString(@"h\:mm\:ss", CultureInfo.CurrentCulture)
                 : duration.ToString(@"mm\:ss\.ff", CultureInfo.CurrentCulture);
@@ -225,8 +225,9 @@ namespace Amuse.App.Controls
         private void UpdateText()
         {
             TextBoxValue.Text = FormatFrames(Frames);
-            TextBoxDetail.Text = FormatDetail();
+            TextBoxDetail.Text = FormatDetail(Frames);
             TextBoxChunk.Text = FormatFrames(ChunkFrames);
+            TextBoxChunkDetail.Text = FormatDetail(ChunkFrames);
         }
 
 

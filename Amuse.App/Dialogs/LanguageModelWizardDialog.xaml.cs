@@ -227,7 +227,7 @@ namespace Amuse.App.Dialogs
         /// </summary>
         private float GetMemorySize()
         {
-            var memorySize = _selectedTemplate.Checkpoint.GetMemorySize(Settings, Settings.DirectoryLangaugeModel, LanguageMemorySize.CatalogContextSize);
+            var memorySize = _selectedTemplate.Checkpoint.GetMemorySize(Settings, Settings.DirectoryLangaugeModel, LanguageMemorySize.CatalogContextSize, DataType.Default);
             if (memorySize is null)
                 return Utils.GetMemorySize(_selectedTemplate.ModelParams, _selectedCheckpointType.Value);
 

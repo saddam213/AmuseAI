@@ -27,6 +27,7 @@ namespace Amuse.App.Services
         ];
 
         private static readonly string[] _environmentFolders = ["RuntimeStableDiffusionCpp", "RuntimeAudioCpp", "RuntimeLlamaCpp"];
+        private const int LegacyContextSize = 16384;
 
         private readonly Settings _settings;
         private readonly ILogger<MigrationService> _logger;
@@ -77,11 +78,26 @@ namespace Amuse.App.Services
             var modelDirectory = _settings.DirectoryModel;
             var languageModelFolders = GetLanguageModelFolders();
             await Task.Run(() => MigrateModelFolders(modelDirectory, languageModelFolders));
+            MigrateContextSize();
 
             _settings.ScanModels();
             _settings.RunMigrations = false;
             await _settings.SaveAsync();
             _logger.LogInformation("[MigrationService] [RunMigrations] Migrations complete.");
+        }
+
+
+        /// <summary>
+        /// Resets the context size of 16384 saved by versions before 4.2.0 to 0.
+        /// </summary>
+        private void MigrateContextSize()
+        {
+            var models = _settings.LanguageModels.Where(x => x.UserExecutionOptions?.ContextSize == LegacyContextSize).ToList();
+            foreach (var model in models)
+            {
+                model.UserExecutionOptions.ContextSize = ExecutionOptionsModel.DefaultContextSize;
+            }
+            _logger.LogInformation("[MigrationService] [ContextSize] Context size reset, Models: {Count}", models.Count);
         }
 
 

@@ -951,7 +951,16 @@ namespace Amuse.App.Resources {
                 return ResourceManager.GetString("PresetDeleteTitle", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Looks up a localized string similar to Reset Last Used Failed.
+        /// </summary>
+        public static string PresetResetTitle {
+            get {
+                return ResourceManager.GetString("PresetResetTitle", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Restore History Failed.
         /// </summary>

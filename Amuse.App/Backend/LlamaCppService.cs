@@ -1,4 +1,4 @@
-using Amuse.App.Common;
+﻿using Amuse.App.Common;
 using Amuse.App.Services;
 using Amuse.App.Views;
 using Amuse.Common;
@@ -20,13 +20,12 @@ namespace Amuse.App.Runtime
         /// </summary>
         /// <param name="settings">The settings.</param>
         /// <param name="environmentService">The environment service.</param>
-        /// <param name="toolService">The tool service.</param>
         /// <param name="mediaService">The media service.</param>
         /// <param name="logger">The logger.</param>
-        public LlamaCppService(Settings settings, IEnvironmentService environmentService, IToolService toolService, IMediaService mediaService, ILogger<LlamaCppService> logger)
+        public LlamaCppService(Settings settings, IEnvironmentService environmentService, IMediaService mediaService, ILogger<LlamaCppService> logger)
         {
-            Generate = new BackendHost(ModelOwnerType.Language, BackendType.LlamaCpp, ServerType.LlamaCpp, settings, environmentService, toolService, mediaService, null, logger);
-            Assistant = new BackendHost(ModelOwnerType.Assistant, BackendType.LlamaCpp, ServerType.LlamaCpp, settings, environmentService, toolService, mediaService, null, logger);
+            Generate = new BackendHost(ModelOwnerType.Language, BackendType.LlamaCpp, ServerType.LlamaCpp, settings, environmentService, mediaService, null, logger);
+            Assistant = new BackendHost(ModelOwnerType.Assistant, BackendType.LlamaCpp, ServerType.LlamaCpp, settings, environmentService, mediaService, null, logger);
             Hosts = [Generate, Assistant];
         }
 

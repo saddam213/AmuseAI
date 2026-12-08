@@ -78,61 +78,54 @@ namespace Amuse.App.Tools
         /// <param name="cancellationToken">The cancellation token.</param>
         public override Task<string> ExecuteAsync(ToolCall call, CancellationToken cancellationToken = default)
         {
-            try
-            {
-                var hardwareService = _hardwareService;
+            var hardwareService = _hardwareService;
 
-                // Operating system
-                var osVersion = Environment.OSVersion.Version;
-                var osName = osVersion.Major == 10 && osVersion.Build >= 22000 ? "Windows 11" : RuntimeInformation.OSDescription;
-                var system = new OperatingSystemInfo(osName, osVersion.ToString(), RuntimeInformation.OSArchitecture.ToString(), Environment.MachineName, TimeSpan.FromMilliseconds(Environment.TickCount64).ToString(@"d\.hh\:mm"));
+            // Operating system
+            var osVersion = Environment.OSVersion.Version;
+            var osName = osVersion.Major == 10 && osVersion.Build >= 22000 ? "Windows 11" : RuntimeInformation.OSDescription;
+            var system = new OperatingSystemInfo(osName, osVersion.ToString(), RuntimeInformation.OSArchitecture.ToString(), Environment.MachineName, TimeSpan.FromMilliseconds(Environment.TickCount64).ToString(@"d\.hh\:mm"));
 
-                // CPU and memory
-                var memory = DeviceInterop.GetMemoryStatus();
-                var cpuStatus = hardwareService.CPUStatus;
-                var cpu = new CpuInfo(hardwareService.CPUDevice?.Name, Environment.ProcessorCount, cpuStatus.Usage);
-                var ram = new MemoryInfo(ToolHelper.ToGB(memory.TotalPhysicalMemory), ToolHelper.ToGB(memory.AvailablePhysicalMemory), (int)memory.MemoryLoad);
+            // CPU and memory
+            var memory = DeviceInterop.GetMemoryStatus();
+            var cpuStatus = hardwareService.CPUStatus;
+            var cpu = new CpuInfo(hardwareService.CPUDevice?.Name, Environment.ProcessorCount, cpuStatus.Usage);
+            var ram = new MemoryInfo(ToolHelper.ToGB(memory.TotalPhysicalMemory), ToolHelper.ToGB(memory.AvailablePhysicalMemory), (int)memory.MemoryLoad);
 
-                // GPU
-                var gpuStatus = hardwareService.GPUStatus;
-                var gpus = hardwareService.GPUDevices
-                    .Where(device => IsDetectedDevice(device))
-                    .Select(device =>
-                    {
-                        var status = gpuStatus.FirstOrDefault(x => x.Id == device.Id);
-                        return new GpuInfo
-                        (
-                            device.Name,
-                            device.DriverVersion,
-                            MegabytesToGB(device.MemoryTotal),
-                            MegabytesToGB(Math.Max(0, device.MemoryTotal - status.MemoryUsage)),
-                            MegabytesToGB(device.SharedMemoryTotal),
-                            Math.Max(status.UsageCompute, status.UsageGraphics)
-                        );
-                    })
-                    .ToList();
+            // GPU
+            var gpuStatus = hardwareService.GPUStatus;
+            var gpus = hardwareService.GPUDevices
+                .Where(device => IsDetectedDevice(device))
+                .Select(device =>
+                {
+                    var status = gpuStatus.FirstOrDefault(x => x.Id == device.Id);
+                    return new GpuInfo
+                    (
+                        device.Name,
+                        device.DriverVersion,
+                        MegabytesToGB(device.MemoryTotal),
+                        MegabytesToGB(Math.Max(0, device.MemoryTotal - status.MemoryUsage)),
+                        MegabytesToGB(device.SharedMemoryTotal),
+                        Math.Max(status.UsageCompute, status.UsageGraphics)
+                    );
+                })
+                .ToList();
 
-                // NPU
-                var npuDevice = hardwareService.NPUDevice;
-                var npu = npuDevice == null ? null : new NpuInfo(npuDevice.Name, npuDevice.DriverVersion);
+            // NPU
+            var npuDevice = hardwareService.NPUDevice;
+            var npu = npuDevice == null ? null : new NpuInfo(npuDevice.Name, npuDevice.DriverVersion);
 
-                // Disks
-                var disks = hardwareService.GetDisks()
-                    .Select(x => new DiskInfo(x.Name, x.Label, x.Format, MegabytesToGB(x.SizeTotal), MegabytesToGB(x.SizeAvailable)))
-                    .ToList();
+            // Disks
+            var disks = hardwareService.GetDisks()
+                .Select(x => new DiskInfo(x.Name, x.Label, x.Format, MegabytesToGB(x.SizeTotal), MegabytesToGB(x.SizeAvailable)))
+                .ToList();
 
-                // Power
-                var powerStatus = SystemInformation.PowerStatus;
-                var hasBattery = !powerStatus.BatteryChargeStatus.HasFlag(BatteryChargeStatus.NoSystemBattery) && powerStatus.BatteryChargeStatus != BatteryChargeStatus.Unknown;
-                var power = new PowerInfo(powerStatus.PowerLineStatus == PowerLineStatus.Online, hasBattery, hasBattery ? (int)Math.Round(powerStatus.BatteryLifePercent * 100) : null);
+            // Power
+            var powerStatus = SystemInformation.PowerStatus;
+            var hasBattery = !powerStatus.BatteryChargeStatus.HasFlag(BatteryChargeStatus.NoSystemBattery) && powerStatus.BatteryChargeStatus != BatteryChargeStatus.Unknown;
+            var power = new PowerInfo(powerStatus.PowerLineStatus == PowerLineStatus.Online, hasBattery, hasBattery ? (int)Math.Round(powerStatus.BatteryLifePercent * 100) : null);
 
-                var result = new SystemInfoResult(system, cpu, ram, gpus, npu, disks, power);
-                return Task.FromResult(SuccessResult(result));
-            }
-            catch (Exception ex)
-            {
-                return Task.FromResult(ErrorResult(ex));
-            }
+            var result = new SystemInfoResult(system, cpu, ram, gpus, npu, disks, power);
+            return Task.FromResult(SuccessResult(result));
         }
 
 

@@ -260,10 +260,10 @@ Download again to complete it.</value>
     <value>Disable Result Formatting</value>
   </data>
   <data name="ToolTip_Text_ThinkingHide" xml:space="preserve">
-    <value>Hide Thinking Content</value>
+    <value>Collapse Thinking and Tool Calls</value>
   </data>
   <data name="ToolTip_Text_ThinkingShow" xml:space="preserve">
-    <value>Show Thinking Content</value>
+    <value>Expand Thinking and Tool Calls</value>
   </data>
   <data name="ToolTip_Text_ThinkingPanelHide" xml:space="preserve">
     <value>Hide Thinking and Tool Calls</value>
@@ -293,13 +293,22 @@ Download again to complete it.</value>
     <value>Number of model layers placed on the GPU, -1 for all layers. Lower values move the remaining layers to system memory.</value>
   </data>
   <data name="ToolTip_Threads" xml:space="preserve">
-    <value>CPU threads used for layers in system memory, 0 for the default.</value>
+    <value>CPU threads used for layers in system memory, 0 for one per CPU core.</value>
   </data>
   <data name="ToolTip_ContextSize" xml:space="preserve">
-    <value>Tokens reserved for the conversation and the reply, larger values use more memory.</value>
+    <value>Maximum tokens for the conversation and the reply, 0 uses the model's maximum. Memory is taken as the conversation grows.</value>
+  </data>
+  <data name="ToolTip_InitialContextSize" xml:space="preserve">
+    <value>Tokens allocated when the model is loaded, minimum 2048. The context is extended from this size as the conversation grows, up to the context size.</value>
+  </data>
+  <data name="ToolTip_ContextGrowthSize" xml:space="preserve">
+    <value>Tokens added to the context each time the conversation needs more, minimum 2048. Smaller values use less memory but grow the context more often.</value>
   </data>
   <data name="ToolTip_CacheOffload" xml:space="preserve">
     <value>Keep the conversation (key/value) cache in GPU memory</value>
+  </data>
+  <data name="ToolTip_CacheType" xml:space="preserve">
+    <value>The type the conversation (key/value) cache is stored in. Q8_0 and Q4_0 use less memory with some loss of quality, and need flash attention. Default is Float16.</value>
   </data>
   <data name="ToolTip_BackendReady" xml:space="preserve">
     <value>The backend environment is installed and ready to use.</value>
@@ -515,7 +524,7 @@ Download again to complete it.</value>
     <value>Save the options as a preset</value>
   </data>
   <data name="ToolTip_PresetDelete" xml:space="preserve">
-    <value>Delete the selected preset</value>
+    <value>Delete the selected preset, or reset Last Used to the default settings of the model</value>
   </data>
   <data name="ToolTip_PresetName" xml:space="preserve">
     <value>The name of the preset, the name of an existing preset replaces it</value>

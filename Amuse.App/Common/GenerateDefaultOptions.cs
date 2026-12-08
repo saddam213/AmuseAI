@@ -131,10 +131,16 @@ namespace Amuse.App.Common
         public float TopH { get; set; }
 
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public float MinP { get; set; }
+
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public float TypicalP { get; set; }
 
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public float RepetitionPenalty { get; set; }
+
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public float PresencePenalty { get; set; }
 
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public int ChunkSize { get; set; }
@@ -228,7 +234,9 @@ namespace Amuse.App.Common
                 IsSamplingEnabled = IsSamplingEnabled,
                 IsThinkingEnabled = IsThinkingEnabled,
                 RepetitionPenalty = RepetitionPenalty,
+                PresencePenalty = PresencePenalty,
                 TopH = TopH,
+                MinP = MinP,
                 TypicalP = TypicalP,
                 CacheType = CacheType,
                 InputAudioMaxCount = InputAudioMaxCount,

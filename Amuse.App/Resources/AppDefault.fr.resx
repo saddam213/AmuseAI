@@ -711,8 +711,11 @@
   <data name="TypicalP" xml:space="preserve">
     <value>TypicalP</value>
   </data>
-  <data name="KVCache" xml:space="preserve">
-    <value>Cache KV</value>
+  <data name="MinP" xml:space="preserve">
+    <value>MinP</value>
+  </data>
+  <data name="PresencePenalty" xml:space="preserve">
+    <value>Pénalité de présence</value>
   </data>
   <data name="Note" xml:space="preserve">
     <value>Remarque</value>
@@ -1089,6 +1092,9 @@
   <data name="ProgressInitialize" xml:space="preserve">
     <value>Initialisation du pipeline...</value>
   </data>
+  <data name="ProgressComponents" xml:space="preserve">
+    <value>Chargement des composants...</value>
+  </data>
   <data name="ProgressTextEncoder" xml:space="preserve">
     <value>Encodage du prompt...</value>
   </data>
@@ -1157,9 +1163,6 @@
   </data>
   <data name="Tile" xml:space="preserve">
     <value>Tuile</value>
-  </data>
-  <data name="GeneratingBeamResults" xml:space="preserve">
-    <value>Génération des résultats des faisceaux</value>
   </data>
   <data name="RemoveComponent" xml:space="preserve">
     <value>Retirer le composant</value>
@@ -1317,9 +1320,6 @@
   <data name="ToolCallsEnabled" xml:space="preserve">
     <value>Appels d'outils activés</value>
   </data>
-  <data name="BeamResultsMessage" xml:space="preserve">
-    <value>Les résultats des faisceaux ne s'afficheront qu'une fois tous les faisceaux terminés</value>
-  </data>
   <data name="Karras" xml:space="preserve">
     <value>Karras</value>
   </data>
@@ -1328,9 +1328,6 @@
   </data>
   <data name="Exponential" xml:space="preserve">
     <value>Exponentielle</value>
-  </data>
-  <data name="BeamLabel" xml:space="preserve">
-    <value>Faisceau :</value>
   </data>
   <data name="Function_TextToImage" xml:space="preserve">
     <value>Texte vers image</value>
@@ -1407,8 +1404,23 @@
   <data name="ContextSize" xml:space="preserve">
     <value>Taille du contexte</value>
   </data>
+  <data name="ContextDeviceMemory" xml:space="preserve">
+    <value>Contexte : {0:N0} sur {1:N0} tokens, le cache est dans la mémoire GPU</value>
+  </data>
+  <data name="ContextSystemMemory" xml:space="preserve">
+    <value>Contexte : {0:N0} sur {1:N0} tokens, le cache est en mémoire système et la génération est plus lente</value>
+  </data>
+  <data name="InitialContextSize" xml:space="preserve">
+    <value>Taille de contexte initiale</value>
+  </data>
+  <data name="ContextGrowthSize" xml:space="preserve">
+    <value>Croissance du contexte</value>
+  </data>
   <data name="CacheOffload" xml:space="preserve">
     <value>Cache GPU</value>
+  </data>
+  <data name="CacheType" xml:space="preserve">
+    <value>Type de cache</value>
   </data>
   <data name="FlashAttention" xml:space="preserve">
     <value>Flash Attention</value>
@@ -1655,6 +1667,9 @@ Voulez-vous continuer ?</value>
   </data>
   <data name="History" xml:space="preserve">
     <value>Historique</value>
+  </data>
+  <data name="Workspace" xml:space="preserve">
+    <value>Espace de travail</value>
   </data>
   <data name="Temp" xml:space="preserve">
     <value>Temp</value>
@@ -2125,6 +2140,9 @@ Les télécharger maintenant ?</value>
   <data name="GeneralHistoryDescription" xml:space="preserve">
     <value>Où vos résultats sont conservés et comment la liste de l'historique les affiche.</value>
   </data>
+  <data name="GeneralWorkspaceDescription" xml:space="preserve">
+    <value>Où les outils enregistrent les fichiers qu'ils créent et cherchent les fichiers indiqués sans dossier.</value>
+  </data>
   <data name="GeneralModelsDescription" xml:space="preserve">
     <value>Où les modèles sont stockés, et les autres dossiers dans lesquels Amuse cherche des fichiers de modèles.</value>
   </data>
@@ -2370,7 +2388,7 @@ Les serveurs lancés avec npx nécessitent Node.js, et ceux lancés avec uvx né
     <value>Régénère la plage sélectionnée de la source à partir du prompt et conserve le reste.</value>
   </data>
   <data name="ProgressChunk" xml:space="preserve">
-    <value>Génération du bloc {7} sur {8}...</value>
+    <value>Bloc {0}/{1} - {2}</value>
   </data>
   <data name="QualityDescription" xml:space="preserve">
     <value>Chaque qualité est un ensemble de fichiers de modèle, celle qui est sélectionnée est modifiée ci-dessous.</value>
@@ -2542,6 +2560,12 @@ Les composants partagés dont ils ont besoin sont aussi mis en file d'attente.</
   <data name="PresetDeleteMessage" xml:space="preserve">
     <value>Supprimer le préréglage « {0} » ?</value>
   </data>
+  <data name="PresetResetTitle" xml:space="preserve">
+    <value>Réinitialiser la dernière utilisation</value>
+  </data>
+  <data name="PresetResetMessage" xml:space="preserve">
+    <value>Réinitialiser « Dernière utilisation » de « {0} » aux paramètres par défaut du modèle ? Vos paramètres actuels seront perdus.</value>
+  </data>
   <data name="HistoryRestoreTitle" xml:space="preserve">
     <value>Restaurer l'historique</value>
   </data>
@@ -2617,5 +2641,206 @@ Chargé : {1}
   </data>
   <data name="BlockedFileTypes" xml:space="preserve">
     <value>Types de fichiers bloqués</value>
+  </data>
+  <data name="PoseHands" xml:space="preserve">
+    <value>Mains</value>
+  </data>
+  <data name="PoseFace" xml:space="preserve">
+    <value>Visage</value>
+  </data>
+  <data name="BackendDescriptionVisionCpp" xml:space="preserve">
+    <value>Extracteurs et interpolation d'images vidéo</value>
+  </data>
+  <data name="ModelLoadedNeeds" xml:space="preserve">
+    <value>Nécessite environ</value>
+  </data>
+  <data name="ModelLoadedReplace" xml:space="preserve">
+    <value>Remplacer</value>
+  </data>
+  <data name="ModelLoadedOffload" xml:space="preserve">
+    <value>Déchargement CPU</value>
+  </data>
+  <data name="PromptStudio" xml:space="preserve">
+    <value>Prompt Studio</value>
+  </data>
+  <data name="PromptStudioEnhance" xml:space="preserve">
+    <value>Améliorer</value>
+  </data>
+  <data name="PromptStudioLayout" xml:space="preserve">
+    <value>Mise en page</value>
+  </data>
+  <data name="PromptStudioUse" xml:space="preserve">
+    <value>Utiliser le prompt</value>
+  </data>
+  <data name="PromptStudioWords" xml:space="preserve">
+    <value>{0} mots</value>
+  </data>
+  <data name="PromptStudioWordsLimit" xml:space="preserve">
+    <value>{0} mots, le modèle en lit environ {1}</value>
+  </data>
+  <data name="PromptStudioLanguageModel" xml:space="preserve">
+    <value>Modèle de langage</value>
+  </data>
+  <data name="PromptStudioUnload" xml:space="preserve">
+    <value>Décharger une fois terminé</value>
+  </data>
+  <data name="PromptStudioVariations" xml:space="preserve">
+    <value>Variations</value>
+  </data>
+  <data name="PromptStudioNoModel" xml:space="preserve">
+    <value>Aucun modèle de langage n'est installé. Installez-en un pour améliorer les prompts et planifier des mises en page sur cet ordinateur.</value>
+  </data>
+  <data name="PromptStudioGetModel" xml:space="preserve">
+    <value>Obtenir un modèle de langage</value>
+  </data>
+  <data name="PromptStudioLoading" xml:space="preserve">
+    <value>Chargement de {0}...</value>
+  </data>
+  <data name="PromptStudioWriting" xml:space="preserve">
+    <value>Écriture, {0} tokens...</value>
+  </data>
+  <data name="PromptStudioLayoutHint" xml:space="preserve">
+    <value>Faites glisser sur le canevas pour dessiner une zone ; maintenez Ctrl pour dessiner par-dessus une autre zone. Faites glisser une zone pour la déplacer et ses poignées pour la redimensionner ; Suppr la supprime.</value>
+  </data>
+  <data name="PromptStudioLayoutElements" xml:space="preserve">
+    <value>Éléments</value>
+  </data>
+  <data name="PromptStudioLayoutText" xml:space="preserve">
+    <value>Mots à afficher</value>
+  </data>
+  <data name="PromptStudioLayoutDescription" xml:space="preserve">
+    <value>Description de l'élément</value>
+  </data>
+  <data name="PromptStudioLayoutGenerate" xml:space="preserve">
+    <value>Planifier la mise en page</value>
+  </data>
+  <data name="PromptMode_Creative" xml:space="preserve">
+    <value>Créatif</value>
+  </data>
+  <data name="PromptMode_Photorealistic" xml:space="preserve">
+    <value>Photoréaliste</value>
+  </data>
+  <data name="PromptMode_Artistic" xml:space="preserve">
+    <value>Artistique</value>
+  </data>
+  <data name="PromptMode_Cinematic" xml:space="preserve">
+    <value>Cinématographique</value>
+  </data>
+  <data name="PromptMode_Anime" xml:space="preserve">
+    <value>Anime</value>
+  </data>
+  <data name="PromptMode_Fantasy" xml:space="preserve">
+    <value>Fantasy</value>
+  </data>
+  <data name="PromptMode_Product" xml:space="preserve">
+    <value>Photographie de produit</value>
+  </data>
+  <data name="PromptMode_WallArt" xml:space="preserve">
+    <value>Impression à la demande / Art mural</value>
+  </data>
+  <data name="PromptStudioArtStyle" xml:space="preserve">
+    <value>Style artistique</value>
+  </data>
+  <data name="PromptStudioArtStyleAny" xml:space="preserve">
+    <value>Indifférent</value>
+  </data>
+  <data name="PromptStudioImagesNone" xml:space="preserve">
+    <value>Ce modèle de langage ne lit pas les images.</value>
+  </data>
+  <data name="PromptStudioStructure" xml:space="preserve">
+    <value>Type de structure</value>
+  </data>
+  <data name="PromptProfile_AnimeTags" xml:space="preserve">
+    <value>Tags d'anime (Anima)</value>
+  </data>
+  <data name="PromptProfile_Caption" xml:space="preserve">
+    <value>Ideogram</value>
+  </data>
+  <data name="PromptProfile_Layout" xml:space="preserve">
+    <value>MOSS Image</value>
+  </data>
+  <data name="PromptProfile_MiniMaxReference" xml:space="preserve">
+    <value>MiniMax H3 Reference</value>
+  </data>
+  <data name="PromptProfile_MiniMaxVideo" xml:space="preserve">
+    <value>MiniMax H3</value>
+  </data>
+  <data name="PromptProfile_Natural" xml:space="preserve">
+    <value>Langage naturel</value>
+  </data>
+  <data name="PromptProfile_Tags" xml:space="preserve">
+    <value>Tags (Stable Diffusion, SDXL)</value>
+  </data>
+  <data name="PromptProfile_Video" xml:space="preserve">
+    <value>Vidéo (Wan, Hunyuan)</value>
+  </data>
+  <data name="PromptStudioImagesDrop" xml:space="preserve">
+    <value>Déposez des images ici ou ajoutez-en une ci-dessous</value>
+  </data>
+  <data name="PromptStudioLanguageInputs" xml:space="preserve">
+    <value>Entrées du modèle de langage</value>
+  </data>
+  <data name="PromptStudioModelInputs" xml:space="preserve">
+    <value>Entrées du modèle</value>
+  </data>
+  <data name="PromptProfile_Flux3Klein" xml:space="preserve">
+    <value>FLUX.3 Klein</value>
+  </data>
+  <data name="PromptProfile_Ming" xml:space="preserve">
+    <value>Ming Image</value>
+  </data>
+  <data name="PromptStudioStyleAesthetics" xml:space="preserve">
+    <value>Esthétique</value>
+  </data>
+  <data name="PromptStudioStyleDetail" xml:space="preserve">
+    <value>Style photo / artistique</value>
+  </data>
+  <data name="PromptStudioStyleLighting" xml:space="preserve">
+    <value>Éclairage</value>
+  </data>
+  <data name="PromptStudioStyleMedium" xml:space="preserve">
+    <value>Médium</value>
+  </data>
+  <data name="PromptStudioStylePalette" xml:space="preserve">
+    <value>Palette de couleurs</value>
+  </data>
+  <data name="PromptStudioTemplate" xml:space="preserve">
+    <value>Modèle de prompt</value>
+  </data>
+  <data name="PromptStudioCropRequired" xml:space="preserve">
+    <value>Une entrée du modèle ne correspond pas à la résolution, recadrez-la dans l'onglet Améliorer</value>
+  </data>
+  <data name="PromptStudioInputIgnored" xml:space="preserve">
+    <value>non utilisée, au-delà de la limite</value>
+  </data>
+  <data name="PromptStudioInputsDrop" xml:space="preserve">
+    <value>Déposez des images ou de l'audio ici, ou ajoutez-en ci-dessous</value>
+  </data>
+  <data name="PromptStudioStructureChange" xml:space="preserve">
+    <value>Changer le type de structure efface la mise en page. Voulez-vous continuer ?</value>
+  </data>
+  <data name="PromptProfile_Boogu" xml:space="preserve">
+    <value>Boogu Image</value>
+  </data>
+  <data name="PromptProfile_Fibo" xml:space="preserve">
+    <value>FIBO 2.0</value>
+  </data>
+  <data name="PromptProfile_Flux2" xml:space="preserve">
+    <value>FLUX.2</value>
+  </data>
+  <data name="PromptProfile_Krea2" xml:space="preserve">
+    <value>Krea 2</value>
+  </data>
+  <data name="PromptProfile_Lens" xml:space="preserve">
+    <value>Lens</value>
+  </data>
+  <data name="PromptProfile_LongCat" xml:space="preserve">
+    <value>LongCat Image</value>
+  </data>
+  <data name="PromptProfile_LtxVideo" xml:space="preserve">
+    <value>LTX Video</value>
+  </data>
+  <data name="PromptProfile_SenseNova" xml:space="preserve">
+    <value>SenseNova</value>
   </data>
 </root>

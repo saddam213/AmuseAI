@@ -400,7 +400,46 @@ Si el problema continúa, vuelva a intentarlo más tarde.</value>
   <data name="PresetDeleteTitle" xml:space="preserve">
     <value>Error al eliminar el preajuste</value>
   </data>
+  <data name="PresetResetTitle" xml:space="preserve">
+    <value>Error al restablecer el último uso</value>
+  </data>
   <data name="HistoryRestoreTitle" xml:space="preserve">
     <value>Error al restaurar el historial</value>
+  </data>
+  <data name="PromptStudioTitle" xml:space="preserve">
+    <value>Prompt Studio</value>
+  </data>
+  <data name="PromptEnhanceTitle" xml:space="preserve">
+    <value>Mejorar prompt</value>
+  </data>
+  <data name="PromptEnhanceEmpty" xml:space="preserve">
+    <value>El modelo de lenguaje no escribió ningún prompt. Inténtelo de nuevo o use otro modelo.</value>
+  </data>
+  <data name="PromptLayoutTitle" xml:space="preserve">
+    <value>Planificar diseño</value>
+  </data>
+  <data name="PromptLayoutEmpty" xml:space="preserve">
+    <value>El modelo de lenguaje no escribió ningún diseño. Inténtelo de nuevo o use un modelo más grande.</value>
+  </data>
+  <data name="DownloadTokenRequired" xml:space="preserve">
+    <value>Este modelo necesita un token de acceso. Agregue su token para el sitio en Tokens de acceso, en Configuración, y vuelva a intentarlo.</value>
+  </data>
+  <data name="DownloadAccessDenied" xml:space="preserve">
+    <value>Se denegó el acceso a este modelo. Acepte su licencia o solicite acceso en la página del modelo, compruebe su token de acceso en Configuración y vuelva a intentarlo.</value>
+  </data>
+  <data name="DownloadNotFound" xml:space="preserve">
+    <value>No se encontró el archivo del modelo en el servidor. Es posible que se haya movido o eliminado.</value>
+  </data>
+  <data name="DownloadRateLimited" xml:space="preserve">
+    <value>El servidor está limitando las descargas en este momento. Espere unos minutos y vuelva a intentarlo. Un token de acceso en Configuración puede aumentar el límite.</value>
+  </data>
+  <data name="DownloadServerError" xml:space="preserve">
+    <value>El servidor de descargas tiene problemas. Inténtelo de nuevo más tarde.</value>
+  </data>
+  <data name="DownloadDiskFull" xml:space="preserve">
+    <value>No hay suficiente espacio en disco para este modelo. Libere espacio en la unidad donde está su carpeta de modelos y vuelva a intentarlo.</value>
+  </data>
+  <data name="DownloadConnectionFailed" xml:space="preserve">
+    <value>Falló la conexión con el servidor de descargas. Compruebe su conexión a Internet y vuelva a intentarlo. La descarga continúa donde se detuvo.</value>
   </data>
 </root>

@@ -83,33 +83,26 @@ namespace Amuse.App.Tools
         /// <param name="cancellationToken">The cancellation token.</param>
         public override async Task<string> ExecuteAsync(ToolCall call, CancellationToken cancellationToken = default)
         {
-            try
+            var filename = GetFileName(GetText(call, "filename"));
+            var content = GetText(call, "content");
+            if (string.IsNullOrEmpty(content))
+                throw new ArgumentException("The content is empty.");
+            if (content.Length > MaxContentLength)
+                throw new NotSupportedException("The content is too large to save as a file.");
+
+            var directory = Settings.DirectoryWorkspace;
+            var path = GetUniquePath(directory, filename);
+            await CheckDangerousAccess(string.Format(AppDefault.ToolActionWriteFile, path));
+
+            Directory.CreateDirectory(directory);
+            using (var stream = new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.None, 4096, true))
+            using (var writer = new StreamWriter(stream, new UTF8Encoding(false)))
             {
-                var filename = GetFileName(GetText(call, "filename"));
-                var content = GetText(call, "content");
-                if (string.IsNullOrEmpty(content))
-                    throw new ArgumentException("The content is empty.");
-                if (content.Length > MaxContentLength)
-                    throw new NotSupportedException("The content is too large to save as a file.");
-
-                var directory = Settings.DirectoryFiles;
-                var path = GetUniquePath(directory, filename);
-                await CheckDangerousAccess(string.Format(AppDefault.ToolActionWriteFile, path));
-
-                Directory.CreateDirectory(directory);
-                using (var stream = new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.None, 4096, true))
-                using (var writer = new StreamWriter(stream, new UTF8Encoding(false)))
-                {
-                    await writer.WriteAsync(content.AsMemory(), cancellationToken);
-                }
-
-                call.OutputFiles.Add(path);
-                return SuccessResult(new FileWriteResult(path, new FileInfo(path).Length));
+                await writer.WriteAsync(content.AsMemory(), cancellationToken);
             }
-            catch (Exception ex)
-            {
-                return ErrorResult(ex);
-            }
+
+            call.OutputFiles.Add(path);
+            return SuccessResult(new FileWriteResult(path, new FileInfo(path).Length));
         }
 
 

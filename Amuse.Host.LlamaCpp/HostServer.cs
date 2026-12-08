@@ -64,8 +64,6 @@ namespace Amuse.Host.LlamaCpp
         {
             try
             {
-                await SendLoadingProgress("Creating Environment...");
-
                 var timestamp = Stopwatch.GetTimestamp();
                 var configuration = new BackendConfig
                 {
@@ -99,7 +97,7 @@ namespace Amuse.Host.LlamaCpp
         {
             try
             {
-                await SendLoadingProgress();
+                await SendLoadingProgress("Initialize");
                 _pipelineOptions = request.LoadOptions;
 
                 var backendDirectory = Path.Combine(_options.Directory, _options.Environment);
@@ -127,7 +125,7 @@ namespace Amuse.Host.LlamaCpp
         {
             try
             {
-                await SendLoadingProgress();
+                await SendLoadingProgress("Components");
                 _pipelineOptions.ProcessType = request.ReloadOptions.ProcessType;
                 await SendResponse(cancellationToken);
             }
@@ -168,7 +166,7 @@ namespace Amuse.Host.LlamaCpp
         {
             try
             {
-                await SendLoadingProgress("Generating...");
+                await SendLoadingProgress("Transformer");
                 using (PipelineCancellation = new CancellationTokenSource())
                 {
                     ReadTensorRequest(request);
@@ -209,12 +207,12 @@ namespace Amuse.Host.LlamaCpp
 
 
         /// <summary>
-        /// Sends loading the progress.
+        /// Sends the loading progress, the app shows the localized message of the subkey.
         /// </summary>
-        /// <param name="message">The message.</param>
-        private async Task SendLoadingProgress(string message = null)
+        /// <param name="subkey">The subkey.</param>
+        private async Task SendLoadingProgress(string subkey)
         {
-            await QueueProgress(new PipelineProgress { Key = "Load", Subkey = "Pipeline", Message = message ?? "Loading Pipeline Components..." });
+            await QueueProgress(new PipelineProgress { Key = "Load", Subkey = subkey });
         }
 
     }

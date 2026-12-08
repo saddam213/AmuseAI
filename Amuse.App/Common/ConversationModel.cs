@@ -1,7 +1,10 @@
 ﻿using Amuse.Common;
 using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text.Json.Serialization;
+using TensorStack.Common;
 using TensorStack.WPF;
 
 namespace Amuse.App.Common
@@ -14,6 +17,7 @@ namespace Amuse.App.Common
         private Dictionary<int, string> _imageIndex;
         private Dictionary<int, string> _audioIndex;
         private Dictionary<int, string> _videoIndex;
+        private List<string> _files;
 
         public ConversationRole Role
         {
@@ -54,6 +58,28 @@ namespace Amuse.App.Common
             get { return _videoIndex; }
             set { SetProperty(ref _videoIndex, value); }
         }
+
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public List<string> Files
+        {
+            get { return _files; }
+            set { SetProperty(ref _files, value); }
+        }
+
+
+        /// <summary>
+        /// Gets the content as the language model is given it, with a line of the full paths of the files the message saved. The user sees those files as file cards.
+        /// </summary>
+        /// <param name="workspace">The workspace directory the files are in.</param>
+        public string GetPromptContent(string workspace)
+        {
+            if (_files.IsNullOrEmpty())
+                return _content;
+
+            var paths = _files.Select(x => Path.Combine(workspace, x));
+            return $"{_content}\n\nSaved files: {string.Join(", ", paths)}";
+        }
+
 
         public bool Equals(ConversationModel other) => ReferenceEquals(this, other);
         public override int GetHashCode() => RuntimeHelpers.GetHashCode(this);

@@ -128,7 +128,7 @@ namespace Amuse.App.Views
 
                 // Result
                 await TextResultElement.EndStreamResponseAsync();
-                TextResultElement.AddBeamResults(textResult.Results);
+                TextResultElement.SetResult(textResult.Result);
                 Statistics.Stop();
 
                 // History
@@ -207,7 +207,7 @@ namespace Amuse.App.Views
 
                     // Result
                     await TextResultElement.EndStreamResponseAsync();
-                    TextResultElement.AddBeamResults(textResult.Results);
+                    TextResultElement.SetResult(textResult.Result);
 
                     // History
                     var responseText = MarkdownConverter.GetResponseText(textResult.Result.Text);
@@ -319,7 +319,7 @@ namespace Amuse.App.Views
             base.OnProgress(progress);
             if (progress.Key == "Generate" && progress.Subkey == "Token")
             {
-                TextResultElement.UpdateStreamResponse(progress.Message, progress.Value);
+                TextResultElement.UpdateStreamResponse(progress);
             }
         }
 

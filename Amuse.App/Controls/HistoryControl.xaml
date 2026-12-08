@@ -102,7 +102,7 @@
             <Setter Property="Margin" Value="0,1,3,1"/>
         </Style>
 
-        <!--Item Panel, the vertical list drops the caption so more items fit-->
+        <!--Item Panel, the vertical list uses a shorter thumbnail so more items fit-->
         <Style x:Key="HistoryItemPanel" TargetType="{x:Type DockPanel}">
             <Setter Property="Width" Value="100"/>
             <Setter Property="Height" Value="134"/>
@@ -113,10 +113,11 @@
             </Style.Triggers>
         </Style>
 
-        <Style x:Key="HistoryItemCaption" TargetType="{x:Type ContentPresenter}">
+        <Style x:Key="HistoryItemThumbnail" TargetType="{x:Type Grid}">
+            <Setter Property="Height" Value="100"/>
             <Style.Triggers>
                 <DataTrigger Binding="{Binding Orientation, RelativeSource={RelativeSource AncestorType={x:Type local:HistoryControl}}}" Value="Vertical">
-                    <Setter Property="Visibility" Value="Collapsed"/>
+                    <Setter Property="Height" Value="66"/>
                 </DataTrigger>
             </Style.Triggers>
         </Style>
@@ -124,7 +125,7 @@
         <DataTemplate x:Key="HistoryItemTemplate">
             <Grid x:Name="Root" Background="Transparent" >
                 <DockPanel Style="{StaticResource HistoryItemPanel}">
-                    <Grid DockPanel.Dock="Top" Height="100">
+                    <Grid DockPanel.Dock="Top" Style="{StaticResource HistoryItemThumbnail}">
                         <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryThumbnailTemplate}"/>
 
                         <!--Preview / Remove-->
@@ -143,7 +144,7 @@
                             </Button>
                         </UniformGrid>
                     </Grid>
-                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryCaptionTemplate}" Style="{StaticResource HistoryItemCaption}"/>
+                    <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource HistoryCaptionTemplate}"/>
                 </DockPanel>
 
                 <!--Popup Card-->

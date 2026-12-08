@@ -91,20 +91,8 @@
                         <StackPanel VerticalAlignment="Top">
                             <UniformGrid Columns="6">
                                 <StackPanel Style="{StaticResource OptionField}">
-                                    <TextBlock Text="{CommonControls:Localize MinLength}" Style="{StaticResource FieldTextBlockStyle}"/>
-                                    <TextBox Text="{Binding LanguageModel.DefaultOptions.MinLength, UpdateSourceTrigger=PropertyChanged}" />
-                                </StackPanel>
-                                <StackPanel Style="{StaticResource OptionField}">
                                     <TextBlock Text="{CommonControls:Localize MaxLength}" Style="{StaticResource FieldTextBlockStyle}"/>
                                     <TextBox Text="{Binding LanguageModel.DefaultOptions.MaxLength, UpdateSourceTrigger=PropertyChanged}" />
-                                </StackPanel>
-                                <StackPanel Style="{StaticResource OptionField}">
-                                    <TextBlock Text="{CommonControls:Localize ChunkSize}" Style="{StaticResource FieldTextBlockStyle}"/>
-                                    <TextBox Text="{Binding LanguageModel.DefaultOptions.ChunkSize, UpdateSourceTrigger=PropertyChanged}" />
-                                </StackPanel>
-                                <StackPanel Style="{StaticResource OptionField}">
-                                    <TextBlock Text="{CommonControls:Localize Beams}" Style="{StaticResource FieldTextBlockStyle}"/>
-                                    <TextBox Text="{Binding LanguageModel.DefaultOptions.Beams, UpdateSourceTrigger=PropertyChanged}" />
                                 </StackPanel>
                                 <StackPanel Style="{StaticResource OptionField}">
                                     <TextBlock Text="{CommonControls:Localize TopK}" Style="{StaticResource FieldTextBlockStyle}"/>
@@ -115,28 +103,24 @@
                                     <CommonControls:FloatBox FloatValue="{Binding LanguageModel.DefaultOptions.TopP, UpdateSourceTrigger=PropertyChanged}" />
                                 </StackPanel>
                                 <StackPanel Style="{StaticResource OptionField}">
-                                    <TextBlock Text="{CommonControls:Localize TopH}" Style="{StaticResource FieldTextBlockStyle}"/>
-                                    <CommonControls:FloatBox FloatValue="{Binding LanguageModel.DefaultOptions.TopH, UpdateSourceTrigger=PropertyChanged}" />
-                                </StackPanel>
-                                <StackPanel Style="{StaticResource OptionField}">
                                     <TextBlock Text="{CommonControls:Localize TypicalP}" Style="{StaticResource FieldTextBlockStyle}"/>
                                     <CommonControls:FloatBox FloatValue="{Binding LanguageModel.DefaultOptions.TypicalP, UpdateSourceTrigger=PropertyChanged}" />
+                                </StackPanel>
+                                <StackPanel Style="{StaticResource OptionField}">
+                                    <TextBlock Text="{CommonControls:Localize MinP}" Style="{StaticResource FieldTextBlockStyle}"/>
+                                    <CommonControls:FloatBox FloatValue="{Binding LanguageModel.DefaultOptions.MinP, UpdateSourceTrigger=PropertyChanged}" />
                                 </StackPanel>
                                 <StackPanel Style="{StaticResource OptionField}">
                                     <TextBlock Text="{CommonControls:Localize Temperature}" Style="{StaticResource FieldTextBlockStyle}"/>
                                     <CommonControls:FloatBox FloatValue="{Binding LanguageModel.DefaultOptions.Temperature, UpdateSourceTrigger=PropertyChanged}" />
                                 </StackPanel>
                                 <StackPanel Style="{StaticResource OptionField}">
-                                    <TextBlock Text="{CommonControls:Localize LengthPenalty}" Style="{StaticResource FieldTextBlockStyle}"/>
-                                    <CommonControls:FloatBox FloatValue="{Binding LanguageModel.DefaultOptions.LengthPenalty, UpdateSourceTrigger=PropertyChanged}" />
-                                </StackPanel>
-                                <StackPanel Style="{StaticResource OptionField}">
                                     <TextBlock Text="{CommonControls:Localize RepetitionPenalty}" Style="{StaticResource FieldTextBlockStyle}"/>
                                     <CommonControls:FloatBox FloatValue="{Binding LanguageModel.DefaultOptions.RepetitionPenalty, UpdateSourceTrigger=PropertyChanged}" />
                                 </StackPanel>
                                 <StackPanel Style="{StaticResource OptionField}">
-                                    <TextBlock Text="{CommonControls:Localize NoRepeatNgrams}" Style="{StaticResource FieldTextBlockStyle}"/>
-                                    <TextBox Text="{Binding LanguageModel.DefaultOptions.NoRepeatNgramSize, UpdateSourceTrigger=PropertyChanged}" />
+                                    <TextBlock Text="{CommonControls:Localize PresencePenalty}" Style="{StaticResource FieldTextBlockStyle}"/>
+                                    <CommonControls:FloatBox FloatValue="{Binding LanguageModel.DefaultOptions.PresencePenalty, UpdateSourceTrigger=PropertyChanged}" />
                                 </StackPanel>
                                 <StackPanel Style="{StaticResource OptionField}">
                                     <CheckBox Content="{CommonControls:Localize SamplingEnabled}" IsChecked="{Binding LanguageModel.DefaultOptions.IsSamplingEnabled}" Margin="0,4,0,0"/>

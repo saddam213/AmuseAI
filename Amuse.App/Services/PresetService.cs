@@ -152,6 +152,22 @@ namespace Amuse.App.Services
 
 
         /// <summary>
+        /// Deletes the setup that was last used with a model in a view.
+        /// </summary>
+        /// <param name="pipelineType">The pipeline of the model.</param>
+        /// <param name="modelId">The model.</param>
+        /// <param name="view">The view.</param>
+        public async Task DeleteLastUsedAsync(PipelineType pipelineType, int modelId, View view)
+        {
+            if (_userSettings.Presets.RemoveAll(x => IsLastUsed(x, pipelineType, modelId, view)) == 0)
+                return;
+
+            await _userSettings.SaveAsync();
+            _logger.LogInformation("[PresetService] [DeleteLastUsed] Last Used deleted, Pipeline: {Pipeline}, Model: {ModelId}, View: {View}", pipelineType, modelId, view);
+        }
+
+
+        /// <summary>
         /// Determines whether a preset is the setup that was last used with a model in a view.
         /// </summary>
         /// <param name="preset">The preset.</param>
@@ -192,5 +208,6 @@ namespace Amuse.App.Services
         Task<PresetModel> RenameAsync(PresetModel preset, string name);
         Task DeleteAsync(PresetModel preset);
         Task SaveLastUsedAsync(PresetModel preset);
+        Task DeleteLastUsedAsync(PipelineType pipelineType, int modelId, View view);
     }
 }

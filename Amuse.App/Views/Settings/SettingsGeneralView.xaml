@@ -117,6 +117,26 @@
                             </DockPanel>
                         </Border>
 
+                        <!--Workspace-->
+                        <Border Style="{StaticResource WizardSection}">
+                            <DockPanel>
+                                <StackPanel Style="{StaticResource WizardSectionHeader}">
+                                    <TextBlock Text="{CommonControls:Localize Workspace}" FontWeight="SemiBold" FontSize="13"/>
+                                    <TextBlock Text="{CommonControls:Localize GeneralWorkspaceDescription}" FontSize="11" Opacity=".7" TextWrapping="Wrap"/>
+                                </StackPanel>
+                                <DockPanel VerticalAlignment="Top">
+                                    <UniformGrid DockPanel.Dock="Right" Columns="2" Width="150" Height="22" VerticalAlignment="Bottom" Margin="4,0,0,0">
+                                        <Button Content="{CommonControls:Localize Open}" Command="{Binding OpenDirectoryCommand}" CommandParameter="{Binding Settings.DirectoryWorkspace, Mode=OneWay}" />
+                                        <Button Content="{CommonControls:Localize Move}" Command="{Binding MoveWorkspaceDirectoryCommand}" />
+                                    </UniformGrid>
+                                    <StackPanel>
+                                        <TextBlock Text="{CommonControls:Localize Directory}" Style="{StaticResource FieldTextBlockStyle}"/>
+                                        <TextBox Text="{Binding Settings.DirectoryWorkspace, Mode=OneWay}" IsReadOnly="True" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </DockPanel>
+                        </Border>
+
                         <!--Appearance-->
                         <Border Style="{StaticResource WizardSection}">
                             <DockPanel>
@@ -167,8 +187,8 @@
                     <ItemsControl ItemsSource="{Binding Settings.AccessTokens}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <StackPanel Margin="0,2">
-                                    <TextBlock Style="{StaticResource FieldTextBlockStyle}">
+                                <StackPanel Margin="0,2,0,10">
+                                    <TextBlock>
                                         <Run Text="{Binding Name}"/>
                                         <Run Text="{CommonControls:Localize AccessToken}"/>
                                     </TextBlock>
@@ -182,6 +202,11 @@
                                             </Grid>
                                         </Grid>
                                     </Grid>
+                                    <TextBlock Text="{Binding Description}" FontSize="11" Opacity=".7" TextWrapping="Wrap" Margin="0,2,0,0" Visibility="{Binding Description, Converter={StaticResource NullOrEmptyVisibilityConverter}}"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,1,0,4" Visibility="{Binding Link, Converter={StaticResource NullOrEmptyVisibilityConverter}}">
+                                        <TextBlock Text="{CommonControls:Localize AccessTokenGetOne}" FontSize="11" Opacity=".7" Margin="0,0,4,0"/>
+                                        <CommonControls:HyperlinkControl Link="{Binding Link}" Label="{Binding Link}" FontSize="11" IsUnderlineEnabled="False" Foreground="{StaticResource AccentColour2}"/>
+                                    </StackPanel>
                                 </StackPanel>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>

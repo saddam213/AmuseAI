@@ -76,7 +76,6 @@ namespace Amuse.Host.VisionCpp
         {
             try
             {
-                await SendLoadingProgress("Creating Environment...");
                 var timestamp = Stopwatch.GetTimestamp();
                 var configuration = new BackendConfig
                 {
@@ -110,7 +109,7 @@ namespace Amuse.Host.VisionCpp
         {
             try
             {
-                await SendLoadingProgress();
+                await SendLoadingProgress("Initialize");
                 var timestamp = Stopwatch.GetTimestamp();
                 _pipelineOptions = request.LoadOptions;
                 if (_backend is null || !await _backend.LoadAsync())
@@ -518,12 +517,12 @@ namespace Amuse.Host.VisionCpp
 
 
         /// <summary>
-        /// Sends the loading progress.
+        /// Sends the loading progress, the app shows the localized message of the subkey.
         /// </summary>
-        /// <param name="message">The message.</param>
-        private async Task SendLoadingProgress(string message = null)
+        /// <param name="subkey">The subkey.</param>
+        private async Task SendLoadingProgress(string subkey)
         {
-            await QueueProgress(new PipelineProgress { Key = "Load", Subkey = "Pipeline", Message = message ?? "Loading Pipeline Components..." });
+            await QueueProgress(new PipelineProgress { Key = "Load", Subkey = subkey });
         }
 
 

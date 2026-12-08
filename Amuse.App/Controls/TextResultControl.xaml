@@ -70,7 +70,7 @@
                     <!--Text Info-->
                     <Grid>
                         <StackPanel Margin="10,0,10,0" VerticalAlignment="Center">
-                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" >
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Background="Transparent" ToolTip="{Binding ContextToolTip, Mode=OneWay}" ToolTipService.InitialShowDelay="200">
                                 <TextBlock Text="{CommonControls:Localize Tokens, Append=:}" Margin="0,0,3,0" Opacity=".7" VerticalAlignment="Center" FontStyle="Italic" FontSize="11"/>
                                 <TextBlock Text="{Binding TokenCount, FallbackValue=0, Mode=OneWay}" />
                             </StackPanel>
@@ -97,8 +97,7 @@
                             ToolTipFalse="{CommonControls:Localize ToolTip_Text_StreamEnable}"
                             ToolTipPlacement="Top"
                             ToolTipInitialDelay="600"
-                            IsChecked="{Binding IsStreamUpdateEnabled, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
-                            IsEnabled="{Binding IsMultipleBeamResult, Converter={StaticResource InverseBoolConverter}, Mode=OneWay}"/>
+                            IsChecked="{Binding IsStreamUpdateEnabled, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"/>
                     </UniformGrid>
                     <UniformGrid DockPanel.Dock="Right" Rows="1" Height="26" VerticalAlignment="Center" Margin="10,0,0,0">
                         <CommonControls:ToggleButton
@@ -122,26 +121,26 @@
                             SizeFalse="11"
                             ColorTrue="{StaticResource ToggleIconOnColour}"
                             ColorFalse="{StaticResource ToggleIconOffColour}"
-                            ToolTipTrue="{CommonControls:Localize ToolTip_Text_ThinkingHide}"
-                            ToolTipFalse="{CommonControls:Localize ToolTip_Text_ThinkingShow}"
-                            ToolTipPlacement="Top"
-                            ToolTipInitialDelay="600"
-                            IsChecked="{Binding IsThinkingVisible, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"/>
-                        <CommonControls:ToggleButton
-                            Width="30"
-                            IconTrue="f06e"
-                            IconFalse="f070"
-                            SizeTrue="11"
-                            SizeFalse="11"
-                            ColorTrue="{StaticResource ToggleIconOnColour}"
-                            ColorFalse="{StaticResource ToggleIconOffColour}"
                             ToolTipTrue="{CommonControls:Localize ToolTip_Text_ThinkingPanelHide}"
                             ToolTipFalse="{CommonControls:Localize ToolTip_Text_ThinkingPanelShow}"
                             ToolTipPlacement="Top"
                             ToolTipInitialDelay="600"
                             IsChecked="{Binding IsThinkingPanelVisible, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"/>
+                        <CommonControls:ToggleButton
+                            Width="30"
+                            IconTrue="e687"
+                            IconFalse="e687"
+                            SizeTrue="11"
+                            SizeFalse="11"
+                            ColorTrue="{StaticResource ToggleIconOnColour}"
+                            ColorFalse="{StaticResource ToggleIconOffColour}"
+                            ToolTipTrue="{CommonControls:Localize ToolTip_Text_ThinkingHide}"
+                            ToolTipFalse="{CommonControls:Localize ToolTip_Text_ThinkingShow}"
+                            ToolTipPlacement="Top"
+                            ToolTipInitialDelay="600"
+                            IsChecked="{Binding IsThinkingVisible, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"/>
                     </UniformGrid>
-                    <Grid IsEnabled="{Binding IsMultipleBeamResult, Converter={StaticResource InverseBoolConverter}, Mode=OneWay}" Margin="10,0,0,0">
+                    <Grid Margin="10,0,0,0">
                         <CommonControls:SliderControl 
                             Text="{CommonControls:Localize RefreshRate}" 
                             Minimum="0" 
@@ -160,59 +159,17 @@
                 <Grid x:Name="MainContent" Background="Transparent">
                     <Image Source="{StaticResource PlaceholderText}" Stretch="Uniform" IsHitTestVisible="False"/>
 
-                    <!--Single Result-->
-                    <Grid Visibility="{Binding IsMultipleBeamResult, Converter={StaticResource InverseBooleanToVisibilityConverter}, Mode=OneWay}">
-                        <Grid Visibility="{Binding IsContentReady, ElementName=ResultControl, Converter={StaticResource BooleanToVisibilityConverter}, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}">
-                            <CommonControls:MarkdownElement 
-                                x:Name="ResultControl" 
-                                Settings="{Binding Settings, Mode=OneWay}"
-                                IsInputEnabled="{Binding IsInputEnabled, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}"
-                                IsContextMenuEnabled="{Binding IsContextMenuEnabled, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}"
-                                IsThinkingVisible="{Binding IsThinkingVisible, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
-                                IsThinkingPanelVisible="{Binding IsThinkingPanelVisible, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}"
-                                IsMarkdownEnabled="{Binding IsMarkdownEnabled, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}"
-                                IsScrollToBottomEnabled="{Binding IsStreamUpdateEnabled, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}"/>
-                        </Grid>
-                    </Grid>
-
-                    <!--Multiple Result-->
-                    <Grid Visibility="{Binding IsMultipleBeamResult, Converter={StaticResource BooleanToVisibilityConverter}, Mode=OneWay}">
-                        <TabControl x:Name="ResultTabControl" ItemsSource="{Binding BeamResults, Mode=OneWay}" SelectedItem="{Binding SelectedBeamResult, Mode=TwoWay}" Padding="0" BorderThickness="0">
-                            <TabControl.ItemTemplate>
-                                <DataTemplate>
-                                    <StackPanel>
-                                        <TextBlock TextAlignment="Center">
-                                            <Run Text="{CommonControls:Localize BeamLabel}"/>
-                                            <Run Text="{Binding Beam}"/>
-                                        </TextBlock>
-                                        <TextBlock FontSize="8" FontStyle="Italic" Opacity=".6" TextAlignment="Center">
-                                            <Run Text="{CommonControls:Localize Score, Append=:}"/>
-                                            <Run Text="{Binding Score, StringFormat={}{0:F4}}"/>
-                                        </TextBlock>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </TabControl.ItemTemplate>
-                            <TabControl.ContentTemplate>
-                                <DataTemplate>
-                                    <CommonControls:MarkdownElement 
-                                        IsScrollToBottomEnabled="False"
-                                        Settings="{Binding Settings, RelativeSource={RelativeSource AncestorType={x:Type Controls:TextResultControl}}, Mode=OneWay}"
-                                        IsThinkingVisible="{Binding IsThinkingVisible, RelativeSource={RelativeSource AncestorType={x:Type Controls:TextResultControl}}, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
-                                        IsThinkingPanelVisible="{Binding IsThinkingPanelVisible, RelativeSource={RelativeSource AncestorType={x:Type Controls:TextResultControl}}, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}"
-                                        IsMarkdownEnabled="{Binding IsMarkdownEnabled, RelativeSource={RelativeSource AncestorType={x:Type Controls:TextResultControl}}, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}"
-                                        IsContextMenuEnabled="{Binding IsContextMenuEnabled, RelativeSource={RelativeSource AncestorType={x:Type Controls:TextResultControl}}, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}"
-                                        Markdown="{Binding Text, Mode=OneWay}" />
-                                </DataTemplate>
-                            </TabControl.ContentTemplate>
-                            <TabControl.Template>
-                                <ControlTemplate TargetType="TabControl">
-                                    <DockPanel>
-                                        <UniformGrid IsItemsHost="True" Rows="1" DockPanel.Dock="Top"></UniformGrid>
-                                        <ContentPresenter ContentSource="SelectedContent"></ContentPresenter>
-                                    </DockPanel>
-                                </ControlTemplate>
-                            </TabControl.Template>
-                        </TabControl>
+                    <!--Result-->
+                    <Grid Visibility="{Binding IsContentReady, ElementName=ResultControl, Converter={StaticResource BooleanToVisibilityConverter}, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}">
+                        <CommonControls:MarkdownElement
+                            x:Name="ResultControl"
+                            Settings="{Binding Settings, Mode=OneWay}"
+                            IsInputEnabled="{Binding IsInputEnabled, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}"
+                            IsContextMenuEnabled="{Binding IsContextMenuEnabled, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}"
+                            IsThinkingVisible="{Binding IsThinkingVisible, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
+                            IsThinkingPanelVisible="{Binding IsThinkingPanelVisible, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}"
+                            IsMarkdownEnabled="{Binding IsMarkdownEnabled, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}"
+                            IsScrollToBottomEnabled="{Binding IsStreamUpdateEnabled, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}"/>
                     </Grid>
 
                 </Grid>

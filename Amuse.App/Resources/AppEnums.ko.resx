@@ -339,4 +339,28 @@
   <data name="SlideshowTransition4" xml:space="preserve">
     <value>줌</value>
   </data>
+  <data name="ExtractorType3" xml:space="preserve">
+    <value>보간</value>
+  </data>
+  <data name="PromptLayoutItemType0" xml:space="preserve">
+    <value>개체</value>
+  </data>
+  <data name="PromptLayoutItemType1" xml:space="preserve">
+    <value>캐릭터</value>
+  </data>
+  <data name="PromptLayoutItemType2" xml:space="preserve">
+    <value>텍스트</value>
+  </data>
+  <data name="PromptStructure1" xml:space="preserve">
+    <value>MOSS</value>
+  </data>
+  <data name="PromptStructure2" xml:space="preserve">
+    <value>Ideogram</value>
+  </data>
+  <data name="PromptStructure3" xml:space="preserve">
+    <value>Ming Image</value>
+  </data>
+  <data name="PromptStructure4" xml:space="preserve">
+    <value>FLUX.3 Klein</value>
+  </data>
 </root>

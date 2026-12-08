@@ -400,6 +400,9 @@ If problems persist please try again later.</value>
   <data name="PresetDeleteTitle" xml:space="preserve">
     <value>Delete Preset Failed</value>
   </data>
+  <data name="PresetResetTitle" xml:space="preserve">
+    <value>Reset Last Used Failed</value>
+  </data>
   <data name="HistoryRestoreTitle" xml:space="preserve">
     <value>Restore History Failed</value>
   </data>

@@ -138,6 +138,20 @@ namespace Amuse.App
 
 
         /// <summary>
+        /// Gets the types the backend can store its key/value cache in, empty if it has none.
+        /// </summary>
+        /// <param name="backend">The backend.</param>
+        public static DataType[] GetCacheTypes(this BackendType backend)
+        {
+            return backend switch
+            {
+                BackendType.LlamaCpp => [DataType.Default, DataType.Q8_0, DataType.Q4_0],
+                _ => []
+            };
+        }
+
+
+        /// <summary>
         /// Gets the description of what the memory mode does on the backend, falling back to the generic description.
         /// </summary>
         /// <param name="memoryMode">The memory mode.</param>

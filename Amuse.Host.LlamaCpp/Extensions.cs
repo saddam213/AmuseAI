@@ -11,8 +11,6 @@ namespace Amuse.Host.LlamaCpp
 {
     internal static class Extensions
     {
-        private const int DefaultContextSize = 16384;
-
         /// <summary>
         /// Creates the model load options.
         /// </summary>
@@ -24,16 +22,21 @@ namespace Amuse.Host.LlamaCpp
         internal static PipelineCommon.LlamaCppOptions CreateLoadOptions(this PipelineCreateOptions options, PipelineLoadOptions pipelineOptions, IReadOnlyList<BackendDevice> devices, ILogger logger)
         {
             var backend = GetBackend(options);
+            var gpuLayers = GetGpuLayers(pipelineOptions);
+            var executionOptions = pipelineOptions.ExecutionOptions ?? new ExecutionOptions();
             return new PipelineCommon.LlamaCppOptions
             {
                 ModelPath = GetModelPath(pipelineOptions),
                 ProjectorPath = GetProjectorPath(pipelineOptions),
                 Template = GetTemplate(pipelineOptions),
                 Device = GetDevice(pipelineOptions, backend, devices, logger),
-                GpuLayers = GetGpuLayers(pipelineOptions),
-                Threads = pipelineOptions.ExecutionOptions?.Threads ?? 0,
+                GpuLayers = gpuLayers,
+                Threads = GetThreads(executionOptions, gpuLayers),
                 IsCacheOffloadEnabled = GetCacheOffload(pipelineOptions),
-                ContextSize = pipelineOptions.ExecutionOptions?.ContextSize ?? DefaultContextSize,
+                CacheType = executionOptions.CacheType.ToCacheDataType(),
+                ContextSize = executionOptions.ContextSize,
+                InitialContextSize = executionOptions.InitialContextSize,
+                ContextGrowthSize = executionOptions.ContextGrowthSize,
                 IsFlashAttentionEnabled = GetFlashAttention(pipelineOptions.ExecutionOptions)
             };
         }
@@ -56,8 +59,10 @@ namespace Amuse.Host.LlamaCpp
                 Temperature = options.Temperature,
                 TopK = options.TopK,
                 TopP = options.TopP,
+                MinP = options.MinP,
                 TypicalP = options.TypicalP > 0 ? options.TypicalP : 1f,
                 RepetitionPenalty = options.RepetitionPenalty > 0 ? options.RepetitionPenalty : 1f,
+                PresencePenalty = options.PresencePenalty,
                 IsThinkingEnabled = options.IsThinkingEnabled,
                 Tools = options.Tools,
                 InputImages = options.InputImages,
@@ -196,6 +201,20 @@ namespace Amuse.Host.LlamaCpp
                 MemoryModeType.OffloadCPU => 0,
                 _ => pipelineOptions.ExecutionOptions?.GpuLayers ?? -1
             };
+        }
+
+
+        /// <summary>
+        /// Gets the CPU threads, one per core when layers run on the CPU and Threads is 0.
+        /// </summary>
+        /// <param name="executionOptions">The execution options.</param>
+        /// <param name="gpuLayers">The number of layers on the GPU, -1 for all layers.</param>
+        private static int GetThreads(ExecutionOptions executionOptions, int gpuLayers)
+        {
+            if (executionOptions.Threads > 0 || gpuLayers < 0)
+                return executionOptions.Threads;
+
+            return Math.Max(Environment.ProcessorCount / 2, 4);
         }
 
 

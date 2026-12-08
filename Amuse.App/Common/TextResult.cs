@@ -1,22 +1,20 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.CompilerServices;
+﻿using System.Runtime.CompilerServices;
 using TensorStack.Common;
 
 namespace Amuse.App.Common
 {
     public sealed record TextResult
     {
-        public TextResult() { }
-        public TextResult(params TextInput[] inputs)
+        /// <summary>
+        /// Initializes a new instance of the <see cref="TextResult"/> class.
+        /// </summary>
+        /// <param name="result">The result.</param>
+        public TextResult(TextInput result)
         {
-            Results.AddRange(inputs);
+            Result = result;
         }
 
-        public List<TextInput> Results { get; set; } = [];
-        public TextInput Result => Results.FirstOrDefault();
-
-        public bool IsMultipleResult => Results.Count > 1;
+        public TextInput Result { get; }
 
         public bool Equals(TextResult other) => ReferenceEquals(this, other);
         public override int GetHashCode() => RuntimeHelpers.GetHashCode(this);

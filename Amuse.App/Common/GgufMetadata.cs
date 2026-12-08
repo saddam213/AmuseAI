@@ -4,19 +4,19 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 using System.Text.RegularExpressions;
+using TensorStack.Common;
 
 namespace Amuse.App.Common
 {
     /// <summary>
-    /// The integer metadata of a GGUF file header, read without the tensor data, and the size of the llama.cpp cache it gives for a context size.
-    /// The cache is sized the way Amuse creates the llama.cpp context: F16 keys and values that hold the full context on every attention layer,
-    /// sliding window layers included, and the F32 recurrent state of hybrid models. The sizes match llama-fit-params for every catalog model.
+    /// The integer metadata of a GGUF file header and the size of the llama.cpp cache it gives for a context size.
     /// </summary>
     public sealed partial class GgufMetadata
     {
         private const uint Magic = 0x46554747;
         private const int MaxStringLength = 64 * 1024 * 1024;
         private const int MaxArrayLength = 65536;
+        private const int CacheBlockLength = 32;
         private const uint TypeString = 8;
         private const uint TypeArray = 9;
         private readonly string _architecture;
@@ -71,8 +71,7 @@ namespace Amuse.App.Common
 
 
         /// <summary>
-        /// Reads the metadata from a stream at the start of a GGUF file, <c>null</c> when it is not a GGUF file or ends inside the metadata.
-        /// Reading stops at the tokenizer keys once the architecture keys are read, the tokenizer keys follow them and hold most of the header.
+        /// Reads the metadata from a stream at the start of a GGUF file, <c>null</c> when it is not a GGUF file.
         /// </summary>
         /// <param name="stream">The stream.</param>
         public static GgufMetadata Read(Stream stream)
@@ -157,13 +156,11 @@ namespace Amuse.App.Common
 
 
         /// <summary>
-        /// Gets the size in bytes of the llama.cpp cache for a context size: the F16 keys and values of each attention layer, leaving out the layers
-        /// that reuse the cache of an earlier layer, and the F32 recurrent state of the other layers of a hybrid model. A layer of a looped model has
-        /// a cache for each time it runs, and a latent attention model caches its keys only. A context size of 0, or one larger than the trained
-        /// context, uses the trained context as llama.cpp does.
+        /// Gets the size in bytes of the llama.cpp cache for a context size and cache type.
         /// </summary>
         /// <param name="contextSize">The context size in tokens.</param>
-        public long GetCacheSize(int contextSize)
+        /// <param name="cacheType">The type the keys and values are stored in, Default is F16.</param>
+        public long GetCacheSize(int contextSize, DataType cacheType)
         {
             var trainedSize = GetValue("context_length");
             var tokens = contextSize <= 0 || (trainedSize > 0 && contextSize > trainedSize) ? trainedSize : contextSize;
@@ -172,6 +169,7 @@ namespace Amuse.App.Common
             var attentionInterval = GetValue("full_attention_interval");
             var isLatentAttention = GetValue("attention.key_length_mla") > 0 && GetValue("attention.value_length_mla") > 0;
             var relativeSize = GetValue("attention.relative_extent") * GetValue("attention.relative_length") * 4;
+            var cacheBlockSize = GetCacheBlockSize(cacheType);
             var tokenSize = 0L;
             var fixedSize = 0L;
             var recurrentLayerCount = 0L;
@@ -196,8 +194,8 @@ namespace Amuse.App.Common
                 var keyLength = GetKeyLength(layer, isSliding);
                 var valueLength = isLatentAttention ? 0 : GetValueLength(layer, isSliding);
                 var runCount = GetLayerRunCount(layer);
-                tokenSize += runCount * headCount * (keyLength + valueLength) * 2;
-                tokenSize += runCount * GetValue("attention.indexer.key_length") * 4;
+                tokenSize += runCount * headCount * (keyLength + valueLength) * cacheBlockSize / CacheBlockLength;
+                tokenSize += runCount * GetValue("attention.indexer.key_length") * 2 * cacheBlockSize / CacheBlockLength;
                 fixedSize += runCount * relativeSize;
             }
             return tokenSize * tokens + fixedSize + recurrentLayerCount * GetRecurrentStateSize();
@@ -205,8 +203,7 @@ namespace Amuse.App.Common
 
 
         /// <summary>
-        /// Determines whether a layer without attention heads is a recurrent layer of a hybrid model that lists its layers one by one: a layer
-        /// that is neither an attention layer nor a feed forward layer.
+        /// Determines whether a layer without attention heads is a recurrent layer of a hybrid model.
         /// </summary>
         /// <param name="layer">The layer index.</param>
         private bool IsRecurrentLayer(int layer)
@@ -216,7 +213,22 @@ namespace Amuse.App.Common
 
 
         /// <summary>
-        /// Gets the number of times a layer runs for each token, more than once for the layers inside the loop of a looped model.
+        /// Gets the size in bytes of a block of 32 keys or values in a cache type.
+        /// </summary>
+        /// <param name="cacheType">The cache type.</param>
+        private static long GetCacheBlockSize(DataType cacheType)
+        {
+            return cacheType switch
+            {
+                DataType.Q8_0 => 34,
+                DataType.Q4_0 => 18,
+                _ => 64
+            };
+        }
+
+
+        /// <summary>
+        /// Gets the number of times a layer runs for each token.
         /// </summary>
         /// <param name="layer">The layer index.</param>
         private long GetLayerRunCount(int layer)
@@ -237,7 +249,7 @@ namespace Amuse.App.Common
 
 
         /// <summary>
-        /// Gets the value of a layer from a per layer array, or the single value when the file has one value for every layer.
+        /// Gets the value of a layer from a per layer array, or the single value for every layer.
         /// </summary>
         /// <param name="name">The key name without the architecture prefix.</param>
         /// <param name="layer">The layer index.</param>
@@ -299,7 +311,7 @@ namespace Amuse.App.Common
 
 
         /// <summary>
-        /// Gets the size in bytes of the recurrent state of a layer of a hybrid model, its F32 convolution and state values.
+        /// Gets the size in bytes of the recurrent state of a layer of a hybrid model.
         /// </summary>
         private long GetRecurrentStateSize()
         {

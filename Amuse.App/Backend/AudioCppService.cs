@@ -1,4 +1,4 @@
-using Amuse.App.Common;
+﻿using Amuse.App.Common;
 using Amuse.App.Services;
 using Amuse.App.Views;
 using Amuse.Common;
@@ -20,14 +20,13 @@ namespace Amuse.App.Runtime
         /// </summary>
         /// <param name="settings">The settings.</param>
         /// <param name="environmentService">The environment service.</param>
-        /// <param name="toolService">The tool service.</param>
         /// <param name="mediaService">The media service.</param>
         /// <param name="logger">The logger.</param>
-        public AudioCppService(Settings settings, IEnvironmentService environmentService, IToolService toolService, IMediaService mediaService, ILogger<AudioCppService> logger)
+        public AudioCppService(Settings settings, IEnvironmentService environmentService, IMediaService mediaService, ILogger<AudioCppService> logger)
         {
-            Speech = new BackendHost(ModelOwnerType.Speech, BackendType.AudioCpp, ServerType.AudioCpp, settings, environmentService, toolService, mediaService, null, logger);
-            Transcribe = new BackendHost(ModelOwnerType.Transcribe, BackendType.AudioCpp, ServerType.AudioCpp, settings, environmentService, toolService, mediaService, null, logger);
-            Generate = new BackendHost(ModelOwnerType.Audio, BackendType.AudioCpp, ServerType.AudioCpp, settings, environmentService, toolService, mediaService, null, logger);
+            Speech = new BackendHost(ModelOwnerType.Speech, BackendType.AudioCpp, ServerType.AudioCpp, settings, environmentService, mediaService, null, logger);
+            Transcribe = new BackendHost(ModelOwnerType.Transcribe, BackendType.AudioCpp, ServerType.AudioCpp, settings, environmentService, mediaService, null, logger);
+            Generate = new BackendHost(ModelOwnerType.Audio, BackendType.AudioCpp, ServerType.AudioCpp, settings, environmentService, mediaService, null, logger);
             Hosts = [Speech, Transcribe, Generate];
         }
 

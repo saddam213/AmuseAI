@@ -711,8 +711,11 @@
   <data name="TypicalP" xml:space="preserve">
     <value>Typical-P</value>
   </data>
-  <data name="KVCache" xml:space="preserve">
-    <value>KV 缓存</value>
+  <data name="MinP" xml:space="preserve">
+    <value>MinP</value>
+  </data>
+  <data name="PresencePenalty" xml:space="preserve">
+    <value>存在惩罚</value>
   </data>
   <data name="Note" xml:space="preserve">
     <value>备注</value>
@@ -1089,6 +1092,9 @@
   <data name="ProgressInitialize" xml:space="preserve">
     <value>正在初始化管线...</value>
   </data>
+  <data name="ProgressComponents" xml:space="preserve">
+    <value>正在加载组件...</value>
+  </data>
   <data name="ProgressTextEncoder" xml:space="preserve">
     <value>正在编码提示词...</value>
   </data>
@@ -1157,9 +1163,6 @@
   </data>
   <data name="Tile" xml:space="preserve">
     <value>分块</value>
-  </data>
-  <data name="GeneratingBeamResults" xml:space="preserve">
-    <value>正在生成束搜索结果</value>
   </data>
   <data name="RemoveComponent" xml:space="preserve">
     <value>移除组件</value>
@@ -1317,9 +1320,6 @@
   <data name="ToolCallsEnabled" xml:space="preserve">
     <value>启用工具调用</value>
   </data>
-  <data name="BeamResultsMessage" xml:space="preserve">
-    <value>束搜索全部完成后才会显示结果</value>
-  </data>
   <data name="Karras" xml:space="preserve">
     <value>Karras</value>
   </data>
@@ -1328,9 +1328,6 @@
   </data>
   <data name="Exponential" xml:space="preserve">
     <value>指数</value>
-  </data>
-  <data name="BeamLabel" xml:space="preserve">
-    <value>束：</value>
   </data>
   <data name="Function_TextToImage" xml:space="preserve">
     <value>文生图</value>
@@ -1407,8 +1404,23 @@
   <data name="ContextSize" xml:space="preserve">
     <value>上下文长度</value>
   </data>
+  <data name="ContextDeviceMemory" xml:space="preserve">
+    <value>上下文：{0:N0} / {1:N0} 个 Token，缓存位于 GPU 显存</value>
+  </data>
+  <data name="ContextSystemMemory" xml:space="preserve">
+    <value>上下文：{0:N0} / {1:N0} 个 Token，缓存位于系统内存，生成速度较慢</value>
+  </data>
+  <data name="InitialContextSize" xml:space="preserve">
+    <value>初始上下文大小</value>
+  </data>
+  <data name="ContextGrowthSize" xml:space="preserve">
+    <value>上下文扩展大小</value>
+  </data>
   <data name="CacheOffload" xml:space="preserve">
     <value>GPU 缓存</value>
+  </data>
+  <data name="CacheType" xml:space="preserve">
+    <value>缓存类型</value>
   </data>
   <data name="FlashAttention" xml:space="preserve">
     <value>Flash Attention</value>
@@ -1655,6 +1667,9 @@
   </data>
   <data name="History" xml:space="preserve">
     <value>历史记录</value>
+  </data>
+  <data name="Workspace" xml:space="preserve">
+    <value>工作区</value>
   </data>
   <data name="Temp" xml:space="preserve">
     <value>临时</value>
@@ -2125,6 +2140,9 @@
   <data name="GeneralHistoryDescription" xml:space="preserve">
     <value>结果的保存位置以及历史记录列表的显示方式。</value>
   </data>
+  <data name="GeneralWorkspaceDescription" xml:space="preserve">
+    <value>工具保存所创建文件的位置，以及查找未指定文件夹的文件的位置。</value>
+  </data>
   <data name="GeneralModelsDescription" xml:space="preserve">
     <value>模型的存储位置，以及 Amuse 查找模型文件的其他文件夹。</value>
   </data>
@@ -2370,7 +2388,7 @@
     <value>根据提示词重新生成源音频的所选范围，其余部分保持不变。</value>
   </data>
   <data name="ProgressChunk" xml:space="preserve">
-    <value>正在生成第 {7}/{8} 块...</value>
+    <value>第 {0}/{1} 块 - {2}</value>
   </data>
   <data name="QualityDescription" xml:space="preserve">
     <value>每种质量对应一组模型文件，下方编辑的是所选质量。</value>
@@ -2542,6 +2560,12 @@
   <data name="PresetDeleteMessage" xml:space="preserve">
     <value>删除预设“{0}”?</value>
   </data>
+  <data name="PresetResetTitle" xml:space="preserve">
+    <value>重置上次使用</value>
+  </data>
+  <data name="PresetResetMessage" xml:space="preserve">
+    <value>将“{0}”的上次使用设置重置为模型的默认设置？当前设置将丢失。</value>
+  </data>
   <data name="HistoryRestoreTitle" xml:space="preserve">
     <value>恢复历史记录</value>
   </data>
@@ -2617,5 +2641,206 @@
   </data>
   <data name="BlockedFileTypes" xml:space="preserve">
     <value>阻止的文件类型</value>
+  </data>
+  <data name="PoseHands" xml:space="preserve">
+    <value>手部</value>
+  </data>
+  <data name="PoseFace" xml:space="preserve">
+    <value>面部</value>
+  </data>
+  <data name="BackendDescriptionVisionCpp" xml:space="preserve">
+    <value>提取模型和视频帧插值</value>
+  </data>
+  <data name="ModelLoadedNeeds" xml:space="preserve">
+    <value>需要约</value>
+  </data>
+  <data name="ModelLoadedReplace" xml:space="preserve">
+    <value>替换</value>
+  </data>
+  <data name="ModelLoadedOffload" xml:space="preserve">
+    <value>CPU 卸载</value>
+  </data>
+  <data name="PromptStudio" xml:space="preserve">
+    <value>提示词工作室</value>
+  </data>
+  <data name="PromptStudioEnhance" xml:space="preserve">
+    <value>增强</value>
+  </data>
+  <data name="PromptStudioLayout" xml:space="preserve">
+    <value>布局</value>
+  </data>
+  <data name="PromptStudioUse" xml:space="preserve">
+    <value>使用提示词</value>
+  </data>
+  <data name="PromptStudioWords" xml:space="preserve">
+    <value>{0} 个词</value>
+  </data>
+  <data name="PromptStudioWordsLimit" xml:space="preserve">
+    <value>{0} 个词，模型大约读取 {1} 个</value>
+  </data>
+  <data name="PromptStudioLanguageModel" xml:space="preserve">
+    <value>语言模型</value>
+  </data>
+  <data name="PromptStudioUnload" xml:space="preserve">
+    <value>完成后卸载</value>
+  </data>
+  <data name="PromptStudioVariations" xml:space="preserve">
+    <value>变体</value>
+  </data>
+  <data name="PromptStudioNoModel" xml:space="preserve">
+    <value>尚未安装语言模型。安装一个语言模型，即可在此计算机上增强提示词和规划布局。</value>
+  </data>
+  <data name="PromptStudioGetModel" xml:space="preserve">
+    <value>获取语言模型</value>
+  </data>
+  <data name="PromptStudioLoading" xml:space="preserve">
+    <value>正在加载 {0}...</value>
+  </data>
+  <data name="PromptStudioWriting" xml:space="preserve">
+    <value>正在编写，{0} 个 Token...</value>
+  </data>
+  <data name="PromptStudioLayoutHint" xml:space="preserve">
+    <value>在画布上拖动以绘制方框，按住 Ctrl 可在其他方框上方绘制。拖动方框可移动，拖动其控制点可调整大小，按 Delete 可删除。</value>
+  </data>
+  <data name="PromptStudioLayoutElements" xml:space="preserve">
+    <value>元素</value>
+  </data>
+  <data name="PromptStudioLayoutText" xml:space="preserve">
+    <value>要显示的文字</value>
+  </data>
+  <data name="PromptStudioLayoutDescription" xml:space="preserve">
+    <value>元素描述</value>
+  </data>
+  <data name="PromptStudioLayoutGenerate" xml:space="preserve">
+    <value>规划布局</value>
+  </data>
+  <data name="PromptMode_Creative" xml:space="preserve">
+    <value>创意</value>
+  </data>
+  <data name="PromptMode_Photorealistic" xml:space="preserve">
+    <value>照片级真实</value>
+  </data>
+  <data name="PromptMode_Artistic" xml:space="preserve">
+    <value>艺术</value>
+  </data>
+  <data name="PromptMode_Cinematic" xml:space="preserve">
+    <value>电影感</value>
+  </data>
+  <data name="PromptMode_Anime" xml:space="preserve">
+    <value>动漫</value>
+  </data>
+  <data name="PromptMode_Fantasy" xml:space="preserve">
+    <value>奇幻</value>
+  </data>
+  <data name="PromptMode_Product" xml:space="preserve">
+    <value>产品摄影</value>
+  </data>
+  <data name="PromptMode_WallArt" xml:space="preserve">
+    <value>按需打印 / 墙面艺术</value>
+  </data>
+  <data name="PromptStudioArtStyle" xml:space="preserve">
+    <value>艺术风格</value>
+  </data>
+  <data name="PromptStudioArtStyleAny" xml:space="preserve">
+    <value>任意</value>
+  </data>
+  <data name="PromptStudioImagesNone" xml:space="preserve">
+    <value>此语言模型无法读取图像。</value>
+  </data>
+  <data name="PromptStudioStructure" xml:space="preserve">
+    <value>结构类型</value>
+  </data>
+  <data name="PromptProfile_AnimeTags" xml:space="preserve">
+    <value>动漫标签 (Anima)</value>
+  </data>
+  <data name="PromptProfile_Caption" xml:space="preserve">
+    <value>Ideogram</value>
+  </data>
+  <data name="PromptProfile_Layout" xml:space="preserve">
+    <value>MOSS Image</value>
+  </data>
+  <data name="PromptProfile_MiniMaxReference" xml:space="preserve">
+    <value>MiniMax H3 Reference</value>
+  </data>
+  <data name="PromptProfile_MiniMaxVideo" xml:space="preserve">
+    <value>MiniMax H3</value>
+  </data>
+  <data name="PromptProfile_Natural" xml:space="preserve">
+    <value>自然语言</value>
+  </data>
+  <data name="PromptProfile_Tags" xml:space="preserve">
+    <value>标签 (Stable Diffusion, SDXL)</value>
+  </data>
+  <data name="PromptProfile_Video" xml:space="preserve">
+    <value>视频 (Wan, Hunyuan)</value>
+  </data>
+  <data name="PromptStudioImagesDrop" xml:space="preserve">
+    <value>将图像拖放到此处，或在下方添加</value>
+  </data>
+  <data name="PromptStudioLanguageInputs" xml:space="preserve">
+    <value>语言模型输入</value>
+  </data>
+  <data name="PromptStudioModelInputs" xml:space="preserve">
+    <value>模型输入</value>
+  </data>
+  <data name="PromptProfile_Flux3Klein" xml:space="preserve">
+    <value>FLUX.3 Klein</value>
+  </data>
+  <data name="PromptProfile_Ming" xml:space="preserve">
+    <value>Ming Image</value>
+  </data>
+  <data name="PromptStudioStyleAesthetics" xml:space="preserve">
+    <value>美学</value>
+  </data>
+  <data name="PromptStudioStyleDetail" xml:space="preserve">
+    <value>摄影 / 艺术风格</value>
+  </data>
+  <data name="PromptStudioStyleLighting" xml:space="preserve">
+    <value>光照</value>
+  </data>
+  <data name="PromptStudioStyleMedium" xml:space="preserve">
+    <value>媒介</value>
+  </data>
+  <data name="PromptStudioStylePalette" xml:space="preserve">
+    <value>调色板</value>
+  </data>
+  <data name="PromptStudioTemplate" xml:space="preserve">
+    <value>模板</value>
+  </data>
+  <data name="PromptStudioCropRequired" xml:space="preserve">
+    <value>某个模型输入与分辨率不匹配，请在“增强”选项卡中重新裁剪</value>
+  </data>
+  <data name="PromptStudioInputIgnored" xml:space="preserve">
+    <value>未使用，超出上限</value>
+  </data>
+  <data name="PromptStudioInputsDrop" xml:space="preserve">
+    <value>将图像或音频拖放到此处，或在下方添加</value>
+  </data>
+  <data name="PromptStudioStructureChange" xml:space="preserve">
+    <value>更改结构类型将清除布局。是否继续？</value>
+  </data>
+  <data name="PromptProfile_Boogu" xml:space="preserve">
+    <value>Boogu Image</value>
+  </data>
+  <data name="PromptProfile_Fibo" xml:space="preserve">
+    <value>FIBO 2.0</value>
+  </data>
+  <data name="PromptProfile_Flux2" xml:space="preserve">
+    <value>FLUX.2</value>
+  </data>
+  <data name="PromptProfile_Krea2" xml:space="preserve">
+    <value>Krea 2</value>
+  </data>
+  <data name="PromptProfile_Lens" xml:space="preserve">
+    <value>Lens</value>
+  </data>
+  <data name="PromptProfile_LongCat" xml:space="preserve">
+    <value>LongCat Image</value>
+  </data>
+  <data name="PromptProfile_LtxVideo" xml:space="preserve">
+    <value>LTX Video</value>
+  </data>
+  <data name="PromptProfile_SenseNova" xml:space="preserve">
+    <value>SenseNova</value>
   </data>
 </root>

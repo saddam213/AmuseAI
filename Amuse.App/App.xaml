@@ -1206,6 +1206,14 @@
                             <TextBlock Text="{CommonControls:Localize TopP}" Style="{StaticResource FieldTextBlockStyle}" />
                             <TextBlock Text="{Binding Options.TopP}" />
                         </StackPanel>
+                        <StackPanel Visibility="{Binding Options.MinP, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize MinP}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.MinP}" />
+                        </StackPanel>
+                        <StackPanel Visibility="{Binding Options.PresencePenalty, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0, FallbackValue=Collapsed}">
+                            <TextBlock Text="{CommonControls:Localize PresencePenalty}" Style="{StaticResource FieldTextBlockStyle}" />
+                            <TextBlock Text="{Binding Options.PresencePenalty}" />
+                        </StackPanel>
                     </UniformGrid>
 
                     <!--Settings-->

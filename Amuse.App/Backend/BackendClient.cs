@@ -36,14 +36,12 @@ namespace Amuse.App.Runtime
         /// Initializes a new instance of the <see cref="BackendClient"/> class.
         /// </summary>
         /// <param name="settings">The settings.</param>
-        /// <param name="toolService">The tool service.</param>
         /// <param name="mediaService">The media service.</param>
         /// <param name="logger">The logger.</param>
-        public BackendClient(Settings settings, IToolService toolService, IMediaService mediaService, ILogger logger)
+        public BackendClient(Settings settings, IMediaService mediaService, ILogger logger)
         {
             Logger = logger;
             Settings = settings;
-            ToolService = toolService;
             MediaService = mediaService;
         }
 
@@ -52,7 +50,6 @@ namespace Amuse.App.Runtime
         public IProgress<PipelineProgress> ProgressCallback { get; set; }
         private ILogger Logger { get; }
         private Settings Settings { get; }
-        private IToolService ToolService { get; }
         private IMediaService MediaService { get; }
         private PipelineClient PipelineClient { get; set; }
         private CancellationTokenSource CancellationTokenSource { get; set; }
@@ -324,34 +321,25 @@ namespace Amuse.App.Runtime
         /// Generate text
         /// </summary>
         /// <param name="options">The options.</param>
+        /// <param name="tools">The tools the model can call, empty for none.</param>
         /// <returns>A Task&lt;TextResult&gt; representing the asynchronous operation.</returns>
         /// <exception cref="System.Exception">Pipeline Closed Unexpectedly</exception>
-        public async Task<TextResult> GenerateTextAsync(GenerateInputOptions options)
+        public async Task<TextResult> GenerateTextAsync(GenerateInputOptions options, IReadOnlyList<ToolCallBase> tools)
         {
             try
             {
-                var textResult = new TextResult();
-                var textFileName = MediaService.GetTempFile(MediaType.Text);
                 options.Seed = options.Seed > 0 ? options.Seed : Random.Shared.Next();
-                var generateOptions = GenerateTextOptions(options, textFileName);
+                var generateOptions = GenerateTextOptions(options);
                 generateOptions.InputImages = GetLanguageInputImages(generateOptions.InputImages);
                 foreach (var inputAudios in options.InputAudios)
                 {
                     generateOptions.InputAudios.Add(await inputAudios.GetAsync(DefaultOptions.SampleRate, DefaultOptions.Channels));
                 }
 
-                var tools = Array.Empty<ToolCallBase>();
-                if (DefaultOptions.IsToolCallsSupported && options.IsToolCallsEnabled)
-                    tools = ToolService.GetTools(options);
-
                 using (CancellationTokenSource = new CancellationTokenSource())
                 {
-                    var pipelineResult = await GenerateTextLoopAsync(generateOptions, tools, options.OutputFiles ?? [], CancellationTokenSource.Token);
-                    foreach (var beamResult in pipelineResult)
-                    {
-                        textResult.Results.Add(beamResult);
-                    }
-                    return textResult;
+                    var pipelineResult = await GenerateTextLoopAsync(generateOptions, tools ?? [], CancellationTokenSource.Token);
+                    return new TextResult(pipelineResult);
                 }
             }
             catch (IOException ex)
@@ -408,7 +396,7 @@ namespace Amuse.App.Runtime
         public async IAsyncEnumerable<string> GenerateTextStreamAsync(GenerateInputOptions options, IAsyncEnumerable<AudioTensor> inputAudio, [EnumeratorCancellation] CancellationToken cancellationToken = default)
         {
             options.Seed = options.Seed > 0 ? options.Seed : Random.Shared.Next();
-            var generateOptions = GenerateTextOptions(options, default);
+            var generateOptions = GenerateTextOptions(options);
             var runOptions = new PipelineRunOptions { TextOptions = generateOptions };
             using (CancellationTokenSource = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken))
             {
@@ -447,20 +435,19 @@ namespace Amuse.App.Runtime
         /// </summary>
         /// <param name="options">The options.</param>
         /// <param name="tools">The tools the user enabled.</param>
-        /// <param name="files">The list the files saved by the tool calls are added to.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
-        private async Task<IReadOnlyList<TextInput>> GenerateTextLoopAsync(Amuse.Common.GenerateTextOptions options, IReadOnlyList<ToolCallBase> tools, List<string> files, CancellationToken cancellationToken)
+        /// <returns>The answer of the model, with the files the tool calls saved as its output files.</returns>
+        private async Task<TextInput> GenerateTextLoopAsync(Amuse.Common.GenerateTextOptions options, IReadOnlyList<ToolCallBase> tools, CancellationToken cancellationToken)
         {
             if (tools.Count == 0)
-                return await PipelineClient.GenerateTextAsync(options);
+                return (await PipelineClient.GenerateTextAsync(options)).FirstOrDefault();
 
-            var textResult = default(IReadOnlyList<TextInput>);
             var toolPipeline = new ToolPipeline(tools, Logger)
             {
                 MaxRounds = Settings.MaxToolRounds,
-                ContextSize = Pipeline?.ExecutionOptions?.ContextSize ?? 0
+                ContextSize = GetContextSize()
             };
-            var toolResult = await toolPipeline.RunAsync(async (request, token) =>
+            return await toolPipeline.RunAsync(async (request, token) =>
             {
                 foreach (var message in request.Messages)
                 {
@@ -468,11 +455,9 @@ namespace Amuse.App.Runtime
                 }
 
                 options.Tools = request.Tools;
-                textResult = await PipelineClient.GenerateTextAsync(options);
+                var textResult = await PipelineClient.GenerateTextAsync(options);
                 return textResult.FirstOrDefault();
             }, cancellationToken);
-            files.AddRange(toolResult?.OutputFiles ?? []);
-            return textResult;
         }
 
 
@@ -916,36 +901,27 @@ namespace Amuse.App.Runtime
         }
 
 
-        private GenerateTextOptions GenerateTextOptions(GenerateInputOptions options, string tempFileName)
+        private GenerateTextOptions GenerateTextOptions(GenerateInputOptions options)
         {
             return new GenerateTextOptions
             {
                 Seed = options.Seed,
                 Prompt = options.Prompt,
                 Conversation = CreateConversation(options.Conversation),
-                TempFileName = tempFileName,
                 Language = options.Language,
-                MinLength = options.MinLength,
                 MaxLength = options.MaxLength,
                 Beams = options.Beams,
-                NoRepeatNgramSize = options.NoRepeatNgramSize,
-                LengthPenalty = options.LengthPenalty,
                 Temperature = options.Temperature,
                 TopK = options.TopK,
                 TopP = options.TopP,
-                TopH = options.TopH,
+                MinP = options.MinP,
                 TypicalP = options.TypicalP,
                 RepetitionPenalty = options.RepetitionPenalty,
+                PresencePenalty = options.PresencePenalty,
                 IsSamplingEnabled = options.IsSamplingEnabled,
                 ChunkSize = options.ChunkSize,
-                EarlyStopping = options.EarlyStopping.ToString(),
-                Instruction = options.Instruction,
-                Task = options.Task,
                 IsThinkingEnabled = options.IsThinkingEnabled,
                 InputImages = options.InputImages,
-                SampleRate = DefaultOptions.SampleRate,
-                CacheType = options.CacheType,
-                InputVideos = options.InputVideos,
             };
         }
 
@@ -1166,14 +1142,28 @@ namespace Amuse.App.Runtime
 
 
         /// <summary>
-        /// Gets the backend memory mode of a language model, resolving Auto from the memory of its installed files and of the llama.cpp cache
-        /// for the context size, or from its memory size when its files can not be read.
+        /// Gets the context size in tokens the conversation can grow to.
+        /// </summary>
+        private int GetContextSize()
+        {
+            var contextSize = Pipeline?.ExecutionOptions?.ContextSize ?? 0;
+            if (contextSize > 0 || Pipeline?.LanguageModel is null)
+                return contextSize;
+
+            var checkpoint = Pipeline.LanguageModel.GetCheckpoint(Pipeline.CheckpointType);
+            return checkpoint?.GetContextSize(Settings, Settings.DirectoryLangaugeModel) ?? 0;
+        }
+
+
+        /// <summary>
+        /// Gets the backend memory mode of a language model, resolving Auto from its memory size.
         /// </summary>
         /// <param name="model">The language model.</param>
         private MemoryModeType GetMemoryMode(LanguageModel model)
         {
-            var contextSize = Pipeline.ExecutionOptions?.ContextSize ?? ExecutionOptionsModel.DefaultContextSize;
-            var memorySize = model.GetCheckpoint(Pipeline.CheckpointType)?.GetMemorySize(Settings, Settings.DirectoryLangaugeModel, contextSize);
+            var contextSize = LanguageMemorySize.GetInitialContextSize(Pipeline.ExecutionOptions, model.MinimumContextSize);
+            var cacheType = Pipeline.ExecutionOptions?.CacheType ?? DataType.Default;
+            var memorySize = model.GetCheckpoint(Pipeline.CheckpointType)?.GetMemorySize(Settings, Settings.DirectoryLangaugeModel, contextSize, cacheType);
             if (memorySize is null)
                 return GetMemoryMode(model.GetMemorySize(Pipeline.CheckpointType));
 
@@ -1258,6 +1248,8 @@ namespace Amuse.App.Runtime
                 MemoryReserve = options.MemoryReserve,
                 GpuLayers = options.GpuLayers,
                 ContextSize = options.ContextSize,
+                InitialContextSize = Math.Max(options.InitialContextSize, Pipeline.LanguageModel?.MinimumContextSize ?? 0),
+                ContextGrowthSize = options.ContextGrowthSize,
                 Threads = options.Threads,
                 IsCacheOffloadEnabled = options.IsCacheOffloadEnabled,
                 IsControlNetCpuEnabled = options.IsControlNetCpuEnabled,
@@ -1272,20 +1264,22 @@ namespace Amuse.App.Runtime
                 AutoEncoderFlashAttention = options.AutoEncoderFlashAttention,
                 TextEncoderFlashAttention = options.TextEncoderFlashAttention,
                 IsSageAttentionEnabled = options.IsSageAttentionEnabled,
-                IsDeviceQuantizationEnabled = options.IsDeviceQuantizationEnabled,
-                IsOptimizeDeviceEnabled = options.IsOptimizeDeviceEnabled,
-                IsOptimizeChannelsEnabled = options.IsOptimizeChannelsEnabled,
                 WeightType = options.WeightType,
+                CacheType = options.CacheType,
             };
         }
 
 
-        private static List<ConversationMessage> CreateConversation(ObservableCollection<ConversationModel> conversation)
+        /// <summary>
+        /// Creates the conversation the model is given.
+        /// </summary>
+        /// <param name="conversation">The conversation.</param>
+        private List<ConversationMessage> CreateConversation(ObservableCollection<ConversationModel> conversation)
         {
             if (conversation.IsNullOrEmpty())
                 return default;
 
-            return [.. conversation.Select(x => new ConversationMessage(x.Role, x.Content, x.ImageIndex.GetIndexValues(), x.AudioIndex.GetIndexValues(), default))];
+            return [.. conversation.Select(x => new ConversationMessage(x.Role, x.GetPromptContent(Settings.DirectoryWorkspace), x.ImageIndex.GetIndexValues(), x.AudioIndex.GetIndexValues(), default))];
         }
 
 

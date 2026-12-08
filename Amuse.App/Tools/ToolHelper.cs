@@ -93,13 +93,14 @@ namespace Amuse.App.Tools
 
 
         /// <summary>
-        /// Gets the full local path, network and device paths are rejected before the file system is touched.
+        /// Gets the full local path, a relative path or a file name alone is resolved in the base directory. Network and device paths are rejected before the file system is touched.
         /// </summary>
         /// <param name="path">The path.</param>
+        /// <param name="baseDirectory">The directory a relative path is resolved in.</param>
         /// <exception cref="System.ArgumentException">Network and device paths are not supported.</exception>
-        public static string GetLocalPath(string path)
+        public static string GetLocalPath(string path, string baseDirectory)
         {
-            var fullPath = Path.GetFullPath(Environment.ExpandEnvironmentVariables(path.Trim().Trim('"')));
+            var fullPath = Path.GetFullPath(Environment.ExpandEnvironmentVariables(path.Trim().Trim('"')), Path.GetFullPath(baseDirectory));
             if (fullPath.StartsWith(@"\\", StringComparison.Ordinal) || fullPath.StartsWith("//", StringComparison.Ordinal))
                 throw new ArgumentException($"'{path}' is a network or device path, only local paths are supported.");
 

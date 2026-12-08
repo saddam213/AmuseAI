@@ -86,13 +86,13 @@ namespace Amuse.App.Common
 
 
         /// <summary>
-        /// Gets the memory the checkpoint needs on the device for a context size, from the header and the sizes of its installed GGUF files,
-        /// <c>null</c> when its text model is not installed or is not a GGUF file.
+        /// Gets the memory the checkpoint needs on the device, <c>null</c> when its GGUF file is not installed.
         /// </summary>
         /// <param name="settings">The settings.</param>
         /// <param name="modelDirectory">The model directory.</param>
         /// <param name="contextSize">The context size in tokens, 0 for the trained context.</param>
-        public LanguageMemorySize GetMemorySize(Settings settings, string modelDirectory, int contextSize)
+        /// <param name="cacheType">The type the llama.cpp cache is stored in.</param>
+        public LanguageMemorySize GetMemorySize(Settings settings, string modelDirectory, int contextSize, DataType cacheType)
         {
             var modelFile = GetInstalledFile(TextModel, settings, modelDirectory);
             var metadata = GgufMetadata.Read(modelFile);
@@ -100,7 +100,19 @@ namespace Amuse.App.Common
                 return null;
 
             var fileSize = GgufMetadata.GetFileSize(modelFile) + GgufMetadata.GetFileSize(GetInstalledFile(TextModel2, settings, modelDirectory));
-            return LanguageMemorySize.Create(fileSize, metadata.GetCacheSize(contextSize));
+            return LanguageMemorySize.Create(fileSize, metadata.GetCacheSize(contextSize, cacheType));
+        }
+
+
+        /// <summary>
+        /// Gets the context size the checkpoint was trained with, 0 when its GGUF file is not installed.
+        /// </summary>
+        /// <param name="settings">The settings.</param>
+        /// <param name="modelDirectory">The model directory.</param>
+        public int GetContextSize(Settings settings, string modelDirectory)
+        {
+            var metadata = GgufMetadata.Read(GetInstalledFile(TextModel, settings, modelDirectory));
+            return metadata?.ContextLength ?? 0;
         }
 
 

@@ -81,30 +81,23 @@ namespace Amuse.App.Tools
         /// <param name="cancellationToken">The cancellation token.</param>
         public override async Task<string> ExecuteAsync(ToolCall call, CancellationToken cancellationToken = default)
         {
-            try
-            {
-                await CheckExternalAccess();
-                var query = call.GetArgument<string>("query");
-                var count = Math.Clamp(call.GetArgumentOrDefault("count", 3), 1, 10);
-                var language = call.GetArgumentOrDefault("language", "en")?.Trim().ToLowerInvariant();
-                if (string.IsNullOrEmpty(language) || !_languageRegex.IsMatch(language))
-                    language = "en";
+            await CheckExternalAccess();
+            var query = call.GetArgument<string>("query");
+            var count = Math.Clamp(call.GetArgumentOrDefault("count", 3), 1, 10);
+            var language = call.GetArgumentOrDefault("language", "en")?.Trim().ToLowerInvariant();
+            if (string.IsNullOrEmpty(language) || !_languageRegex.IsMatch(language))
+                language = "en";
 
-                // Search
-                var keys = await SearchAsync(language, query, count, cancellationToken);
-                if (keys.Count == 0)
-                    throw new Exception($"No Wikipedia articles found for '{query}'.");
+            // Search
+            var keys = await SearchAsync(language, query, count, cancellationToken);
+            if (keys.Count == 0)
+                throw new Exception($"No Wikipedia articles found for '{query}'.");
 
-                // Summaries
-                var tasks = keys.Select(key => GetSummaryAsync(language, key, cancellationToken)).ToArray();
-                var summaries = await Task.WhenAll(tasks);
-                var results = summaries.Where(x => x != null).ToList();
-                return SuccessResult(results);
-            }
-            catch (Exception ex)
-            {
-                return ErrorResult(ex);
-            }
+            // Summaries
+            var tasks = keys.Select(key => GetSummaryAsync(language, key, cancellationToken)).ToArray();
+            var summaries = await Task.WhenAll(tasks);
+            var results = summaries.Where(x => x != null).ToList();
+            return SuccessResult(results);
         }
 
 

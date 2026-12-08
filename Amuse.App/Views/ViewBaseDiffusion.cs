@@ -562,7 +562,7 @@ namespace Amuse.App.Views
             var timestamp = Stopwatch.GetTimestamp();
             Logger.LogInformation("[{View}] [ExecuteTextDiffusion] Executing diffusion...", ViewName);
 
-            var textResult = await Host.GenerateTextAsync(options, PipelineProgressCallback);
+            var textResult = await Host.GenerateTextAsync(options, [], PipelineProgressCallback);
 
             Logger.LogInformation("[{View}] [ExecuteTextDiffusion] Diffusion complete, Elapsed: {Elapsed:c}", ViewName, Stopwatch.GetElapsedTime(timestamp));
             return textResult;
@@ -802,11 +802,11 @@ namespace Amuse.App.Views
 
             if (progress.Key == "Load")
             {
-                UpdateProgress(progress, Globalization.GetProgressMessage(progress));
+                UpdateProgress(progress, GetProgressMessage(progress));
             }
             else if (progress.Key == "Generate")
             {
-                var message = Globalization.GetProgressMessage(progress);
+                var message = GetProgressMessage(progress);
                 if (progress.Subkey == "Step")
                 {
                     Statistics.UpdateStep(progress);
@@ -823,6 +823,20 @@ namespace Amuse.App.Views
                     Logger.LogDebug("[{View}] [OnProgress] Step: {Subkey}, it/s: {IterationsPerSecond:N2}, s/it: {SecondsPerIteration:N2}", ViewName, progress.Subkey, progress.IterationsPerSecond, progress.SecondsPerIteration);
                 }
             }
+        }
+
+
+        /// <summary>
+        /// Gets the progress message, the progress of a chunked video carries its chunk in the batch values and starts with it.
+        /// </summary>
+        /// <param name="progress">The progress.</param>
+        private static string GetProgressMessage(PipelineProgress progress)
+        {
+            var message = Globalization.GetProgressMessage(progress);
+            if (progress.BatchMaximum > 0)
+                return string.Format(AppDefault.ProgressChunk, progress.BatchValue, progress.BatchMaximum, message);
+
+            return message;
         }
 
 

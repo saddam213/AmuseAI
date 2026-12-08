@@ -1,13 +1,17 @@
 ﻿
 using Amuse.App.Common;
+using Amuse.App.Resources;
 using Amuse.Common;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.IO;
+using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Threading;
+using TensorStack.Common;
 using TensorStack.WPF;
 using TensorStack.WPF.Controls;
 using TensorStack.WPF.Services;
@@ -20,9 +24,13 @@ namespace Amuse.App.Controls
         private readonly DispatcherTimer _streamUpdateTimer;
         private readonly StringBuilder _currentResultStream;
         private readonly ObservableCollection<ConversationModel> _conversation;
+        private List<string> _currentResultFiles;
         private float _streamUpdateInterval = 60;
         private bool _isToolbarEnabled = true;
         private int _tokenCount;
+        private int _contextSize;
+        private int _maxContextSize;
+        private bool _isCacheInSystemMemory;
 
         ///// <summary>
         /// Initializes a new instance of the <see cref="TextControlBase"/> class.
@@ -136,6 +144,11 @@ namespace Amuse.App.Controls
             set { SetProperty(ref _tokenCount, value); }
         }
 
+        public int ContextSize => _contextSize;
+        public int MaxContextSize => _maxContextSize;
+        public bool IsCacheInSystemMemory => _isCacheInSystemMemory;
+        public string ContextToolTip => _contextSize > 0 ? string.Format(_isCacheInSystemMemory ? AppDefault.ContextSystemMemory : AppDefault.ContextDeviceMemory, _contextSize, _maxContextSize) : null;
+
         public float StreamUpdateInterval
         {
             get { return _streamUpdateInterval; }
@@ -155,6 +168,10 @@ namespace Amuse.App.Controls
         public virtual Task ResetAsync()
         {
             TokenCount = 0;
+            _contextSize = 0;
+            _maxContextSize = 0;
+            _isCacheInSystemMemory = false;
+            NotifyContextChanged();
             Progress.Clear();
             return Task.CompletedTask;
         }
@@ -187,6 +204,7 @@ namespace Amuse.App.Controls
         protected virtual async void OnStreamUpdate(object sender, EventArgs e)
         {
             NotifyPropertyChanged(nameof(TokenCount));
+            NotifyContextChanged();
             Progress.Update(TokenCount, MaxTokenLength);
             if (IsStreamUpdateEnabled)
                 await FlushStreamAsync();
@@ -262,6 +280,7 @@ namespace Amuse.App.Controls
         protected void ResetCurrentResult()
         {
             CurrentResult = null;
+            _currentResultFiles = null;
             _currentResultStream.Clear();
         }
 
@@ -278,14 +297,28 @@ namespace Amuse.App.Controls
 
 
         /// <summary>
-        /// Updates the stream response.
+        /// Updates the stream response from a token progress, which also carries the llama.cpp context.
         /// </summary>
-        /// <param name="token">The token.</param>
-        /// <param name="tokens">The tokens.</param>
-        public virtual void UpdateStreamResponse(string token, int tokens)
+        /// <param name="progress">The token progress.</param>
+        public virtual void UpdateStreamResponse(PipelineProgress progress)
         {
-            _tokenCount = tokens;
-            _streamBuffer.Append(token);
+            _tokenCount = progress.Value;
+            _contextSize = progress.Maximum;
+            _maxContextSize = progress.BatchMaximum;
+            _isCacheInSystemMemory = progress.BatchValue == 1;
+            _streamBuffer.Append(progress.Message);
+        }
+
+
+        /// <summary>
+        /// Notifies the context properties changed.
+        /// </summary>
+        private void NotifyContextChanged()
+        {
+            NotifyPropertyChanged(nameof(ContextSize));
+            NotifyPropertyChanged(nameof(MaxContextSize));
+            NotifyPropertyChanged(nameof(IsCacheInSystemMemory));
+            NotifyPropertyChanged(nameof(ContextToolTip));
         }
 
 
@@ -354,14 +387,107 @@ namespace Amuse.App.Controls
         {
             await Task.Delay(150);
             await FlushStreamAsync();
-            if (_currentResultStream.Length == 0)
+            var files = _currentResultFiles;
+            _currentResultFiles = null;
+            if (_currentResultStream.Length == 0 && files == null)
                 return null;
 
             var response = _currentResultStream.ToString();
             var message = AddConversationMessage(ConversationRole.Assistant, response);
+            message.Files = files;
             CurrentResult = message;
             _currentResultStream.Clear();
             return response;
+        }
+
+
+        /// <summary>
+        /// Adds the files saved by tool calls to the response being streamed. The message keeps their names, the files are in the workspace, and they are shown after the response as file cards.
+        /// </summary>
+        /// <param name="files">The files.</param>
+        /// <returns>The markdown of the previews and file cards shown after the response, empty when no file exists.</returns>
+        public string AddResponseFiles(IReadOnlyList<string> files)
+        {
+            var names = files?
+                .Where(x => MarkdownConverter.GetFileUrl(x) != null && File.Exists(x))
+                .Select(Path.GetFileName)
+                .ToList();
+            _currentResultFiles = names.IsNullOrEmpty() ? null : names;
+            return GetFilesMarkdown(_currentResultFiles);
+        }
+
+
+        /// <summary>
+        /// Gets the markdown of the files a response saved: a row of image previews, then a row of file cards that each show a file in its folder. A file that no longer exists is left out.
+        /// </summary>
+        /// <param name="files">The file names, the files are in the workspace.</param>
+        protected string GetFilesMarkdown(IReadOnlyList<string> files)
+        {
+            var directory = Settings?.DirectoryWorkspace;
+            if (files.IsNullOrEmpty() || string.IsNullOrEmpty(directory))
+                return string.Empty;
+
+            var previews = new List<string>();
+            var cards = new List<string>();
+            foreach (var file in files)
+            {
+                var path = Path.Combine(directory, file);
+                var fileUrl = MarkdownConverter.GetFileUrl(file);
+                if (fileUrl == null || !File.Exists(path))
+                    continue;
+
+                var name = EscapeMarkdown(file);
+                if (MarkdownConverter.GetResourceContentType(path).StartsWith("image/", StringComparison.Ordinal))
+                    previews.Add($"![{name}]({fileUrl})");
+
+                cards.Add($"[{name}]({fileUrl} \"{GetFileDescription(path)}\")");
+            }
+
+            if (cards.Count == 0)
+                return string.Empty;
+
+            var markdown = new StringBuilder();
+            if (previews.Count > 0)
+                markdown.Append("\n\n").AppendJoin(' ', previews);
+
+            markdown.Append("\n\n").AppendJoin(' ', cards).Append('\n');
+            return markdown.ToString();
+        }
+
+
+        /// <summary>
+        /// Gets the line shown below a file name, its type and size (e.g. SVG · 2 KB).
+        /// </summary>
+        /// <param name="filename">The filename.</param>
+        private static string GetFileDescription(string filename)
+        {
+            var length = new FileInfo(filename).Length;
+            var size = length < 1024
+                ? $"{length} B"
+                : length < 1024 * 1024
+                    ? $"{length / 1024d:0.#} KB"
+                    : $"{length / 1024d / 1024d:0.#} MB";
+
+            var type = new string(Path.GetExtension(filename).TrimStart('.').ToUpperInvariant().Where(char.IsLetterOrDigit).ToArray());
+            return type.Length == 0 ? size : $"{type} · {size}";
+        }
+
+
+        /// <summary>
+        /// Escapes text so markdown shows it as written.
+        /// </summary>
+        /// <param name="text">The text.</param>
+        private static string EscapeMarkdown(string text)
+        {
+            var escaped = new StringBuilder(text.Length);
+            foreach (var character in text)
+            {
+                if (char.IsAscii(character) && (char.IsPunctuation(character) || char.IsSymbol(character)))
+                    escaped.Append('\\');
+
+                escaped.Append(character);
+            }
+            return escaped.ToString();
         }
 
 

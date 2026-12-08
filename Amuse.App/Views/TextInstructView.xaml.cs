@@ -97,12 +97,13 @@ namespace Amuse.App.Views
                 var textResult = await ExecuteLanguageModelAsync(options);
 
                 // Result
+                var filesMarkdown = TextResultElement.AddResponseFiles(textResult.Result?.OutputFiles);
                 await TextResultElement.EndStreamResponseAsync();
-                TextResultElement.AddBeamResults(textResult.Results);
+                TextResultElement.SetResult(textResult.Result);
                 Statistics.Stop();
 
                 // History
-                await SaveHistoryAsync(textResult.Result, options);
+                await SaveHistoryAsync(textResult.Result, options, filesMarkdown);
                 Logger.LogInformation("[TextInstruct] [Execute] Executing pipeline complete, Elapsed: {Elapsed:c}", Stopwatch.GetElapsedTime(timestamp));
             }
             catch (OperationCanceledException)
@@ -176,14 +177,15 @@ namespace Amuse.App.Views
                     var textResult = await ExecuteLanguageModelAsync(options);
 
                     // Result
+                    var filesMarkdown = TextResultElement.AddResponseFiles(textResult.Result?.OutputFiles);
                     await TextResultElement.EndStreamResponseAsync();
-                    TextResultElement.AddBeamResults(textResult.Results);
+                    TextResultElement.SetResult(textResult.Result);
 
                     // History
                     var responseText = MarkdownConverter.GetResponseText(textResult.Result.Text);
                     if (AutomationOptions.IsHistoryEnabled)
                     {
-                        await SaveHistoryAsync(textResult.Result, options);
+                        await SaveHistoryAsync(textResult.Result, options, filesMarkdown);
                     }
 
                     await automationJob.SaveAsync(responseText);
@@ -239,11 +241,13 @@ namespace Amuse.App.Views
         /// <summary>
         /// Save history
         /// </summary>
+        /// <param name="textResult">The text result.</param>
         /// <param name="options">The options.</param>
-        private async Task<TextInput> SaveHistoryAsync(TextInput textResult, GenerateInputOptions options)
+        /// <param name="filesMarkdown">The markdown of the files the tool calls saved, kept after the answer.</param>
+        private async Task<TextInput> SaveHistoryAsync(TextInput textResult, GenerateInputOptions options, string filesMarkdown)
         {
             Logger.LogInformation($"[TextInstruct] [SaveHistory] Saving history...");
-            textResult.Text = MarkdownConverter.GetResponseText(textResult.Text);
+            textResult.Text = MarkdownConverter.GetResponseText(textResult.Text) + filesMarkdown;
             var result = await HistoryService.AddAsync(textResult, new DiffusionHistory
             {
                 Options = options,
@@ -266,7 +270,7 @@ namespace Amuse.App.Views
             base.OnProgress(progress);
             if (progress.Key == "Generate" && progress.Subkey == "Token")
             {
-                TextResultElement.UpdateStreamResponse(progress.Message, progress.Value);
+                TextResultElement.UpdateStreamResponse(progress);
             }
         }
 

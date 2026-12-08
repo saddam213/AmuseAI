@@ -400,7 +400,46 @@ Wenn das Problem weiterhin besteht, versuchen Sie es bitte später erneut.</valu
   <data name="PresetDeleteTitle" xml:space="preserve">
     <value>Voreinstellung konnte nicht gelöscht werden</value>
   </data>
+  <data name="PresetResetTitle" xml:space="preserve">
+    <value>Zuletzt verwendet konnte nicht zurückgesetzt werden</value>
+  </data>
   <data name="HistoryRestoreTitle" xml:space="preserve">
     <value>Verlauf konnte nicht wiederhergestellt werden</value>
+  </data>
+  <data name="PromptStudioTitle" xml:space="preserve">
+    <value>Prompt Studio</value>
+  </data>
+  <data name="PromptEnhanceTitle" xml:space="preserve">
+    <value>Prompt verbessern</value>
+  </data>
+  <data name="PromptEnhanceEmpty" xml:space="preserve">
+    <value>Das Sprachmodell hat keinen Prompt geschrieben. Versuchen Sie es erneut oder verwenden Sie ein anderes Modell.</value>
+  </data>
+  <data name="PromptLayoutTitle" xml:space="preserve">
+    <value>Layout planen</value>
+  </data>
+  <data name="PromptLayoutEmpty" xml:space="preserve">
+    <value>Das Sprachmodell hat kein Layout geschrieben. Versuchen Sie es erneut oder verwenden Sie ein größeres Modell.</value>
+  </data>
+  <data name="DownloadTokenRequired" xml:space="preserve">
+    <value>Dieses Modell benötigt ein Zugriffstoken. Fügen Sie Ihr Token für die Website in den Einstellungen unter Zugriffstokens hinzu und versuchen Sie es dann erneut.</value>
+  </data>
+  <data name="DownloadAccessDenied" xml:space="preserve">
+    <value>Der Zugriff auf dieses Modell wurde verweigert. Akzeptieren Sie die Lizenz oder beantragen Sie den Zugriff auf der Seite des Modells, prüfen Sie Ihr Zugriffstoken in den Einstellungen und versuchen Sie es dann erneut.</value>
+  </data>
+  <data name="DownloadNotFound" xml:space="preserve">
+    <value>Die Modelldatei wurde auf dem Server nicht gefunden. Sie wurde möglicherweise verschoben oder entfernt.</value>
+  </data>
+  <data name="DownloadRateLimited" xml:space="preserve">
+    <value>Der Server begrenzt derzeit die Downloads. Warten Sie einige Minuten und versuchen Sie es dann erneut. Ein Zugriffstoken in den Einstellungen kann das Limit erhöhen.</value>
+  </data>
+  <data name="DownloadServerError" xml:space="preserve">
+    <value>Der Download-Server hat Probleme. Versuchen Sie es später erneut.</value>
+  </data>
+  <data name="DownloadDiskFull" xml:space="preserve">
+    <value>Nicht genügend Speicherplatz für dieses Modell. Geben Sie Speicherplatz auf dem Laufwerk mit Ihrem Modellordner frei und versuchen Sie es dann erneut.</value>
+  </data>
+  <data name="DownloadConnectionFailed" xml:space="preserve">
+    <value>Die Verbindung zum Download-Server ist fehlgeschlagen. Prüfen Sie Ihre Internetverbindung und versuchen Sie es dann erneut. Der Download wird dort fortgesetzt, wo er angehalten wurde.</value>
   </data>
 </root>

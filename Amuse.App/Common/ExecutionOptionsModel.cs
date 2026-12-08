@@ -7,13 +7,19 @@ namespace Amuse.App.Common
 {
     public class ExecutionOptionsModel : BaseModel
     {
-        public const int DefaultContextSize = 16384;
+        public const int DefaultContextSize = 0;
+        public const int DefaultInitialContextSize = 4096;
+        public const int MinimumInitialContextSize = 2048;
+        public const int DefaultContextGrowthSize = 4096;
+        public const int MinimumContextGrowthSize = 2048;
 
         private bool _isPrefetchEnabled = true;
         private bool _isSegmentedComputeEnabled = true;
         private int _memoryReserve = 1;
         private int _gpuLayers = -1;
         private int _contextSize = DefaultContextSize;
+        private int _initialContextSize = DefaultInitialContextSize;
+        private int _contextGrowthSize = DefaultContextGrowthSize;
         private int _threads;
         private bool _isCacheOffloadEnabled = true;
         private bool _isControlNetCpuEnabled;
@@ -28,10 +34,8 @@ namespace Amuse.App.Common
         private AutoOption _autoEncoderFlashAttention;
         private AutoOption _textEncoderFlashAttention;
         private bool _isSageAttentionEnabled;
-        private bool _isOptimizeDeviceEnabled;
-        private bool _isOptimizeChannelsEnabled;
-        private bool _isDeviceQuantizationEnabled;
         private DataType _weightType;
+        private DataType _cacheType;
 
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public bool IsPrefetchEnabled
@@ -63,6 +67,18 @@ namespace Amuse.App.Common
         {
             get { return _contextSize; }
             set { SetProperty(ref _contextSize, value); }
+        }
+
+        public int InitialContextSize
+        {
+            get { return _initialContextSize; }
+            set { SetProperty(ref _initialContextSize, value); }
+        }
+
+        public int ContextGrowthSize
+        {
+            get { return _contextGrowthSize; }
+            set { SetProperty(ref _contextGrowthSize, value); }
         }
 
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
@@ -163,27 +179,6 @@ namespace Amuse.App.Common
             set { SetProperty(ref _isSageAttentionEnabled, value); }
         }
 
-        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
-        public bool IsOptimizeDeviceEnabled
-        {
-            get { return _isOptimizeDeviceEnabled; }
-            set { SetProperty(ref _isOptimizeDeviceEnabled, value); }
-        }
-
-        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
-        public bool IsOptimizeChannelsEnabled
-        {
-            get { return _isOptimizeChannelsEnabled; }
-            set { SetProperty(ref _isOptimizeChannelsEnabled, value); }
-        }
-
-        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
-        public bool IsDeviceQuantizationEnabled
-        {
-            get { return _isDeviceQuantizationEnabled; }
-            set { SetProperty(ref _isDeviceQuantizationEnabled, value); }
-        }
-
         /// <summary>
         /// Gets or sets the type the model weights are converted to when loading, Default keeps the model's own type.
         /// </summary>
@@ -192,6 +187,16 @@ namespace Amuse.App.Common
         {
             get { return _weightType; }
             set { SetProperty(ref _weightType, value); }
+        }
+
+        /// <summary>
+        /// Gets or sets the type the llama.cpp key/value cache is stored in, Default is Float16.
+        /// </summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public DataType CacheType
+        {
+            get { return _cacheType; }
+            set { SetProperty(ref _cacheType, value); }
         }
 
 
@@ -204,6 +209,8 @@ namespace Amuse.App.Common
                 MemoryReserve = _memoryReserve,
                 GpuLayers = _gpuLayers,
                 ContextSize = _contextSize,
+                InitialContextSize = _initialContextSize,
+                ContextGrowthSize = _contextGrowthSize,
                 Threads = _threads,
                 IsCacheOffloadEnabled = _isCacheOffloadEnabled,
                 IsAutoEncoderCpuEnabled = _isAutoEncoderCpuEnabled,
@@ -218,10 +225,8 @@ namespace Amuse.App.Common
                 ControlNetFlashAttention = _controlNetFlashAttention,
                 TextEncoderFlashAttention = _textEncoderFlashAttention,
                 IsSageAttentionEnabled = _isSageAttentionEnabled,
-                IsOptimizeChannelsEnabled = _isOptimizeChannelsEnabled,
-                IsOptimizeDeviceEnabled = _isOptimizeDeviceEnabled,
-                IsDeviceQuantizationEnabled = _isDeviceQuantizationEnabled,
-                WeightType = _weightType
+                WeightType = _weightType,
+                CacheType = _cacheType
             };
         }
     }

@@ -49,7 +49,7 @@ namespace Amuse.App.Tools
         /// <summary>
         /// Gets the tool icon.
         /// </summary>
-        public override string DisplayIcon => "f15b";
+        public override string DisplayIcon => "f15c";
 
         /// <summary>
         ///  Gets the tool icon style.
@@ -83,35 +83,28 @@ namespace Amuse.App.Tools
         /// <param name="cancellationToken">The cancellation token.</param>
         public override async Task<string> ExecuteAsync(ToolCall call, CancellationToken cancellationToken = default)
         {
-            try
-            {
-                // Arguments
-                var path = ToolHelper.GetLocalPath(call.GetArgument<string>("path"));
-                var offset = Math.Max(0, call.GetArgumentOrDefault("offset", 0));
-                var maxChars = Math.Clamp(call.GetArgumentOrDefault("max_chars", 16000), 500, 100000);
+            // Arguments
+            var path = ToolHelper.GetLocalPath(call.GetArgument<string>("path"), Settings.DirectoryWorkspace);
+            var offset = Math.Max(0, call.GetArgumentOrDefault("offset", 0));
+            var maxChars = Math.Clamp(call.GetArgumentOrDefault("max_chars", 16000), 500, 100000);
 
-                var fileInfo = new FileInfo(path);
-                if (!fileInfo.Exists)
-                    throw new FileNotFoundException($"File '{path}' not found.");
+            var fileInfo = new FileInfo(path);
+            if (!fileInfo.Exists)
+                throw new FileNotFoundException($"File '{path}' not found.");
 
-                // Access, file contents can be sent on by other tools
-                await CheckDangerousAccess(string.Format(AppDefault.ToolActionReadFile, fileInfo.FullName));
+            // Access, file contents can be sent on by other tools
+            await CheckDangerousAccess(string.Format(AppDefault.ToolActionReadFile, fileInfo.FullName));
 
-                // Read
-                var text = await ReadTextAsync(fileInfo, cancellationToken);
-                if (offset > text.Length)
-                    offset = text.Length;
+            // Read
+            var text = await ReadTextAsync(fileInfo, cancellationToken);
+            if (offset > text.Length)
+                offset = text.Length;
 
-                // Result
-                var content = ToolHelper.Truncate(text[offset..], maxChars, out var isTruncated);
-                var nextOffset = isTruncated ? offset + content.Length : (int?)null;
-                var result = new FileReadResult(fileInfo.FullName, fileInfo.Length, fileInfo.LastWriteTime, text.Length, offset, nextOffset, content);
-                return SuccessResult(result);
-            }
-            catch (Exception ex)
-            {
-                return ErrorResult(ex);
-            }
+            // Result
+            var content = ToolHelper.Truncate(text[offset..], maxChars, out var isTruncated);
+            var nextOffset = isTruncated ? offset + content.Length : (int?)null;
+            var result = new FileReadResult(fileInfo.FullName, fileInfo.Length, fileInfo.LastWriteTime, text.Length, offset, nextOffset, content);
+            return SuccessResult(result);
         }
 
 

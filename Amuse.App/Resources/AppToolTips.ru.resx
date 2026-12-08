@@ -292,10 +292,19 @@
     <value>Потоки CPU для слоёв в системной памяти (0 — по умолчанию).</value>
   </data>
   <data name="ToolTip_ContextSize" xml:space="preserve">
-    <value>Число токенов, резервируемых для беседы и ответа. Большие значения требуют больше памяти.</value>
+    <value>Максимальное число токенов для беседы и ответа, 0 — максимум модели. Память выделяется по мере роста беседы.</value>
+  </data>
+  <data name="ToolTip_InitialContextSize" xml:space="preserve">
+    <value>Число токенов, выделяемых при загрузке модели, минимум 2048. По мере роста беседы контекст расширяется от этого размера вплоть до размера контекста.</value>
+  </data>
+  <data name="ToolTip_ContextGrowthSize" xml:space="preserve">
+    <value>Число токенов, на которое контекст расширяется каждый раз, когда беседе требуется больше, минимум 2048. Меньшие значения требуют меньше памяти, но расширение происходит чаще.</value>
   </data>
   <data name="ToolTip_CacheOffload" xml:space="preserve">
     <value>Хранить кэш беседы (ключ/значение) в памяти GPU</value>
+  </data>
+  <data name="ToolTip_CacheType" xml:space="preserve">
+    <value>Тип, в котором хранится кэш беседы (ключ/значение). Q8_0 и Q4_0 используют меньше памяти с небольшой потерей качества и требуют Flash Attention. По умолчанию Float16.</value>
   </data>
   <data name="ToolTip_BackendReady" xml:space="preserve">
     <value>Среда бэкенда установлена и готова к работе.</value>
@@ -511,7 +520,7 @@
     <value>Сохранить параметры как пресет</value>
   </data>
   <data name="ToolTip_PresetDelete" xml:space="preserve">
-    <value>Удалить выбранный пресет</value>
+    <value>Удалить выбранный пресет или сбросить последние настройки к настройкам модели по умолчанию</value>
   </data>
   <data name="ToolTip_PresetName" xml:space="preserve">
     <value>Имя пресета, имя существующего пресета заменяет его</value>
@@ -545,5 +554,68 @@
   </data>
   <data name="ToolTip_BlockedFileTypes" xml:space="preserve">
     <value>Типы файлов, которые кнопка «Открыть» у сохранённого файла не откроет, через запятую</value>
+  </data>
+  <data name="ToolTip_PromptRandom" xml:space="preserve">
+    <value>Попросить языковую модель придумать новый промпт, отличный от придуманных ранее</value>
+  </data>
+  <data name="ToolTip_PromptUnload" xml:space="preserve">
+    <value>Выгружать языковую модель при закрытии Студии промптов, чтобы вся память устройства досталась модели изображений. Модель, которая уже была загружена, остаётся загруженной.</value>
+  </data>
+  <data name="ToolTip_PromptEnhanceRun" xml:space="preserve">
+    <value>Переписать промпт в выбранном режиме с сохранением его сюжета. Без промпта референсные изображения описываются как один промпт</value>
+  </data>
+  <data name="ToolTip_PromptVariations" xml:space="preserve">
+    <value>Написать несколько разных промптов с одним и тем же сюжетом</value>
+  </data>
+  <data name="ToolTip_PromptLayoutGenerate" xml:space="preserve">
+    <value>Попросить языковую модель спланировать элементы и их рамки по описанию</value>
+  </data>
+  <data name="ToolTip_PromptLayoutRemove" xml:space="preserve">
+    <value>Удалить выбранный элемент</value>
+  </data>
+  <data name="ToolTip_PromptLayoutClear" xml:space="preserve">
+    <value>Удалить все элементы</value>
+  </data>
+  <data name="ToolTip_PromptLayoutAdd" xml:space="preserve">
+    <value>Добавить элемент в центр холста</value>
+  </data>
+  <data name="ToolTip_PromptLanguageModel" xml:space="preserve">
+    <value>Языковая модель, которая улучшает промпты, пишет вариации и планирует макеты. Загружается при первом использовании</value>
+  </data>
+  <data name="ToolTip_PromptLanguageDevice" xml:space="preserve">
+    <value>Устройство, на котором работает языковая модель. Пока вы не выберете устройство, используется устройство модели изображений, а при нехватке свободной памяти на нём — CPU</value>
+  </data>
+  <data name="ToolTip_PromptStudio" xml:space="preserve">
+    <value>Студия промптов: улучшите промпт или напишите новый с помощью языковой модели</value>
+  </data>
+  <data name="ToolTip_PromptArtStyle" xml:space="preserve">
+    <value>Художественный стиль, в котором пишется промпт. При значении «Любой» случайный промпт в режиме «Креативный» получает случайный стиль</value>
+  </data>
+  <data name="ToolTip_PromptImages" xml:space="preserve">
+    <value>Изображения и аудио, которые передаются языковой модели при написании промпта. Без промпта «Улучшить» описывает изображения как один промпт</value>
+  </data>
+  <data name="ToolTip_PromptEnhanceClear" xml:space="preserve">
+    <value>Очистить список промптов</value>
+  </data>
+  <data name="ToolTip_PromptStructure" xml:space="preserve">
+    <value>Структурированный промпт, который будет написан. Выбран тот, на котором обучена загруженная модель; выберите другой, чтобы использовать его с любой моделью</value>
+  </data>
+  <data name="ToolTip_PromptResolution" xml:space="preserve">
+    <value>Размер, с которым генерирует представление; «Использовать промпт» задаёт его в представлении</value>
+  </data>
+  <data name="ToolTip_PromptProfile" xml:space="preserve">
+    <value>Шаблон, по которому пишутся промпты: форма, на которой обучена модель. Выбран шаблон загруженной модели или естественный язык, если у неё его нет; выберите другой, чтобы попробовать его промпты с этой моделью</value>
+  </data>
+  <data name="ToolTip_PromptReset" xml:space="preserve">
+    <value>Сбросить параметры к значениям по умолчанию для загруженной модели</value>
+  </data>
+  <data name="ToolTip_PromptReferenceModel" xml:space="preserve">
+    <value>Изображения, которые «Использовать промпт» передаёт представлению как входные, в этом порядке</value>
+  </data>
+  <data name="ToolTip_PromptReferenceCopy" xml:space="preserve">
+    <value>Добавить это изображение в другой список входных данных, там оно обрезается отдельно</value>
+  </data>
+  <data name="ToolTip_PromptReferenceCrop" xml:space="preserve">
+    <value>Обрезать эти входные данные; обрезка выполняется по изображению или аудио в том виде, в каком они были добавлены</value>
   </data>
 </root>

@@ -66,15 +66,8 @@ namespace Amuse.App.Tools
         /// <param name="cancellationToken">The cancellation token.</param>
         public override Task<string> ExecuteAsync(ToolCall call, CancellationToken cancellationToken = default)
         {
-            try
-            {
-                var result = new DateTimeResult(DateTimeOffset.Now, TimeZoneInfo.Local);
-                return Task.FromResult(SuccessResult(result));
-            }
-            catch (Exception ex)
-            {
-                return Task.FromResult(ErrorResult(ex));
-            }
+            var result = new DateTimeResult(DateTimeOffset.Now, TimeZoneInfo.Local);
+            return Task.FromResult(SuccessResult(result));
         }
 
 

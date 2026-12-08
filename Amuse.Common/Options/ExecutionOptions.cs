@@ -6,7 +6,9 @@ namespace Amuse.Common
     {
         public int MemoryReserve { get; set; } = 1;
         public int GpuLayers { get; set; } = -1;
-        public int ContextSize { get; set; } = 16384;
+        public int ContextSize { get; set; }
+        public int InitialContextSize { get; set; } = 4096;
+        public int ContextGrowthSize { get; set; } = 4096;
         public int Threads { get; set; }
         public bool IsCacheOffloadEnabled { get; set; } = true;
         public bool IsPrefetchEnabled { get; set; } = true;
@@ -25,10 +27,7 @@ namespace Amuse.Common
         public AutoOption ControlNetFlashAttention { get; set; }
         public AutoOption TextEncoderFlashAttention { get; set; }
         public bool IsSageAttentionEnabled { get; set; }
-
-        public bool IsOptimizeDeviceEnabled { get; set; }
-        public bool IsOptimizeChannelsEnabled { get; set; }
-        public bool IsDeviceQuantizationEnabled { get; set; }
         public DataType WeightType { get; set; }
+        public DataType CacheType { get; set; }
     }
 }

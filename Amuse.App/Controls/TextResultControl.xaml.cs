@@ -1,7 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using System.Windows;
+﻿using System.Threading.Tasks;
 using System.Windows.Input;
 using TensorStack.Common;
 using TensorStack.WPF;
@@ -14,51 +11,29 @@ namespace Amuse.App.Controls
     /// </summary>
     public partial class TextResultControl : TextControlBase
     {
-        private List<TextInput> _beamResults;
-        private TextInput _selectedBeamResult;
+        private TextInput _result;
 
         ///// <summary>
         /// Initializes a new instance of the <see cref="TextResultControl"/> class.
         /// </summary>
         public TextResultControl()
         {
-            SaveCommand = new AsyncRelayCommand(SaveAsync, () => SelectedBeamResult is not null);
-            CopyCommand = new AsyncRelayCommand<bool>(CopyAsync, (x) => SelectedBeamResult is not null);
+            SaveCommand = new AsyncRelayCommand(SaveAsync, () => _result is not null);
+            CopyCommand = new AsyncRelayCommand<bool>(CopyAsync, (x) => _result is not null);
             InitializeComponent();
         }
 
-        public static readonly DependencyProperty IsMultipleBeamResultProperty = DependencyProperty.Register(nameof(IsMultipleBeamResult), typeof(bool), typeof(TextResultControl), new PropertyMetadata(false));
         public AsyncRelayCommand SaveCommand { get; }
         public AsyncRelayCommand<bool> CopyCommand { get; }
 
-        public bool IsMultipleBeamResult
-        {
-            get { return (bool)GetValue(IsMultipleBeamResultProperty); }
-            set { SetValue(IsMultipleBeamResultProperty, value); }
-        }
-
-        public List<TextInput> BeamResults
-        {
-            get { return _beamResults; }
-            set { SetProperty(ref _beamResults, value); }
-        }
-
-        public TextInput SelectedBeamResult
-        {
-            get { return _selectedBeamResult; }
-            set { SetProperty(ref _selectedBeamResult, value); }
-        }
-
 
         /// <summary>
-        /// Adds the beam results.
+        /// Sets the result, the response can then be saved and copied.
         /// </summary>
-        /// <param name="results">The results.</param>
-        public void AddBeamResults(List<TextInput> results)
+        /// <param name="result">The result.</param>
+        public void SetResult(TextInput result)
         {
-            if (IsMultipleBeamResult)
-                BeamResults = results;
-            SelectedBeamResult = results?.FirstOrDefault();
+            _result = result;
         }
 
 
@@ -68,12 +43,8 @@ namespace Amuse.App.Controls
         public override async Task ResetAsync()
         {
             await base.ResetAsync();
-            var tabMarkdownElement = GetBeamMarkdownElement();
             await ClearConversationAsync();
-            BeamResults = null;
-            SelectedBeamResult = null;
-            if (tabMarkdownElement != null)
-                await tabMarkdownElement.CloseAsync();
+            _result = null;
         }
 
 
@@ -117,21 +88,8 @@ namespace Amuse.App.Controls
             if (response == null)
                 return response;
 
-            await ResultControl.AppendTextAsync("\n");
+            await ResultControl.AppendTextAsync(GetFilesMarkdown(CurrentResult.Files) + "\n");
             return response;
-        }
-
-
-        /// <summary>
-        /// Updates the stream response.
-        /// </summary>
-        /// <param name="token">The token.</param>
-        /// <param name="tokens">The tokens.</param>
-        public override void UpdateStreamResponse(string token, int tokens)
-        {
-            if (IsMultipleBeamResult)
-                return;
-            base.UpdateStreamResponse(token, tokens);
         }
 
 
@@ -163,11 +121,7 @@ namespace Amuse.App.Controls
         /// </summary>
         private async Task CopyAsync(bool formatted)
         {
-            var selectedElement = GetSelectedMarkdownElement();
-            if (selectedElement == null)
-                return;
-
-            await selectedElement.CopyResponseAsync(formatted);
+            await ResultControl.CopyResponseAsync(formatted);
         }
 
 
@@ -177,33 +131,7 @@ namespace Amuse.App.Controls
         /// <returns>A Task representing the asynchronous operation.</returns>
         private async Task SaveAsync()
         {
-            var selectedElement = GetSelectedMarkdownElement();
-            if (selectedElement == null)
-                return;
-
-            await selectedElement.SaveAsync(false);
+            await ResultControl.SaveAsync(false);
         }
-
-
-        /// <summary>
-        /// Gets the selected element.
-        /// </summary>
-        private MarkdownElement GetSelectedMarkdownElement()
-        {
-            if (IsMultipleBeamResult)
-                return GetBeamMarkdownElement();
-            return ResultControl;
-        }
-
-
-        /// <summary>
-        /// Gets the Beam markdown element.
-        /// </summary>
-        /// <returns>MarkdownElement.</returns>
-        private MarkdownElement GetBeamMarkdownElement()
-        {
-            return ResultTabControl.FindVisualChildren<MarkdownElement>().FirstOrDefault();
-        }
-
     }
 }

@@ -81,66 +81,59 @@ namespace Amuse.App.Tools
         /// <param name="cancellationToken">The cancellation token.</param>
         public override async Task<string> ExecuteAsync(ToolCall call, CancellationToken cancellationToken = default)
         {
-            try
+            await CheckExternalAccess();
+            var location = call.GetArgument<string>("location");
+            var days = Math.Clamp(call.GetArgumentOrDefault("days", 3), 1, 7);
+            var isImperial = call.GetArgumentOrDefault("units", "metric").Equals("imperial", StringComparison.OrdinalIgnoreCase);
+
+            // Geocode
+            var place = await GeocodeAsync(location, cancellationToken);
+
+            // Forecast
+            var forecastUrl = string.Create(CultureInfo.InvariantCulture, $"{ForecastUrl}?latitude={place.Latitude}&longitude={place.Longitude}&timezone=auto&forecast_days={days}")
+                + "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,precipitation"
+                + "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum"
+                + (isImperial ? "&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch" : string.Empty);
+
+            using (var document = JsonDocument.Parse(await GetStringAsync(forecastUrl, cancellationToken)))
             {
-                await CheckExternalAccess();
-                var location = call.GetArgument<string>("location");
-                var days = Math.Clamp(call.GetArgumentOrDefault("days", 3), 1, 7);
-                var isImperial = call.GetArgumentOrDefault("units", "metric").Equals("imperial", StringComparison.OrdinalIgnoreCase);
+                var root = document.RootElement;
+                var current = root.GetProperty("current");
+                var currentResult = new CurrentWeather
+                (
+                    current.GetProperty("time").GetString(),
+                    GetCondition(GetInt(current, "weather_code")),
+                    GetDouble(current, "temperature_2m"),
+                    GetDouble(current, "apparent_temperature"),
+                    GetInt(current, "relative_humidity_2m"),
+                    GetDouble(current, "wind_speed_10m"),
+                    GetDouble(current, "precipitation")
+                );
 
-                // Geocode
-                var place = await GeocodeAsync(location, cancellationToken);
-
-                // Forecast
-                var forecastUrl = string.Create(CultureInfo.InvariantCulture, $"{ForecastUrl}?latitude={place.Latitude}&longitude={place.Longitude}&timezone=auto&forecast_days={days}")
-                    + "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,precipitation"
-                    + "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum"
-                    + (isImperial ? "&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch" : string.Empty);
-
-                using (var document = JsonDocument.Parse(await GetStringAsync(forecastUrl, cancellationToken)))
+                var daily = root.GetProperty("daily");
+                var dates = daily.GetProperty("time");
+                var dailyResults = new List<DailyWeather>();
+                for (int i = 0; i < dates.GetArrayLength(); i++)
                 {
-                    var root = document.RootElement;
-                    var current = root.GetProperty("current");
-                    var currentResult = new CurrentWeather
+                    var date = dates[i].GetString();
+                    var dayName = DateTime.TryParse(date, CultureInfo.InvariantCulture, DateTimeStyles.None, out var dateTime) ? dateTime.ToString("dddd", CultureInfo.InvariantCulture) : null;
+                    dailyResults.Add(new DailyWeather
                     (
-                        current.GetProperty("time").GetString(),
-                        GetCondition(GetInt(current, "weather_code")),
-                        GetDouble(current, "temperature_2m"),
-                        GetDouble(current, "apparent_temperature"),
-                        GetInt(current, "relative_humidity_2m"),
-                        GetDouble(current, "wind_speed_10m"),
-                        GetDouble(current, "precipitation")
-                    );
-
-                    var daily = root.GetProperty("daily");
-                    var dates = daily.GetProperty("time");
-                    var dailyResults = new List<DailyWeather>();
-                    for (int i = 0; i < dates.GetArrayLength(); i++)
-                    {
-                        var date = dates[i].GetString();
-                        var dayName = DateTime.TryParse(date, CultureInfo.InvariantCulture, DateTimeStyles.None, out var dateTime) ? dateTime.ToString("dddd", CultureInfo.InvariantCulture) : null;
-                        dailyResults.Add(new DailyWeather
-                        (
-                            date,
-                            dayName,
-                            GetCondition(GetInt(daily, "weather_code", i)),
-                            GetDouble(daily, "temperature_2m_min", i),
-                            GetDouble(daily, "temperature_2m_max", i),
-                            GetInt(daily, "precipitation_probability_max", i),
-                            GetDouble(daily, "precipitation_sum", i)
-                        ));
-                    }
-
-                    var units = isImperial
-                        ? new WeatherUnits("°F", "mph", "inch")
-                        : new WeatherUnits("°C", "km/h", "mm");
-                    var result = new WeatherResult(place.Name, place.Region, place.Country, units, currentResult, dailyResults);
-                    return SuccessResult(result);
+                        date,
+                        dayName,
+                        GetCondition(GetInt(daily, "weather_code", i)),
+                        GetDouble(daily, "temperature_2m_min", i),
+                        GetDouble(daily, "temperature_2m_max", i),
+                        GetInt(daily, "precipitation_probability_max", i),
+                        GetDouble(daily, "precipitation_sum", i)
+                    ));
                 }
-            }
-            catch (Exception ex)
-            {
-                return ErrorResult(ex);
+
+                var units = isImperial
+                    ? new WeatherUnits("°F", "mph", "inch")
+                    : new WeatherUnits("°C", "km/h", "mm");
+                var result = new WeatherResult(place.Name, place.Region, place.Country, units, currentResult, dailyResults);
+                return SuccessResult(result);
             }
         }
 

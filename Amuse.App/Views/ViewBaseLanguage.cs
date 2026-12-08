@@ -4,6 +4,7 @@ using Amuse.App.Dialogs;
 using Amuse.App.Resources;
 using Amuse.App.Runtime;
 using Amuse.App.Services;
+using Amuse.App.Tools;
 using Microsoft.Extensions.Logging;
 using System;
 using System.Diagnostics;
@@ -25,7 +26,6 @@ namespace Amuse.App.Views
     {
         private bool _isPipelineLoaded;
         private PipelineModel _currentPipeline;
-        private TextResult _resultText;
         private GenerateInputOptions _options;
         private AutomationOptions _automationOptions;
         private bool _isAutomating;
@@ -115,15 +115,6 @@ namespace Amuse.App.Views
         {
             get { return _currentPipeline; }
             set { SetProperty(ref _currentPipeline, value); }
-        }
-
-        /// <summary>
-        /// Gets or sets the result text.
-        /// </summary>
-        public TextResult ResultText
-        {
-            get { return _resultText; }
-            set { SetProperty(ref _resultText, value); }
         }
 
         /// <summary>
@@ -355,10 +346,23 @@ namespace Amuse.App.Views
             var timestamp = Stopwatch.GetTimestamp();
             Logger.LogInformation("[{View}] [ExecuteLanguageModel] Executing language model...", ViewName);
 
-            var textResult = await Host.GenerateTextAsync(options, PipelineProgressCallback);
+            var textResult = await Host.GenerateTextAsync(options, GetTools(options), PipelineProgressCallback);
 
             Logger.LogInformation("[{View}] [ExecuteLanguageModel] Execution complete, Elapsed: {Elapsed:c}", ViewName, Stopwatch.GetElapsedTime(timestamp));
             return textResult;
+        }
+
+
+        /// <summary>
+        /// Gets the tools the user enabled, none when tool calls are off or the model does not support them.
+        /// </summary>
+        /// <param name="options">The options.</param>
+        private ToolCallBase[] GetTools(GenerateInputOptions options)
+        {
+            if (!options.IsToolCallsEnabled || CurrentPipeline?.LanguageModel?.DefaultOptions?.IsToolCallsSupported != true)
+                return [];
+
+            return ToolService.GetTools(options);
         }
 
 
@@ -425,7 +429,7 @@ namespace Amuse.App.Views
 
             if (progress.Key == "Load")
             {
-                Progress.Indeterminate(progress.Message);
+                Progress.Indeterminate(Globalization.GetProgressMessage(progress));
             }
             else if (progress.Key == "Generate")
             {
@@ -440,12 +444,7 @@ namespace Amuse.App.Views
                 else
                 {
                     if (Host.IsExecuting)
-                    {
-                        var message = progress.Subkey == "Transformer" && Options.Beams > 1
-                            ? AppDefault.GeneratingBeamResults
-                            : Globalization.GetProgressMessage(progress);
-                        Progress.Indeterminate(message);
-                    }
+                        Progress.Indeterminate(Globalization.GetProgressMessage(progress));
                 }
             }
 

@@ -400,6 +400,9 @@
   <data name="PresetDeleteTitle" xml:space="preserve">
     <value>プリセットの削除に失敗しました</value>
   </data>
+  <data name="PresetResetTitle" xml:space="preserve">
+    <value>前回の設定のリセットに失敗しました</value>
+  </data>
   <data name="HistoryRestoreTitle" xml:space="preserve">
     <value>履歴の復元に失敗しました</value>
   </data>

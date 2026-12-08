@@ -171,7 +171,6 @@ namespace Amuse.App.Controls
 
         private bool _isPromptEnabled;
         private bool _isInputImagesEnabled;
-        private bool _isLlamaCppPipeline;
 
         public bool IsPromptEnabled
         {
@@ -183,15 +182,6 @@ namespace Amuse.App.Controls
         {
             get { return _isInputImagesEnabled; }
             set { SetProperty(ref _isInputImagesEnabled, value); }
-        }
-
-        /// <summary>
-        /// Gets or sets a value indicating whether the model runs on llama.cpp, which does not use MinLength, Beams, TopH, LengthPenalty, NoRepeatNgramSize or CacheType.
-        /// </summary>
-        public bool IsLlamaCppPipeline
-        {
-            get { return _isLlamaCppPipeline; }
-            set { SetProperty(ref _isLlamaCppPipeline, value); }
         }
 
 
@@ -210,10 +200,9 @@ namespace Amuse.App.Controls
             var newOptions = newModel?.DefaultOptions;
 
             // llama.cpp stops at the context size, so the default length is clamped to it
-            IsLlamaCppPipeline = newModel.Backend == BackendType.LlamaCpp;
             var maxLength = newOptions.MaxLength;
             var contextSize = newPipeline.ExecutionOptions?.ContextSize ?? 0;
-            if (IsLlamaCppPipeline && contextSize > 0)
+            if (contextSize > 0)
                 maxLength = Math.Min(maxLength, contextSize);
 
             SaveLastUsed(oldPipeline);
@@ -225,22 +214,18 @@ namespace Amuse.App.Controls
                 Seed = previousOptions?.Seed ?? 0,
                 Prompt = previousOptions?.Prompt ?? DefaultPrompt,
                 IsThinkingEnabled = ViewType != View.ImageToText && (previousOptions?.IsThinkingEnabled ?? newOptions?.IsThinkingEnabled ?? false),
+                IsToolCallsEnabled = ViewType != View.ImageToText,
+                SelectedTools = previousOptions?.SelectedTools,
 
-                MinLength = newOptions.MinLength,
                 MaxLength = maxLength,
                 IsSamplingEnabled = newOptions.IsSamplingEnabled,
-                Beams = newOptions.Beams,
                 Temperature = newOptions.Temperature,
                 TopK = newOptions.TopK,
                 TopP = newOptions.TopP,
-                TopH = newOptions.TopH,
+                MinP = newOptions.MinP,
                 TypicalP = newOptions.TypicalP,
                 RepetitionPenalty = newOptions.RepetitionPenalty,
-                LengthPenalty = newOptions.LengthPenalty,
-                NoRepeatNgramSize = newOptions.NoRepeatNgramSize,
-                EarlyStopping = newOptions.EarlyStopping,
-                ChunkSize = newOptions.ChunkSize,
-                CacheType = newOptions.CacheType,
+                PresencePenalty = newOptions.PresencePenalty,
             };
 
             // Automation
@@ -386,10 +371,16 @@ namespace Amuse.App.Controls
 
 
         /// <summary>
-        /// Deletes the preset that is selected once the user agrees, the options stay as they are and follow Last Used again.
+        /// Deletes the preset that is selected, or resets Last Used when no preset is selected, once the user agrees.
         /// </summary>
         private async Task DeletePresetAsync()
         {
+            if (_selectedPreset is null)
+            {
+                await ResetLastUsedAsync();
+                return;
+            }
+
             try
             {
                 var preset = _selectedPreset;
@@ -404,6 +395,28 @@ namespace Amuse.App.Controls
             catch (Exception ex)
             {
                 await DialogService.ShowErrorAsync(AppErrors.PresetDeleteTitle, ex.Message);
+            }
+        }
+
+
+        /// <summary>
+        /// Resets Last Used of the model in this view to the defaults of the model once the user agrees, the prompt, the seed and the tools are kept.
+        /// </summary>
+        private async Task ResetLastUsedAsync()
+        {
+            try
+            {
+                var model = Pipeline.LanguageModel;
+                var message = string.Format(AppDefault.PresetResetMessage, model.Name);
+                if (!await DialogService.ShowMessageAsync(AppDefault.PresetResetTitle, message, MessageDialogType.YesNo, MessageBoxIconType.Warning, MessageBoxStyleType.Warning))
+                    return;
+
+                await PresetService.DeleteLastUsedAsync(model.Pipeline, model.Id, ViewType);
+                await OnPipelineChanged(null, Pipeline);
+            }
+            catch (Exception ex)
+            {
+                await DialogService.ShowErrorAsync(AppErrors.PresetResetTitle, ex.Message);
             }
         }
 
@@ -428,11 +441,11 @@ namespace Amuse.App.Controls
 
 
         /// <summary>
-        /// Determines whether a preset can be deleted: a named preset is selected.
+        /// Determines whether the preset can be deleted or Last Used reset: a model is selected.
         /// </summary>
         private bool CanDeletePreset()
         {
-            return _selectedPreset is not null;
+            return CanSavePreset();
         }
 
 
@@ -476,8 +489,8 @@ namespace Amuse.App.Controls
 
 
         /// <summary>
-        /// Applies saved options to the options of the model that is selected. The conversation and the selected tools stay as they are,
-        /// and the length is kept within the context size of the model.
+        /// Applies saved options to the options of the model that is selected. The conversation stays as it is, the tools are selected as saved
+        /// when the saved options have them, and the length is kept within the context size of the model.
         /// </summary>
         /// <param name="source">The saved options.</param>
         /// <param name="includePrompt">if set to <c>true</c> the prompts and the seed are applied too.</param>
@@ -490,7 +503,7 @@ namespace Amuse.App.Controls
 
             var options = source.DeepClone();
             options.Conversation = current.Conversation;
-            options.SelectedTools = current.SelectedTools;
+            options.SelectedTools ??= current.SelectedTools;
             if (!includePrompt)
             {
                 options.Prompt = current.Prompt;
@@ -499,16 +512,26 @@ namespace Amuse.App.Controls
             }
 
             if (ViewType == View.ImageToText)
+            {
                 options.IsThinkingEnabled = false;
+                options.IsToolCallsEnabled = false;
+            }
 
             if (options.MaxLength <= 0)
                 options.MaxLength = current.MaxLength;
 
             var contextSize = Pipeline.ExecutionOptions?.ContextSize ?? 0;
-            if (IsLlamaCppPipeline && contextSize > 0)
+            if (contextSize > 0)
                 options.MaxLength = Math.Min(options.MaxLength, contextSize);
 
             Options = options;
+            if (options.SelectedTools is not null)
+            {
+                foreach (var toolCall in ToolCalls)
+                {
+                    toolCall.IsEnabled = toolCall.ToolNames.Any(options.SelectedTools.Contains);
+                }
+            }
             ToolEnableAsync(true);
         }
 
@@ -616,10 +639,12 @@ namespace Amuse.App.Controls
 
 
         /// <summary>
-        /// Replaces the MCP server toggles with the servers that are connected now, a server that is still connected keeps its toggle state.
+        /// Replaces the MCP server toggles with the servers that are connected now, a server that is still connected keeps its toggle state
+        /// and a server that connects is on when its tools are selected in the options.
         /// </summary>
         private void PopulateServerToolCalls()
         {
+            var selectedTools = Options?.SelectedTools ?? [];
             var enabledServers = ToolCalls
                 .Where(x => x.IsServer && x.IsEnabled)
                 .Select(x => x.Name)
@@ -631,7 +656,8 @@ namespace Amuse.App.Controls
 
             foreach (var server in ToolService.McpServers.Where(x => x.IsConnected && x.Tools.Count > 0))
             {
-                ToolCalls.Add(new ToolCallModel(server) { IsEnabled = enabledServers.Contains(server.Config.Name) });
+                var isEnabled = enabledServers.Contains(server.Config.Name) || server.Tools.Any(x => selectedTools.Contains(x.Name));
+                ToolCalls.Add(new ToolCallModel(server) { IsEnabled = isEnabled });
             }
         }
 
@@ -654,16 +680,24 @@ namespace Amuse.App.Controls
         }
 
 
+        /// <summary>
+        /// Selects the tools of the toggles that are on in the options, also while tool calls are off so the choice is kept with the options.
+        /// The tools of an MCP server that is not connected stay selected, Image to Text has no tools.
+        /// </summary>
         private Task ToolEnableAsync(bool _)
         {
-            Options.SelectedTools.Clear();
-            if (Options.IsToolCallsEnabled)
+            if (Options is null)
+                return Task.CompletedTask;
+
+            if (ViewType == View.ImageToText)
             {
-                foreach (var toolName in ToolCalls.Where(x => x.IsEnabled).SelectMany(x => x.ToolNames))
-                {
-                    Options.SelectedTools.Add(toolName);
-                }
+                Options.SelectedTools = null;
+                return Task.CompletedTask;
             }
+
+            var toggleTools = ToolCalls.SelectMany(x => x.ToolNames).ToHashSet();
+            var disconnectedTools = Options.SelectedTools?.Where(x => !toggleTools.Contains(x)) ?? [];
+            Options.SelectedTools = [.. ToolCalls.Where(x => x.IsEnabled).SelectMany(x => x.ToolNames).Concat(disconnectedTools)];
             return Task.CompletedTask;
         }
     }

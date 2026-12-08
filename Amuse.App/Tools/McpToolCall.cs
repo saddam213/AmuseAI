@@ -109,30 +109,19 @@ namespace Amuse.App.Tools
         /// <param name="cancellationToken">The cancellation token.</param>
         public override async Task<string> ExecuteAsync(ToolCall call, CancellationToken cancellationToken = default)
         {
-            try
-            {
-                if (!_isReadOnly)
-                    await CheckDangerousAccess(string.Format(AppDefault.ToolActionMcpTool, ToolName, ServerName));
+            if (!_isReadOnly)
+                await CheckDangerousAccess(string.Format(AppDefault.ToolActionMcpTool, ToolName, ServerName));
 
-                using (var timeoutSource = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken))
-                {
-                    timeoutSource.CancelAfter(_callTimeout);
-                    var arguments = call.Arguments.ToDictionary(x => x.Key, x => (object)x.Value);
-                    var result = await _tool.CallAsync(arguments, cancellationToken: timeoutSource.Token);
-                    var content = ToolHelper.Truncate(GetContent(result, Settings), MaxResultChars, out _);
-                    if (result.IsError == true)
-                        return $"[Error] {Name} tool failed to execute, Error: {content}";
+            using (var timeoutSource = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken))
+            {
+                timeoutSource.CancelAfter(_callTimeout);
+                var arguments = call.Arguments.ToDictionary(x => x.Key, x => (object)x.Value);
+                var result = await _tool.CallAsync(arguments, cancellationToken: timeoutSource.Token);
+                var content = ToolHelper.Truncate(GetContent(result), MaxResultChars, out _);
+                if (result.IsError == true)
+                    return $"[Error] {Name} tool failed to execute, Error: {content}";
 
-                    return content;
-                }
-            }
-            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
-            {
-                throw;
-            }
-            catch (Exception ex)
-            {
-                return ErrorResult(ex);
+                return content;
             }
         }
 
@@ -141,13 +130,12 @@ namespace Amuse.App.Tools
         /// Gets the result of a tool call as text, images and audio are saved to the temp folder and returned as file paths.
         /// </summary>
         /// <param name="result">The result.</param>
-        /// <param name="settings">The settings.</param>
-        private static string GetContent(CallToolResult result, Settings settings)
+        private string GetContent(CallToolResult result)
         {
             var builder = new StringBuilder();
             foreach (var block in result.Content ?? [])
             {
-                var text = GetBlockText(block, settings);
+                var text = GetBlockText(block, Settings);
                 if (string.IsNullOrEmpty(text))
                     continue;
 
@@ -158,7 +146,7 @@ namespace Amuse.App.Tools
             }
 
             if (builder.Length == 0 && result.StructuredContent != null)
-                builder.Append(JsonSerializer.Serialize(result.StructuredContent, Json.ToolResultOptions));
+                builder.Append(SuccessResult(result.StructuredContent));
 
             return builder.ToString();
         }

@@ -85,19 +85,12 @@ namespace Amuse.App.Tools
         /// </summary>
         /// <param name="call">The call with the arguments of the model.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
-        public override async Task<string> ExecuteAsync(ToolCall call, CancellationToken cancellationToken)
+        public override async Task<string> ExecuteAsync(ToolCall call, CancellationToken cancellationToken = default)
         {
-            try
-            {
-                var screen = call.GetArgumentOrDefault("screen", "all");
-                var result = CaptureSnapshot(Settings.DirectoryHistory, screen);
-                await _historyService.AddAsync(result);
-                return SuccessResult(result.MediaFile);
-            }
-            catch (Exception ex)
-            {
-                return ErrorResult(ex);
-            }
+            var screen = call.GetArgumentOrDefault("screen", "all");
+            var result = CaptureSnapshot(Settings.DirectoryHistory, screen);
+            await _historyService.AddAsync(result);
+            return SuccessResult(result.MediaFile);
         }
 
 

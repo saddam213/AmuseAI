@@ -5,19 +5,18 @@
   "AccessTokens": [
     {
       "Name": "HuggingFace",
-      "Domain": "huggingface.co"
+      "Domain": "huggingface.co",
+      "Link": "https://huggingface.co/settings/tokens"
     },
     {
       "Name": "Civitai",
-      "Domain": "civitai.com"
+      "Domain": "civitai.com",
+      "Link": "https://civitai.com/user/account"
     },
     {
       "Name": "Tavily",
-      "Domain": "tavily.com"
-    },
-    {
-      "Name": "SearchApi",
-      "Domain": "searchapi.io"
+      "Domain": "tavily.com",
+      "Link": "https://app.tavily.com"
     }
   ],
   "McpServers": [
@@ -55,7 +54,7 @@
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1198-c7e2aaa/sd-master-c7e2aaa-bin-win-vulkan-x64.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_sd-master-c7e2aaa-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -73,7 +72,7 @@
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1198-c7e2aaa/sd-master-c7e2aaa-bin-win-vulkan-x64.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_sd-master-c7e2aaa-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -91,7 +90,7 @@
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1198-c7e2aaa/sd-master-c7e2aaa-bin-win-vulkan-x64.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_sd-master-c7e2aaa-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -109,8 +108,8 @@
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1198-c7e2aaa/cudart-sd-bin-win-cu12-x64.zip",
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1198-c7e2aaa/sd-master-c7e2aaa-bin-win-cuda12-x64.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_cudart-sd-bin-win-cu12-x64.zip",
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_sd-master-c7e2aaa-bin-win-cuda12-x64.zip"
       ]
     },
     {
@@ -127,7 +126,7 @@
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1198-c7e2aaa/sd-master-c7e2aaa-bin-win-rocm-10.1.0-x64.zip",
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_sd-master-c7e2aaa-bin-win-rocm-10.1.0-x64.zip",
         "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-multiarch-10.1.0.tar.gz"
       ]
     },
@@ -145,7 +144,7 @@
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.7/audio-v0.9.7-lib-windows-x64-vulkan-portable.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_audio-v0.9.7-lib-windows-x64-vulkan-portable.zip"
       ]
     },
     {
@@ -164,8 +163,8 @@
         "CUDA_DEVICE_ORDER": "PCI_BUS_ID"
       },
       "Requirements": [
-        "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.7/audio-v0.9.7-lib-windows-x64-cuda12.4.zip",
-        "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.7/audio-v0.9.7-cudart-windows-x64-cuda12.4.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_audio-v0.9.7-lib-windows-x64-cuda12.4.zip",
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_audio-v0.9.7-cudart-windows-x64-cuda12.4.zip"
       ]
     },
     {
@@ -185,8 +184,8 @@
         "CUDA_DEVICE_ORDER": "PCI_BUS_ID"
       },
       "Requirements": [
-        "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.7/audio-v0.9.7-lib-windows-x64-cuda13.3.zip",
-        "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.7/audio-v0.9.7-cudart-windows-x64-cuda13.3.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_audio-v0.9.7-lib-windows-x64-cuda13.3.zip",
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_audio-v0.9.7-cudart-windows-x64-cuda13.3.zip"
       ]
     },
     {
@@ -204,7 +203,7 @@
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.7/audio-v0.9.7-lib-windows-x64-vulkan-portable.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_audio-v0.9.7-lib-windows-x64-vulkan-portable.zip"
       ]
     },
     {
@@ -222,7 +221,7 @@
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.7/audio-v0.9.7-lib-windows-x64-vulkan-portable.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_audio-v0.9.7-lib-windows-x64-vulkan-portable.zip"
       ]
     },
     {
@@ -239,7 +238,7 @@
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12973/llama-b12973-bin-win-vulkan-x64.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_llama-b12973-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -257,7 +256,7 @@
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12973/llama-b12973-bin-win-vulkan-x64.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_llama-b12973-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -275,7 +274,7 @@
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12973/llama-b12973-bin-win-vulkan-x64.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_llama-b12973-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -292,8 +291,8 @@
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12973/cudart-llama-bin-win-cuda-12.4-x64.zip",
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12973/llama-b12973-bin-win-cuda-12.4-x64.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_cudart-llama-bin-win-cuda-12.4-x64.zip",
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_llama-b12973-bin-win-cuda-12.4-x64.zip"
       ]
     },
     {
@@ -311,8 +310,8 @@
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12973/cudart-llama-bin-win-cuda-13.5-x64.zip",
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12973/llama-b12973-bin-win-cuda-13.5-x64.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_cudart-llama-bin-win-cuda-13.5-x64.zip",
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_llama-b12973-bin-win-cuda-13.5-x64.zip"
       ]
     },
     {
@@ -329,7 +328,7 @@
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/b12973/llama-b12973-bin-win-rocm-10.0-x64.zip",
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_llama-b12973-bin-win-rocm-10.0-x64.zip",
         "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-multiarch-10.1.0.tar.gz"
       ]
     },
@@ -348,8 +347,8 @@
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/Acly/vision.cpp/releases/download/v0.3.0/visioncpp-windows-x64-0.3.0.zip",
-        "https://github.com/Tencent/ncnn/releases/download/20261020/ncnn-20261020-windows-vs2022-shared.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_visioncpp-windows-x64-0.3.0.zip",
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_ncnn-20261020-windows-vs2022-shared.zip"
       ]
     },
     {
@@ -367,8 +366,8 @@
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/Acly/vision.cpp/releases/download/v0.3.0/visioncpp-windows-x64-0.3.0.zip",
-        "https://github.com/Tencent/ncnn/releases/download/20261020/ncnn-20261020-windows-vs2022-shared.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_visioncpp-windows-x64-0.3.0.zip",
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_ncnn-20261020-windows-vs2022-shared.zip"
       ]
     },
     {
@@ -386,8 +385,8 @@
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/Acly/vision.cpp/releases/download/v0.3.0/visioncpp-windows-x64-0.3.0.zip",
-        "https://github.com/Tencent/ncnn/releases/download/20261020/ncnn-20261020-windows-vs2022-shared.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_visioncpp-windows-x64-0.3.0.zip",
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_ncnn-20261020-windows-vs2022-shared.zip"
       ]
     }
   ],
@@ -43014,7 +43013,7 @@
     {
       "Id": 850,
       "Backend": "LlamaCpp",
-      "Name": "Qwen 3.0 4B",
+      "Name": "Qwen 3.0 - 4B",
       "Template": "Qwen30_IT",
       "Pipeline": "Qwen3Pipeline",
       "ModelType": "Base",
@@ -43025,7 +43024,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 6,
+          "MemorySize": 5,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43075,7 +43074,7 @@
     {
       "Id": 851,
       "Backend": "LlamaCpp",
-      "Name": "Qwen 3.5 4B",
+      "Name": "Qwen 3.5 - 4B",
       "Template": "Qwen35_IT",
       "Pipeline": "Qwen3Pipeline",
       "ModelType": "Vision",
@@ -43086,7 +43085,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 6,
+          "MemorySize": 7,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43108,7 +43107,7 @@
         },
         {
           "Type": "Q4_0",
-          "MemorySize": 4,
+          "MemorySize": 6,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43131,6 +43130,7 @@
       ],
       "DefaultOptions": {
         "MaxLength": 262144,
+        "MinLength": 8192,
         "Beams": 1,
         "TopK": 20,
         "TopP": 0.95,
@@ -43138,8 +43138,9 @@
         "TypicalP": 1,
         "LengthPenalty": 0,
         "RepetitionPenalty": 1,
+        "PresencePenalty": 1.5,
         "Temperature": 1,
-        "IsSamplingEnabled": false,
+        "IsSamplingEnabled": true,
         "NoRepeatNgramSize": 0,
         "InputImageMaxCount": 32,
         "IsToolCallsSupported": true
@@ -43155,7 +43156,7 @@
     {
       "Id": 852,
       "Backend": "LlamaCpp",
-      "Name": "Qwen 3.5 9B",
+      "Name": "Qwen 3.5 - 9B",
       "Template": "Qwen35_IT",
       "Pipeline": "Qwen3Pipeline",
       "ModelType": "Vision",
@@ -43166,7 +43167,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 11,
+          "MemorySize": 12,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43188,7 +43189,7 @@
         },
         {
           "Type": "Q4_0",
-          "MemorySize": 7,
+          "MemorySize": 8,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43211,6 +43212,7 @@
       ],
       "DefaultOptions": {
         "MaxLength": 262144,
+        "MinLength": 8192,
         "Beams": 1,
         "TopK": 20,
         "TopP": 0.95,
@@ -43218,8 +43220,9 @@
         "TypicalP": 1,
         "LengthPenalty": 0,
         "RepetitionPenalty": 1,
+        "PresencePenalty": 1.5,
         "Temperature": 1,
-        "IsSamplingEnabled": false,
+        "IsSamplingEnabled": true,
         "NoRepeatNgramSize": 0,
         "InputImageMaxCount": 32,
         "IsToolCallsSupported": true
@@ -43235,7 +43238,7 @@
     {
       "Id": 853,
       "Backend": "LlamaCpp",
-      "Name": "Gemma4 E2B IT",
+      "Name": "Gemma 4 - E2B",
       "Template": "Gemma4_IT",
       "Pipeline": "Gemma4Pipeline",
       "ModelType": "Multi",
@@ -43246,7 +43249,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 6,
+          "MemorySize": 5,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43301,7 +43304,7 @@
         "LengthPenalty": 0,
         "RepetitionPenalty": 1,
         "Temperature": 1,
-        "IsSamplingEnabled": false,
+        "IsSamplingEnabled": true,
         "NoRepeatNgramSize": 0,
         "SampleRate": 16000,
         "Channels": 1,
@@ -43321,7 +43324,7 @@
     {
       "Id": 854,
       "Backend": "LlamaCpp",
-      "Name": "Gemma4 E4B IT",
+      "Name": "Gemma 4 - E4B",
       "IsRecommended": true,
       "Template": "Gemma4_IT",
       "Pipeline": "Gemma4Pipeline",
@@ -43333,7 +43336,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 9,
+          "MemorySize": 8,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43355,7 +43358,7 @@
         },
         {
           "Type": "Q4_0",
-          "MemorySize": 6,
+          "MemorySize": 5,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43388,7 +43391,7 @@
         "LengthPenalty": 0,
         "RepetitionPenalty": 1,
         "Temperature": 1,
-        "IsSamplingEnabled": false,
+        "IsSamplingEnabled": true,
         "NoRepeatNgramSize": 0,
         "SampleRate": 16000,
         "Channels": 1,
@@ -43407,7 +43410,7 @@
     {
       "Id": 855,
       "Backend": "LlamaCpp",
-      "Name": "Qwen 3.0 4B VL",
+      "Name": "Qwen 3.0 - 4B VL",
       "Template": "Qwen30_VL",
       "Pipeline": "Qwen3Pipeline",
       "ModelType": "Vision",
@@ -43418,7 +43421,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 7,
+          "MemorySize": 8,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43440,7 +43443,7 @@
         },
         {
           "Type": "Q4_K",
-          "MemorySize": 5,
+          "MemorySize": 6,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43463,15 +43466,17 @@
       ],
       "DefaultOptions": {
         "MaxLength": 262144,
+        "MinLength": 8192,
         "Beams": 1,
         "TopK": 20,
-        "TopP": 0.95,
+        "TopP": 0.8,
         "TopH": 1,
         "TypicalP": 1,
         "LengthPenalty": 0,
         "RepetitionPenalty": 1,
-        "Temperature": 0.6,
-        "IsSamplingEnabled": false,
+        "PresencePenalty": 1.5,
+        "Temperature": 0.7,
+        "IsSamplingEnabled": true,
         "NoRepeatNgramSize": 0,
         "InputImageMaxCount": 32,
         "IsToolCallsSupported": true
@@ -43487,7 +43492,7 @@
     {
       "Id": 856,
       "Backend": "LlamaCpp",
-      "Name": "Qwen 3.0 8B",
+      "Name": "Qwen 3.0 - 8B",
       "Template": "Qwen30_IT",
       "Pipeline": "Qwen3Pipeline",
       "ModelType": "Base",
@@ -43498,7 +43503,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 10,
+          "MemorySize": 9,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43511,7 +43516,7 @@
         },
         {
           "Type": "Q4_K",
-          "MemorySize": 7,
+          "MemorySize": 6,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43533,7 +43538,7 @@
         "LengthPenalty": 0,
         "RepetitionPenalty": 1,
         "Temperature": 0.6,
-        "IsSamplingEnabled": false,
+        "IsSamplingEnabled": true,
         "NoRepeatNgramSize": 0,
         "IsToolCallsSupported": true
       },
@@ -43548,7 +43553,7 @@
     {
       "Id": 857,
       "Backend": "LlamaCpp",
-      "Name": "Qwen 3.0 8B VL",
+      "Name": "Qwen 3.0 - 8B VL",
       "Template": "Qwen30_VL",
       "Pipeline": "Qwen3Pipeline",
       "ModelType": "Vision",
@@ -43559,7 +43564,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 11,
+          "MemorySize": 12,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43604,6 +43609,7 @@
       ],
       "DefaultOptions": {
         "MaxLength": 262144,
+        "MinLength": 8192,
         "Beams": 1,
         "TopK": 20,
         "TopP": 0.8,
@@ -43611,8 +43617,9 @@
         "TypicalP": 1,
         "LengthPenalty": 0,
         "RepetitionPenalty": 1,
+        "PresencePenalty": 1.5,
         "Temperature": 0.7,
-        "IsSamplingEnabled": false,
+        "IsSamplingEnabled": true,
         "NoRepeatNgramSize": 0,
         "InputImageMaxCount": 32,
         "IsToolCallsSupported": true
@@ -43628,7 +43635,7 @@
     {
       "Id": 858,
       "Backend": "LlamaCpp",
-      "Name": "Qwen 3.0 14B",
+      "Name": "Qwen 3.0 - 14B",
       "Template": "Qwen30_IT",
       "Pipeline": "Qwen3Pipeline",
       "ModelType": "Base",
@@ -43639,7 +43646,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 17,
+          "MemorySize": 16,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43652,7 +43659,7 @@
         },
         {
           "Type": "Q4_K",
-          "MemorySize": 11,
+          "MemorySize": 10,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43674,7 +43681,7 @@
         "LengthPenalty": 0,
         "RepetitionPenalty": 1,
         "Temperature": 0.6,
-        "IsSamplingEnabled": false,
+        "IsSamplingEnabled": true,
         "NoRepeatNgramSize": 0,
         "IsToolCallsSupported": true
       },
@@ -43689,7 +43696,7 @@
     {
       "Id": 859,
       "Backend": "LlamaCpp",
-      "Name": "Qwen 3.0 32B",
+      "Name": "Qwen 3.0 - 32B",
       "Template": "Qwen30_IT",
       "Pipeline": "Qwen3Pipeline",
       "ModelType": "Base",
@@ -43700,7 +43707,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 35,
+          "MemorySize": 34,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43713,7 +43720,7 @@
         },
         {
           "Type": "Q4_K",
-          "MemorySize": 21,
+          "MemorySize": 20,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43735,7 +43742,7 @@
         "LengthPenalty": 0,
         "RepetitionPenalty": 1,
         "Temperature": 0.6,
-        "IsSamplingEnabled": false,
+        "IsSamplingEnabled": true,
         "NoRepeatNgramSize": 0,
         "IsToolCallsSupported": true
       },
@@ -43750,7 +43757,7 @@
     {
       "Id": 860,
       "Backend": "LlamaCpp",
-      "Name": "Qwen 3.5 27B",
+      "Name": "Qwen 3.5 - 27B",
       "Template": "Qwen35_IT",
       "Pipeline": "Qwen3Pipeline",
       "ModelType": "Vision",
@@ -43761,7 +43768,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 29,
+          "MemorySize": 30,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43783,7 +43790,7 @@
         },
         {
           "Type": "Q4_0",
-          "MemorySize": 17,
+          "MemorySize": 18,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43806,6 +43813,7 @@
       ],
       "DefaultOptions": {
         "MaxLength": 262144,
+        "MinLength": 8192,
         "Beams": 1,
         "TopK": 20,
         "TopP": 0.95,
@@ -43813,8 +43821,9 @@
         "TypicalP": 1,
         "LengthPenalty": 0,
         "RepetitionPenalty": 1,
+        "PresencePenalty": 1.5,
         "Temperature": 1,
-        "IsSamplingEnabled": false,
+        "IsSamplingEnabled": true,
         "NoRepeatNgramSize": 0,
         "InputImageMaxCount": 32,
         "IsToolCallsSupported": true
@@ -43830,7 +43839,7 @@
     {
       "Id": 861,
       "Backend": "LlamaCpp",
-      "Name": "Qwen 3.6 27B",
+      "Name": "Qwen 3.6 - 27B",
       "Template": "Qwen36_IT",
       "Pipeline": "Qwen3Pipeline",
       "ModelType": "Vision",
@@ -43841,7 +43850,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 29,
+          "MemorySize": 30,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43863,7 +43872,7 @@
         },
         {
           "Type": "Q4_0",
-          "MemorySize": 17,
+          "MemorySize": 18,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43886,6 +43895,7 @@
       ],
       "DefaultOptions": {
         "MaxLength": 262144,
+        "MinLength": 8192,
         "Beams": 1,
         "TopK": 20,
         "TopP": 0.95,
@@ -43894,7 +43904,7 @@
         "LengthPenalty": 0,
         "RepetitionPenalty": 1,
         "Temperature": 1,
-        "IsSamplingEnabled": false,
+        "IsSamplingEnabled": true,
         "NoRepeatNgramSize": 0,
         "InputImageMaxCount": 32,
         "IsToolCallsSupported": true
@@ -43910,7 +43920,7 @@
     {
       "Id": 862,
       "Backend": "LlamaCpp",
-      "Name": "Qwen 3.8 27B",
+      "Name": "Qwen 3.8 - 27B",
       "IsRecommended": true,
       "Template": "Qwen38_IT",
       "Pipeline": "Qwen3Pipeline",
@@ -43944,7 +43954,7 @@
         },
         {
           "Type": "Q4_0",
-          "MemorySize": 17,
+          "MemorySize": 18,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -43967,6 +43977,7 @@
       ],
       "DefaultOptions": {
         "MaxLength": 262144,
+        "MinLength": 8192,
         "Beams": 1,
         "TopK": 20,
         "TopP": 0.95,
@@ -43975,7 +43986,7 @@
         "LengthPenalty": 0,
         "RepetitionPenalty": 1,
         "Temperature": 1,
-        "IsSamplingEnabled": false,
+        "IsSamplingEnabled": true,
         "NoRepeatNgramSize": 0,
         "InputImageMaxCount": 32,
         "IsToolCallsSupported": true
@@ -43991,7 +44002,7 @@
     {
       "Id": 869,
       "Backend": "LlamaCpp",
-      "Name": "Qwen 4 35B A3B",
+      "Name": "Qwen 4 - 35B A3B",
       "Template": "Qwen4_IT",
       "Pipeline": "Qwen4Pipeline",
       "ModelType": "Vision",
@@ -44002,7 +44013,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 47,
+          "MemorySize": 32,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44026,7 +44037,7 @@
         },
         {
           "Type": "Q4_K",
-          "MemorySize": 32,
+          "MemorySize": 22,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44050,7 +44061,7 @@
         },
         {
           "Type": "Q2_K",
-          "MemorySize": 28,
+          "MemorySize": 19,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44075,6 +44086,7 @@
       ],
       "DefaultOptions": {
         "MaxLength": 262144,
+        "MinLength": 8192,
         "Beams": 1,
         "TopK": 20,
         "TopP": 0.95,
@@ -44083,7 +44095,7 @@
         "LengthPenalty": 0,
         "RepetitionPenalty": 1,
         "Temperature": 1,
-        "IsSamplingEnabled": false,
+        "IsSamplingEnabled": true,
         "NoRepeatNgramSize": 0,
         "InputImageMaxCount": 32,
         "IsToolCallsSupported": true
@@ -44099,7 +44111,7 @@
     {
       "Id": 863,
       "Backend": "LlamaCpp",
-      "Name": "Gemma4 12B IT",
+      "Name": "Gemma 4 - 12B",
       "Template": "Gemma4_IT",
       "Pipeline": "Gemma4Pipeline",
       "ModelType": "Multi",
@@ -44110,7 +44122,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 16,
+          "MemorySize": 15,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44165,7 +44177,7 @@
         "LengthPenalty": 0,
         "RepetitionPenalty": 1,
         "Temperature": 1,
-        "IsSamplingEnabled": false,
+        "IsSamplingEnabled": true,
         "NoRepeatNgramSize": 0,
         "SampleRate": 16000,
         "Channels": 1,
@@ -44183,7 +44195,7 @@
     {
       "Id": 864,
       "Backend": "LlamaCpp",
-      "Name": "Gemma4 31B IT",
+      "Name": "Gemma 4 - 31B",
       "Template": "Gemma4_IT",
       "Pipeline": "Gemma4Pipeline",
       "ModelType": "Multi",
@@ -44194,7 +44206,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 39,
+          "MemorySize": 36,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44216,7 +44228,7 @@
         },
         {
           "Type": "Q4_0",
-          "MemorySize": 25,
+          "MemorySize": 23,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44249,7 +44261,7 @@
         "LengthPenalty": 0,
         "RepetitionPenalty": 1,
         "Temperature": 1,
-        "IsSamplingEnabled": false,
+        "IsSamplingEnabled": true,
         "NoRepeatNgramSize": 0,
         "SampleRate": 16000,
         "Channels": 1,
@@ -44267,7 +44279,7 @@
     {
       "Id": 865,
       "Backend": "LlamaCpp",
-      "Name": "Gemma4 26B A4B IT",
+      "Name": "Gemma 4 - 26B A4B",
       "IsNew": true,
       "Template": "Gemma4_IT",
       "Pipeline": "Gemma4Pipeline",
@@ -44334,7 +44346,7 @@
         "LengthPenalty": 0,
         "RepetitionPenalty": 1,
         "Temperature": 1,
-        "IsSamplingEnabled": false,
+        "IsSamplingEnabled": true,
         "NoRepeatNgramSize": 0,
         "SampleRate": 16000,
         "Channels": 1,
@@ -44352,7 +44364,7 @@
     {
       "Id": 866,
       "Backend": "LlamaCpp",
-      "Name": "Qwen 3.0 30B A3B",
+      "Name": "Qwen 3.0 - 30B A3B",
       "Template": "Qwen30_IT",
       "Pipeline": "Qwen3Pipeline",
       "ModelType": "Base",
@@ -44363,7 +44375,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 32,
+          "MemorySize": 31,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44376,7 +44388,7 @@
         },
         {
           "Type": "Q6_K",
-          "MemorySize": 25,
+          "MemorySize": 24,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44389,7 +44401,7 @@
         },
         {
           "Type": "Q4_K",
-          "MemorySize": 19,
+          "MemorySize": 18,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44411,7 +44423,7 @@
         "LengthPenalty": 0,
         "RepetitionPenalty": 1,
         "Temperature": 0.6,
-        "IsSamplingEnabled": false,
+        "IsSamplingEnabled": true,
         "NoRepeatNgramSize": 0,
         "IsToolCallsSupported": true
       },
@@ -44426,7 +44438,7 @@
     {
       "Id": 867,
       "Backend": "LlamaCpp",
-      "Name": "Qwen 3.5 35B A3B",
+      "Name": "Qwen 3.5 - 35B A3B",
       "Template": "Qwen35_IT",
       "Pipeline": "Qwen3Pipeline",
       "ModelType": "Vision",
@@ -44437,7 +44449,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 36,
+          "MemorySize": 37,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44459,7 +44471,7 @@
         },
         {
           "Type": "Q6_K",
-          "MemorySize": 29,
+          "MemorySize": 30,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44504,6 +44516,7 @@
       ],
       "DefaultOptions": {
         "MaxLength": 262144,
+        "MinLength": 8192,
         "Beams": 1,
         "TopK": 20,
         "TopP": 0.95,
@@ -44511,8 +44524,9 @@
         "TypicalP": 1,
         "LengthPenalty": 0,
         "RepetitionPenalty": 1,
+        "PresencePenalty": 1.5,
         "Temperature": 1,
-        "IsSamplingEnabled": false,
+        "IsSamplingEnabled": true,
         "NoRepeatNgramSize": 0,
         "InputImageMaxCount": 32,
         "IsToolCallsSupported": true
@@ -44528,7 +44542,7 @@
     {
       "Id": 868,
       "Backend": "LlamaCpp",
-      "Name": "Qwen 3.6 35B A3B",
+      "Name": "Qwen 3.6 - 35B A3B",
       "Template": "Qwen36_IT",
       "Pipeline": "Qwen3Pipeline",
       "ModelType": "Vision",
@@ -44539,7 +44553,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 36,
+          "MemorySize": 37,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44561,7 +44575,7 @@
         },
         {
           "Type": "Q6_K",
-          "MemorySize": 29,
+          "MemorySize": 30,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44606,6 +44620,7 @@
       ],
       "DefaultOptions": {
         "MaxLength": 262144,
+        "MinLength": 8192,
         "Beams": 1,
         "TopK": 20,
         "TopP": 0.95,
@@ -44613,8 +44628,9 @@
         "TypicalP": 1,
         "LengthPenalty": 0,
         "RepetitionPenalty": 1,
+        "PresencePenalty": 1.5,
         "Temperature": 1,
-        "IsSamplingEnabled": false,
+        "IsSamplingEnabled": true,
         "NoRepeatNgramSize": 0,
         "InputImageMaxCount": 32,
         "IsToolCallsSupported": true
@@ -44630,7 +44646,7 @@
     {
       "Id": 870,
       "Backend": "LlamaCpp",
-      "Name": "Granite 4.2 3B",
+      "Name": "Granite 4.2 - 3B",
       "Template": "Granite42_IT",
       "Pipeline": "Granite4Pipeline",
       "ModelType": "Base",
@@ -44641,7 +44657,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 5,
+          "MemorySize": 4,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44654,7 +44670,7 @@
         },
         {
           "Type": "Q4_K",
-          "MemorySize": 4,
+          "MemorySize": 3,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44669,7 +44685,7 @@
       "DefaultOptions": {
         "MaxLength": 131072,
         "Beams": 1,
-        "TopK": 50,
+        "TopK": 0,
         "TopP": 0.95,
         "TopH": 1,
         "TypicalP": 1,
@@ -44691,7 +44707,7 @@
     {
       "Id": 871,
       "Backend": "LlamaCpp",
-      "Name": "Granite 4.2 8B",
+      "Name": "Granite 4.2 - 8B",
       "Template": "Granite42_IT",
       "Pipeline": "Granite4Pipeline",
       "ModelType": "Base",
@@ -44702,7 +44718,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 11,
+          "MemorySize": 10,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44715,7 +44731,7 @@
         },
         {
           "Type": "Q4_K",
-          "MemorySize": 7,
+          "MemorySize": 6,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44730,7 +44746,7 @@
       "DefaultOptions": {
         "MaxLength": 131072,
         "Beams": 1,
-        "TopK": 50,
+        "TopK": 0,
         "TopP": 0.95,
         "TopH": 1,
         "TypicalP": 1,
@@ -44752,7 +44768,7 @@
     {
       "Id": 872,
       "Backend": "LlamaCpp",
-      "Name": "Granite 4.2 30B",
+      "Name": "Granite 4.2 - 30B",
       "Template": "Granite42_IT",
       "Pipeline": "Granite4Pipeline",
       "ModelType": "Base",
@@ -44763,7 +44779,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 32,
+          "MemorySize": 31,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44776,7 +44792,7 @@
         },
         {
           "Type": "Q4_K",
-          "MemorySize": 20,
+          "MemorySize": 19,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44791,7 +44807,7 @@
       "DefaultOptions": {
         "MaxLength": 131072,
         "Beams": 1,
-        "TopK": 50,
+        "TopK": 0,
         "TopP": 0.95,
         "TopH": 1,
         "TypicalP": 1,
@@ -44813,7 +44829,7 @@
     {
       "Id": 873,
       "Backend": "LlamaCpp",
-      "Name": "Nemotron 3.5 Lightning 30B A3B",
+      "Name": "Nemotron 3.5 Lightning - 30B A3B",
       "Template": "Nemotron35_IT",
       "Pipeline": "Nemotron3Pipeline",
       "ModelType": "Base",
@@ -44837,7 +44853,7 @@
         },
         {
           "Type": "Q4_0",
-          "MemorySize": 19,
+          "MemorySize": 18,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -44852,7 +44868,7 @@
       "DefaultOptions": {
         "MaxLength": 262144,
         "Beams": 1,
-        "TopK": 50,
+        "TopK": 0,
         "TopP": 0.95,
         "TopH": 1,
         "TypicalP": 1,
@@ -44874,7 +44890,7 @@
     {
       "Id": 874,
       "Backend": "LlamaCpp",
-      "Name": "Nemotron 3.5 Bolt 74B A9B",
+      "Name": "Nemotron 3.5 Bolt - 74B A9B",
       "Template": "Nemotron35_VL",
       "Pipeline": "Nemotron3Pipeline",
       "ModelType": "Vision",
@@ -44908,8 +44924,9 @@
       ],
       "DefaultOptions": {
         "MaxLength": 262144,
+        "MinLength": 8192,
         "Beams": 1,
-        "TopK": 50,
+        "TopK": 0,
         "TopP": 0.95,
         "TopH": 1,
         "TypicalP": 1,
@@ -44932,7 +44949,7 @@
     {
       "Id": 875,
       "Backend": "LlamaCpp",
-      "Name": "LFM3 1.7B",
+      "Name": "LFM3 - 1.7B",
       "Template": "LFM3_IT",
       "Pipeline": "LFM3Pipeline",
       "ModelType": "Base",
@@ -44993,7 +45010,7 @@
     {
       "Id": 876,
       "Backend": "LlamaCpp",
-      "Name": "LFM3 VL 2B",
+      "Name": "LFM3 - 2B VL",
       "Template": "LFM3_VL",
       "Pipeline": "LFM3Pipeline",
       "ModelType": "Vision",
@@ -45004,7 +45021,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 3,
+          "MemorySize": 4,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -45026,7 +45043,7 @@
         },
         {
           "Type": "Q4_K",
-          "MemorySize": 2,
+          "MemorySize": 3,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -45049,6 +45066,7 @@
       ],
       "DefaultOptions": {
         "MaxLength": 128000,
+        "MinLength": 8192,
         "Beams": 1,
         "TopK": 50,
         "TopP": 1,
@@ -45073,7 +45091,7 @@
     {
       "Id": 877,
       "Backend": "LlamaCpp",
-      "Name": "gpt-oss 20B",
+      "Name": "GPT-OSS - 20B",
       "Template": "GptOss_IT",
       "Pipeline": "GptOssPipeline",
       "ModelType": "Base",
@@ -45084,7 +45102,7 @@
       "Checkpoints": [
         {
           "Type": "MXFP4",
-          "MemorySize": 13,
+          "MemorySize": 12,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -45099,8 +45117,8 @@
       "DefaultOptions": {
         "MaxLength": 131072,
         "Beams": 1,
-        "TopK": 50,
-        "TopP": 0.95,
+        "TopK": 0,
+        "TopP": 1,
         "TopH": 1,
         "TypicalP": 1,
         "LengthPenalty": 0,
@@ -45121,7 +45139,7 @@
     {
       "Id": 878,
       "Backend": "LlamaCpp",
-      "Name": "gpt-oss 120B",
+      "Name": "GPT-OSS - 120B",
       "Template": "GptOss_IT",
       "Pipeline": "GptOssPipeline",
       "ModelType": "Base",
@@ -45132,7 +45150,7 @@
       "Checkpoints": [
         {
           "Type": "MXFP4",
-          "MemorySize": 61,
+          "MemorySize": 60,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -45147,8 +45165,8 @@
       "DefaultOptions": {
         "MaxLength": 131072,
         "Beams": 1,
-        "TopK": 50,
-        "TopP": 0.95,
+        "TopK": 0,
+        "TopP": 1,
         "TopH": 1,
         "TypicalP": 1,
         "LengthPenalty": 0,
@@ -45169,7 +45187,7 @@
     {
       "Id": 879,
       "Backend": "LlamaCpp",
-      "Name": "Muse Glimmer 30B",
+      "Name": "Muse Glimmer - 30B",
       "Template": "MuseGlimmer_IT",
       "Pipeline": "MusePipeline",
       "ModelType": "Vision",
@@ -45180,7 +45198,7 @@
       "Checkpoints": [
         {
           "Type": "Q8_0",
-          "MemorySize": 31,
+          "MemorySize": 33,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -45202,7 +45220,7 @@
         },
         {
           "Type": "Q4_K",
-          "MemorySize": 18,
+          "MemorySize": 20,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -45225,6 +45243,7 @@
       ],
       "DefaultOptions": {
         "MaxLength": 131072,
+        "MinLength": 8192,
         "Beams": 1,
         "TopK": 64,
         "TopP": 0.95,
@@ -45249,7 +45268,7 @@
     {
       "Id": 880,
       "Backend": "LlamaCpp",
-      "Name": "Inkling 2 Mini 26B A3B",
+      "Name": "Inkling 2 Mini - 26B A3B",
       "Template": "Inkling2_IT",
       "Pipeline": "Inkling2Pipeline",
       "ModelType": "Vision",
@@ -45282,7 +45301,7 @@
         },
         {
           "Type": "IQ4_NL",
-          "MemorySize": 19,
+          "MemorySize": 20,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -45305,8 +45324,9 @@
       ],
       "DefaultOptions": {
         "MaxLength": 1048576,
+        "MinLength": 8192,
         "Beams": 1,
-        "TopK": 50,
+        "TopK": 0,
         "TopP": 1,
         "TopH": 1,
         "TypicalP": 1,
@@ -45329,7 +45349,7 @@
     {
       "Id": 881,
       "Backend": "LlamaCpp",
-      "Name": "Mistral Small 4 119B A6B",
+      "Name": "Mistral 4 Small - 119B A6B",
       "Template": "Mistral4_IT",
       "Pipeline": "Mistral4Pipeline",
       "ModelType": "Vision",
@@ -45364,7 +45384,7 @@
         },
         {
           "Type": "Q3_K",
-          "MemorySize": 53,
+          "MemorySize": 52,
           "TextModel": {
             "Name": "TextEncoder",
             "Type": "OnlineFolder",
@@ -45390,7 +45410,7 @@
       "DefaultOptions": {
         "MaxLength": 262144,
         "Beams": 1,
-        "TopK": 50,
+        "TopK": 0,
         "TopP": 1,
         "TopH": 1,
         "TypicalP": 1,

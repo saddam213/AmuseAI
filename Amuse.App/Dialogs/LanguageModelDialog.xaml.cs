@@ -235,28 +235,22 @@ namespace Amuse.App.Dialogs
                 yield return string.Format(AppErrors.ValidationZeroOrGreater, AppDefault.ModelParametersB);
             if (LanguageModel.ModelSize < 0)
                 yield return string.Format(AppErrors.ValidationZeroOrGreater, AppDefault.ModelSizeGB);
-            if (LanguageModel.DefaultOptions.MinLength < 0)
-                yield return string.Format(AppErrors.ValidationZeroOrGreater, AppDefault.MinLength);
             if (LanguageModel.DefaultOptions.MaxLength < 0)
                 yield return string.Format(AppErrors.ValidationZeroOrGreater, AppDefault.MaxLength);
-            if (LanguageModel.DefaultOptions.MaxLength > 0 && LanguageModel.DefaultOptions.MinLength > LanguageModel.DefaultOptions.MaxLength)
-                yield return string.Format(AppErrors.ValidationLessOrEqual, AppDefault.MinLength, AppDefault.MaxLength);
-            if (LanguageModel.DefaultOptions.ChunkSize < 0)
-                yield return string.Format(AppErrors.ValidationZeroOrGreater, AppDefault.ChunkSize);
-            if (LanguageModel.DefaultOptions.Beams < 0)
-                yield return string.Format(AppErrors.ValidationZeroOrGreater, AppDefault.Beams);
             if (LanguageModel.DefaultOptions.TopK < 0)
                 yield return string.Format(AppErrors.ValidationZeroOrGreater, AppDefault.TopK);
             if (LanguageModel.DefaultOptions.TopP < 0 || LanguageModel.DefaultOptions.TopP > 1)
                 yield return string.Format(AppErrors.ValidationBetween, AppDefault.TopP, 0, 1);
             if (LanguageModel.DefaultOptions.TypicalP < 0 || LanguageModel.DefaultOptions.TypicalP > 1)
                 yield return string.Format(AppErrors.ValidationBetween, AppDefault.TypicalP, 0, 1);
+            if (LanguageModel.DefaultOptions.MinP < 0 || LanguageModel.DefaultOptions.MinP > 1)
+                yield return string.Format(AppErrors.ValidationBetween, AppDefault.MinP, 0, 1);
             if (LanguageModel.DefaultOptions.Temperature < 0)
                 yield return string.Format(AppErrors.ValidationZeroOrGreater, AppDefault.Temperature);
             if (LanguageModel.DefaultOptions.RepetitionPenalty < 0)
                 yield return string.Format(AppErrors.ValidationZeroOrGreater, AppDefault.RepetitionPenalty);
-            if (LanguageModel.DefaultOptions.NoRepeatNgramSize < 0)
-                yield return string.Format(AppErrors.ValidationZeroOrGreater, AppDefault.NoRepeatNgrams);
+            if (LanguageModel.DefaultOptions.PresencePenalty < -2 || LanguageModel.DefaultOptions.PresencePenalty > 2)
+                yield return string.Format(AppErrors.ValidationBetween, AppDefault.PresencePenalty, -2, 2);
 
             var processTypes = GetProcessTypes();
             if (processTypes.IsNullOrEmpty())

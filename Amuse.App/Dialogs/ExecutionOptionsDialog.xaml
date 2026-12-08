@@ -54,6 +54,18 @@
                                     <TextBlock Text="{CommonControls:Localize ContextSize}" Style="{StaticResource FieldTextBlockStyle}"/>
                                     <TextBox Text="{Binding ExecutionOptions.ContextSize, UpdateSourceTrigger=PropertyChanged}" ToolTip="{CommonControls:Localize ToolTip_ContextSize}" ToolTipService.InitialShowDelay="200" ToolTipService.Placement="Bottom"/>
                                 </StackPanel>
+                                <StackPanel Margin="0,6,4,0">
+                                    <TextBlock Text="{CommonControls:Localize InitialContextSize}" Style="{StaticResource FieldTextBlockStyle}"/>
+                                    <TextBox Text="{Binding ExecutionOptions.InitialContextSize, UpdateSourceTrigger=PropertyChanged}" ToolTip="{CommonControls:Localize ToolTip_InitialContextSize}" ToolTipService.InitialShowDelay="200" ToolTipService.Placement="Bottom"/>
+                                </StackPanel>
+                                <StackPanel Margin="0,6,4,0">
+                                    <TextBlock Text="{CommonControls:Localize ContextGrowthSize}" Style="{StaticResource FieldTextBlockStyle}"/>
+                                    <TextBox Text="{Binding ExecutionOptions.ContextGrowthSize, UpdateSourceTrigger=PropertyChanged}" ToolTip="{CommonControls:Localize ToolTip_ContextGrowthSize}" ToolTipService.InitialShowDelay="200" ToolTipService.Placement="Bottom"/>
+                                </StackPanel>
+                                <StackPanel Margin="0,6,0,0">
+                                    <TextBlock Text="{CommonControls:Localize CacheType}" Style="{StaticResource FieldTextBlockStyle}"/>
+                                    <ComboBox ItemsSource="{Binding CacheTypes}" SelectedItem="{Binding ExecutionOptions.CacheType}" Style="{StaticResource EnumComboBox}" ToolTip="{CommonControls:Localize ToolTip_CacheType}" ToolTipService.InitialShowDelay="200" ToolTipService.Placement="Bottom"/>
+                                </StackPanel>
                             </UniformGrid>
                             <CheckBox Content="{CommonControls:Localize CacheOffload}" IsChecked="{Binding ExecutionOptions.IsCacheOffloadEnabled}" ToolTip="{CommonControls:Localize ToolTip_CacheOffload}" ToolTipService.InitialShowDelay="200" ToolTipService.Placement="Bottom" Margin="0,6,0,0"/>
                         </StackPanel>

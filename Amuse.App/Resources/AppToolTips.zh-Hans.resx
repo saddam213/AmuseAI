@@ -292,10 +292,19 @@
     <value>用于处理系统内存中各层的 CPU 线程数，0 表示使用默认值。</value>
   </data>
   <data name="ToolTip_ContextSize" xml:space="preserve">
-    <value>为对话和回复预留的 Token 数，数值越大占用内存越多。</value>
+    <value>对话和回复可使用的最大 Token 数，0 表示使用模型的最大值。内存会随对话增长而分配。</value>
+  </data>
+  <data name="ToolTip_InitialContextSize" xml:space="preserve">
+    <value>加载模型时分配的 Token 数，最小 2048。随着对话增长，上下文从该大小开始扩展，直至上下文大小。</value>
+  </data>
+  <data name="ToolTip_ContextGrowthSize" xml:space="preserve">
+    <value>每当对话需要更多空间时上下文扩展的 Token 数，最小 2048。数值越小占用内存越少，但扩展越频繁。</value>
   </data>
   <data name="ToolTip_CacheOffload" xml:space="preserve">
     <value>将对话（键/值）缓存保留在显存中</value>
+  </data>
+  <data name="ToolTip_CacheType" xml:space="preserve">
+    <value>对话（键/值）缓存的存储类型。Q8_0 和 Q4_0 占用更少内存，但质量略有下降，并且需要 Flash Attention。默认为 Float16。</value>
   </data>
   <data name="ToolTip_BackendReady" xml:space="preserve">
     <value>后端环境已安装，可以使用。</value>
@@ -511,7 +520,7 @@
     <value>将选项保存为预设</value>
   </data>
   <data name="ToolTip_PresetDelete" xml:space="preserve">
-    <value>删除所选预设</value>
+    <value>删除所选预设，或将上次使用设置重置为模型的默认设置</value>
   </data>
   <data name="ToolTip_PresetName" xml:space="preserve">
     <value>预设的名称,使用已有预设的名称会替换该预设</value>
@@ -545,5 +554,68 @@
   </data>
   <data name="ToolTip_BlockedFileTypes" xml:space="preserve">
     <value>已保存文件的“打开”按钮不会打开的文件类型，以逗号分隔</value>
+  </data>
+  <data name="ToolTip_PromptRandom" xml:space="preserve">
+    <value>让语言模型编写一个新的提示词，与之前编写的不同</value>
+  </data>
+  <data name="ToolTip_PromptUnload" xml:space="preserve">
+    <value>关闭提示词工作室时卸载语言模型，让图像模型独占设备内存。之前已加载的模型会保持加载。</value>
+  </data>
+  <data name="ToolTip_PromptEnhanceRun" xml:space="preserve">
+    <value>按所选模式重写提示词，并保留其主体。没有提示词时，将参考图像描述为一个提示词</value>
+  </data>
+  <data name="ToolTip_PromptVariations" xml:space="preserve">
+    <value>编写多个主体相同的不同提示词</value>
+  </data>
+  <data name="ToolTip_PromptLayoutGenerate" xml:space="preserve">
+    <value>让语言模型根据描述规划元素及其方框</value>
+  </data>
+  <data name="ToolTip_PromptLayoutRemove" xml:space="preserve">
+    <value>移除所选元素</value>
+  </data>
+  <data name="ToolTip_PromptLayoutClear" xml:space="preserve">
+    <value>移除所有元素</value>
+  </data>
+  <data name="ToolTip_PromptLayoutAdd" xml:space="preserve">
+    <value>在画布中央添加一个元素</value>
+  </data>
+  <data name="ToolTip_PromptLanguageModel" xml:space="preserve">
+    <value>用于增强提示词、编写变体和规划布局的语言模型。首次使用时加载</value>
+  </data>
+  <data name="ToolTip_PromptLanguageDevice" xml:space="preserve">
+    <value>运行语言模型的设备。在您选择之前使用图像模型的设备；当该设备可用内存不足时使用 CPU</value>
+  </data>
+  <data name="ToolTip_PromptStudio" xml:space="preserve">
+    <value>提示词工作室：使用语言模型增强提示词，或编写新的提示词</value>
+  </data>
+  <data name="ToolTip_PromptArtStyle" xml:space="preserve">
+    <value>编写提示词所用的艺术风格。选择“任意”时，“创意”模式下的随机提示词会获得随机风格</value>
+  </data>
+  <data name="ToolTip_PromptImages" xml:space="preserve">
+    <value>语言模型编写提示词时获得的图像和音频。没有提示词时，“增强”会将这些图像描述为一个提示词</value>
+  </data>
+  <data name="ToolTip_PromptEnhanceClear" xml:space="preserve">
+    <value>清空提示词列表</value>
+  </data>
+  <data name="ToolTip_PromptStructure" xml:space="preserve">
+    <value>要编写的结构化提示词。默认选中已加载模型训练时所用的结构，选择其他结构可将其用于任意模型</value>
+  </data>
+  <data name="ToolTip_PromptResolution" xml:space="preserve">
+    <value>视图生成时使用的尺寸，“使用提示词”会将其设置到视图中</value>
+  </data>
+  <data name="ToolTip_PromptProfile" xml:space="preserve">
+    <value>编写提示词所用的模板，即模型训练时所用的形式。默认选中已加载模型的模板，没有时选中自然语言；选择其他模板可在此模型上尝试其提示词</value>
+  </data>
+  <data name="ToolTip_PromptReset" xml:space="preserve">
+    <value>将选项重置为已加载模型的默认值</value>
+  </data>
+  <data name="ToolTip_PromptReferenceModel" xml:space="preserve">
+    <value>“使用提示词”按此顺序提供给视图作为输入图像的图像</value>
+  </data>
+  <data name="ToolTip_PromptReferenceCopy" xml:space="preserve">
+    <value>将此图像添加到另一个输入列表，并在那里单独裁剪</value>
+  </data>
+  <data name="ToolTip_PromptReferenceCrop" xml:space="preserve">
+    <value>裁剪此输入，裁剪基于添加时的原始图像或音频</value>
   </data>
 </root>

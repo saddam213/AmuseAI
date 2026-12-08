@@ -77,21 +77,14 @@ namespace Amuse.App.Tools
         /// <param name="cancellationToken">The cancellation token.</param>
         public override async Task<string> ExecuteAsync(ToolCall call, CancellationToken cancellationToken = default)
         {
-            try
+            await CheckExternalAccess();
+            var query = call.GetArgument<string>("query");
+            var count = call.GetArgumentOrDefault("count", 5);
+            var providers = GetProviders();
+            using (var provider = new WebSearchClient(providers))
             {
-                await CheckExternalAccess();
-                var query = call.GetArgument<string>("query");
-                var count = call.GetArgumentOrDefault("count", 5);
-                var providers = GetProviders();
-                using (var provider = new WebSearchClient(providers))
-                {
-                    var results = await provider.SearchAsync(query, new WebSearchOptions { MaxResultsPerProvider = count }, cancellationToken);
-                    return SuccessResult(results);
-                }
-            }
-            catch (Exception ex)
-            {
-                return ErrorResult(ex);
+                var results = await provider.SearchAsync(query, new WebSearchOptions { MaxResultsPerProvider = count }, cancellationToken);
+                return SuccessResult(results);
             }
         }
 
@@ -105,11 +98,6 @@ namespace Amuse.App.Tools
             var tavilyToken = GetToken("Tavily");
             if (!string.IsNullOrEmpty(tavilyToken))
                 return [new TavilySearchProvider(new TavilySearchOptions { ApiKey = tavilyToken })];
-
-            // SearchApi
-            var searchApiToken = GetToken("SearchApi");
-            if (!string.IsNullOrEmpty(searchApiToken))
-                return [new SearchApiProvider(new SearchApiOptions { ApiKey = searchApiToken })];
 
             // Fallback to DuckDuckGo (no API key required, but results are poor)
             return [new DuckDuckGoSearchProvider(new DuckDuckGoSearchOptions())];

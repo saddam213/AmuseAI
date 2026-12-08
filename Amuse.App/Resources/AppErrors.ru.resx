@@ -400,7 +400,46 @@
   <data name="PresetDeleteTitle" xml:space="preserve">
     <value>Не удалось удалить пресет</value>
   </data>
+  <data name="PresetResetTitle" xml:space="preserve">
+    <value>Не удалось сбросить последние настройки</value>
+  </data>
   <data name="HistoryRestoreTitle" xml:space="preserve">
     <value>Не удалось восстановить из истории</value>
+  </data>
+  <data name="PromptStudioTitle" xml:space="preserve">
+    <value>Студия промптов</value>
+  </data>
+  <data name="PromptEnhanceTitle" xml:space="preserve">
+    <value>Улучшение промпта</value>
+  </data>
+  <data name="PromptEnhanceEmpty" xml:space="preserve">
+    <value>Языковая модель не написала промпт. Повторите попытку или используйте другую модель.</value>
+  </data>
+  <data name="PromptLayoutTitle" xml:space="preserve">
+    <value>Планирование макета</value>
+  </data>
+  <data name="PromptLayoutEmpty" xml:space="preserve">
+    <value>Языковая модель не написала макет. Повторите попытку или используйте модель покрупнее.</value>
+  </data>
+  <data name="DownloadTokenRequired" xml:space="preserve">
+    <value>Для этой модели нужен токен доступа. Добавьте токен для её сайта в разделе «Токены доступа» в настройках и повторите попытку.</value>
+  </data>
+  <data name="DownloadAccessDenied" xml:space="preserve">
+    <value>В доступе к этой модели отказано. Примите лицензию или запросите доступ на странице модели, проверьте токен доступа в настройках и повторите попытку.</value>
+  </data>
+  <data name="DownloadNotFound" xml:space="preserve">
+    <value>Файл модели не найден на сервере. Возможно, он был перемещён или удалён.</value>
+  </data>
+  <data name="DownloadRateLimited" xml:space="preserve">
+    <value>Сервер сейчас ограничивает загрузки. Подождите несколько минут и повторите попытку. Токен доступа в настройках может повысить лимит.</value>
+  </data>
+  <data name="DownloadServerError" xml:space="preserve">
+    <value>На сервере загрузки возникли неполадки. Повторите попытку позже.</value>
+  </data>
+  <data name="DownloadDiskFull" xml:space="preserve">
+    <value>Недостаточно места на диске для этой модели. Освободите место на диске с папкой моделей и повторите попытку.</value>
+  </data>
+  <data name="DownloadConnectionFailed" xml:space="preserve">
+    <value>Не удалось подключиться к серверу загрузки. Проверьте подключение к интернету и повторите попытку. Загрузка продолжится с места остановки.</value>
   </data>
 </root>

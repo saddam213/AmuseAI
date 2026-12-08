@@ -52,7 +52,7 @@ namespace Amuse.App.Tools
         /// <summary>
         /// Gets the tool icon.
         /// </summary>
-        public override string DisplayIcon => "f15c";
+        public override string DisplayIcon => "e60e";
 
         /// <summary>
         ///  Gets the tool icon style.
@@ -85,29 +85,22 @@ namespace Amuse.App.Tools
         /// <param name="cancellationToken">The cancellation token.</param>
         public override async Task<string> ExecuteAsync(ToolCall call, CancellationToken cancellationToken = default)
         {
-            try
-            {
-                await CheckExternalAccess();
-                var uri = ToolHelper.GetWebUri(call.GetArgument<string>("url"));
-                var maxChars = Math.Clamp(call.GetArgumentOrDefault("max_chars", 16000), 1000, 100000);
+            await CheckExternalAccess();
+            var uri = ToolHelper.GetWebUri(call.GetArgument<string>("url"));
+            var maxChars = Math.Clamp(call.GetArgumentOrDefault("max_chars", 16000), 1000, 100000);
 
-                // Tavily (markdown)
-                var tavilyToken = Settings.AccessTokens?.FirstOrDefault(x => x.Name.Equals("Tavily", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrEmpty(x.Token))?.Token;
-                if (!string.IsNullOrEmpty(tavilyToken))
-                {
-                    var tavilyResult = await ExtractTavilyAsync(uri, tavilyToken, maxChars, cancellationToken);
-                    if (tavilyResult != null)
-                        return SuccessResult(tavilyResult);
-                }
-
-                // Direct (plain text)
-                var directResult = await ExtractDirectAsync(uri, maxChars, cancellationToken);
-                return SuccessResult(directResult);
-            }
-            catch (Exception ex)
+            // Tavily (markdown)
+            var tavilyToken = Settings.AccessTokens?.FirstOrDefault(x => x.Name.Equals("Tavily", StringComparison.OrdinalIgnoreCase) && !string.IsNullOrEmpty(x.Token))?.Token;
+            if (!string.IsNullOrEmpty(tavilyToken))
             {
-                return ErrorResult(ex);
+                var tavilyResult = await ExtractTavilyAsync(uri, tavilyToken, maxChars, cancellationToken);
+                if (tavilyResult != null)
+                    return SuccessResult(tavilyResult);
             }
+
+            // Direct (plain text)
+            var directResult = await ExtractDirectAsync(uri, maxChars, cancellationToken);
+            return SuccessResult(directResult);
         }
 
 

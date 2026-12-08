@@ -53,6 +53,7 @@ namespace Amuse.App.Views
         {
             var timestamp = Stopwatch.GetTimestamp();
             var currentOptions = default(GenerateInputOptions);
+            var textResult = default(TextResult);
             Logger.LogInformation($"[TextConverse] [Execute] Executing pipeline...");
 
             try
@@ -80,12 +81,11 @@ namespace Amuse.App.Views
                     Prompt2 = null,
                     InputAudios = promptInputs.AudioContext,
                     InputImages = promptInputs.ImageContext.AsImageTensors(),
-                    Conversation = ConversationElement.Conversation,
-                    OutputFiles = []
+                    Conversation = ConversationElement.Conversation
                 };
 
                 // Generate
-                await ExecuteLanguageModelAsync(currentOptions);
+                textResult = await ExecuteLanguageModelAsync(currentOptions);
 
                 // Result
                 Statistics.Stop();
@@ -108,7 +108,7 @@ namespace Amuse.App.Views
             finally
             {
                 Progress.Clear();
-                ConversationElement.AddResponseFiles(currentOptions?.OutputFiles);
+                ConversationElement.AddResponseFiles(textResult?.Result?.OutputFiles);
                 await ConversationElement.EndStreamResponseAsync();
                 await SaveHistoryAsync(currentOptions);
             }
@@ -160,7 +160,7 @@ namespace Amuse.App.Views
             base.OnProgress(progress);
             if (progress.Key == "Generate" && progress.Subkey == "Token")
             {
-                ConversationElement.UpdateStreamResponse(progress.Message, progress.Value);
+                ConversationElement.UpdateStreamResponse(progress);
             }
         }
 

@@ -67,8 +67,6 @@ namespace Amuse.Host.AudioCpp
         {
             try
             {
-                await SendLoadingProgress("Creating Environment...");
-
                 var timestamp = Stopwatch.GetTimestamp();
                 var configuration = new BackendConfig
                 {
@@ -102,7 +100,7 @@ namespace Amuse.Host.AudioCpp
         {
             try
             {
-                await SendLoadingProgress();
+                await SendLoadingProgress("Initialize");
                 _pipelineOptions = request.LoadOptions;
 
                 var loadOptions = _options.CreateLoadOptions(_pipelineOptions, Logger);
@@ -130,7 +128,7 @@ namespace Amuse.Host.AudioCpp
         {
             try
             {
-                await SendLoadingProgress();
+                await SendLoadingProgress("Components");
                 var reloadOptions = request.ReloadOptions;
                 _pipelineOptions.LoraAdapters = reloadOptions.LoraAdapters;
                 _pipelineOptions.ProcessType = reloadOptions.ProcessType;
@@ -173,7 +171,7 @@ namespace Amuse.Host.AudioCpp
         {
             try
             {
-                await SendLoadingProgress();
+                await SendLoadingProgress("Components");
                 using (PipelineCancellation = new CancellationTokenSource())
                 {
                     ReadTensorRequest(request);
@@ -282,12 +280,12 @@ namespace Amuse.Host.AudioCpp
 
 
         /// <summary>
-        /// Sends loading the progress.
+        /// Sends the loading progress, the app shows the localized message of the subkey.
         /// </summary>
-        /// <param name="message">The message.</param>
-        private async Task SendLoadingProgress(string message = null)
+        /// <param name="subkey">The subkey.</param>
+        private async Task SendLoadingProgress(string subkey)
         {
-            await QueueProgress(new PipelineProgress { Key = "Load", Subkey = "Pipeline", Message = message ?? "Loading Pipeline Components..." });
+            await QueueProgress(new PipelineProgress { Key = "Load", Subkey = subkey });
         }
 
 
@@ -296,7 +294,7 @@ namespace Amuse.Host.AudioCpp
         /// </summary>
         private async Task SendGenerateProgress()
         {
-            await SendLoadingProgress("Generating...");
+            await SendLoadingProgress("Transformer");
         }
     }
 }

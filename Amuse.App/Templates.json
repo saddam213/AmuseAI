@@ -20370,6 +20370,7 @@
       ],
       "DefaultOptions": {
         "MaxLength": 262144,
+        "MinLength": 8192,
         "Beams": 1,
         "TopK": 20,
         "TopP": 0.95,
@@ -20409,6 +20410,7 @@
       ],
       "DefaultOptions": {
         "MaxLength": 262144,
+        "MinLength": 8192,
         "Beams": 1,
         "TopK": 20,
         "TopP": 0.95,
@@ -20448,6 +20450,7 @@
       ],
       "DefaultOptions": {
         "MaxLength": 262144,
+        "MinLength": 8192,
         "Beams": 1,
         "TopK": 20,
         "TopP": 0.95,
@@ -20487,6 +20490,7 @@
       ],
       "DefaultOptions": {
         "MaxLength": 262144,
+        "MinLength": 8192,
         "Beams": 1,
         "TopK": 20,
         "TopP": 0.95,
@@ -20675,6 +20679,7 @@
       ],
       "DefaultOptions": {
         "MaxLength": 1048576,
+        "MinLength": 8192,
         "Beams": 1,
         "TopK": 50,
         "TopP": 1,
@@ -20747,6 +20752,7 @@
       ],
       "DefaultOptions": {
         "MaxLength": 128000,
+        "MinLength": 8192,
         "Beams": 1,
         "TopK": 50,
         "TopP": 1,
@@ -20825,6 +20831,7 @@
       ],
       "DefaultOptions": {
         "MaxLength": 131072,
+        "MinLength": 8192,
         "Beams": 1,
         "TopK": 64,
         "TopP": 0.95,
@@ -20897,6 +20904,7 @@
       ],
       "DefaultOptions": {
         "MaxLength": 262144,
+        "MinLength": 8192,
         "Beams": 1,
         "TopK": 50,
         "TopP": 0.95,
@@ -20918,31 +20926,31 @@
       "Backend": "LlamaCpp",
       "Options": [
         {
-          "Name": "Gemma 4 E2B",
+          "Name": "Gemma 4 - E2B",
           "Template": "Gemma4_GGUF_E",
           "ModelParams": 2,
           "ModelMaxLength": 131072
         },
         {
-          "Name": "Gemma 4 E4B",
+          "Name": "Gemma 4 - E4B",
           "Template": "Gemma4_GGUF_E",
           "ModelParams": 4,
           "ModelMaxLength": 131072
         },
         {
-          "Name": "Gemma 4 12B",
+          "Name": "Gemma 4 - 12B",
           "Template": "Gemma4_GGUF",
           "ModelParams": 12,
           "ModelMaxLength": 262144
         },
         {
-          "Name": "Gemma 4 26B A4B",
+          "Name": "Gemma 4 - 26B A4B",
           "Template": "Gemma4_GGUF",
           "ModelParams": 26,
           "ModelMaxLength": 262144
         },
         {
-          "Name": "Gemma 4 31B",
+          "Name": "Gemma 4 - 31B",
           "Template": "Gemma4_GGUF",
           "ModelParams": 31,
           "ModelMaxLength": 262144
@@ -20950,17 +20958,17 @@
       ]
     },
     {
-      "Name": "gpt-oss",
+      "Name": "GPT-OSS",
       "Backend": "LlamaCpp",
       "Options": [
         {
-          "Name": "gpt-oss 20B",
+          "Name": "GPT-OSS - 20B",
           "Template": "GptOss_GGUF",
           "ModelParams": 20,
           "ModelMaxLength": 131072
         },
         {
-          "Name": "gpt-oss 120B",
+          "Name": "GPT-OSS - 120B",
           "Template": "GptOss_GGUF",
           "ModelParams": 120,
           "ModelMaxLength": 131072
@@ -20972,19 +20980,19 @@
       "Backend": "LlamaCpp",
       "Options": [
         {
-          "Name": "Granite 4.2 3B",
+          "Name": "Granite 4.2 - 3B",
           "Template": "Granite42_GGUF",
           "ModelParams": 3,
           "ModelMaxLength": 131072
         },
         {
-          "Name": "Granite 4.2 8B",
+          "Name": "Granite 4.2 - 8B",
           "Template": "Granite42_GGUF",
           "ModelParams": 8,
           "ModelMaxLength": 131072
         },
         {
-          "Name": "Granite 4.2 30B",
+          "Name": "Granite 4.2 - 30B",
           "Template": "Granite42_GGUF",
           "ModelParams": 30,
           "ModelMaxLength": 131072
@@ -20996,7 +21004,7 @@
       "Backend": "LlamaCpp",
       "Options": [
         {
-          "Name": "Inkling 2 Mini 26B A3B",
+          "Name": "Inkling 2 Mini - 26B A3B",
           "Template": "Inkling2_GGUF",
           "ModelParams": 26,
           "ModelMaxLength": 1048576
@@ -21008,13 +21016,13 @@
       "Backend": "LlamaCpp",
       "Options": [
         {
-          "Name": "LFM3 1.7B",
+          "Name": "LFM3 - 1.7B",
           "Template": "LFM3_GGUF",
           "ModelParams": 1.7,
           "ModelMaxLength": 262144
         },
         {
-          "Name": "LFM3 VL 2B",
+          "Name": "LFM3 - 2B VL",
           "Template": "LFM3_GGUF_VL",
           "ModelParams": 2,
           "ModelMaxLength": 128000
@@ -21022,11 +21030,11 @@
       ]
     },
     {
-      "Name": "Mistral Small 4",
+      "Name": "Mistral 4 Small",
       "Backend": "LlamaCpp",
       "Options": [
         {
-          "Name": "Mistral Small 4 119B A6B",
+          "Name": "Mistral 4 Small - 119B A6B",
           "Template": "Mistral4_GGUF",
           "ModelParams": 119,
           "ModelMaxLength": 262144
@@ -21038,7 +21046,7 @@
       "Backend": "LlamaCpp",
       "Options": [
         {
-          "Name": "Muse Glimmer 30B",
+          "Name": "Muse Glimmer - 30B",
           "Template": "MuseGlimmer_GGUF",
           "ModelParams": 30,
           "ModelMaxLength": 131072
@@ -21050,13 +21058,13 @@
       "Backend": "LlamaCpp",
       "Options": [
         {
-          "Name": "Nemotron 3.5 Lightning 30B A3B",
+          "Name": "Nemotron 3.5 Lightning - 30B A3B",
           "Template": "Nemotron35_GGUF",
           "ModelParams": 30,
           "ModelMaxLength": 262144
         },
         {
-          "Name": "Nemotron 3.5 Bolt 74B A9B",
+          "Name": "Nemotron 3.5 Bolt - 74B A9B",
           "Template": "Nemotron35_GGUF_VL",
           "ModelParams": 74,
           "ModelMaxLength": 262144
@@ -21068,31 +21076,31 @@
       "Backend": "LlamaCpp",
       "Options": [
         {
-          "Name": "Qwen 3.0 4B",
+          "Name": "Qwen 3.0 - 4B",
           "Template": "Qwen30_GGUF",
           "ModelParams": 4,
           "ModelMaxLength": 40960
         },
         {
-          "Name": "Qwen 3.0 8B",
+          "Name": "Qwen 3.0 - 8B",
           "Template": "Qwen30_GGUF",
           "ModelParams": 8,
           "ModelMaxLength": 40960
         },
         {
-          "Name": "Qwen 3.0 14B",
+          "Name": "Qwen 3.0 - 14B",
           "Template": "Qwen30_GGUF",
           "ModelParams": 14,
           "ModelMaxLength": 40960
         },
         {
-          "Name": "Qwen 3.0 30B A3B",
+          "Name": "Qwen 3.0 - 30B A3B",
           "Template": "Qwen30_GGUF",
           "ModelParams": 30,
           "ModelMaxLength": 40960
         },
         {
-          "Name": "Qwen 3.0 32B",
+          "Name": "Qwen 3.0 - 32B",
           "Template": "Qwen30_GGUF",
           "ModelParams": 32,
           "ModelMaxLength": 40960
@@ -21104,25 +21112,25 @@
       "Backend": "LlamaCpp",
       "Options": [
         {
-          "Name": "Qwen 3.5 4B",
+          "Name": "Qwen 3.5 - 4B",
           "Template": "Qwen35_GGUF",
           "ModelParams": 4,
           "ModelMaxLength": 262144
         },
         {
-          "Name": "Qwen 3.5 9B",
+          "Name": "Qwen 3.5 - 9B",
           "Template": "Qwen35_GGUF",
           "ModelParams": 9,
           "ModelMaxLength": 262144
         },
         {
-          "Name": "Qwen 3.5 27B",
+          "Name": "Qwen 3.5 - 27B",
           "Template": "Qwen35_GGUF",
           "ModelParams": 27,
           "ModelMaxLength": 262144
         },
         {
-          "Name": "Qwen 3.5 35B A3B",
+          "Name": "Qwen 3.5 - 35B A3B",
           "Template": "Qwen35_GGUF",
           "ModelParams": 35,
           "ModelMaxLength": 262144
@@ -21134,13 +21142,13 @@
       "Backend": "LlamaCpp",
       "Options": [
         {
-          "Name": "Qwen 3.6 27B",
+          "Name": "Qwen 3.6 - 27B",
           "Template": "Qwen36_GGUF",
           "ModelParams": 27,
           "ModelMaxLength": 262144
         },
         {
-          "Name": "Qwen 3.6 35B A3B",
+          "Name": "Qwen 3.6 - 35B A3B",
           "Template": "Qwen36_GGUF",
           "ModelParams": 35,
           "ModelMaxLength": 262144
@@ -21152,7 +21160,7 @@
       "Backend": "LlamaCpp",
       "Options": [
         {
-          "Name": "Qwen 3.8 27B",
+          "Name": "Qwen 3.8 - 27B",
           "Template": "Qwen38_GGUF",
           "ModelParams": 27,
           "ModelMaxLength": 262144
@@ -21164,31 +21172,31 @@
       "Backend": "LlamaCpp",
       "Options": [
         {
-          "Name": "Qwen 4 4B",
+          "Name": "Qwen 4 - 4B",
           "Template": "Qwen4_GGUF",
           "ModelParams": 4,
           "ModelMaxLength": 262144
         },
         {
-          "Name": "Qwen 4 9B",
+          "Name": "Qwen 4 - 9B",
           "Template": "Qwen4_GGUF",
           "ModelParams": 9,
           "ModelMaxLength": 262144
         },
         {
-          "Name": "Qwen 4 14B",
+          "Name": "Qwen 4 - 14B",
           "Template": "Qwen4_GGUF",
           "ModelParams": 14,
           "ModelMaxLength": 262144
         },
         {
-          "Name": "Qwen 4 27B",
+          "Name": "Qwen 4 - 27B",
           "Template": "Qwen4_GGUF",
           "ModelParams": 27,
           "ModelMaxLength": 262144
         },
         {
-          "Name": "Qwen 4 35B A3B",
+          "Name": "Qwen 4 - 35B A3B",
           "Template": "Qwen4_GGUF",
           "ModelParams": 35,
           "ModelMaxLength": 262144

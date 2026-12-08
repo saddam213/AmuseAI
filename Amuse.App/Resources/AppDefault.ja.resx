@@ -723,8 +723,11 @@
   <data name="TypicalP" xml:space="preserve">
     <value>TypicalP</value>
   </data>
-  <data name="KVCache" xml:space="preserve">
-    <value>KVキャッシュ</value>
+  <data name="MinP" xml:space="preserve">
+    <value>MinP</value>
+  </data>
+  <data name="PresencePenalty" xml:space="preserve">
+    <value>存在ペナルティ</value>
   </data>
   <data name="Note" xml:space="preserve">
     <value>注記</value>
@@ -1104,6 +1107,9 @@
   <data name="ProgressInitialize" xml:space="preserve">
     <value>パイプラインを初期化中...</value>
   </data>
+  <data name="ProgressComponents" xml:space="preserve">
+    <value>コンポーネントを読み込み中...</value>
+  </data>
   <data name="ProgressTextEncoder" xml:space="preserve">
     <value>プロンプトをエンコード中...</value>
   </data>
@@ -1126,7 +1132,7 @@
     <value>アップスケール中...</value>
   </data>
   <data name="ProgressChunk" xml:space="preserve">
-    <value>チャンク {7}/{8} を生成中...</value>
+    <value>チャンク {0}/{1} - {2}</value>
   </data>
   <data name="ActiveDownloadsMessage" xml:space="preserve">
     <value>実行中のダウンロードがあります。キャンセルして終了してもよろしいですか？</value>
@@ -1175,9 +1181,6 @@
   </data>
   <data name="Tile" xml:space="preserve">
     <value>タイル</value>
-  </data>
-  <data name="GeneratingBeamResults" xml:space="preserve">
-    <value>ビーム結果を生成中</value>
   </data>
   <data name="RemoveComponent" xml:space="preserve">
     <value>コンポーネントの登録を解除</value>
@@ -1335,9 +1338,6 @@
   <data name="ToolCallsEnabled" xml:space="preserve">
     <value>ツール呼び出しを有効化</value>
   </data>
-  <data name="BeamResultsMessage" xml:space="preserve">
-    <value>すべてのビームが完了するまで、ビーム結果は表示されません</value>
-  </data>
   <data name="Karras" xml:space="preserve">
     <value>Karras</value>
   </data>
@@ -1346,9 +1346,6 @@
   </data>
   <data name="Exponential" xml:space="preserve">
     <value>指数</value>
-  </data>
-  <data name="BeamLabel" xml:space="preserve">
-    <value>ビーム:</value>
   </data>
   <data name="Function_TextToImage" xml:space="preserve">
     <value>テキストから画像</value>
@@ -1425,8 +1422,23 @@
   <data name="ContextSize" xml:space="preserve">
     <value>コンテキストサイズ</value>
   </data>
+  <data name="ContextDeviceMemory" xml:space="preserve">
+    <value>コンテキスト: {0:N0} / {1:N0} トークン、キャッシュは GPU メモリにあります</value>
+  </data>
+  <data name="ContextSystemMemory" xml:space="preserve">
+    <value>コンテキスト: {0:N0} / {1:N0} トークン、キャッシュはシステムメモリにあるため生成が遅くなります</value>
+  </data>
+  <data name="InitialContextSize" xml:space="preserve">
+    <value>初期コンテキストサイズ</value>
+  </data>
+  <data name="ContextGrowthSize" xml:space="preserve">
+    <value>コンテキスト拡張サイズ</value>
+  </data>
   <data name="CacheOffload" xml:space="preserve">
     <value>GPUキャッシュ</value>
+  </data>
+  <data name="CacheType" xml:space="preserve">
+    <value>キャッシュタイプ</value>
   </data>
   <data name="FlashAttention" xml:space="preserve">
     <value>Flash Attention</value>
@@ -1679,6 +1691,9 @@
   </data>
   <data name="History" xml:space="preserve">
     <value>履歴</value>
+  </data>
+  <data name="Workspace" xml:space="preserve">
+    <value>ワークスペース</value>
   </data>
   <data name="Temp" xml:space="preserve">
     <value>一時</value>
@@ -2409,6 +2424,9 @@
   <data name="GeneralHistoryDescription" xml:space="preserve">
     <value>結果の保存先と、履歴リストでの表示方法。</value>
   </data>
+  <data name="GeneralWorkspaceDescription" xml:space="preserve">
+    <value>ツールが作成したファイルの保存先と、フォルダーなしで指定されたファイルを探す場所。</value>
+  </data>
   <data name="GeneralAppearanceDescription" xml:space="preserve">
     <value>アプリのテーマ、言語、サイズ。</value>
   </data>
@@ -2423,6 +2441,18 @@
   </data>
   <data name="GeneralAccessTokensDescription" xml:space="preserve">
     <value>制限付きモデルやオンラインサービス用のトークン。Windowsユーザーごとに暗号化してAmuseの設定に保存されます。</value>
+  </data>
+  <data name="AccessTokenGetOne" xml:space="preserve">
+    <value>取得先:</value>
+  </data>
+  <data name="AccessTokenDescription_HuggingFace" xml:space="preserve">
+    <value>Hugging Faceからのダウンロードの高速化、レート制限の緩和、制限付きモデルへのアクセス。</value>
+  </data>
+  <data name="AccessTokenDescription_Civitai" xml:space="preserve">
+    <value>アカウントが必要なCivitaiのモデルをダウンロードします。</value>
+  </data>
+  <data name="AccessTokenDescription_Tavily" xml:space="preserve">
+    <value>Web検索ツールとWebページツールで使うWeb検索とページ読み取り。</value>
   </data>
   <data name="TextSettings" xml:space="preserve">
     <value>テキスト設定</value>
@@ -2559,6 +2589,12 @@ npx で起動するサーバーには Node.js が、uvx で起動するサーバ
   </data>
   <data name="PresetDeleteMessage" xml:space="preserve">
     <value>プリセット「{0}」を削除しますか?</value>
+  </data>
+  <data name="PresetResetTitle" xml:space="preserve">
+    <value>前回の設定をリセット</value>
+  </data>
+  <data name="PresetResetMessage" xml:space="preserve">
+    <value>「{0}」の前回の設定をモデルの既定値にリセットしますか？現在の設定は失われます。</value>
   </data>
   <data name="HistoryRestoreTitle" xml:space="preserve">
     <value>履歴を復元</value>

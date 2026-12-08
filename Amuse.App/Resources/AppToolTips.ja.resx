@@ -260,10 +260,10 @@
     <value>結果の書式設定を無効化</value>
   </data>
   <data name="ToolTip_Text_ThinkingHide" xml:space="preserve">
-    <value>思考内容を非表示</value>
+    <value>思考とツール呼び出しを折りたたむ</value>
   </data>
   <data name="ToolTip_Text_ThinkingShow" xml:space="preserve">
-    <value>思考内容を表示</value>
+    <value>思考とツール呼び出しを展開</value>
   </data>
   <data name="ToolTip_Text_ThinkingPanelHide" xml:space="preserve">
     <value>思考とツール呼び出しを非表示</value>
@@ -293,13 +293,22 @@
     <value>GPUに配置するモデルレイヤーの数（-1ですべてのレイヤー）。値を小さくすると、残りのレイヤーはシステムメモリに配置されます。</value>
   </data>
   <data name="ToolTip_Threads" xml:space="preserve">
-    <value>システムメモリ上のレイヤーに使用するCPUスレッド数（0でデフォルト値）。</value>
+    <value>システムメモリ上のレイヤーに使用するCPUスレッド数（0でCPUコア数）。</value>
   </data>
   <data name="ToolTip_ContextSize" xml:space="preserve">
-    <value>会話と応答のために確保するトークン数。値を大きくするとメモリ使用量が増えます。</value>
+    <value>会話と応答に使用できる最大トークン数。0 の場合はモデルの最大値を使用します。メモリは会話が長くなるにつれて確保されます。</value>
+  </data>
+  <data name="ToolTip_InitialContextSize" xml:space="preserve">
+    <value>モデルの読み込み時に確保するトークン数（最小 2048）。会話が長くなると、コンテキストはこのサイズから拡張され、コンテキストサイズが上限になります。</value>
+  </data>
+  <data name="ToolTip_ContextGrowthSize" xml:space="preserve">
+    <value>会話がさらに必要とするたびにコンテキストを拡張するトークン数（最小 2048）。値を小さくするとメモリ使用量は減りますが、拡張の回数が増えます。</value>
   </data>
   <data name="ToolTip_CacheOffload" xml:space="preserve">
     <value>会話（キー／バリュー）キャッシュをGPUメモリに保持します</value>
+  </data>
+  <data name="ToolTip_CacheType" xml:space="preserve">
+    <value>会話（キー／バリュー）キャッシュを保存する型です。Q8_0とQ4_0はメモリ使用量が少なくなりますが、品質がやや低下し、Flash Attentionが必要です。既定はFloat16です。</value>
   </data>
   <data name="ToolTip_BackendReady" xml:space="preserve">
     <value>バックエンド環境はインストール済みで使用できます。</value>
@@ -515,7 +524,7 @@
     <value>オプションをプリセットとして保存します</value>
   </data>
   <data name="ToolTip_PresetDelete" xml:space="preserve">
-    <value>選択したプリセットを削除します</value>
+    <value>選択したプリセットを削除するか、前回の設定をモデルの既定値にリセットします</value>
   </data>
   <data name="ToolTip_PresetName" xml:space="preserve">
     <value>プリセットの名前です。既存のプリセットと同じ名前にすると置き換えます</value>

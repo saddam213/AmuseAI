@@ -92,7 +92,7 @@ namespace Amuse.App.Tools
             new ToolParameter("type", ToolParameterType.String, "Restrict results to a file type.") { Values = ["any", "image", "video", "audio", "document", "code", "archive", "model"], DefaultValue = "any" },
             new ToolParameter("extensions", ToolParameterType.String, "Optional comma separated list of file extensions to include, e.g. 'pdf,docx'."),
             new ToolParameter("content", ToolParameterType.Boolean, "Also match the query against the text inside files (uses the Windows Search index).") { DefaultValue = false },
-            new ToolParameter("path", ToolParameterType.String, "The directory to search. If omitted, the user's folders (Desktop, Documents, Downloads, Pictures, Videos, Music, OneDrive) are searched."),
+            new ToolParameter("path", ToolParameterType.String, "The directory to search. If omitted, the folder file_write saves to and the user's folders (Desktop, Documents, Downloads, Pictures, Videos, Music, OneDrive) are searched."),
             new ToolParameter("count", ToolParameterType.Integer, "The maximum number of results to return.") { DefaultValue = 10 }
         ];
 
@@ -103,45 +103,38 @@ namespace Amuse.App.Tools
         /// <param name="cancellationToken">The cancellation token.</param>
         public override async Task<string> ExecuteAsync(ToolCall call, CancellationToken cancellationToken = default)
         {
-            try
+            // Arguments
+            var query = call.GetArgumentOrDefault("query", string.Empty)?.Trim() ?? string.Empty;
+            var count = Math.Clamp(call.GetArgumentOrDefault("count", 10), 1, MaxCount);
+            var path = call.GetArgumentOrDefault<string>("path");
+            var content = call.GetArgumentOrDefault("content", false);
+            var extensions = GetExtensions(call.GetArgumentOrDefault("type", "any"), call.GetArgumentOrDefault<string>("extensions"));
+            if (query.Length == 0 && extensions.Length == 0)
+                throw new ArgumentException("A query, type or extensions filter is required.");
+
+            // Roots
+            var roots = GetRoots(path, Settings.DirectoryWorkspace);
+            if (roots.Length == 0)
+                throw new DirectoryNotFoundException($"Directory '{path}' not found.");
+
+            var request = new SearchRequest(query, GetTerms(query), extensions, content, roots, count);
+            var result = await Task.Run(() =>
             {
-                // Arguments
-                var query = call.GetArgumentOrDefault("query", string.Empty)?.Trim() ?? string.Empty;
-                var count = Math.Clamp(call.GetArgumentOrDefault("count", 10), 1, MaxCount);
-                var path = call.GetArgumentOrDefault<string>("path");
-                var content = call.GetArgumentOrDefault("content", false);
-                var extensions = GetExtensions(call.GetArgumentOrDefault("type", "any"), call.GetArgumentOrDefault<string>("extensions"));
-                if (query.Length == 0 && extensions.Length == 0)
-                    throw new ArgumentException("A query, type or extensions filter is required.");
+                // Windows Search index
+                var indexResults = SearchIndex(request, cancellationToken);
+                if (indexResults != null && (indexResults.Count >= request.Count || request.Content))
+                    return new FileSearchResult("WindowsSearch", indexResults);
 
-                // Roots
-                var roots = GetRoots(path);
-                if (roots.Length == 0)
-                    throw new DirectoryNotFoundException($"Directory '{path}' not found.");
+                // File system, merged with any index results (folders may not be indexed)
+                var fileResults = SearchFileSystem(request, cancellationToken);
+                if (indexResults == null || indexResults.Count == 0)
+                    return new FileSearchResult("FileSystem", fileResults);
 
-                var request = new SearchRequest(query, GetTerms(query), extensions, content, roots, count);
-                var result = await Task.Run(() =>
-                {
-                    // Windows Search index
-                    var indexResults = SearchIndex(request, cancellationToken);
-                    if (indexResults != null && (indexResults.Count >= request.Count || request.Content))
-                        return new FileSearchResult("WindowsSearch", indexResults);
+                var merged = Rank([.. indexResults, .. fileResults], request).Take(request.Count).ToList();
+                return new FileSearchResult("WindowsSearch+FileSystem", merged);
+            }, cancellationToken);
 
-                    // File system, merged with any index results (folders may not be indexed)
-                    var fileResults = SearchFileSystem(request, cancellationToken);
-                    if (indexResults == null || indexResults.Count == 0)
-                        return new FileSearchResult("FileSystem", fileResults);
-
-                    var merged = Rank([.. indexResults, .. fileResults], request).Take(request.Count).ToList();
-                    return new FileSearchResult("WindowsSearch+FileSystem", merged);
-                }, cancellationToken);
-
-                return SuccessResult(result);
-            }
-            catch (Exception ex)
-            {
-                return ErrorResult(ex);
-            }
+            return SuccessResult(result);
         }
 
 
@@ -417,20 +410,22 @@ namespace Amuse.App.Tools
 
 
         /// <summary>
-        /// Gets the root directories to search.
+        /// Gets the root directories to search, the workspace and the user's folders when no path is given.
         /// </summary>
         /// <param name="path">The path.</param>
-        private static string[] GetRoots(string path)
+        /// <param name="workspace">The workspace directory, a relative path is resolved in it.</param>
+        private static string[] GetRoots(string path, string workspace)
         {
             if (!string.IsNullOrWhiteSpace(path))
             {
-                var directory = ToolHelper.GetLocalPath(path);
+                var directory = ToolHelper.GetLocalPath(path, workspace);
                 return Directory.Exists(directory) ? [directory] : [];
             }
 
             var userProfile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
             var directories = new[]
             {
+                workspace,
                 Environment.GetFolderPath(Environment.SpecialFolder.Desktop),
                 Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
                 Path.Combine(userProfile, "Downloads"),

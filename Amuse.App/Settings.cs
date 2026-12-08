@@ -57,10 +57,7 @@ namespace Amuse.App
         public int DefaultDeviceId { get; set; }
         public string DirectoryTemp { get; set; }
         public string DirectoryHistory { get; set; }
-
-        [JsonIgnore]
-        public string DirectoryFiles => Path.Combine(DirectoryHistory, "Files");
-
+        public string DirectoryWorkspace { get; set; }
         public string DirectoryModel { get; set; }
 
         [JsonIgnore]
@@ -231,9 +228,12 @@ namespace Amuse.App
                 DirectoryTemp = Path.Combine(directoryData, "Temp");
             if (string.IsNullOrEmpty(DirectoryHistory) || !Path.Exists(DirectoryHistory))
                 DirectoryHistory = Path.Combine(directoryData, "History");
+            if (string.IsNullOrEmpty(DirectoryWorkspace) || !Path.Exists(DirectoryWorkspace))
+                DirectoryWorkspace = Path.Combine(directoryData, "Workspace");
 
             Directory.CreateDirectory(DirectoryTemp);
             Directory.CreateDirectory(DirectoryHistory);
+            Directory.CreateDirectory(DirectoryWorkspace);
             MediaManager.Initialize(directoryTemp: DirectoryTemp);
             CreateModelDirectory(directoryData);
 
@@ -410,6 +410,17 @@ namespace Amuse.App
         public void SetHistoryDirectory(string directory)
         {
             DirectoryHistory = directory;
+            Directory.CreateDirectory(directory);
+        }
+
+
+        /// <summary>
+        /// Sets the workspace directory, the folder tools save their files in and resolve file names in.
+        /// </summary>
+        /// <param name="directory">The directory.</param>
+        public void SetWorkspaceDirectory(string directory)
+        {
+            DirectoryWorkspace = directory;
             Directory.CreateDirectory(directory);
         }
 

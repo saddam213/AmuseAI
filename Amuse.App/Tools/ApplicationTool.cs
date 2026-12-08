@@ -93,22 +93,15 @@ namespace Amuse.App.Tools
         /// <param name="cancellationToken">The cancellation token.</param>
         public override async Task<string> ExecuteAsync(ToolCall call, CancellationToken cancellationToken = default)
         {
-            try
+            var action = call.GetArgumentOrDefault("action", "start")?.ToLowerInvariant();
+            object result = action switch
             {
-                var action = call.GetArgumentOrDefault("action", "start")?.ToLowerInvariant();
-                object result = action switch
-                {
-                    "list" => ListApplications(call.GetArgumentOrDefault("name", string.Empty)),
-                    "open" => await OpenAsync(GetTarget(call), false),
-                    "reveal" => await OpenAsync(GetTarget(call), true),
-                    _ => await StartApplicationAsync(call.GetArgument<string>("name"), call.GetArgumentOrDefault<string>("arg1"), call.GetArgumentOrDefault<string>("arg2"))
-                };
-                return SuccessResult(result);
-            }
-            catch (Exception ex)
-            {
-                return ErrorResult(ex);
-            }
+                "list" => ListApplications(call.GetArgumentOrDefault("name", string.Empty)),
+                "open" => await OpenAsync(GetTarget(call), false),
+                "reveal" => await OpenAsync(GetTarget(call), true),
+                _ => await StartApplicationAsync(call.GetArgument<string>("name"), call.GetArgumentOrDefault<string>("arg1"), call.GetArgumentOrDefault<string>("arg2"))
+            };
+            return SuccessResult(result);
         }
 
 
@@ -175,7 +168,7 @@ namespace Amuse.App.Tools
             }
 
             // Path
-            var path = ToolHelper.GetLocalPath(target);
+            var path = ToolHelper.GetLocalPath(target, Settings.DirectoryWorkspace);
             var isDirectory = Directory.Exists(path);
             if (!isDirectory && !File.Exists(path))
                 throw new FileNotFoundException($"'{target}' is not a valid url, file or folder.");

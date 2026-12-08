@@ -86,18 +86,7 @@
                         x:Name="TextResultElement" 
                         Settings="{Binding Settings, Mode=OneWay}"
                         MaxTokenLength="{Binding Options.MaxLength, Mode=OneWay}"
-                        IsInputEnabled="{Binding Host.IsExecuting,UpdateSourceTrigger=PropertyChanged, Mode=OneWay, Converter={StaticResource InverseBoolConverter}}">
-                        <Controls:TextResultControl.Style>
-                            <Style TargetType="{x:Type Controls:TextResultControl}">
-                                <Setter Property="IsMultipleBeamResult" Value="True" />
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding Options.Beams, Mode=OneWay, RelativeSource={RelativeSource AncestorType={x:Type local:TextInstructView}}}" Value="1">
-                                        <Setter Property="IsMultipleBeamResult" Value="False" />
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Controls:TextResultControl.Style>
-                    </Controls:TextResultControl>
+                        IsInputEnabled="{Binding Host.IsExecuting,UpdateSourceTrigger=PropertyChanged, Mode=OneWay, Converter={StaticResource InverseBoolConverter}}"/>
                 </Border>
 
                 <Grid.Style>

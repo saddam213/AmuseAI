@@ -292,10 +292,19 @@
     <value>시스템 메모리에 있는 레이어에 사용할 CPU 스레드 수입니다. 0이면 기본값을 사용합니다.</value>
   </data>
   <data name="ToolTip_ContextSize" xml:space="preserve">
-    <value>대화와 응답에 예약되는 토큰 수입니다. 값이 클수록 메모리를 더 많이 사용합니다.</value>
+    <value>대화와 응답에 사용할 최대 토큰 수입니다. 0이면 모델의 최대값을 사용합니다. 메모리는 대화가 길어질수록 할당됩니다.</value>
+  </data>
+  <data name="ToolTip_InitialContextSize" xml:space="preserve">
+    <value>모델을 로드할 때 할당되는 토큰 수입니다(최소 2048). 대화가 길어지면 컨텍스트는 이 크기에서 컨텍스트 크기까지 확장됩니다.</value>
+  </data>
+  <data name="ToolTip_ContextGrowthSize" xml:space="preserve">
+    <value>대화에 더 필요할 때마다 컨텍스트를 확장하는 토큰 수입니다(최소 2048). 값이 작을수록 메모리를 덜 사용하지만 더 자주 확장합니다.</value>
   </data>
   <data name="ToolTip_CacheOffload" xml:space="preserve">
     <value>대화(키/값) 캐시를 GPU 메모리에 유지합니다</value>
+  </data>
+  <data name="ToolTip_CacheType" xml:space="preserve">
+    <value>대화(키/값) 캐시를 저장하는 형식입니다. Q8_0과 Q4_0은 메모리를 덜 사용하지만 품질이 약간 떨어지며 Flash Attention이 필요합니다. 기본값은 Float16입니다.</value>
   </data>
   <data name="ToolTip_BackendReady" xml:space="preserve">
     <value>백엔드 환경이 설치되어 사용할 준비가 되었습니다.</value>
@@ -511,7 +520,7 @@
     <value>옵션을 프리셋으로 저장합니다</value>
   </data>
   <data name="ToolTip_PresetDelete" xml:space="preserve">
-    <value>선택한 프리셋을 삭제합니다</value>
+    <value>선택한 프리셋을 삭제하거나 마지막 사용 설정을 모델 기본값으로 초기화합니다</value>
   </data>
   <data name="ToolTip_PresetName" xml:space="preserve">
     <value>프리셋 이름입니다. 기존 프리셋과 같은 이름이면 그 프리셋을 바꿉니다</value>
@@ -545,5 +554,68 @@
   </data>
   <data name="ToolTip_BlockedFileTypes" xml:space="preserve">
     <value>저장된 파일의 열기 버튼으로 열지 않을 파일 형식(쉼표로 구분)</value>
+  </data>
+  <data name="ToolTip_PromptRandom" xml:space="preserve">
+    <value>언어 모델이 이전에 만든 것과 다른 새 프롬프트를 만들도록 합니다</value>
+  </data>
+  <data name="ToolTip_PromptUnload" xml:space="preserve">
+    <value>프롬프트 스튜디오를 닫을 때 언어 모델을 언로드하여 이미지 모델이 장치 메모리를 모두 사용할 수 있게 합니다. 이미 로드되어 있던 모델은 로드된 상태로 유지됩니다.</value>
+  </data>
+  <data name="ToolTip_PromptEnhanceRun" xml:space="preserve">
+    <value>선택한 모드로 프롬프트를 다시 작성하며 주제는 유지됩니다. 프롬프트가 없으면 참조 이미지를 하나의 프롬프트로 설명합니다</value>
+  </data>
+  <data name="ToolTip_PromptVariations" xml:space="preserve">
+    <value>같은 주제로 서로 다른 프롬프트를 여러 개 작성합니다</value>
+  </data>
+  <data name="ToolTip_PromptLayoutGenerate" xml:space="preserve">
+    <value>언어 모델이 설명을 바탕으로 요소와 상자를 계획하도록 합니다</value>
+  </data>
+  <data name="ToolTip_PromptLayoutRemove" xml:space="preserve">
+    <value>선택한 요소 제거</value>
+  </data>
+  <data name="ToolTip_PromptLayoutClear" xml:space="preserve">
+    <value>모든 요소 제거</value>
+  </data>
+  <data name="ToolTip_PromptLayoutAdd" xml:space="preserve">
+    <value>캔버스 가운데에 요소 추가</value>
+  </data>
+  <data name="ToolTip_PromptLanguageModel" xml:space="preserve">
+    <value>프롬프트를 향상하고 변형을 작성하며 레이아웃을 계획하는 언어 모델입니다. 처음 사용할 때 로드됩니다</value>
+  </data>
+  <data name="ToolTip_PromptLanguageDevice" xml:space="preserve">
+    <value>언어 모델이 실행되는 장치입니다. 장치를 선택하기 전에는 이미지 모델의 장치가 사용되며, 장치에 여유 메모리가 부족하면 CPU가 사용됩니다</value>
+  </data>
+  <data name="ToolTip_PromptStudio" xml:space="preserve">
+    <value>프롬프트 스튜디오: 언어 모델로 프롬프트를 향상하거나 새로 작성합니다</value>
+  </data>
+  <data name="ToolTip_PromptArtStyle" xml:space="preserve">
+    <value>프롬프트를 작성할 아트 스타일입니다. 상관없음을 선택하면 창의적 모드의 무작위 프롬프트에 무작위 스타일이 지정됩니다</value>
+  </data>
+  <data name="ToolTip_PromptImages" xml:space="preserve">
+    <value>언어 모델이 프롬프트를 작성할 때 제공되는 이미지와 오디오입니다. 프롬프트가 없으면 향상이 이미지를 하나의 프롬프트로 설명합니다</value>
+  </data>
+  <data name="ToolTip_PromptEnhanceClear" xml:space="preserve">
+    <value>프롬프트 목록 지우기</value>
+  </data>
+  <data name="ToolTip_PromptStructure" xml:space="preserve">
+    <value>작성되는 구조화된 프롬프트입니다. 로드된 모델이 학습한 구조가 선택되며, 다른 구조를 선택하면 어떤 모델에서든 사용할 수 있습니다</value>
+  </data>
+  <data name="ToolTip_PromptResolution" xml:space="preserve">
+    <value>뷰에서 생성하는 크기입니다. 프롬프트 사용을 누르면 뷰에 설정됩니다</value>
+  </data>
+  <data name="ToolTip_PromptProfile" xml:space="preserve">
+    <value>프롬프트 작성에 사용하는 템플릿으로, 모델이 학습한 형식입니다. 로드된 모델의 템플릿이 선택되며, 없으면 자연어가 선택됩니다. 다른 템플릿을 선택하여 이 모델에서 해당 프롬프트를 시험해 볼 수 있습니다</value>
+  </data>
+  <data name="ToolTip_PromptReset" xml:space="preserve">
+    <value>옵션을 로드된 모델의 기본값으로 재설정</value>
+  </data>
+  <data name="ToolTip_PromptReferenceModel" xml:space="preserve">
+    <value>프롬프트 사용 시 뷰에 입력 이미지로 전달되는 이미지입니다 (이 순서대로)</value>
+  </data>
+  <data name="ToolTip_PromptReferenceCopy" xml:space="preserve">
+    <value>이 이미지를 다른 입력 목록에 추가합니다. 그 목록에서 따로 잘립니다</value>
+  </data>
+  <data name="ToolTip_PromptReferenceCrop" xml:space="preserve">
+    <value>이 입력을 자릅니다. 추가된 원본 이미지 또는 오디오에서 잘라냅니다</value>
   </data>
 </root>

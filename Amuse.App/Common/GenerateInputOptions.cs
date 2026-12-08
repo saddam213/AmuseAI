@@ -63,8 +63,10 @@ namespace Amuse.App.Common
         private float _lengthPenalty;
         private EarlyStopping _earlyStopping;
         private float _topH;
+        private float _minP;
         private float _typicalP;
         private float _repetitionPenalty;
+        private float _presencePenalty;
         private int _chunkSize;
         private ObservableCollection<ConversationModel> _conversation;
         private bool _isSamplingEnabled;
@@ -84,7 +86,7 @@ namespace Amuse.App.Common
         private bool _isCircularXEnabled;
         private bool _isCircularYEnabled;
         private bool _isToolCallsEnabled = true;
-        private List<string> _selectedTools = new List<string>();
+        private List<string> _selectedTools;
 
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public int Width
@@ -452,6 +454,20 @@ namespace Amuse.App.Common
         }
 
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public float MinP
+        {
+            get { return _minP; }
+            set { SetProperty(ref _minP, value); }
+        }
+
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public float PresencePenalty
+        {
+            get { return _presencePenalty; }
+            set { SetProperty(ref _presencePenalty, value); }
+        }
+
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public float TypicalP
         {
             get { return _typicalP; }
@@ -585,10 +601,7 @@ namespace Amuse.App.Common
             set { SetProperty(ref _isToolCallsEnabled, value); }
         }
 
-        [JsonIgnore]
-        public List<string> OutputFiles { get; init; }
-
-        [JsonIgnore]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public List<string> SelectedTools
         {
             get { return _selectedTools; }

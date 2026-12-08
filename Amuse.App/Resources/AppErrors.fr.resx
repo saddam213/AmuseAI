@@ -400,7 +400,46 @@ Si le problème persiste, veuillez réessayer plus tard.</value>
   <data name="PresetDeleteTitle" xml:space="preserve">
     <value>Échec de la suppression du préréglage</value>
   </data>
+  <data name="PresetResetTitle" xml:space="preserve">
+    <value>Échec de la réinitialisation de la dernière utilisation</value>
+  </data>
   <data name="HistoryRestoreTitle" xml:space="preserve">
     <value>Échec de la restauration de l'historique</value>
+  </data>
+  <data name="PromptStudioTitle" xml:space="preserve">
+    <value>Prompt Studio</value>
+  </data>
+  <data name="PromptEnhanceTitle" xml:space="preserve">
+    <value>Améliorer le prompt</value>
+  </data>
+  <data name="PromptEnhanceEmpty" xml:space="preserve">
+    <value>Le modèle de langage n'a pas écrit de prompt. Réessayez ou utilisez un autre modèle.</value>
+  </data>
+  <data name="PromptLayoutTitle" xml:space="preserve">
+    <value>Planifier la mise en page</value>
+  </data>
+  <data name="PromptLayoutEmpty" xml:space="preserve">
+    <value>Le modèle de langage n'a pas écrit de mise en page. Réessayez ou utilisez un modèle plus grand.</value>
+  </data>
+  <data name="DownloadTokenRequired" xml:space="preserve">
+    <value>Ce modèle nécessite un jeton d'accès. Ajoutez votre jeton pour ce site sous Jetons d'accès dans les Paramètres, puis réessayez.</value>
+  </data>
+  <data name="DownloadAccessDenied" xml:space="preserve">
+    <value>L'accès à ce modèle a été refusé. Acceptez sa licence ou demandez l'accès sur la page du modèle, vérifiez votre jeton d'accès dans les Paramètres, puis réessayez.</value>
+  </data>
+  <data name="DownloadNotFound" xml:space="preserve">
+    <value>Le fichier du modèle est introuvable sur le serveur. Il a peut-être été déplacé ou supprimé.</value>
+  </data>
+  <data name="DownloadRateLimited" xml:space="preserve">
+    <value>Le serveur limite actuellement les téléchargements. Patientez quelques minutes, puis réessayez. Un jeton d'accès dans les Paramètres peut augmenter la limite.</value>
+  </data>
+  <data name="DownloadServerError" xml:space="preserve">
+    <value>Le serveur de téléchargement rencontre des problèmes. Réessayez plus tard.</value>
+  </data>
+  <data name="DownloadDiskFull" xml:space="preserve">
+    <value>Espace disque insuffisant pour ce modèle. Libérez de l'espace sur le lecteur contenant votre dossier de modèles, puis réessayez.</value>
+  </data>
+  <data name="DownloadConnectionFailed" xml:space="preserve">
+    <value>La connexion au serveur de téléchargement a échoué. Vérifiez votre connexion Internet, puis réessayez. Le téléchargement reprend là où il s'est arrêté.</value>
   </data>
 </root>

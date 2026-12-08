@@ -1,7 +1,8 @@
-using Amuse.App.Common;
+﻿using Amuse.App.Common;
 using Amuse.App.Dialogs;
 using Amuse.App.Resources;
 using Amuse.App.Services;
+using Amuse.App.Tools;
 using Amuse.App.Views;
 using Amuse.Common;
 using Amuse.Common.Config;
@@ -29,7 +30,6 @@ namespace Amuse.App.Runtime
     {
         private readonly ILogger _logger;
         private readonly Settings _settings;
-        private readonly IToolService _toolService;
         private readonly IMediaService _mediaService;
         private readonly IEnvironmentService _environmentService;
         private readonly IPreviewService _previewService;
@@ -51,18 +51,16 @@ namespace Amuse.App.Runtime
         /// <param name="serverType">The host executable.</param>
         /// <param name="settings">The settings.</param>
         /// <param name="environmentService">The environment service.</param>
-        /// <param name="toolService">The tool service.</param>
         /// <param name="mediaService">The media service.</param>
         /// <param name="previewService">The preview service, null when the host has no diffusion previews.</param>
         /// <param name="logger">The logger.</param>
-        public BackendHost(ModelOwnerType ownerType, BackendType backend, ServerType serverType, Settings settings, IEnvironmentService environmentService, IToolService toolService, IMediaService mediaService, IPreviewService previewService, ILogger logger)
+        public BackendHost(ModelOwnerType ownerType, BackendType backend, ServerType serverType, Settings settings, IEnvironmentService environmentService, IMediaService mediaService, IPreviewService previewService, ILogger logger)
         {
             OwnerType = ownerType;
             Backend = backend;
             ServerType = serverType;
             _logger = logger;
             _settings = settings;
-            _toolService = toolService;
             _mediaService = mediaService;
             _environmentService = environmentService;
             _previewService = previewService;
@@ -166,7 +164,7 @@ namespace Amuse.App.Runtime
                 try
                 {
                     cancellationToken.ThrowIfCancellationRequested();
-                    _client = new BackendClient(_settings, _toolService, _mediaService, _logger);
+                    _client = new BackendClient(_settings, _mediaService, _logger);
                     await _client.LoadAsync(pipeline, startInfo.ClientConfig, startInfo.CreateOptions, progressCallback);
                     await LoadPreviewAsync(pipeline);
                     IsLoaded = true;
@@ -299,10 +297,11 @@ namespace Amuse.App.Runtime
         /// Generates text.
         /// </summary>
         /// <param name="options">The options.</param>
+        /// <param name="tools">The tools the model can call, empty for none.</param>
         /// <param name="progressCallback">The progress callback.</param>
-        public Task<TextResult> GenerateTextAsync(GenerateInputOptions options, IProgress<PipelineProgress> progressCallback)
+        public Task<TextResult> GenerateTextAsync(GenerateInputOptions options, IReadOnlyList<ToolCallBase> tools, IProgress<PipelineProgress> progressCallback)
         {
-            return ExecuteAsync(client => client.GenerateTextAsync(options), progressCallback);
+            return ExecuteAsync(client => client.GenerateTextAsync(options, tools), progressCallback);
         }
 
 

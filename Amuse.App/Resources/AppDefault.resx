@@ -723,8 +723,11 @@
   <data name="TypicalP" xml:space="preserve">
     <value>TypicalP</value>
   </data>
-  <data name="KVCache" xml:space="preserve">
-    <value>KV Cache</value>
+  <data name="MinP" xml:space="preserve">
+    <value>MinP</value>
+  </data>
+  <data name="PresencePenalty" xml:space="preserve">
+    <value>Presence Penalty</value>
   </data>
   <data name="Note" xml:space="preserve">
     <value>Note</value>
@@ -1104,6 +1107,9 @@
   <data name="ProgressInitialize" xml:space="preserve">
     <value>Initializing Pipeline...</value>
   </data>
+  <data name="ProgressComponents" xml:space="preserve">
+    <value>Loading Components...</value>
+  </data>
   <data name="ProgressTextEncoder" xml:space="preserve">
     <value>Encoding Prompt...</value>
   </data>
@@ -1126,7 +1132,7 @@
     <value>Upscaling...</value>
   </data>
   <data name="ProgressChunk" xml:space="preserve">
-    <value>Generating chunk {7} of {8}...</value>
+    <value>Chunk {0}/{1} - {2}</value>
   </data>
   <data name="ActiveDownloadsMessage" xml:space="preserve">
     <value>There are still active downloads running. Are you sure you want to cancel and exit?</value>
@@ -1175,9 +1181,6 @@
   </data>
   <data name="Tile" xml:space="preserve">
     <value>Tile</value>
-  </data>
-  <data name="GeneratingBeamResults" xml:space="preserve">
-    <value>Generating Beam Results</value>
   </data>
   <data name="RemoveComponent" xml:space="preserve">
     <value>Remove Component</value>
@@ -1335,9 +1338,6 @@
   <data name="ToolCallsEnabled" xml:space="preserve">
     <value>Tool Calls Enabled</value>
   </data>
-  <data name="BeamResultsMessage" xml:space="preserve">
-    <value>Beam results won't be displayed until all beams have completed</value>
-  </data>
   <data name="Karras" xml:space="preserve">
     <value>Karras</value>
   </data>
@@ -1346,9 +1346,6 @@
   </data>
   <data name="Exponential" xml:space="preserve">
     <value>Exponential</value>
-  </data>
-  <data name="BeamLabel" xml:space="preserve">
-    <value>Beam:</value>
   </data>
   <data name="Function_TextToImage" xml:space="preserve">
     <value>TextToImage</value>
@@ -1425,8 +1422,23 @@
   <data name="ContextSize" xml:space="preserve">
     <value>Context Size</value>
   </data>
+  <data name="ContextDeviceMemory" xml:space="preserve">
+    <value>Context: {0:N0} of {1:N0} tokens, the cache is in GPU memory</value>
+  </data>
+  <data name="ContextSystemMemory" xml:space="preserve">
+    <value>Context: {0:N0} of {1:N0} tokens, the cache is in system memory and generation is slower</value>
+  </data>
+  <data name="InitialContextSize" xml:space="preserve">
+    <value>Initial Context Size</value>
+  </data>
+  <data name="ContextGrowthSize" xml:space="preserve">
+    <value>Context Growth</value>
+  </data>
   <data name="CacheOffload" xml:space="preserve">
     <value>GPU Cache</value>
+  </data>
+  <data name="CacheType" xml:space="preserve">
+    <value>Cache Type</value>
   </data>
   <data name="FlashAttention" xml:space="preserve">
     <value>Flash Attention</value>
@@ -1679,6 +1691,9 @@ Do you want to continue?</value>
   </data>
   <data name="History" xml:space="preserve">
     <value>History</value>
+  </data>
+  <data name="Workspace" xml:space="preserve">
+    <value>Workspace</value>
   </data>
   <data name="Temp" xml:space="preserve">
     <value>Temp</value>
@@ -2409,6 +2424,9 @@ Download them now?</value>
   <data name="GeneralHistoryDescription" xml:space="preserve">
     <value>Where your results are kept and how the history list shows them.</value>
   </data>
+  <data name="GeneralWorkspaceDescription" xml:space="preserve">
+    <value>Where tools save the files they create, and look for files named without a folder.</value>
+  </data>
   <data name="GeneralAppearanceDescription" xml:space="preserve">
     <value>The theme, language and size of the app.</value>
   </data>
@@ -2423,6 +2441,18 @@ Download them now?</value>
   </data>
   <data name="GeneralAccessTokensDescription" xml:space="preserve">
     <value>Tokens for gated models and online services, saved encrypted for your Windows user in your Amuse settings.</value>
+  </data>
+  <data name="AccessTokenGetOne" xml:space="preserve">
+    <value>Get one at</value>
+  </data>
+  <data name="AccessTokenDescription_HuggingFace" xml:space="preserve">
+    <value>Faster downloads, higher rate limits and gated models from Hugging Face.</value>
+  </data>
+  <data name="AccessTokenDescription_Civitai" xml:space="preserve">
+    <value>Downloads models from Civitai that need an account.</value>
+  </data>
+  <data name="AccessTokenDescription_Tavily" xml:space="preserve">
+    <value>Web search and page reading for the Web Search and Web Page tools.</value>
   </data>
   <data name="TextSettings" xml:space="preserve">
     <value>Text Settings</value>
@@ -2559,6 +2589,12 @@ Servers started with npx need Node.js, and servers started with uvx need uv.</va
   </data>
   <data name="PresetDeleteMessage" xml:space="preserve">
     <value>Delete the preset "{0}"?</value>
+  </data>
+  <data name="PresetResetTitle" xml:space="preserve">
+    <value>Reset Last Used</value>
+  </data>
+  <data name="PresetResetMessage" xml:space="preserve">
+    <value>Reset Last Used for "{0}" to the default settings of the model? Your current settings will be lost.</value>
   </data>
   <data name="HistoryRestoreTitle" xml:space="preserve">
     <value>Restore History</value>

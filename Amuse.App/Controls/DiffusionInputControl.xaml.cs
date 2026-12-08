@@ -461,10 +461,16 @@ namespace Amuse.App.Controls
 
 
         /// <summary>
-        /// Deletes the preset that is selected once the user agrees, the options stay as they are and follow Last Used again.
+        /// Deletes the preset that is selected, or resets Last Used when no preset is selected, once the user agrees.
         /// </summary>
         private async Task DeletePresetAsync()
         {
+            if (_selectedPreset is null)
+            {
+                await ResetLastUsedAsync();
+                return;
+            }
+
             try
             {
                 var preset = _selectedPreset;
@@ -479,6 +485,29 @@ namespace Amuse.App.Controls
             catch (Exception ex)
             {
                 await DialogService.ShowErrorAsync(AppErrors.PresetDeleteTitle, ex.Message);
+            }
+        }
+
+
+        /// <summary>
+        /// Resets Last Used of the model in this view to the defaults of the model once the user agrees, the prompts, the seed and the LoRAs are kept.
+        /// </summary>
+        private async Task ResetLastUsedAsync()
+        {
+            try
+            {
+                var model = Pipeline.DiffusionModel;
+                var message = string.Format(AppDefault.PresetResetMessage, model.Name);
+                if (!await DialogService.ShowMessageAsync(AppDefault.PresetResetTitle, message, MessageDialogType.YesNo, MessageBoxIconType.Warning, MessageBoxStyleType.Warning))
+                    return;
+
+                await PresetService.DeleteLastUsedAsync(model.Pipeline, model.Id, ViewType);
+                await OnPipelineChanged(null, Pipeline);
+                IsResolutionEnabled = true;
+            }
+            catch (Exception ex)
+            {
+                await DialogService.ShowErrorAsync(AppErrors.PresetResetTitle, ex.Message);
             }
         }
 
@@ -503,11 +532,11 @@ namespace Amuse.App.Controls
 
 
         /// <summary>
-        /// Determines whether a preset can be deleted: a named preset is selected.
+        /// Determines whether the preset can be deleted or Last Used reset: a model is selected.
         /// </summary>
         private bool CanDeletePreset()
         {
-            return _selectedPreset is not null;
+            return CanSavePreset();
         }
 
 

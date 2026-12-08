@@ -1,4 +1,4 @@
-using Amuse.App.Common;
+﻿using Amuse.App.Common;
 using Amuse.App.Services;
 using Amuse.App.Views;
 using Amuse.Common;
@@ -20,14 +20,13 @@ namespace Amuse.App.Runtime
         /// </summary>
         /// <param name="settings">The settings.</param>
         /// <param name="environmentService">The environment service.</param>
-        /// <param name="toolService">The tool service.</param>
         /// <param name="mediaService">The media service.</param>
         /// <param name="previewService">The preview service.</param>
         /// <param name="logger">The logger.</param>
-        public StableDiffusionCppService(Settings settings, IEnvironmentService environmentService, IToolService toolService, IMediaService mediaService, IPreviewService previewService, ILogger<StableDiffusionCppService> logger)
+        public StableDiffusionCppService(Settings settings, IEnvironmentService environmentService, IMediaService mediaService, IPreviewService previewService, ILogger<StableDiffusionCppService> logger)
         {
-            Generate = new BackendHost(ModelOwnerType.Diffusion, BackendType.StableDiffusionCpp, ServerType.StableDiffusionCpp, settings, environmentService, toolService, mediaService, previewService, logger);
-            Upscale = new BackendHost(ModelOwnerType.Upscale, BackendType.StableDiffusionCpp, ServerType.StableDiffusionCpp, settings, environmentService, toolService, mediaService, null, logger);
+            Generate = new BackendHost(ModelOwnerType.Diffusion, BackendType.StableDiffusionCpp, ServerType.StableDiffusionCpp, settings, environmentService, mediaService, previewService, logger);
+            Upscale = new BackendHost(ModelOwnerType.Upscale, BackendType.StableDiffusionCpp, ServerType.StableDiffusionCpp, settings, environmentService, mediaService, null, logger);
             Hosts = [Generate, Upscale];
         }
 

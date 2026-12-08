@@ -58,6 +58,9 @@ namespace Amuse.App.Services
         /// <param name="options">The options.</param>
         public ToolCallBase[] GetTools(GenerateInputOptions options)
         {
+            if (options.SelectedTools is null)
+                return [];
+
             return _toolDefinitions.Values
                   .Concat(GetMcpTools())
                   .Where(x => options.SelectedTools.Contains(x.Name))

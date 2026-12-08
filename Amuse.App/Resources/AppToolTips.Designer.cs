@@ -466,7 +466,7 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to CPU threads used for layers in system memory, 0 for the default..
+        ///   Looks up a localized string similar to CPU threads used for layers in system memory, 0 for one per CPU core..
         /// </summary>
         public static string ToolTip_Threads {
             get {
@@ -475,11 +475,29 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Tokens reserved for the conversation and the reply, larger values use more memory..
+        ///   Looks up a localized string similar to Maximum tokens for the conversation and the reply, 0 uses the model&apos;s maximum. Memory is taken as the conversation grows..
         /// </summary>
         public static string ToolTip_ContextSize {
             get {
                 return ResourceManager.GetString("ToolTip_ContextSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tokens allocated when the model is loaded, minimum 2048. The context is extended from this size as the conversation grows, up to the context size..
+        /// </summary>
+        public static string ToolTip_InitialContextSize {
+            get {
+                return ResourceManager.GetString("ToolTip_InitialContextSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tokens added to the context each time the conversation needs more, minimum 2048. Smaller values use less memory but grow the context more often..
+        /// </summary>
+        public static string ToolTip_ContextGrowthSize {
+            get {
+                return ResourceManager.GetString("ToolTip_ContextGrowthSize", resourceCulture);
             }
         }
         
@@ -489,6 +507,15 @@ namespace Amuse.App.Resources {
         public static string ToolTip_CacheOffload {
             get {
                 return ResourceManager.GetString("ToolTip_CacheOffload", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The type the conversation (key/value) cache is stored in. Q8_0 and Q4_0 use less memory with some loss of quality, and need flash attention. Default is Float16..
+        /// </summary>
+        public static string ToolTip_CacheType {
+            get {
+                return ResourceManager.GetString("ToolTip_CacheType", resourceCulture);
             }
         }
         
@@ -857,7 +884,7 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Hide Thinking Content.
+        ///   Looks up a localized string similar to Collapse Thinking and Tool Calls.
         /// </summary>
         public static string ToolTip_Text_ThinkingHide {
             get {
@@ -884,7 +911,7 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Show Thinking Content.
+        ///   Looks up a localized string similar to Expand Thinking and Tool Calls.
         /// </summary>
         public static string ToolTip_Text_ThinkingShow {
             get {
@@ -1442,7 +1469,7 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Delete the selected preset.
+        ///   Looks up a localized string similar to Delete the selected preset, or reset Last Used to the default settings of the model.
         /// </summary>
         public static string ToolTip_PresetDelete {
             get {

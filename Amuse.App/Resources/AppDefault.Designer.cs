@@ -484,24 +484,6 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Beam:.
-        /// </summary>
-        public static string BeamLabel {
-            get {
-                return ResourceManager.GetString("BeamLabel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Beam results won&apos;t be displayed until all beams have completed.
-        /// </summary>
-        public static string BeamResultsMessage {
-            get {
-                return ResourceManager.GetString("BeamResultsMessage", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Beams.
         /// </summary>
         public static string Beams {
@@ -579,6 +561,15 @@ namespace Amuse.App.Resources {
         public static string CacheOffload {
             get {
                 return ResourceManager.GetString("CacheOffload", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cache Type.
+        /// </summary>
+        public static string CacheType {
+            get {
+                return ResourceManager.GetString("CacheType", resourceCulture);
             }
         }
         
@@ -786,6 +777,42 @@ namespace Amuse.App.Resources {
         public static string ContextSize {
             get {
                 return ResourceManager.GetString("ContextSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Context: {0:N0} of {1:N0} tokens, the cache is in GPU memory.
+        /// </summary>
+        public static string ContextDeviceMemory {
+            get {
+                return ResourceManager.GetString("ContextDeviceMemory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Context: {0:N0} of {1:N0} tokens, the cache is in system memory and generation is slower.
+        /// </summary>
+        public static string ContextSystemMemory {
+            get {
+                return ResourceManager.GetString("ContextSystemMemory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Initial Context Size.
+        /// </summary>
+        public static string InitialContextSize {
+            get {
+                return ResourceManager.GetString("InitialContextSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Context Growth.
+        /// </summary>
+        public static string ContextGrowthSize {
+            get {
+                return ResourceManager.GetString("ContextGrowthSize", resourceCulture);
             }
         }
         
@@ -1933,15 +1960,6 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Generating Beam Results.
-        /// </summary>
-        public static string GeneratingBeamResults {
-            get {
-                return ResourceManager.GetString("GeneratingBeamResults", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to GPU Layers.
         /// </summary>
         public static string GpuLayers {
@@ -2010,6 +2028,15 @@ namespace Amuse.App.Resources {
         public static string History {
             get {
                 return ResourceManager.GetString("History", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Workspace.
+        /// </summary>
+        public static string Workspace {
+            get {
+                return ResourceManager.GetString("Workspace", resourceCulture);
             }
         }
         
@@ -2478,15 +2505,6 @@ namespace Amuse.App.Resources {
         public static string KeyScaleMinor {
             get {
                 return ResourceManager.GetString("KeyScaleMinor", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to KV Cache.
-        /// </summary>
-        public static string KVCache {
-            get {
-                return ResourceManager.GetString("KVCache", resourceCulture);
             }
         }
         
@@ -3081,6 +3099,15 @@ namespace Amuse.App.Resources {
         public static string MinLength {
             get {
                 return ResourceManager.GetString("MinLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to MinP.
+        /// </summary>
+        public static string MinP {
+            get {
+                return ResourceManager.GetString("MinP", resourceCulture);
             }
         }
         
@@ -3832,6 +3859,15 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Presence Penalty.
+        /// </summary>
+        public static string PresencePenalty {
+            get {
+                return ResourceManager.GetString("PresencePenalty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Presets.
         /// </summary>
         public static string Presets {
@@ -3895,7 +3931,7 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Generating chunk {7} of {8}....
+        ///   Looks up a localized string similar to Chunk {0}/{1} - {2}.
         /// </summary>
         public static string ProgressChunk {
             get {
@@ -3911,7 +3947,16 @@ namespace Amuse.App.Resources {
                 return ResourceManager.GetString("ProgressComplete", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Looks up a localized string similar to Loading Components....
+        /// </summary>
+        public static string ProgressComponents {
+            get {
+                return ResourceManager.GetString("ProgressComponents", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Encoding Inputs....
         /// </summary>
@@ -7519,6 +7564,15 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Where tools save the files they create, and look for files named without a folder..
+        /// </summary>
+        public static string GeneralWorkspaceDescription {
+            get {
+                return ResourceManager.GetString("GeneralWorkspaceDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The theme, language and size of the app..
         /// </summary>
         public static string GeneralAppearanceDescription {
@@ -7560,6 +7614,42 @@ namespace Amuse.App.Resources {
         public static string GeneralAccessTokensDescription {
             get {
                 return ResourceManager.GetString("GeneralAccessTokensDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Get one at.
+        /// </summary>
+        public static string AccessTokenGetOne {
+            get {
+                return ResourceManager.GetString("AccessTokenGetOne", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Faster downloads, higher rate limits and gated models from Hugging Face..
+        /// </summary>
+        public static string AccessTokenDescription_HuggingFace {
+            get {
+                return ResourceManager.GetString("AccessTokenDescription_HuggingFace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Downloads models from Civitai that need an account..
+        /// </summary>
+        public static string AccessTokenDescription_Civitai {
+            get {
+                return ResourceManager.GetString("AccessTokenDescription_Civitai", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Web search and page reading for the Web Search and Web Page tools..
+        /// </summary>
+        public static string AccessTokenDescription_Tavily {
+            get {
+                return ResourceManager.GetString("AccessTokenDescription_Tavily", resourceCulture);
             }
         }
         
@@ -7904,7 +7994,25 @@ namespace Amuse.App.Resources {
                 return ResourceManager.GetString("PresetDeleteMessage", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Looks up a localized string similar to Reset Last Used.
+        /// </summary>
+        public static string PresetResetTitle {
+            get {
+                return ResourceManager.GetString("PresetResetTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Reset Last Used for &quot;{0}&quot; to the default settings of the model? Your current settings will be lost..
+        /// </summary>
+        public static string PresetResetMessage {
+            get {
+                return ResourceManager.GetString("PresetResetMessage", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Restore History.
         /// </summary>

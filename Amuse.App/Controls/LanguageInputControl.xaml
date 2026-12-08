@@ -81,18 +81,39 @@
                                 <Controls:SeedControl Seed="{Binding Options.Seed}"/>
                             </StackPanel>
                         </UniformGrid>
-                        <UniformGrid Columns="2" Margin="0,2,0,0">
-                            <CommonControls:SliderControl Text="{CommonControls:Localize MinLength}" Value="{Binding Options.MinLength}" Maximum="{Binding Pipeline.LanguageModel.DefaultOptions.MaxLength}" TickFrequency="1" Visibility="{Binding IsLlamaCppPipeline, Converter={StaticResource InverseBooleanToVisibilityConverter}}" />
-                            <CommonControls:SliderControl Text="{CommonControls:Localize MaxLength}" Value="{Binding Options.MaxLength}" Maximum="{Binding Pipeline.LanguageModel.DefaultOptions.MaxLength}" TickFrequency="1024" />
-                        </UniformGrid>
 
-                        <UniformGrid Columns="2" Margin="-1,8,0,4" Visibility="{Binding ViewType, Converter={StaticResource InverseEnumToVisibilityConverter}, ConverterParameter=ImageToText}">
-                            <CheckBox Content="{CommonControls:Localize ToolCallsEnabled}" IsChecked="{Binding Options.IsToolCallsEnabled}" FontStyle="Italic" FontSize="11" Opacity=".9" Command="{Binding ToolEnableCommand}" CommandParameter="{StaticResource True}" IsEnabled="{Binding Pipeline.LanguageModel.DefaultOptions.IsToolCallsSupported}"/>
-                            <CheckBox Content="{CommonControls:Localize ThinkingEnabled}" IsChecked="{Binding Options.IsThinkingEnabled}" FontStyle="Italic" FontSize="11" Opacity=".9"/>
-
+                     
+                        <UniformGrid Columns="2" Margin="0,8,0,8" Visibility="{Binding ViewType, Converter={StaticResource InverseEnumToVisibilityConverter}, ConverterParameter=ImageToText}" Opacity=".9">
+                            <CheckBox Style="{StaticResource SwitchBox}" Content="{CommonControls:Localize ToolCallsEnabled}" IsChecked="{Binding Options.IsToolCallsEnabled}" Command="{Binding ToolEnableCommand}" CommandParameter="{StaticResource True}" IsEnabled="{Binding Pipeline.LanguageModel.DefaultOptions.IsToolCallsSupported}" Margin="1,0,0,0"/>
+                            <CheckBox Style="{StaticResource SwitchBox}" Content="{CommonControls:Localize ThinkingEnabled}" IsChecked="{Binding Options.IsThinkingEnabled}" Margin="3,0,0,0"/>
                         </UniformGrid>
 
                         <Grid IsEnabled="{Binding Pipeline.LanguageModel.DefaultOptions.IsToolCallsSupported}" Visibility="{Binding ViewType, Converter={StaticResource InverseEnumToVisibilityConverter}, ConverterParameter=ImageToText}">
+                            <Grid.Resources>
+                                <Style x:Key="ToolGridStyle" TargetType="{x:Type UniformGrid}">
+                                    <Setter Property="Rows" Value="2" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ToolCalls.Count, Converter={StaticResource GreaterThanToBooleanConverter}, ConverterParameter=24}" Value="True">
+                                            <Setter Property="Rows" Value="3" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding ToolCalls.Count, Converter={StaticResource GreaterThanToBooleanConverter}, ConverterParameter=36}" Value="True">
+                                            <Setter Property="Rows" Value="4" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Grid.Resources>
+                            <ItemsControl ItemsSource="{Binding ToolCalls}" IsEnabled="{Binding Options.IsToolCallsEnabled}" FlowDirection="RightToLeft" IsHitTestVisible="False" Focusable="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <ToggleButton Height="30" Style="{StaticResource ToggleButtonEmpty}" Focusable="False" />
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <UniformGrid Style="{StaticResource ToolGridStyle}" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                            </ItemsControl>
                             <ItemsControl ItemsSource="{Binding ToolCalls}" IsEnabled="{Binding Options.IsToolCallsEnabled}">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
@@ -113,7 +134,7 @@
                                 </ItemsControl.ItemTemplate>
                                 <ItemsControl.ItemsPanel>
                                     <ItemsPanelTemplate>
-                                        <UniformGrid Rows="2" />
+                                        <UniformGrid Style="{StaticResource ToolGridStyle}" />
                                     </ItemsPanelTemplate>
                                 </ItemsControl.ItemsPanel>
                             </ItemsControl>
@@ -176,33 +197,17 @@
                     </StackPanel>
                 </TabItem.Header>
                 <DockPanel Margin="0,4,0,8">
-
+                    <CommonControls:SliderControl DockPanel.Dock="Top" Text="{CommonControls:Localize MaxLength}" Value="{Binding Options.MaxLength}" Maximum="{Binding Pipeline.LanguageModel.DefaultOptions.MaxLength}" TickFrequency="1024" />
                     <UniformGrid DockPanel.Dock="Top" Columns="2" Margin="0,4,0,0">
-                        <CommonControls:SliderControl Text="{CommonControls:Localize Beams}" Value="{Binding Options.Beams}" Minimum="1" Maximum="20" TickFrequency="1" Visibility="{Binding IsLlamaCppPipeline, Converter={StaticResource InverseBooleanToVisibilityConverter}}" />
                         <CommonControls:SliderControl Text="{CommonControls:Localize Temperature}" Value="{Binding Options.Temperature}" Minimum="0.1" Maximum="5" TickFrequency="0.01" ValueFormat="N2" IsEnabled="{Binding Options.IsSamplingEnabled}"/>
-                        <CommonControls:SliderControl Text="{CommonControls:Localize TopK}" Value="{Binding Options.TopK}" Minimum="1" Maximum="100" TickFrequency="1" IsEnabled="{Binding Options.IsSamplingEnabled}" />
+                        <CommonControls:SliderControl Text="{CommonControls:Localize TopK}" Value="{Binding Options.TopK}" Minimum="0" Maximum="100" TickFrequency="1" IsEnabled="{Binding Options.IsSamplingEnabled}" />
                         <CommonControls:SliderControl Text="{CommonControls:Localize TopP}" Value="{Binding Options.TopP}" Minimum="0.01" Maximum="1" TickFrequency="0.01" ValueFormat="N2" IsEnabled="{Binding Options.IsSamplingEnabled}"/>
-                        <CommonControls:SliderControl Text="{CommonControls:Localize TopH}" Value="{Binding Options.TopH}" Minimum="0.01" Maximum="1" TickFrequency="0.01" ValueFormat="N2" IsEnabled="{Binding Options.IsSamplingEnabled}" Visibility="{Binding IsLlamaCppPipeline, Converter={StaticResource InverseBooleanToVisibilityConverter}}"/>
                         <CommonControls:SliderControl Text="{CommonControls:Localize TypicalP}" Value="{Binding Options.TypicalP}" Minimum="0.01" Maximum="1" TickFrequency="0.01" ValueFormat="N2" IsEnabled="{Binding Options.IsSamplingEnabled}"/>
-                        <CommonControls:SliderControl Text="{CommonControls:Localize LengthPenalty}" Value="{Binding Options.LengthPenalty}" Minimum="-5" Maximum="5" TickFrequency="0.05" ValueFormat="N2" Visibility="{Binding IsLlamaCppPipeline, Converter={StaticResource InverseBooleanToVisibilityConverter}}" />
+                        <CommonControls:SliderControl Text="{CommonControls:Localize MinP}" Value="{Binding Options.MinP}" Minimum="0" Maximum="1" TickFrequency="0.01" ValueFormat="N2" IsEnabled="{Binding Options.IsSamplingEnabled}"/>
                         <CommonControls:SliderControl Text="{CommonControls:Localize RepetitionPenalty}" Value="{Binding Options.RepetitionPenalty}" Minimum="0.05" Maximum="5" TickFrequency="0.05" ValueFormat="N2" />
-                        <CommonControls:SliderControl Text="{CommonControls:Localize NoRepeatNgrams}" Value="{Binding Options.NoRepeatNgramSize}" Minimum="0" Maximum="10" TickFrequency="1" ValueFormat="N0" Visibility="{Binding IsLlamaCppPipeline, Converter={StaticResource InverseBooleanToVisibilityConverter}}" />
+                        <CommonControls:SliderControl Text="{CommonControls:Localize PresencePenalty}" Value="{Binding Options.PresencePenalty}" Minimum="0" Maximum="2" TickFrequency="0.05" ValueFormat="N2" />
                         <CheckBox Content="{CommonControls:Localize SamplingEnabled}" IsChecked="{Binding Options.IsSamplingEnabled}" Margin="4,13,0,0" FontStyle="Italic" FontSize="11" Opacity=".9"/>
                     </UniformGrid>
-
-                    <UniformGrid DockPanel.Dock="Top" Columns="2" Visibility="{Binding IsLlamaCppPipeline, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
-                        <StackPanel>
-                            <TextBlock Text="{CommonControls:Localize KVCache}" Style="{StaticResource FieldTextBlockStyle}" />
-                            <ComboBox ItemsSource="{Binding Source={StaticResource CacheType}}" SelectedItem="{Binding Options.CacheType}" Style="{StaticResource EnumComboBox}" />
-                        </StackPanel>
-                    </UniformGrid>
-
-                    <Grid DockPanel.Dock="Bottom" Visibility="{Binding Options.Beams, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=1}">
-                        <TextBlock FontSize="11" Foreground="{StaticResource WarningColour}" TextAlignment="Center" Opacity=".8" Margin="0,10,0,0" >
-                            <Run Text="{CommonControls:Localize Note, Append=:}" FontWeight="SemiBold" />
-                            <Run Text="{CommonControls:Localize BeamResultsMessage}"/>
-                        </TextBlock>
-                    </Grid>
 
                     <!--System Prompt-->
                     <DockPanel>

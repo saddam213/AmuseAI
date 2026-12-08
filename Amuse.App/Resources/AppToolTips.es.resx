@@ -292,10 +292,19 @@
     <value>Hilos de CPU usados para las capas en la memoria del sistema; 0 para el valor predeterminado.</value>
   </data>
   <data name="ToolTip_ContextSize" xml:space="preserve">
-    <value>Tokens reservados para la conversación y la respuesta; los valores más altos usan más memoria.</value>
+    <value>Tokens máximos para la conversación y la respuesta; 0 usa el máximo del modelo. La memoria se ocupa a medida que crece la conversación.</value>
+  </data>
+  <data name="ToolTip_InitialContextSize" xml:space="preserve">
+    <value>Tokens reservados al cargar el modelo, mínimo 2048. El contexto se amplía desde este tamaño a medida que crece la conversación, hasta el tamaño de contexto.</value>
+  </data>
+  <data name="ToolTip_ContextGrowthSize" xml:space="preserve">
+    <value>Tokens que se añaden al contexto cada vez que la conversación necesita más, mínimo 2048. Los valores más bajos usan menos memoria pero amplían con más frecuencia.</value>
   </data>
   <data name="ToolTip_CacheOffload" xml:space="preserve">
     <value>Mantiene la caché de la conversación (clave/valor) en la memoria de la GPU</value>
+  </data>
+  <data name="ToolTip_CacheType" xml:space="preserve">
+    <value>El tipo en que se guarda la caché de la conversación (clave/valor). Q8_0 y Q4_0 usan menos memoria con algo menos de calidad y requieren Flash Attention. El valor predeterminado es Float16.</value>
   </data>
   <data name="ToolTip_BackendReady" xml:space="preserve">
     <value>El entorno del backend está instalado y listo para usar.</value>
@@ -511,7 +520,7 @@
     <value>Guardar las opciones como preajuste</value>
   </data>
   <data name="ToolTip_PresetDelete" xml:space="preserve">
-    <value>Eliminar el preajuste seleccionado</value>
+    <value>Eliminar el preajuste seleccionado o restablecer "Último uso" a la configuración predeterminada del modelo</value>
   </data>
   <data name="ToolTip_PresetName" xml:space="preserve">
     <value>El nombre del preajuste, el nombre de un preajuste existente lo reemplaza</value>
@@ -545,5 +554,68 @@
   </data>
   <data name="ToolTip_BlockedFileTypes" xml:space="preserve">
     <value>Tipos de archivo que el botón Abrir de un archivo guardado no abrirá, separados por comas</value>
+  </data>
+  <data name="ToolTip_PromptRandom" xml:space="preserve">
+    <value>Hacer que el modelo de lenguaje invente un prompt nuevo, distinto de los que inventó antes</value>
+  </data>
+  <data name="ToolTip_PromptUnload" xml:space="preserve">
+    <value>Liberar el modelo de lenguaje cuando se cierra Prompt Studio, para que el modelo de imagen disponga de toda la memoria del dispositivo. Un modelo que ya estaba cargado permanece cargado.</value>
+  </data>
+  <data name="ToolTip_PromptEnhanceRun" xml:space="preserve">
+    <value>Reescribir el prompt en el modo seleccionado, conservando su sujeto. Sin prompt, las imágenes de referencia se describen como uno solo</value>
+  </data>
+  <data name="ToolTip_PromptVariations" xml:space="preserve">
+    <value>Escribir varios prompts distintos con el mismo sujeto</value>
+  </data>
+  <data name="ToolTip_PromptLayoutGenerate" xml:space="preserve">
+    <value>Hacer que el modelo de lenguaje planifique los elementos y sus cuadros a partir de la descripción</value>
+  </data>
+  <data name="ToolTip_PromptLayoutRemove" xml:space="preserve">
+    <value>Quitar el elemento seleccionado</value>
+  </data>
+  <data name="ToolTip_PromptLayoutClear" xml:space="preserve">
+    <value>Quitar todos los elementos</value>
+  </data>
+  <data name="ToolTip_PromptLayoutAdd" xml:space="preserve">
+    <value>Agregar un elemento en el centro del lienzo</value>
+  </data>
+  <data name="ToolTip_PromptLanguageModel" xml:space="preserve">
+    <value>El modelo de lenguaje que mejora prompts, escribe variaciones y planifica diseños. Se carga la primera vez que se usa</value>
+  </data>
+  <data name="ToolTip_PromptLanguageDevice" xml:space="preserve">
+    <value>El dispositivo en el que se ejecuta el modelo de lenguaje. Se usa el dispositivo del modelo de imagen hasta que elija uno, y la CPU cuando el dispositivo no tiene suficiente memoria libre</value>
+  </data>
+  <data name="ToolTip_PromptStudio" xml:space="preserve">
+    <value>Prompt Studio: mejore el prompt, o escriba uno nuevo, con un modelo de lenguaje</value>
+  </data>
+  <data name="ToolTip_PromptArtStyle" xml:space="preserve">
+    <value>El estilo artístico en el que se escribe el prompt. Con Cualquiera, un prompt aleatorio en modo Creativo recibe un estilo aleatorio</value>
+  </data>
+  <data name="ToolTip_PromptImages" xml:space="preserve">
+    <value>Imágenes y audio que recibe el modelo de lenguaje al escribir el prompt. Sin prompt, Mejorar describe las imágenes como uno solo</value>
+  </data>
+  <data name="ToolTip_PromptEnhanceClear" xml:space="preserve">
+    <value>Borrar la lista de prompts</value>
+  </data>
+  <data name="ToolTip_PromptStructure" xml:space="preserve">
+    <value>El prompt estructurado que se escribe. Se selecciona aquel con el que se entrenó el modelo cargado; elija otro para usarlo con cualquier modelo</value>
+  </data>
+  <data name="ToolTip_PromptResolution" xml:space="preserve">
+    <value>El tamaño con el que genera la vista; Usar prompt lo establece en la vista</value>
+  </data>
+  <data name="ToolTip_PromptProfile" xml:space="preserve">
+    <value>La plantilla con la que se escriben los prompts: la forma con la que se entrenó el modelo. Se selecciona la del modelo cargado, o lenguaje natural cuando no tiene ninguna; elija otra para probar sus prompts con este modelo</value>
+  </data>
+  <data name="ToolTip_PromptReset" xml:space="preserve">
+    <value>Restablecer las opciones a los valores predeterminados del modelo cargado</value>
+  </data>
+  <data name="ToolTip_PromptReferenceModel" xml:space="preserve">
+    <value>Las imágenes que Usar prompt entrega a la vista como imágenes de entrada, en este orden</value>
+  </data>
+  <data name="ToolTip_PromptReferenceCopy" xml:space="preserve">
+    <value>Agregar esta imagen a la otra lista de entradas; allí se recorta por separado</value>
+  </data>
+  <data name="ToolTip_PromptReferenceCrop" xml:space="preserve">
+    <value>Recortar esta entrada; el recorte se hace a partir de la imagen o el audio tal como se agregó</value>
   </data>
 </root>

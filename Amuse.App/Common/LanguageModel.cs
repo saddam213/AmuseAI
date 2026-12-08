@@ -105,6 +105,12 @@ namespace Amuse.App.Common
             set { SetProperty(ref _defaultOptions, value); }
         }
 
+        /// <summary>
+        /// Gets the smallest initial context size the model loads with, the MinLength of its default options.
+        /// </summary>
+        [JsonIgnore]
+        public int MinimumContextSize => _defaultOptions?.MinLength ?? 0;
+
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public bool IsDefault
         {

@@ -31,14 +31,14 @@ namespace Amuse.App
         private readonly static Dictionary<string, string> ProgressMessages = new Dictionary<string, string>()
         {
             {"Initialize",  nameof(AppDefault.ProgressInitialize) },
+            {"Components",  nameof(AppDefault.ProgressComponents) },
             {"TextEncoder", nameof(AppDefault.ProgressTextEncoder) },
             {"Transformer", nameof(AppDefault.ProgressTransformer) },
             {"Step",        nameof(AppDefault.ProgressStep) },
             {"Encoder",     nameof(AppDefault.ProgressEncoder) },
             {"AutoEncoder", nameof(AppDefault.ProgressAutoEncoder) },
             {"Complete",    nameof(AppDefault.ProgressComplete) },
-            {"Upscaling",   nameof(AppDefault.ProgressUpscaling) },
-            {"Chunk",       nameof(AppDefault.ProgressChunk) }
+            {"Upscaling",   nameof(AppDefault.ProgressUpscaling) }
         };
     }
 }

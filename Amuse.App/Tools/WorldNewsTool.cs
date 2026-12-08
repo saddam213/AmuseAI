@@ -1,5 +1,4 @@
 ﻿using Amuse.App.Resources;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
@@ -86,26 +85,19 @@ namespace Amuse.App.Tools
         /// <param name="cancellationToken">The cancellation token.</param>
         public override async Task<string> ExecuteAsync(ToolCall call, CancellationToken cancellationToken = default)
         {
-            try
+            await CheckExternalAccess();
+            var count = call.GetArgumentOrDefault("count", 5);
+            var source = call.GetArgumentOrDefault("source", "all");
+            var feeds = source switch
             {
-                await CheckExternalAccess();
-                var count = call.GetArgumentOrDefault("count", 5);
-                var source = call.GetArgumentOrDefault("source", "all");
-                var feeds = source switch
-                {
-                    "sky_news" => _newsFeeds.Where(x => x.Source == "Sky News"),
-                    "bbc_news" => _newsFeeds.Where(x => x.Source == "BBC News"),
-                    "the_guardian" => _newsFeeds.Where(x => x.Source == "The Guardian"),
-                    _ => _newsFeeds
-                };
+                "sky_news" => _newsFeeds.Where(x => x.Source == "Sky News"),
+                "bbc_news" => _newsFeeds.Where(x => x.Source == "BBC News"),
+                "the_guardian" => _newsFeeds.Where(x => x.Source == "The Guardian"),
+                _ => _newsFeeds
+            };
 
-                var results = await GetFeedsAsync(feeds, count, cancellationToken);
-                return SuccessResult(results);
-            }
-            catch (Exception ex)
-            {
-                return ErrorResult(ex);
-            }
+            var results = await GetFeedsAsync(feeds, count, cancellationToken);
+            return SuccessResult(results);
         }
     }
 }

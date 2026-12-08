@@ -406,8 +406,9 @@ namespace Amuse.App.Controls
             if (_selectedDevice is null || _selectedModel is null || Settings is null)
                 return;
 
-            var contextSize = _selectedExecutionOptions?.ContextSize ?? ExecutionOptionsModel.DefaultContextSize;
-            var memorySize = _selectedCheckpoint?.GetMemorySize(Settings, Settings.DirectoryLangaugeModel, contextSize);
+            var contextSize = LanguageMemorySize.GetInitialContextSize(_selectedExecutionOptions, _selectedModel.MinimumContextSize);
+            var cacheType = _selectedExecutionOptions?.CacheType ?? DataType.Default;
+            var memorySize = _selectedCheckpoint?.GetMemorySize(Settings, Settings.DirectoryLangaugeModel, contextSize, cacheType);
             MemoryModes[0].DetectedMode = memorySize is null
                 ? Extensions.ResolveMemoryMode(_selectedCheckpoint?.MemorySize ?? _selectedModel.MemorySize, _selectedDevice.MemoryGB)
                 : Extensions.ResolveMemoryMode(memorySize.ModelSize, memorySize.CacheSize, _selectedDevice.MemoryGB);

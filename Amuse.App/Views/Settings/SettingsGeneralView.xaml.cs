@@ -29,6 +29,7 @@ namespace Amuse.App.Views
             MoveModelDirectoryCommand = new AsyncRelayCommand(MoveModelDirectoryAsync);
             ModelSearchFoldersCommand = new AsyncRelayCommand(ModelSearchFoldersAsync);
             MoveHistoryDirectoryCommand = new AsyncRelayCommand(MoveHistoryDirectoryAsync);
+            MoveWorkspaceDirectoryCommand = new AsyncRelayCommand(MoveWorkspaceDirectoryAsync);
             MoveTempDirectoryCommand = new AsyncRelayCommand(MoveTempDirectoryAsync);
             OpenDirectoryCommand = new AsyncRelayCommand<string>(OpenDirectoryAsync);
             ResetDialogsCommand = new AsyncRelayCommand(ResetDialogsAsync);
@@ -41,6 +42,7 @@ namespace Amuse.App.Views
         public AsyncRelayCommand MoveModelDirectoryCommand { get; }
         public AsyncRelayCommand ModelSearchFoldersCommand { get; }
         public AsyncRelayCommand MoveHistoryDirectoryCommand { get; }
+        public AsyncRelayCommand MoveWorkspaceDirectoryCommand { get; }
         public AsyncRelayCommand MoveTempDirectoryCommand { get; }
         public AsyncRelayCommand<string> OpenDirectoryCommand { get; }
         public AsyncRelayCommand ResetDialogsCommand { get; }
@@ -136,6 +138,21 @@ namespace Amuse.App.Views
                 Settings.SetHistoryDirectory(moveDialog.DestinationDirectory);
                 await HistoryService.InitializeAsync();
                 Settings.NotifyPropertyChanged(nameof(Settings.DirectoryHistory));
+                await SaveAsync();
+            }
+        }
+
+
+        /// <summary>
+        /// Moves the workspace folder, the files tools saved move with it.
+        /// </summary>
+        private async Task MoveWorkspaceDirectoryAsync()
+        {
+            var moveDialog = DialogService.GetDialog<MoveFolderDialog>();
+            if (await moveDialog.ShowDialogAsync(Settings.DirectoryWorkspace, "Workspace", AppDefault.Workspace))
+            {
+                Settings.SetWorkspaceDirectory(moveDialog.DestinationDirectory);
+                Settings.NotifyPropertyChanged(nameof(Settings.DirectoryWorkspace));
                 await SaveAsync();
             }
         }

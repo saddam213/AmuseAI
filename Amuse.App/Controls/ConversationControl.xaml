@@ -70,7 +70,7 @@
                     <!--Text Info-->
                     <Grid>
                         <StackPanel Margin="10,0,10,0" VerticalAlignment="Center">
-                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" >
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Background="Transparent" ToolTip="{Binding ContextToolTip, Mode=OneWay}" ToolTipService.InitialShowDelay="200">
                                 <TextBlock Text="{CommonControls:Localize Tokens, Append=:}" Margin="0,0,3,0" Opacity=".7" VerticalAlignment="Center" FontStyle="Italic" FontSize="11" />
                                 <TextBlock Text="{Binding TokenCount, Mode=OneWay, FallbackValue=0}" />
                             </StackPanel>
@@ -121,24 +121,24 @@
                             SizeFalse="11"
                             ColorTrue="{StaticResource ToggleIconOnColour}"
                             ColorFalse="{StaticResource ToggleIconOffColour}"
-                            ToolTipTrue="{CommonControls:Localize ToolTip_Text_ThinkingHide}"
-                            ToolTipFalse="{CommonControls:Localize ToolTip_Text_ThinkingShow}"
-                            ToolTipPlacement="Top"
-                            ToolTipInitialDelay="600"
-                            IsChecked="{Binding IsThinkingVisible, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"/>
-                        <CommonControls:ToggleButton
-                            Width="30"
-                            IconTrue="f06e"
-                            IconFalse="f070"
-                            SizeTrue="11"
-                            SizeFalse="11"
-                            ColorTrue="{StaticResource ToggleIconOnColour}"
-                            ColorFalse="{StaticResource ToggleIconOffColour}"
                             ToolTipTrue="{CommonControls:Localize ToolTip_Text_ThinkingPanelHide}"
                             ToolTipFalse="{CommonControls:Localize ToolTip_Text_ThinkingPanelShow}"
                             ToolTipPlacement="Top"
                             ToolTipInitialDelay="600"
                             IsChecked="{Binding IsThinkingPanelVisible, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"/>
+                        <CommonControls:ToggleButton
+                            Width="30"
+                            IconTrue="e687"
+                            IconFalse="e687"
+                            SizeTrue="11"
+                            SizeFalse="11"
+                            ColorTrue="{StaticResource ToggleIconOnColour}"
+                            ColorFalse="{StaticResource ToggleIconOffColour}"
+                            ToolTipTrue="{CommonControls:Localize ToolTip_Text_ThinkingHide}"
+                            ToolTipFalse="{CommonControls:Localize ToolTip_Text_ThinkingShow}"
+                            ToolTipPlacement="Top"
+                            ToolTipInitialDelay="600"
+                            IsChecked="{Binding IsThinkingVisible, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"/>
 
                         <TextBlock />
                         <CommonControls:IconButton
