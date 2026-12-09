@@ -1,8 +1,8 @@
 # Converse, Instruct and Image to Text
 
-[![Language models in Amuse](../images/text/video-06-thumbnail.jpg)](https://youtu.be/WjVUGpldI_w)
+[![Language models in Amuse](../images/text/video-06-thumbnail.jpg)](https://youtu.be/KmGVuBM21j4)
 
-*Video: Language models in Amuse (Converse starts at 0:19, Instruct at 1:32, Image to Text at 2:25).*
+*Video: Language models in Amuse (Converse starts at 0:19, Instruct at 1:35, Image to Text at 2:28).*
 
 Amuse runs language models, the kind of AI you chat with, entirely on your own PC. There are three ways to use them, all under the **Text** tab:
 
@@ -16,10 +16,12 @@ Amuse runs language models, the kind of AI you chat with, entirely on your own P
 
 | Model | Memory | Notes |
 |---|---|---|
-| **Qwen 3.5 4B** | 4–6 GB | Small and fast; understands text and images. Used in the video. |
-| **Gemma4 E2B / E4B IT** | 4–9 GB | Also accepts audio as context. |
-| **Qwen 3.5 9B**, **Gemma4 12B IT** | 7–14 GB | Better answers, still fast on most cards. |
-| **Qwen 3.6 / 3.8 27B**, **Gemma4 26B / 31B** | 16–35 GB | The most capable models. |
+| **Qwen 3.5 - 4B** | 4–6 GB | Small and fast; understands text and images. Used in the video. |
+| **Gemma 4 - E2B / E4B** | 4–9 GB | Also accepts audio as context. |
+| **Qwen 3.5 - 9B**, **Gemma 4 - 12B**, **Granite 4.2 - 8B** | 7–14 GB | Better answers, still fast on most cards. |
+| **Qwen 3.6 / 3.8 - 27B**, **Qwen 4 - 35B A3B**, **Gemma 4 - 26B A4B / 31B**, **GPT-OSS - 20B** | 16–35 GB | The most capable models for most graphics cards. |
+
+Amuse 4.2 also lists Granite 4.2, Nemotron 3.5, LFM3, GPT-OSS, Muse Glimmer, Inkling 2 Mini and Mistral 4 Small. The **Models** page shows the memory each one needs. [Choosing a language model](choosing-a-language-model.md) lists them all. [Context and memory](context-and-memory.md) explains what happens as a conversation grows.
 
 ---
 
@@ -43,6 +45,10 @@ The answer streams in as it's written. Ask follow-up questions, and the model re
 | **Branch** | Start a copy of the conversation, keeping the original. |
 | **Clear** (bin) | Start a new conversation. |
 
+Hover over a code block in an answer to **copy** it or **save** it as a file.
+
+While the model works, the progress bar shows how much of its **context** (its working memory for the conversation) is in use. The context starts small and grows as the conversation gets longer. If it no longer fits in your graphics card's memory, the bar says the cache has moved to system memory, and answers get slower; start a new conversation or pick a smaller model. The starting size, the growth step and the cache type are under the cog next to **Memory** (**Initial Context Size**, **Context Growth**, **Cache Type**).
+
 Every conversation is saved to your **history**. Drag it from history back onto the conversation to carry on later.
 
 ### Options
@@ -50,12 +56,12 @@ Every conversation is saved to your **history**. Drag it from history back onto 
 | Option | What it does |
 |---|---|
 | **Seed** | Random gives a different answer each time; a fixed number repeats it. |
-| **Max Length** | The longest answer the model may write, in tokens. |
+| **Presets** | Save these options, and the tools you picked, under a name. **Last Used** remembers them for each model; the bin button resets Last Used to the model's defaults. |
 | **Tool Calls Enabled** | Lets the model use the tools you switch on below (see [Tool calls](tool-calls.md)). |
 | **Thinking Enabled** | Lets models that support it reason step by step before answering. Slower, but better for hard questions. |
 | **Conversation Context** | Documents, images or audio for the model to use (see [Context](#context-documents-images-and-audio)). |
 
-The **Advanced** tab has the sampling settings (**Temperature**, **TopK**, **TopP**, **Repetition Penalty**, **Sampling Enabled**) and a **System Prompt**, which sets how the model should behave throughout the conversation, for example "You are a helpful travel guide. Keep answers short."
+The **Advanced** tab has **Max Length** (the longest answer the model may write, in tokens), the sampling settings (**Temperature**, **TopK**, **TopP**, **MinP**, **Repetition Penalty**, **Presence Penalty**, **Sampling Enabled**) and a **System Prompt**, which sets how the model should behave throughout the conversation, for example "You are a helpful travel guide. Keep answers short."
 
 ---
 
@@ -83,7 +89,7 @@ Give the model something to work from in **Conversation Context** (Converse) or 
 |---|---|
 | **Import Document** | Text, Markdown, JSON, CSV, PDF, Word (.docx) or RTF files. |
 | **Import Image** / camera | Images, for models that can see (such as Qwen 3.5). |
-| **Import Audio** / microphone | Audio, for models that can hear (Gemma4 E2B and E4B). |
+| **Import Audio** / microphone | Audio, for models that can hear (Gemma 4 - E2B and E4B). |
 
 The button with the red **✕** clears the list. In Converse, attachments are sent once and then locked for the rest of the conversation; in Instruct they're sent with every task.
 

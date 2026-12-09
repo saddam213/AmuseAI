@@ -22,7 +22,7 @@ Amuse runs models on your graphics card through **backends**:
 | StableDiffusion.cpp | Images and video | CUDA or Vulkan | ROCm or Vulkan | Vulkan |
 | Audio.cpp | Music, speech and transcription | CUDA or Vulkan | Vulkan | Vulkan |
 | Llama.cpp | Language models (chat, instruct, image to text) | CUDA or Vulkan | ROCm or Vulkan | Vulkan |
-| ONNX Runtime | Upscalers, extractors and interpolation | DirectML | DirectML | DirectML |
+| Vision.cpp | Extractors and video interpolation | Vulkan | Vulkan | Vulkan |
 
 You don't need to install any of these yourself. Amuse downloads the right one for your hardware the first time it starts (see [First run](first-run.md)).
 
@@ -35,7 +35,7 @@ You don't need to install any of these yourself. Amuse downloads the right one f
 ## Download and install
 
 1. Go to the **[Amuse releases page](https://github.com/TensorStack-AI/AmuseAI/releases/latest)**.
-2. Under **Assets**, download the Amuse installer, **Amuse_v4.0.0.exe**.
+2. Under **Assets**, download the Amuse installer, **Amuse_v4.2.0.exe**.
 3. Run the installer and follow the prompts.
 4. Start **Amuse** from the Start menu.
 
@@ -48,7 +48,8 @@ The first time Amuse starts, the setup window opens. Continue with **[First run]
 | Settings and logs | `%LOCALAPPDATA%\Amuse` | No |
 | Models | Chosen in the setup window | Yes: **Settings → General → Model Folder** |
 | History (everything you create) | `%LOCALAPPDATA%\Amuse\History` | Yes: **Settings → General** |
-| Temporary files | `%LOCALAPPDATA%\Amuse\Temp` | Yes: **Settings → General** |
+| Workspace (files that language model tools save) | `%LOCALAPPDATA%\Amuse\Workspace` | Yes: **Settings → General** |
+| Temporary files (deleted when Amuse closes) | `%LOCALAPPDATA%\Amuse\Temp` | Yes: **Settings → General** |
 
 Models are the biggest files by far: a single image model is usually 4 to 20 GB, and video models can be larger. Choose a model folder on a drive with plenty of space.
 

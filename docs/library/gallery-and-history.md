@@ -1,6 +1,6 @@
 # Gallery, history and drag and drop
 
-[![Gallery, history and models](../images/library/video-07-thumbnail.jpg)](https://youtu.be/uREEwfhETzA)
+[![Gallery, history and models](../images/library/video-07-thumbnail.jpg)](https://youtu.be/pNuyo2gnu_Q)
 
 *Video: Gallery, history and models (the Gallery starts at 0:15, the history strip at 1:17).*
 
@@ -19,7 +19,8 @@ Click an item to see it on the right, with everything needed to make it again:
 - the **model**, LoRA and ControlNet used,
 - the **prompt** and negative prompt,
 - the **seed**, sampler, steps, guidance and strength,
-- the size (and frame rate, frames or duration for video and audio),
+- the size and format (and frame rate, frames or duration for video and audio),
+- the input files, and for text items the question that was asked and its sampling settings,
 - upscale and extract settings, if used,
 - when it was made, and links to the **file** and its settings file. Click the file name to open the folder that contains it.
 
@@ -30,7 +31,7 @@ Click an item to see it on the right, with everything needed to make it again:
 | **Search** | Items whose prompt contains the words you type. |
 | **Media Type** | Images, videos, audio or text. |
 | **Model** | Items made with one model. |
-| **Process Type** | Items made with one tool, for example TextToImage or ImageToVideo. |
+| **Process Type** | Items made with one tool, for example Text ➔ Image or Image ➔ Video. |
 
 Filters combine, so you can show, for example, only videos made with MiniMax H3. The red **✕** clears them all. The bottom left shows how many items match.
 

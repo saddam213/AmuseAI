@@ -48,7 +48,7 @@ You can drag text files or text from other apps into the prompt box. When **Guid
 | **Sampler** | The method used to remove noise at each step. Each model lists the samplers that suit it; the default is usually best. |
 | **Steps** | How many refinement steps to run. More steps can add detail but take longer. Distilled models such as FLUX.2 Klein need only about 4. |
 | **Guidance** | How closely the image follows the prompt. Distilled models use 1; base models often use 3 to 7. |
-| **Presets** | Reserved for saved option sets. |
+| **Presets** | Save the options under a name and switch back in one click. **Last Used** remembers your settings for each model; the bin button deletes a preset, or resets Last Used to the model's defaults. |
 
 Every model starts with its recommended **Steps**, **Guidance**, **Sampler** and **Resolution**, so in most cases you only need to write a prompt.
 

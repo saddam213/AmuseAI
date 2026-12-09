@@ -1,6 +1,6 @@
 # Settings
 
-[![A tour of Settings](images/settings/video-09-thumbnail.jpg)](https://youtu.be/e7Alr-Sq0vs)
+[![A tour of Settings](images/settings/video-09-thumbnail.jpg)](https://youtu.be/XGgJm9Uc2vk)
 
 *Video: A tour of Settings.*
 
@@ -25,7 +25,7 @@ Click the **gear** at the top right of the window to open Settings. The pages ar
 
 | Setting | What it does |
 |---|---|
-| **Temp Directory** | Where temporary files go while Amuse works. **Move** moves it to another drive. |
+| **Temp Directory** | Where temporary files go while Amuse works. **Move** moves it to another drive. Everything in this folder is deleted when Amuse closes, so keep it a folder that only Amuse uses. |
 | **Check For Updates** | Checks for a new version each time Amuse starts. A **New Version!** link appears at the top of the window when one is available. |
 | **Log Directory** | Opens the folder with Amuse's log files, useful when reporting a problem. |
 | **Reset Dialogs** | Brings back every message you told Amuse not to show again, including the tool permission prompts. |
@@ -39,6 +39,12 @@ Click the **gear** at the top right of the window to open Settings. The pages ar
 | **Max Items** | How many items the history strip shows. |
 | **Add Recent Items** | Also lists files you open in a tool, so they're easy to reuse. |
 | **Sort by Last Used** | Moves an item to the front of the strip when you use it again. |
+
+### Workspace
+
+| Setting | What it does |
+|---|---|
+| **Directory** | Where language model tools save the files they create (**File Write**), and where they look for a file named without a folder. **Open** opens the folder; **Move** moves it. |
 
 ### Appearance
 
@@ -56,9 +62,9 @@ Some models need you to sign in and accept a licence before you can download the
 |---|---|
 | **HuggingFace Access Token** | Gated models on Hugging Face. |
 | **Civitai Access Token** | Models on Civitai that need an account. |
-| **Tavily Access Token** / **SearchApi Access Token** | Better results from the **Web Search** and **Web Page** tools (without a token, Web Search uses DuckDuckGo). |
+| **Tavily Access Token** | Better results from the **Web Search** and **Web Page** tools (without a token, Web Search uses DuckDuckGo). |
 
-Tokens are saved in your Amuse settings on your PC.
+Each token has a link to the page where you create one. Tokens are saved in your Amuse settings on your PC, encrypted for your Windows user, so they can't be read by another user or copied to another PC.
 
 ### Experimental
 
@@ -110,6 +116,7 @@ Controls what language models are allowed to do with [tool calls](text/tool-call
 | **Enable External Tools** | Allow tools that use online services without asking. |
 | **Enable Dangerous Tools** | Allow tools that read files or run MCP tools without asking. |
 | **Enable Execute Tools** | Allow starting programs and opening links without asking. |
+| **Blocked File Types** | File types that are never opened from a file card in the chat, such as programs and scripts. |
 
 **MCP Servers** adds tools from Model Context Protocol servers. **Add Server** connects a local command (such as `npx` or `uvx`) or a remote URL; **Import JSON** pastes a configuration from a server's instructions. Two examples are included and switched off: **DeepWiki** (reads GitHub repository documentation) and **Everything** (a test server, needs Node.js). Tick a server to connect it; its tools then appear as a plug icon in the tool grid.
 
