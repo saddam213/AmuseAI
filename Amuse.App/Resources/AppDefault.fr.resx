@@ -2843,4 +2843,16 @@ Chargé : {1}
   <data name="PromptProfile_SenseNova" xml:space="preserve">
     <value>SenseNova</value>
   </data>
+  <data name="AccessTokenGetOne" xml:space="preserve">
+    <value>Obtenez-en un sur</value>
+  </data>
+  <data name="AccessTokenDescription_HuggingFace" xml:space="preserve">
+    <value>Téléchargements plus rapides, limites de débit plus élevées et modèles à accès restreint de Hugging Face.</value>
+  </data>
+  <data name="AccessTokenDescription_Civitai" xml:space="preserve">
+    <value>Télécharge les modèles de Civitai qui nécessitent un compte.</value>
+  </data>
+  <data name="AccessTokenDescription_Tavily" xml:space="preserve">
+    <value>Recherche web et lecture de pages pour les outils Web Search et Web Page.</value>
+  </data>
 </root>

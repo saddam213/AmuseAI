@@ -2843,4 +2843,16 @@ npx로 시작하는 서버에는 Node.js가, uvx로 시작하는 서버에는 uv
   <data name="PromptProfile_SenseNova" xml:space="preserve">
     <value>SenseNova</value>
   </data>
+  <data name="AccessTokenGetOne" xml:space="preserve">
+    <value>발급 받기:</value>
+  </data>
+  <data name="AccessTokenDescription_HuggingFace" xml:space="preserve">
+    <value>Hugging Face에서 더 빠른 다운로드, 더 높은 요청 한도, 접근 제한 모델을 사용할 수 있습니다.</value>
+  </data>
+  <data name="AccessTokenDescription_Civitai" xml:space="preserve">
+    <value>계정이 필요한 Civitai 모델을 다운로드합니다.</value>
+  </data>
+  <data name="AccessTokenDescription_Tavily" xml:space="preserve">
+    <value>Web Search 및 Web Page 도구를 위한 웹 검색과 페이지 읽기.</value>
+  </data>
 </root>

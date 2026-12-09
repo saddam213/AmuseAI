@@ -2843,4 +2843,16 @@
   <data name="PromptProfile_SenseNova" xml:space="preserve">
     <value>SenseNova</value>
   </data>
+  <data name="AccessTokenGetOne" xml:space="preserve">
+    <value>Получить можно на</value>
+  </data>
+  <data name="AccessTokenDescription_HuggingFace" xml:space="preserve">
+    <value>Более быстрые загрузки, более высокие лимиты запросов и модели с ограниченным доступом с Hugging Face.</value>
+  </data>
+  <data name="AccessTokenDescription_Civitai" xml:space="preserve">
+    <value>Загружает модели с Civitai, для которых нужна учётная запись.</value>
+  </data>
+  <data name="AccessTokenDescription_Tavily" xml:space="preserve">
+    <value>Веб-поиск и чтение страниц для инструментов Web Search и Web Page.</value>
+  </data>
 </root>

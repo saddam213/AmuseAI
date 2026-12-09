@@ -2843,4 +2843,16 @@
   <data name="PromptProfile_SenseNova" xml:space="preserve">
     <value>SenseNova</value>
   </data>
+  <data name="AccessTokenGetOne" xml:space="preserve">
+    <value>获取地址：</value>
+  </data>
+  <data name="AccessTokenDescription_HuggingFace" xml:space="preserve">
+    <value>更快的下载速度、更高的速率限制，以及 Hugging Face 的受限模型。</value>
+  </data>
+  <data name="AccessTokenDescription_Civitai" xml:space="preserve">
+    <value>下载需要账户的 Civitai 模型。</value>
+  </data>
+  <data name="AccessTokenDescription_Tavily" xml:space="preserve">
+    <value>为 Web Search 和 Web Page 工具提供网页搜索和页面读取。</value>
+  </data>
 </root>

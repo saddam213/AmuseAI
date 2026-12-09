@@ -2843,4 +2843,16 @@ Geladen: {1}
   <data name="PromptProfile_SenseNova" xml:space="preserve">
     <value>SenseNova</value>
   </data>
+  <data name="AccessTokenGetOne" xml:space="preserve">
+    <value>Erhältlich unter</value>
+  </data>
+  <data name="AccessTokenDescription_HuggingFace" xml:space="preserve">
+    <value>Schnellere Downloads, höhere Ratenlimits und zugangsbeschränkte Modelle von Hugging Face.</value>
+  </data>
+  <data name="AccessTokenDescription_Civitai" xml:space="preserve">
+    <value>Lädt Modelle von Civitai herunter, die ein Konto erfordern.</value>
+  </data>
+  <data name="AccessTokenDescription_Tavily" xml:space="preserve">
+    <value>Websuche und Seitenabruf für die Tools Web Search und Web Page.</value>
+  </data>
 </root>
