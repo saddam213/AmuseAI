@@ -50,11 +50,11 @@
       "Backend": "StableDiffusionCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 1198,
+      "Version": 1218,
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_sd-master-c7e2aaa-bin-win-vulkan-x64.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_sd-master-1f84309-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -67,12 +67,12 @@
       "Backend": "StableDiffusionCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 1198,
+      "Version": 1218,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_sd-master-c7e2aaa-bin-win-vulkan-x64.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_sd-master-1f84309-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -85,12 +85,12 @@
       "Backend": "StableDiffusionCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 1198,
+      "Version": 1218,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_sd-master-c7e2aaa-bin-win-vulkan-x64.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_sd-master-1f84309-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -103,13 +103,13 @@
       "Backend": "StableDiffusionCpp",
       "Environment": "cuda",
       "HostVersion": "CUDA",
-      "Version": 1198,
+      "Version": 1218,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
         "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_cudart-sd-bin-win-cu12-x64.zip",
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_sd-master-c7e2aaa-bin-win-cuda12-x64.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_sd-master-1f84309-bin-win-cuda12-x64.zip"
       ]
     },
     {
@@ -122,11 +122,11 @@
       "Backend": "StableDiffusionCpp",
       "Environment": "rocm",
       "HostVersion": "ROCM",
-      "Version": 1198,
+      "Version": 1218,
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_sd-master-c7e2aaa-bin-win-rocm-10.1.0-x64.zip",
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_sd-master-1f84309-bin-win-rocm-10.1.0-x64.zip",
         "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-multiarch-10.1.0.tar.gz"
       ]
     },
@@ -140,11 +140,11 @@
       "Backend": "AudioCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 97,
+      "Version": 98,
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_audio-v0.9.7-lib-windows-x64-vulkan-portable.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_audio-v0.9.8-lib-windows-x64-vulkan-portable.zip"
       ]
     },
     {
@@ -157,14 +157,14 @@
       "Backend": "AudioCpp",
       "Environment": "cuda-12",
       "HostVersion": "CUDA",
-      "Version": 97,
+      "Version": 98,
       "Status": "Create",
       "Variables": {
         "CUDA_DEVICE_ORDER": "PCI_BUS_ID"
       },
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_audio-v0.9.7-lib-windows-x64-cuda12.4.zip",
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_audio-v0.9.7-cudart-windows-x64-cuda12.4.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_audio-v0.9.8-lib-windows-x64-cuda12.4.zip",
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_audio-v0.9.8-cudart-windows-x64-cuda12.4.zip"
       ]
     },
     {
@@ -177,15 +177,15 @@
       "Backend": "AudioCpp",
       "Environment": "cuda-13",
       "HostVersion": "CUDA",
-      "Version": 97,
+      "Version": 98,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {
         "CUDA_DEVICE_ORDER": "PCI_BUS_ID"
       },
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_audio-v0.9.7-lib-windows-x64-cuda13.3.zip",
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_audio-v0.9.7-cudart-windows-x64-cuda13.3.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_audio-v0.9.8-lib-windows-x64-cuda13.3.zip",
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_audio-v0.9.8-cudart-windows-x64-cuda13.3.zip"
       ]
     },
     {
@@ -198,12 +198,12 @@
       "Backend": "AudioCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 97,
+      "Version": 98,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_audio-v0.9.7-lib-windows-x64-vulkan-portable.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_audio-v0.9.8-lib-windows-x64-vulkan-portable.zip"
       ]
     },
     {
@@ -216,12 +216,12 @@
       "Backend": "AudioCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 97,
+      "Version": 98,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_audio-v0.9.7-lib-windows-x64-vulkan-portable.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_audio-v0.9.8-lib-windows-x64-vulkan-portable.zip"
       ]
     },
     {
@@ -234,11 +234,11 @@
       "Backend": "LlamaCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 12973,
+      "Version": 13120,
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_llama-b12973-bin-win-vulkan-x64.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_llama-b13120-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -251,12 +251,12 @@
       "Backend": "LlamaCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 12973,
+      "Version": 13120,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_llama-b12973-bin-win-vulkan-x64.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_llama-b13120-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -269,12 +269,12 @@
       "Backend": "LlamaCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 12973,
+      "Version": 13120,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_llama-b12973-bin-win-vulkan-x64.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_llama-b13120-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -287,12 +287,12 @@
       "Backend": "LlamaCpp",
       "Environment": "cuda-12",
       "HostVersion": "CUDA",
-      "Version": 12973,
+      "Version": 13120,
       "Status": "Create",
       "Variables": {},
       "Requirements": [
         "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_cudart-llama-bin-win-cuda-12.4-x64.zip",
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_llama-b12973-bin-win-cuda-12.4-x64.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_llama-b13120-bin-win-cuda-12.4-x64.zip"
       ]
     },
     {
@@ -305,13 +305,13 @@
       "Backend": "LlamaCpp",
       "Environment": "cuda-13",
       "HostVersion": "CUDA",
-      "Version": 12973,
+      "Version": 13120,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
         "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_cudart-llama-bin-win-cuda-13.5-x64.zip",
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_llama-b12973-bin-win-cuda-13.5-x64.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_llama-b13120-bin-win-cuda-13.5-x64.zip"
       ]
     },
     {
@@ -324,11 +324,11 @@
       "Backend": "LlamaCpp",
       "Environment": "rocm",
       "HostVersion": "ROCM",
-      "Version": 12973,
+      "Version": 13120,
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_llama-b12973-bin-win-rocm-10.0-x64.zip",
+        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_llama-b13120-bin-win-rocm-10.0-x64.zip",
         "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-multiarch-10.1.0.tar.gz"
       ]
     },
@@ -342,7 +342,7 @@
       "Backend": "VisionCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 1,
+      "Version": 3,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
@@ -361,7 +361,7 @@
       "Backend": "VisionCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 1,
+      "Version": 3,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
@@ -380,7 +380,7 @@
       "Backend": "VisionCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 1,
+      "Version": 3,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
@@ -851,6 +851,11 @@
       "Icon": "google.png"
     },
     {
+      "Key": "Googolplex130",
+      "Name": "Chase",
+      "Link": "https://huggingface.co/Googolplex130"
+    },
+    {
       "Key": "h1t",
       "Name": "Minghui Hu",
       "Link": "https://huggingface.co/h1t"
@@ -964,6 +969,11 @@
       "Key": "kandinskylab",
       "Name": "Kandinsky Lab",
       "Link": "https://huggingface.co/kandinskylab"
+    },
+    {
+      "Key": "kayte0342",
+      "Name": "Kayte",
+      "Link": "https://huggingface.co/kayte0342"
     },
     {
       "Key": "KBlueLeaf",
@@ -9881,6 +9891,256 @@
         "License": "Ideogram Non-Commercial",
         "LicenseLink": "https://huggingface.co/ideogram-ai/ideogram-4-fp8/blob/main/LICENSE.md",
         "SourceLink": "https://huggingface.co/stduhpf/ideogram-4-gguf"
+      }
+    },
+    {
+      "Id": 131,
+      "Backend": "StableDiffusionCpp",
+      "Name": "Ideogram 4.6",
+      "Template": "Ideogram",
+      "Pipeline": "IdeogramPipeline",
+      "ModelType": "Distilled",
+      "MediaType": "Image",
+      "ProcessTypes": [ "TextToImage", "ImageEdit" ],
+      "Checkpoints": [
+        {
+          "Type": "Q8_0",
+          "MemorySize": 22,
+          "Vae": {
+            "Name": "AutoEncoder",
+            "Type": "Component",
+            "Path": "VAE_Flux2"
+          },
+          "TextEncoder": {
+            "Name": "TextEncoder",
+            "Type": "Component",
+            "Path": "TE_Qwen3_8B_VL_GGUF"
+          },
+          "Transformer": {
+            "Name": "Transformer",
+            "Type": "OnlineFile",
+            "DownloadFiles": [
+              "https://huggingface.co/leejet/Ideogram-4.6-dev-GGUF/resolve/main/ideogram_4.6-Q8_0.gguf"
+            ]
+          }
+        },
+        {
+          "Type": "Q4_K",
+          "MemorySize": 18,
+          "Vae": {
+            "Name": "AutoEncoder",
+            "Type": "Component",
+            "Path": "VAE_Flux2"
+          },
+          "TextEncoder": {
+            "Name": "TextEncoder",
+            "Type": "Component",
+            "Path": "TE_Qwen3_8B_VL_GGUF"
+          },
+          "Transformer": {
+            "Name": "Transformer",
+            "Type": "OnlineFile",
+            "DownloadFiles": [
+              "https://huggingface.co/leejet/Ideogram-4.6-dev-GGUF/resolve/main/ideogram_4.6-Q4_K_M.gguf"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "Steps": 12,
+        "Width": 1024,
+        "Height": 1024,
+        "GuidanceScale": 0,
+        "Sampler": "Euler",
+        "Samplers": [
+          {
+            "Sampler": "Euler",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "EulerAncestral",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "Eta": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "Heun",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "DPM2",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "DPMPlusPlus2SAncestral",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "Eta": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "DPMPlusPlus2M",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "DPMPlusPlus2Mv2",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "IPNDM",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "IPNDMV",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "LCM",
+            "Scheduler": "LCM",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "DDIM",
+            "Scheduler": "Simple",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "TCD",
+            "Scheduler": "LCM",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "ResidualMultistep",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "Residual2S",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "ERSDE",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "Eta": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "EulerCFGPP",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "EulerAncestralCFGPP",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "Eta": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "EulerGE",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDE",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "Eta": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDEBT",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "Eta": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "LMS",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          }
+        ]
+      },
+      "Resolutions": [
+        {
+          "Width": 1024,
+          "Height": 1792
+        },
+        {
+          "Width": 1024,
+          "Height": 1536
+        },
+        {
+          "Width": 1024,
+          "Height": 1024,
+          "IsDefault": true
+        },
+        {
+          "Width": 1536,
+          "Height": 1024
+        },
+        {
+          "Width": 1920,
+          "Height": 1088
+        },
+        {
+          "Width": 2048,
+          "Height": 768
+        }
+      ],
+      "Link": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+      "Metadata": {
+        "Publisher": "ideogram-ai",
+        "License": "Ideogram Non-Commercial",
+        "LicenseLink": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev/blob/main/model_licenses/LICENSE-IDEOGRAM-4-6-NON-COMMERCIAL",
+        "SourceLink": "https://huggingface.co/leejet/Ideogram-4.6-dev-GGUF"
       }
     },
     {
@@ -38677,6 +38937,44 @@
         "Publisher": "jejunepixels",
         "License": "Ideogram Non-Commercial",
         "LicenseLink": "https://huggingface.co/jejunepixels/Hammershoi-Ideogram4-LoRA/blob/main/LICENSE.md"
+      }
+    },
+    {
+      "Id": 671,
+      "Name": "Cartoon",
+      "Pipeline": "IdeogramPipeline",
+      "Key": "ideogramcartoon",
+      "Checkpoint": {
+        "Name": "LoraAdapter Model",
+        "Type": "OnlineFile",
+        "DownloadFiles": [
+          "https://huggingface.co/Googolplex130/ideogram-cartoon-lora/resolve/main/ideogram_cartoon_lora.safetensors"
+        ]
+      },
+      "Link": "https://huggingface.co/Googolplex130/ideogram-cartoon-lora",
+      "Metadata": {
+        "Publisher": "Googolplex130",
+        "License": "Ideogram Non-Commercial",
+        "LicenseLink": "https://huggingface.co/ideogram-ai/ideogram-4-fp8/blob/main/LICENSE.md"
+      }
+    },
+    {
+      "Id": 672,
+      "Name": "Panorama",
+      "Pipeline": "IdeogramPipeline",
+      "Key": "ideogrampanorama",
+      "Checkpoint": {
+        "Name": "LoraAdapter Model",
+        "Type": "OnlineFile",
+        "DownloadFiles": [
+          "https://huggingface.co/kayte0342/ideogram4_panorama_lora/resolve/main/ideogram_pano.safetensors"
+        ]
+      },
+      "Link": "https://huggingface.co/kayte0342/ideogram4_panorama_lora",
+      "Metadata": {
+        "Publisher": "kayte0342",
+        "License": "Ideogram Non-Commercial",
+        "LicenseLink": "https://huggingface.co/ideogram-ai/ideogram-4-fp8/blob/main/LICENSE.md"
       }
     },
     {

@@ -3680,6 +3680,223 @@
     },
     {
       "Backend": "StableDiffusionCpp",
+      "Name": "Ideogram46_CPP",
+      "Template": "Ideogram",
+      "Pipeline": "IdeogramPipeline",
+      "ModelType": "Distilled",
+      "MediaType": "Image",
+      "ProcessTypes": [ "TextToImage", "ImageEdit" ],
+      "Checkpoints": [
+        {
+          "MemorySize": 22,
+          "Vae": {
+            "Name": "AutoEncoder",
+            "Type": "Component",
+            "Path": "VAE_Flux2"
+          },
+          "TextEncoder": {
+            "Name": "TextEncoder",
+            "Type": "Component",
+            "Path": "TE_Qwen3_8B_VL_GGUF"
+          },
+          "Transformer": {
+            "Name": "Transformer",
+            "Type": "LocalFile"
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "Steps": 12,
+        "Width": 1024,
+        "Height": 1024,
+        "GuidanceScale": 0,
+        "Sampler": "Euler",
+        "Samplers": [
+          {
+            "Sampler": "Euler",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "EulerAncestral",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "Eta": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "Heun",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "DPM2",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "DPMPlusPlus2SAncestral",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "Eta": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "DPMPlusPlus2M",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "DPMPlusPlus2Mv2",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "IPNDM",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "IPNDMV",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "LCM",
+            "Scheduler": "LCM",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "DDIM",
+            "Scheduler": "Simple",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "TCD",
+            "Scheduler": "LCM",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "ResidualMultistep",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "Residual2S",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "ERSDE",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "Eta": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "EulerCFGPP",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "EulerAncestralCFGPP",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "Eta": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "EulerGE",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDE",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "Eta": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDEBT",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "Eta": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          },
+          {
+            "Sampler": "LMS",
+            "Scheduler": "LogitNormal",
+            "FlowShift": 1,
+            "SkipLayerStart": 0.01,
+            "SkipLayerEnd": 0.2
+          }
+        ]
+      },
+      "Resolutions": [
+        {
+          "Width": 1024,
+          "Height": 1792
+        },
+        {
+          "Width": 1024,
+          "Height": 1536
+        },
+        {
+          "Width": 1024,
+          "Height": 1024,
+          "IsDefault": true
+        },
+        {
+          "Width": 1536,
+          "Height": 1024
+        },
+        {
+          "Width": 1920,
+          "Height": 1088
+        },
+        {
+          "Width": 2048,
+          "Height": 768
+        }
+      ]
+    },
+    {
+      "Backend": "StableDiffusionCpp",
       "Name": "Krea2_Base_CPP",
       "Template": "Krea2",
       "Pipeline": "Krea2Pipeline",
@@ -19968,6 +20185,10 @@
         {
           "Name": "Base",
           "Template": "Ideogram_Base_CPP"
+        },
+        {
+          "Name": "4.6 Dev",
+          "Template": "Ideogram46_CPP"
         }
       ]
     },
