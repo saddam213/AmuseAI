@@ -309,7 +309,7 @@ namespace Amuse.App.Views
 
 
         /// <summary>
-        /// Refreshes the new, recommended and recent models.
+        /// Refreshes the new, recommended and recent models, new models in settings order so the headline models come first.
         /// </summary>
         private void RefreshModels()
         {
@@ -322,7 +322,7 @@ namespace Amuse.App.Views
 
             // New
             NewModels.Clear();
-            foreach (var model in models.Where(x => x.IsNew).OrderBy(x => x.Name).Take(ModelCount))
+            foreach (var model in models.Where(x => x.IsNew).Take(ModelCount))
                 NewModels.Add(model);
 
             // Recommended
