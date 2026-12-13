@@ -162,7 +162,7 @@ namespace Amuse.App
                                 }
 
                                 // Merge any user settings
-                                foreach (var variables in environment.Variables)
+                                foreach (var variables in environment.Variables ?? [])
                                 {
                                     if (defaultEnvironment.Variables.ContainsKey(variables.Key))
                                         continue;
