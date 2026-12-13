@@ -2,7 +2,7 @@
 
 [![Getting started with Amuse](../images/getting-started/video-01-thumbnail.jpg)](https://youtu.be/coa8E5XWKUg)
 
-*Video: Getting started with Amuse (first run starts at 0:19).*
+*Video: Getting started with Amuse (first run starts at 0:19). It shows an earlier version of the setup window, without Quick Install.*
 
 ## The disclaimer
 
@@ -14,7 +14,9 @@ You only see it once.
 
 ## Amuse Setup
 
-Next, the **Amuse Setup** window opens. It asks where to keep your models, the language and size of the interface, and which **backends** to install. Backends are the engines that run AI models on your graphics card. Everything here can be changed later.
+Next, the **Amuse Setup** window opens. It asks where to keep your models, the language and size of the interface, and which **backends** to install. Backends are the engines that run AI models on your hardware. Everything here can be changed later.
+
+For most people it takes two steps: choose a model folder, then click **Install**.
 
 ![The Amuse Setup window](../images/getting-started/setup-window.png)
 
@@ -43,15 +45,25 @@ Amuse creates its own sub-folders inside (`diffusion_models`, `text_encoders`, `
 
 ## 3. Choose your backends
 
-Amuse lists the graphics cards it found and the backends each one can use. It has already selected the best option for each card, so in most cases you can leave these as they are.
+There are two tabs. **Quick Install** is open when the window starts, and it's the right choice for most people.
 
-![Backend options in the setup window](../images/getting-started/setup-backends.png)
+### Quick Install
+
+**Quick Install** lists what Amuse can do, with a label for each graphics card (or NPU) it will set up, and the total download size. It uses the recommended backend for each one: **CUDA** for NVIDIA cards, and **Vulkan** for AMD and Intel cards. There's nothing to choose, so go straight to [Install](#4-install).
+
+### Custom
+
+Open **Custom** to choose for yourself, for example to use **ROCm** on an AMD card, or to leave out a card you won't use for AI.
+
+![Backend options on the Custom tab](../images/getting-started/setup-backends.png)
 
 | Backend | Used for |
 |---|---|
 | **StableDiffusion.cpp** | Image and video generation |
 | **Audio.cpp** | Music, speech and speech recognition |
 | **Llama.cpp** | Language models: chat, instructions and describing images |
+| **Vision.cpp** | Extractors, object selection and video interpolation |
+| **FastFlowLM** | Chat and transcription on a Ryzen AI NPU. Only shown if your PC has one (see [Running on a Ryzen AI NPU](ryzen-ai-npu.md)). |
 
 For each backend and graphics card you'll see the available versions with their download size:
 
@@ -65,7 +77,9 @@ For each backend and graphics card you'll see the available versions with their 
 
 ## 4. Install
 
-Click **Install**. Each backend downloads and sets itself up. A progress bar shows the current file, speed and time remaining. This usually takes a few minutes.
+Click **Install**. Amuse installs what the open tab shows, so anything you picked on **Custom** is ignored if you go back to **Quick Install**.
+
+Each backend downloads and sets itself up, and gets a green tick when it's done. A progress bar shows the current file, speed and time remaining. This usually takes a few minutes.
 
 ![Installing backends](../images/getting-started/setup-installing.png)
 
@@ -84,7 +98,7 @@ When setup finishes you're on the **Home** page.
 | Area | What it shows |
 |---|---|
 | **What do you want to create?** | A shortcut to every tool, grouped into **Image**, **Video**, **Audio** and **Text**. |
-| **Devices and Backends** | Each device (CPU and graphics cards) and whether each backend is **Ready** or **Not Installed** on it. **Manage Environments** installs or updates backends. |
+| **Devices and Backends** | Your processor and memory, and each graphics card (and NPU) with the backend it uses for **Audio**, **Language**, **Diffusion** (images and video) and **Vision**. A green tick means it's ready; **Not Installed** means it can be added. **Manage Environments** installs or updates backends. |
 | **Recently Used Models** | Appears once you've used Amuse: the models you loaded most recently, so you can jump straight back in. |
 | **New Models** | Models recently added to Amuse. |
 | **Recommended Models** | Good starting models for each kind of media. Click one to open it on the Models page. |

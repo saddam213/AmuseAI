@@ -58,6 +58,8 @@ Under every Image, Video, Audio and Text tool there's a strip of your recent wor
 | **Remove** (red button on hover) | Deletes the item at once. Files you opened from your own folders are never deleted, only removed from the strip. |
 | Drag | Drag the item into another tool (see below). |
 
+When you preview a text item, here or in the Gallery, a toolbar under it can **save** the text to a file, **copy** it as text or HTML, switch **Formatting** on or off, and show or hide the model's **thinking**. It also shows the item's length.
+
 In **Settings → General → History** you can set how many items to keep, put the strip down the right-hand side, and choose whether opened files are added to it.
 
 ---
@@ -76,7 +78,7 @@ Almost everything in Amuse can be dragged:
 | File Explorer | Any matching input | Images, videos, audio and `.txt` / `.md` files |
 | History | File Explorer or another app | Copy the file out of Amuse |
 
-When you drag something, the inputs that accept it are highlighted. If an image isn't the size the tool needs, the **Crop Image** dialog opens so you can choose which part to use.
+When you drag something, the inputs that accept it are highlighted. If an image isn't the size the tool needs, the **Crop Image** dialog opens so you can choose which part to use. The cropped image is added to your history, so you can use it again.
 
 ---
 

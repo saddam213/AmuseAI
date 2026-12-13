@@ -12,7 +12,7 @@ Amuse runs language models, the kind of AI you chat with, entirely on your own P
 | **Instruct** | Run a single task, such as summarising, rewriting or translating. Each task starts fresh. |
 | **Image → Text** | Describe an image, or ask questions about up to four images. |
 
-**Before you start:** download a language model from the **Models** page (**Model Type**: **LLMs**). Language models run on the **Llama.cpp** backend.
+**Before you start:** download a language model from the **Models** page (**Model Type**: **LLMs**). Language models run on your graphics card with the **Llama.cpp** backend, or on a [Ryzen AI NPU](../getting-started/ryzen-ai-npu.md) with **FastFlowLM**.
 
 | Model | Memory | Notes |
 |---|---|---|
@@ -21,7 +21,7 @@ Amuse runs language models, the kind of AI you chat with, entirely on your own P
 | **Qwen 3.5 - 9B**, **Gemma 4 - 12B**, **Granite 4.2 - 8B** | 7–14 GB | Better answers, still fast on most cards. |
 | **Qwen 3.6 / 3.8 - 27B**, **Qwen 4 - 35B A3B**, **Gemma 4 - 26B A4B / 31B**, **GPT-OSS - 20B** | 16–35 GB | The most capable models for most graphics cards. |
 
-Amuse 4.2 also lists Granite 4.2, Nemotron 3.5, LFM3, GPT-OSS, Muse Glimmer, Inkling 2 Mini and Mistral 4 Small. The **Models** page shows the memory each one needs. [Choosing a language model](choosing-a-language-model.md) lists them all. [Context and memory](context-and-memory.md) explains what happens as a conversation grows.
+Amuse also lists Granite 4.2, Nemotron 3.5, LFM3, GPT-OSS, Muse Glimmer, Inkling 2 Mini and Mistral 4 Small. The **Models** page shows the memory each one needs. [Choosing a language model](choosing-a-language-model.md) lists them all. [Context and memory](context-and-memory.md) explains what happens as a conversation grows.
 
 ---
 
@@ -38,16 +38,32 @@ The answer streams in as it's written. Ask follow-up questions, and the model re
 | Button | What it does |
 |---|---|
 | **Save**, **Copy text**, **Copy HTML** | Save or copy the last response. |
-| **Streaming** / **Refresh Rate** | Show the answer as it's written, and how often the view updates. |
-| **Formatting** | Show headings, lists and tables, or plain text. |
-| **Thinking** | Show or hide the model's reasoning when **Thinking Enabled** is on. |
+| **Formatting** | Show headings, lists, tables and maths, or plain text. |
+| **Expand / Collapse** | Open or close the thinking and tool call blocks in the conversation. |
+| **Thinking** | Show or hide the model's reasoning and tool calls when **Thinking Enabled** is on. |
 | **Rewind** | Remove the last question and answer. |
 | **Branch** | Start a copy of the conversation, keeping the original. |
 | **Clear** (bin) | Start a new conversation. |
 
-Hover over a code block in an answer to **copy** it or **save** it as a file.
+### In the conversation
 
-While the model works, the progress bar shows how much of its **context** (its working memory for the conversation) is in use. The context starts small and grows as the conversation gets longer. If it no longer fits in your graphics card's memory, the bar says the cache has moved to system memory, and answers get slower; start a new conversation or pick a smaller model. The starting size, the growth step and the cache type are under the cog next to **Memory** (**Initial Context Size**, **Context Growth**, **Cache Type**).
+Hover over a message to see its buttons:
+
+| On | Button | What it does |
+|---|---|---|
+| An answer | **Copy** | Copies that answer's text. |
+| An answer | **Retry** | Removes the answer, and everything after it, and asks the same question again. |
+| Your question | **Edit** | Removes the question, and everything after it, and puts it back in the box so you can change it and send it again. |
+
+With **Formatting** on, answers show more than text:
+
+- **Code blocks** show their language at the top. Hover over one to **copy** it or **save** it as a file.
+- **SVG drawings** (a code block in the `svg` language) are shown as a picture above their code.
+- **Tables**: hover to **copy** the table, or **save** it as a `.csv` file for a spreadsheet.
+- **Maths** written in LaTeX, such as `$E = mc^2$` or `$$\int_0^1 x\,dx$$`, is typeset as formulas.
+- The **thinking** block shows how long the model thought for, for example **Thought for 12s**. A **Tool Call** block lists the values the model passed to the tool.
+
+While the model works, the progress bar shows how many tokens of its **context** (its working memory for the conversation) are in use, out of the most it can hold. The bar stays after the answer, so you can see how full the conversation is. The context starts small and grows as the conversation gets longer. If it no longer fits in your graphics card's memory, the bar says the cache has moved to system memory, and answers get slower; start a new conversation or pick a smaller model. The starting size, the growth step and the cache type are under the cog next to **Memory** (**Initial Context Size**, **Context Growth**, **Cache Type**).
 
 Every conversation is saved to your **history**. Drag it from history back onto the conversation to carry on later.
 

@@ -18,7 +18,7 @@ Tools work in **Converse** and **Instruct**, with models that support them (Qwen
 
 ![The tool grid and a conversation that used two tools](../images/text/tool-calls.png)
 
-When the model uses a tool, a **Tool Call...** block appears in the conversation. Click it to see exactly what the model asked for.
+When the model uses a tool, a **Tool Call...** block appears in the conversation. Click it to see exactly what the model asked for: the tool and each value it passed, such as the search words or a file name.
 
 ## Built-in tools
 

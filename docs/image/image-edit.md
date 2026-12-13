@@ -32,7 +32,7 @@ The tools under the input pane:
 | Tool | What it does |
 |---|---|
 | **Mouse Mode** | Normal pointer. |
-| **Move/Resize Mode** | Move and scale the image inside the canvas. Any area left uncovered is filled with bright green, which the model can then fill in (a simple way to extend an image). |
+| **Move/Resize Mode** | Move and scale the image inside the canvas. Any area left uncovered is filled with bright green, which the model can then fill in. To extend an image, [Image Outpaint](inpaint-and-outpaint.md#outpaint) is easier and blends better. |
 | **Select Mode** | Draw a red box to point the model at one area. The box is part of the image the model sees, so mention it in your instruction, for example "replace the object in the red box with a vase of flowers". **Tool Size** sets the line thickness. |
 
 ## 3. Describe the change
@@ -63,11 +63,13 @@ All of these are in the **Image** section on the left, and use the same model pa
 | Tool | What it does |
 |---|---|
 | **Image → Image** | Restyles an input image. **Strength** sets how much it changes (low keeps the original, high follows the prompt). Supported models can also use a **ControlNet** and an **Extractor**, for example to keep the pose or depth of the original. |
-| **Image Inpaint** | Repaints only the area you paint over with the mask brush. Use **Draw** and **Erase** to edit the mask and **Strength** to set how much it changes. |
+| **Image Inpaint** | Repaints only the area you mark. Select an object with one click, or paint the mask yourself (see [Inpaint and Outpaint](inpaint-and-outpaint.md)). |
+| **Image Outpaint** | Extends an image beyond its edges, for example to turn a square image into a wide one (see [Inpaint and Outpaint](inpaint-and-outpaint.md#outpaint)). |
 | **Paint → Image** | Draw a rough sketch with brushes and colours, and the model turns it into a finished picture. **Live Generation** updates the result as you paint. |
 | **Image Extract** | Turns an image into a depth map, edges, a pose skeleton or a cut-out (see [Extractors](../tools/extract.md)). |
 | **Image Upscale** | Enlarges an existing image (see [Upscaling images and video](../tools/upscale.md)). |
-| **Image Compose** | Arrange images and text in layers, without AI. |
+| **Image Compose** | Arrange images and text in layers, without AI (see [Compose and automation](../compose.md)). |
+| **Slideshow** | Turn images into a video with music and text (see [Slideshow](slideshow.md)). |
 
 ## Tips
 
@@ -77,4 +79,4 @@ All of these are in the **Image** section on the left, and use the same model pa
 
 ---
 
-**Related:** [Text to Image](text-to-image.md) · [LoRA and inline upscale](lora-and-upscale.md)
+**Related:** [Inpaint and Outpaint](inpaint-and-outpaint.md) · [Text to Image](text-to-image.md) · [LoRA and inline upscale](lora-and-upscale.md)

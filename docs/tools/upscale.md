@@ -11,7 +11,7 @@ An **upscaler** makes an image or video larger and sharper, adding detail instea
 | Upscaler | Scale | Good for |
 |---|---|---|
 | **RealESRGAN 4x** | 4× | Photos and general images. Fast and small. |
-| **AnimeSharp** and **UltraSharp** models | 2× or 4× | Illustrations, anime and line art (AnimeSharp); crisp detail (UltraSharp). |
+| **AnimeSharp 4x** and **UltraSharp V10 4x** | 4× | Illustrations, anime and line art (AnimeSharp); crisp detail (UltraSharp). |
 | **SeedVR2 3B / 7B** | 2× | Video. It looks at several frames at once, so detail stays steady from frame to frame. Also excellent for single images. |
 | **RelayVSR** | 2× or 4× | Video, using reference frames. |
 | **Kandinsky ImageSR** | 2× or 4× | Images. A diffusion upscaler, slower than ESRGAN models. |

@@ -93,7 +93,7 @@ Every image in the batch is added to your history, so you can compare them and k
 | Problem | Try this |
 |---|---|
 | **Generate** is greyed out | Load the model first. Anything you change in the model panel needs another **Load**. |
-| "Model Load Failed" | Check that the backend for your card shows **Ready** on the Home page, then try **Memory: Low**. |
+| "Model Load Failed" | Check that the backend for your card has a green tick on the Home page, then try **Memory: Low**. |
 | The image ignores part of the prompt | Put the most important things first, and describe them in more detail. |
 
 ---

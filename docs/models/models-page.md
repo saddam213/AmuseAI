@@ -10,7 +10,7 @@ The **Models** page lists every model Amuse supports, ready to download with one
 
 ## Browse
 
-Click **Models** at the top of the window. **New Models** and **Recommended Models** are at the top, followed by **All Models**. Each tile shows the model's publisher, the backend that runs it, and a cloud icon (green when it's installed).
+Click **Models** at the top of the window. **New Models** and **Recommended Models** are at the top, followed by **All Models**. Each tile shows the model's family, the backend that runs it, and a cloud icon (green when it's installed). Some models have a blue **tag**: **NPU** marks a model made for a [Ryzen AI NPU](../getting-started/ryzen-ai-npu.md). These are only listed if your PC has one.
 
 ![The Models page](../images/library/models-page.png)
 
@@ -25,7 +25,7 @@ Select a model to see it in the panel on the right:
 | Description | What the model is good at. |
 | **Memory** | About how much graphics memory it needs. |
 | **Status** | Available, Download Queued, Downloading, Download Failed, Installed, or Unknown (an update is available: the Download button reads **Update**). |
-| **Backend** | StableDiffusion.cpp, Audio.cpp, Llama.cpp or Vision.cpp. That backend must be installed for your card. |
+| **Backend** | StableDiffusion.cpp, Audio.cpp, Llama.cpp, Vision.cpp or FastFlowLM. That backend must be installed for your card or NPU. |
 | **Type** / **Output** | Base, Distilled or Turbo, and the kind of media it makes. |
 | **Licence** / **Source** | The model's licence, and where it's downloaded from. |
 
@@ -39,7 +39,7 @@ Select a model to see it in the panel on the right:
 
 | Filter | Use it to |
 |---|---|
-| **Search** | Find models by name. |
+| **Search** | Find models by name or tag, for example `NPU`. |
 | **Model Type** | Show only Diffusion (image and video) models, ControlNets, Lora Adapters, Upscalers, Extractors, Components or LLMs. |
 | **Media Type** | Show only image, video, audio or text models. |
 | **Pipeline Type** | Show one model family, for example FLUX.2 or Wan. |

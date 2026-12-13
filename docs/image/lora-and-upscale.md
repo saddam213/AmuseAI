@@ -4,7 +4,7 @@
 
 *Video: Creating images in Amuse (LoRA starts at 2:49, upscaling at 3:35).*
 
-A **LoRA** (Low-Rank Adapter) is a small add-on file that teaches a model a style, a character or a concept. **Inline upscale** enlarges every image as soon as it's generated. Both are switched on in the model panel of Text to Image, Image to Image, Image Edit and Inpaint.
+A **LoRA** (Low-Rank Adapter) is a small add-on file that teaches a model a style, a character or a concept. **Inline upscale** enlarges every image as soon as it's generated. Both are switched on in the model panel of Text to Image, Image to Image, Image Edit, Inpaint and Outpaint.
 
 ---
 
@@ -12,7 +12,7 @@ A **LoRA** (Low-Rank Adapter) is a small add-on file that teaches a model a styl
 
 ### Get a LoRA
 
-LoRAs are downloaded from the **Models** page, just like models. Set **Model Type** to **Lora Adapters** (or search by name) and click **Download**. Each LoRA works with one model family; the examples here use LoRAs made for **FLUX.2 Klein 4B**, such as **Anime (Koni) 4B**.
+LoRAs are downloaded from the **Models** page, just like models. Set **Model Type** to **Lora Adapters** (or search by name) and click **Download**. Each LoRA works with one model family and size; the examples here use LoRAs made for **FLUX.2 Klein 4B**, such as **Anime (Koni) 4B**.
 
 You can also add your own `.safetensors` LoRA files: open the LoRA list in the model panel and click **Install**.
 
@@ -42,7 +42,7 @@ Upscale models are also on the **Models** page (**Model Type**: **Upscalers**). 
 | Upscaler | Scale | Good for |
 |---|---|---|
 | **RealESRGAN 4x** | 4× | Photos and general images. Fast. |
-| **AnimeSharp** models | 2× or 4× | Illustrations, anime and line art. |
+| **AnimeSharp 4x** | 4× | Illustrations, anime and line art. |
 | **SeedVR2** models | 2× to 4× | Highest quality restoration for images and video; slower and needs more memory. |
 
 ### Upscale as you generate
@@ -73,7 +73,7 @@ Tiling options for the upscaler (**Enable Tiling**, **Tile Size** and **Tile Ove
 | Problem | Try this |
 |---|---|
 | The LoRA list says "No models found." | No installed LoRA matches the selected model. Download one made for that model family. |
-| The LoRA has no visible effect | Add its trigger word, raise the LoRA slider, and check that you clicked **Load** after choosing it. |
+| The LoRA has no visible effect | Add its trigger word, raise the LoRA slider, and check that you clicked **Load** after choosing it. Check the size in its name too: a LoRA made for FLUX.2 Klein **9B** does nothing on FLUX.2 Klein **4B**, even though it's in the list. |
 | Out of memory while upscaling | Turn on **Enable Tiling** on the Advanced tab, or use a 2× upscaler. |
 
 ---
