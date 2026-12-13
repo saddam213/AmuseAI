@@ -54,7 +54,7 @@
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1233-571e42f/sd-master-571e42f-bin-win-vulkan-x64.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.3.0/Amuse_v4.3.0_sd-master-571e42f-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -72,7 +72,7 @@
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1233-571e42f/sd-master-571e42f-bin-win-vulkan-x64.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.3.0/Amuse_v4.3.0_sd-master-571e42f-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -90,7 +90,7 @@
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1233-571e42f/sd-master-571e42f-bin-win-vulkan-x64.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.3.0/Amuse_v4.3.0_sd-master-571e42f-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -108,8 +108,8 @@
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1233-571e42f/cudart-sd-bin-win-cu12-x64.zip",
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1233-571e42f/sd-master-571e42f-bin-win-cuda12-x64.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.3.0/Amuse_v4.3.0_cudart-sd-bin-win-cu12-x64.zip",
+        "https://github.com/saddam213/Providers/releases/download/v4.3.0/Amuse_v4.3.0_sd-master-571e42f-bin-win-cuda12-x64.zip"
       ]
     },
     {
@@ -126,7 +126,7 @@
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1233-571e42f/sd-master-571e42f-bin-win-rocm-10.1.0-x64.zip",
+        "https://github.com/saddam213/Providers/releases/download/v4.3.0/Amuse_v4.3.0_sd-master-571e42f-bin-win-rocm-10.1.0-x64.zip",
         "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-multiarch-10.1.0.tar.gz"
       ]
     },
@@ -144,7 +144,7 @@
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_audio-v0.9.8-lib-windows-x64-vulkan-portable.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.3.0/Amuse_v4.3.0_audio-v0.9.8-lib-windows-x64-vulkan-portable.zip"
       ]
     },
     {
@@ -163,8 +163,8 @@
         "CUDA_DEVICE_ORDER": "PCI_BUS_ID"
       },
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_audio-v0.9.8-lib-windows-x64-cuda12.4.zip",
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_audio-v0.9.8-cudart-windows-x64-cuda12.4.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.3.0/Amuse_v4.3.0_audio-v0.9.8-lib-windows-x64-cuda12.4.zip",
+        "https://github.com/saddam213/Providers/releases/download/v4.3.0/Amuse_v4.3.0_audio-v0.9.8-cudart-windows-x64-cuda12.4.zip"
       ]
     },
     {
@@ -184,8 +184,8 @@
         "CUDA_DEVICE_ORDER": "PCI_BUS_ID"
       },
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_audio-v0.9.8-lib-windows-x64-cuda13.3.zip",
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_audio-v0.9.8-cudart-windows-x64-cuda13.3.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.3.0/Amuse_v4.3.0_audio-v0.9.8-lib-windows-x64-cuda13.3.zip",
+        "https://github.com/saddam213/Providers/releases/download/v4.3.0/Amuse_v4.3.0_audio-v0.9.8-cudart-windows-x64-cuda13.3.zip"
       ]
     },
     {
@@ -203,7 +203,7 @@
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_audio-v0.9.8-lib-windows-x64-vulkan-portable.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.3.0/Amuse_v4.3.0_audio-v0.9.8-lib-windows-x64-vulkan-portable.zip"
       ]
     },
     {
@@ -221,7 +221,7 @@
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_audio-v0.9.8-lib-windows-x64-vulkan-portable.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.3.0/Amuse_v4.3.0_audio-v0.9.8-lib-windows-x64-vulkan-portable.zip"
       ]
     },
     {
@@ -238,7 +238,7 @@
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/b13171/llama-b13171-bin-win-vulkan-x64.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.3.0/Amuse_v4.3.0_llama-b13171-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -256,7 +256,7 @@
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/b13171/llama-b13171-bin-win-vulkan-x64.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.3.0/Amuse_v4.3.0_llama-b13171-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -274,7 +274,7 @@
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/b13171/llama-b13171-bin-win-vulkan-x64.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.3.0/Amuse_v4.3.0_llama-b13171-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -291,8 +291,8 @@
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/b13171/cudart-llama-bin-win-cuda-12.4-x64.zip",
-        "https://github.com/ggml-org/llama.cpp/releases/download/b13171/llama-b13171-bin-win-cuda-12.4-x64.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.3.0/Amuse_v4.3.0_cudart-llama-bin-win-cuda-12.4-x64.zip",
+        "https://github.com/saddam213/Providers/releases/download/v4.3.0/Amuse_v4.3.0_llama-b13171-bin-win-cuda-12.4-x64.zip"
       ]
     },
     {
@@ -310,8 +310,8 @@
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/b13171/cudart-llama-bin-win-cuda-13.5-x64.zip",
-        "https://github.com/ggml-org/llama.cpp/releases/download/b13171/llama-b13171-bin-win-cuda-13.5-x64.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.3.0/Amuse_v4.3.0_cudart-llama-bin-win-cuda-13.5-x64.zip",
+        "https://github.com/saddam213/Providers/releases/download/v4.3.0/Amuse_v4.3.0_llama-b13171-bin-win-cuda-13.5-x64.zip"
       ]
     },
     {
@@ -328,7 +328,7 @@
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/ggml-org/llama.cpp/releases/download/b13171/llama-b13171-bin-win-rocm-10.0-x64.zip",
+        "https://github.com/saddam213/Providers/releases/download/v4.3.0/Amuse_v4.3.0_llama-b13171-bin-win-rocm-10.0-x64.zip",
         "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-multiarch-10.1.0.tar.gz"
       ]
     },
@@ -347,8 +347,8 @@
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_visioncpp-windows-x64-0.3.0.zip",
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_ncnn-20261020-windows-vs2022-shared.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.3.0/Amuse_v4.3.0_visioncpp-windows-x64-0.3.0.zip",
+        "https://github.com/saddam213/Providers/releases/download/v4.3.0/Amuse_v4.3.0_ncnn-20261020-windows-vs2022-shared.zip"
       ]
     },
     {
@@ -366,8 +366,8 @@
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_visioncpp-windows-x64-0.3.0.zip",
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_ncnn-20261020-windows-vs2022-shared.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.3.0/Amuse_v4.3.0_visioncpp-windows-x64-0.3.0.zip",
+        "https://github.com/saddam213/Providers/releases/download/v4.3.0/Amuse_v4.3.0_ncnn-20261020-windows-vs2022-shared.zip"
       ]
     },
     {
@@ -385,8 +385,8 @@
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_visioncpp-windows-x64-0.3.0.zip",
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_ncnn-20261020-windows-vs2022-shared.zip"
+        "https://github.com/saddam213/Providers/releases/download/v4.3.0/Amuse_v4.3.0_visioncpp-windows-x64-0.3.0.zip",
+        "https://github.com/saddam213/Providers/releases/download/v4.3.0/Amuse_v4.3.0_ncnn-20261020-windows-vs2022-shared.zip"
       ]
     },
     {
