@@ -12,7 +12,6 @@ using System.Threading.Tasks;
 using TensorStack.AudioCpp;
 using TensorStack.Common;
 using TensorStack.Common.Pipeline;
-using TensorStack.Common.Tensor;
 using PipelineProgress = Amuse.Common.PipelineProgress;
 
 namespace Amuse.Host.AudioCpp
@@ -246,23 +245,6 @@ namespace Amuse.Host.AudioCpp
                 yield return new PipelineStreamItem { Index = index++, Text = text };
             }
             Logger.LogInformation("[AmuseHost] [PipelineServer] [RunStream] Text stream complete, Results: {Results}, Elapsed: {Elapsed:c}", index, Stopwatch.GetElapsedTime(timestamp));
-        }
-
-
-        /// <summary>
-        /// Converts the stream items to audio chunks as the pipeline takes them.
-        /// </summary>
-        /// <param name="input">The items streamed from the client.</param>
-        /// <param name="cancellationToken">The cancellation token.</param>
-        private static async IAsyncEnumerable<AudioTensor> CreateAudioChunksAsync(IAsyncEnumerable<PipelineStreamItem> input, [EnumeratorCancellation] CancellationToken cancellationToken)
-        {
-            await foreach (var item in input.WithCancellation(cancellationToken))
-            {
-                if (item.Tensors.Count == 0)
-                    continue;
-
-                yield return new AudioTensor(item.Tensors[0], (int)item.Rate);
-            }
         }
 
 

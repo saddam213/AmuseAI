@@ -99,7 +99,7 @@ namespace Amuse.App.PromptBuilder
         public IReadOnlyList<LanguageModel> GetLanguageModels()
         {
             return _settings.LanguageModels
-                .Where(x => x.Status == ModelStatusType.Installed && x.ProcessTypes.Contains(ProcessType.TextToText))
+                .Where(x => x.Status == ModelStatusType.Installed && x.Backend == BackendType.LlamaCpp && x.ProcessTypes.Contains(ProcessType.TextToText))
                 .OrderBy(x => x.MemorySize)
                 .ThenBy(x => x.Name)
                 .ToList();
@@ -116,7 +116,7 @@ namespace Amuse.App.PromptBuilder
                 return [];
 
             return _settings.Devices
-                .Where(x => _settings.Vendors.Contains(x.Vendor) && model.IsCompatible(x))
+                .Where(x => _settings.Vendors.Contains(x.Vendor) && _settings.IsCompatible(model, x))
                 .ToList();
         }
 

@@ -20,13 +20,16 @@ namespace Amuse.App.Views
     /// </summary>
     public partial class ImageInpaintView : ViewBaseDiffusion
     {
+        private readonly ISegmentService _segmentService;
         private ImageInput _sourceImage;
         private ImageInput _sourceImageMask;
 
-        public ImageInpaintView(Settings settings, NavigationService navigationService, IModelDownloadService downloadService, IModelAccessService modelAccessService, IStableDiffusionCppService stableDiffusionCppService, IExtractService extractService, IUpscaleService upscaleService, IHistoryService historyService, ILogger<ImageInpaintView> logger)
+        public ImageInpaintView(Settings settings, NavigationService navigationService, IModelDownloadService downloadService, IModelAccessService modelAccessService, IStableDiffusionCppService stableDiffusionCppService, IExtractService extractService, IUpscaleService upscaleService, IHistoryService historyService, ISegmentService segmentService, ILogger<ImageInpaintView> logger)
             : base(settings, navigationService, downloadService, modelAccessService, stableDiffusionCppService.GetHost(View.ImageInpaint), extractService, upscaleService, historyService, logger)
         {
+            _segmentService = segmentService;
             InitializeComponent();
+            ImageEditControl.SegmentFunc = SegmentAsync;
         }
 
         public override View View => View.ImageInpaint;
@@ -62,12 +65,41 @@ namespace Amuse.App.Views
 
 
         /// <summary>
-        /// Execute thge pipeline.
+        /// Creates the mask of the object clicked or boxed on the input image.
+        /// </summary>
+        /// <param name="request">The request.</param>
+        /// <returns>The object mask, <c>null</c> when it failed.</returns>
+        private async Task<ImageInput> SegmentAsync(SegmentRequest request)
+        {
+            var timestamp = Stopwatch.GetTimestamp();
+            try
+            {
+                if (_segmentService.GetModel() is null)
+                {
+                    await DialogService.ShowErrorAsync(AppErrors.SegmentObjectTitle, AppErrors.SegmentModelNotInstalled);
+                    return null;
+                }
+
+                var mask = await _segmentService.SegmentAsync(View, CurrentPipeline?.Device, request.Image, request.X, request.Y, request.Width, request.Height);
+                Logger.LogInformation("[ImageInpaint] [Segment] Object selected, Elapsed: {Elapsed:c}", Stopwatch.GetElapsedTime(timestamp));
+                return new ImageInput(mask);
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "[ImageInpaint] [Segment] An exception occurred selecting object, Elapsed: {Elapsed:c}", Stopwatch.GetElapsedTime(timestamp));
+                await DialogService.ShowErrorAsync(AppErrors.SegmentObjectTitle, ex.Message);
+                return null;
+            }
+        }
+
+
+        /// <summary>
+        /// Execute the pipeline.
         /// </summary>
         protected override async Task ExecuteAsync()
         {
             var timestamp = Stopwatch.GetTimestamp();
-            Logger.LogInformation($"[ImageInpaint] [Execute] Executing pipeline...");
+            Logger.LogInformation("[ImageInpaint] [Execute] Executing pipeline...");
 
             try
             {
@@ -77,26 +109,17 @@ namespace Amuse.App.Views
                 CompareImage = default;
                 Statistics.Start();
 
-                // Images
                 var inputImage = ImageEditControl.GetImage();
-                var inputImageMask = ImageEditControl.GetImageMask();
-
-                // Options
+                var inputMask = MaskBlend.Grow(ImageEditControl.GetImageMask(), Options.MaskGrow);
                 var options = Options with { };
-                options.InputImages = [inputImage, inputImageMask];
-
-                // Execute
+                options.InputImages = [inputImage, inputMask];
                 var resultTensor = await ExecuteImageDiffusionAsync(options);
-
-                // Upscale
+                resultTensor = MaskBlend.Composite(inputImage, resultTensor, inputMask, options.MaskFeather);
                 resultTensor = await ExecuteImageUpscaleAsync(resultTensor);
 
-                // Result
                 Statistics.Stop();
                 ResultImage = await resultTensor.ToImageInputAsync();
                 CompareImage = inputImage;
-
-                // History
                 await SaveHistoryAsync(options);
                 Logger.LogInformation("[ImageInpaint] [Execute] Executing pipeline complete, Elapsed: {Elapsed:c}", Stopwatch.GetElapsedTime(timestamp));
             }
@@ -121,13 +144,13 @@ namespace Amuse.App.Views
 
 
         /// <summary>
-        /// Executes the pipeline automation.
+        /// Executes the pipeline automation, the image and mask are taken once when it starts.
         /// </summary>
         protected override async Task ExecuteAutomationAsync()
         {
             IsAutomating = true;
             var timestamp = Stopwatch.GetTimestamp();
-            Logger.LogInformation($"[ImageInpaint] [ExecuteAutomation] Executing pipeline...");
+            Logger.LogInformation("[ImageInpaint] [ExecuteAutomation] Executing pipeline...");
 
             try
             {
@@ -141,36 +164,25 @@ namespace Amuse.App.Views
 
                 AutomationProgress.Indeterminate(AppDefault.AutomationStarted);
                 var cancellationToken = CancellationTokenSource.Token;
+                var inputImage = ImageEditControl.GetImage();
+                var inputMask = MaskBlend.Grow(ImageEditControl.GetImageMask(), Options.MaskGrow);
                 await foreach (var automationJob in AutomationManager.CreateJobsAsync(AutomationOptions, Options, MediaType.Image, MediaType.Image))
                 {
                     PreviewImage = default;
                     cancellationToken.ThrowIfCancellationRequested();
 
-                    // Images
-                    var inputImage = ImageEditControl.GetImage();
-                    var inputImageMask = ImageEditControl.GetImageMask();
-
-                    // Options
                     var options = automationJob.GenerateOptions with
                     {
-                        InputImages = [inputImage, inputImageMask]
+                        InputImages = [inputImage, inputMask]
                     };
-
-                    // Diffusion
                     var resultTensor = await ExecuteImageDiffusionAsync(options);
-
-                    // Upscale
+                    resultTensor = MaskBlend.Composite(inputImage, resultTensor, inputMask, options.MaskFeather);
                     resultTensor = await ExecuteImageUpscaleAsync(resultTensor);
 
-                    // Result
                     ResultImage = await resultTensor.ToImageInputAsync();
                     CompareImage = inputImage;
-
-                    // History
                     if (AutomationOptions.IsHistoryEnabled)
-                    {
                         await SaveHistoryAsync(options);
-                    }
 
                     await automationJob.SaveAsync(ResultImage);
                     AutomationProgress.Update(automationJob.Id, automationJob.Count, $"{AppDefault.Automation}: {automationJob.Id}/{automationJob.Count}");
@@ -204,13 +216,14 @@ namespace Amuse.App.Views
 
 
         /// <summary>
-        /// Determines whether this instance can execute.
+        /// Determines whether this instance can execute, an image at the crop size and a mask are needed.
         /// </summary>
         protected override bool CanExecute()
         {
-            return Host.IsLoaded
-                && !Host.IsExecuting
-                && ImageEditControl.HasImage;
+            return base.CanExecute()
+                && ImageEditControl.HasSourceImage
+                && !ImageEditControl.IsCropRequired
+                && ImageEditControl.IsMaskModified;
         }
 
 
@@ -218,10 +231,10 @@ namespace Amuse.App.Views
         /// Save history
         /// </summary>
         /// <param name="options">The options.</param>
-        private async Task<ImageInput> SaveHistoryAsync(GenerateInputOptions options)
+        private async Task SaveHistoryAsync(GenerateInputOptions options)
         {
-            Logger.LogInformation($"[ImageInpaint] [SaveHistory] Saving history...");
-            var result = await HistoryService.AddAsync(ResultImage, new DiffusionHistory
+            Logger.LogInformation("[ImageInpaint] [SaveHistory] Saving history...");
+            await HistoryService.AddAsync(ResultImage, new DiffusionHistory
             {
                 Options = options,
                 Model = CurrentPipeline.DiffusionModel.Name,
@@ -230,13 +243,9 @@ namespace Amuse.App.Views
                 LoraModels = CurrentPipeline.LoraAdapterModel?.Select(x => x.Name).ToArray(),
                 UpscaleModel = CurrentPipeline?.UpscaleModel?.Name,
                 UpscaleOptions = CurrentPipeline?.UpscaleModel is not null ? UpscaleOptions : null,
-                ExtractModel = CurrentPipeline.ExtractModel?.Name,
-                ExtractorType = CurrentPipeline.ExtractModel?.Type,
-                ExtractOptions = CurrentPipeline.ExtractModel is not null ? ExtractOptions : null,
                 Source = View.ImageInpaint,
             });
-            Logger.LogInformation($"[ImageInpaint] [SaveHistory] History saved.");
-            return result;
+            Logger.LogInformation("[ImageInpaint] [SaveHistory] History saved.");
         }
     }
 }

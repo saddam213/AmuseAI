@@ -442,4 +442,20 @@
   <data name="DownloadConnectionFailed" xml:space="preserve">
     <value>ダウンロードサーバーへの接続に失敗しました。インターネット接続を確認してから再試行してください。ダウンロードは中断した位置から再開されます。</value>
   </data>
+  <data name="MediaPlayerMissingTitle" xml:space="preserve">
+    <value>再生できません</value>
+  </data>
+  <data name="MediaPlayerMissing" xml:space="preserve">
+    <value>Amuse の動画と音声の再生には Windows Media Player を使用しますが、この PC にはインストールされていません。その他の機能は動作し、結果も引き続き保存されます。
+
+メディアを再生するには、Windows の設定の「オプション機能」から Windows Media Player Legacy をインストールし (Windows の N エディションでは Media Feature Pack)、Amuse を再起動してください。
+
+今すぐ「オプション機能」を開きますか？</value>
+  </data>
+  <data name="SegmentObjectTitle" xml:space="preserve">
+    <value>オブジェクト選択</value>
+  </data>
+  <data name="SegmentModelNotInstalled" xml:space="preserve">
+    <value>MobileSAM モデルがインストールされていません。オブジェクトを選択するには、モデルからダウンロードしてください。</value>
+  </data>
 </root>

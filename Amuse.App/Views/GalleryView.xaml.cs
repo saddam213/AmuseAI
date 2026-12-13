@@ -36,6 +36,8 @@ namespace Amuse.App.Views
         private MediaType? _filterMediaType;
         private View? _filterProcessType;
         private TextInput _currentText;
+        private bool _isTextMarkdownEnabled = true;
+        private bool _isTextThinkingVisible;
 
         public GalleryView(Settings settings, NavigationService navigationService, IModelDownloadService downloadService, IModelAccessService modelAccessService, IHistoryService historyService, ILogger<GalleryView> logger)
             : base(settings, navigationService, downloadService, modelAccessService, historyService, logger)
@@ -90,6 +92,18 @@ namespace Amuse.App.Views
         {
             get { return _currentText; }
             set { SetProperty(ref _currentText, value); }
+        }
+
+        public bool IsTextMarkdownEnabled
+        {
+            get { return _isTextMarkdownEnabled; }
+            set { SetProperty(ref _isTextMarkdownEnabled, value); }
+        }
+
+        public bool IsTextThinkingVisible
+        {
+            get { return _isTextThinkingVisible; }
+            set { SetProperty(ref _isTextThinkingVisible, value); }
         }
 
         public string FilterText

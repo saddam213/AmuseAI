@@ -310,6 +310,12 @@ namespace Amuse.App.Controls
         {
             ClosePreview();
             OnPreviewFailed();
+            if (e.ErrorException is InvalidWmpVersionException)
+            {
+                await MediaService.ShowMediaPlayerMissingAsync();
+                return;
+            }
+
             await DialogService.ShowErrorAsync(AppErrors.UnexpectedErrorTitle, e.ErrorException?.Message);
         }
 

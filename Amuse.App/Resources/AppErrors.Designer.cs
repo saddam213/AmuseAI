@@ -214,6 +214,28 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Video and audio playback in Amuse uses Windows Media Player, which is not installed on this PC. Everything else works, and results are still saved.
+        ///
+        ///To play media, install Windows Media Player Legacy from Optional features in Windows Settings (Media Feature Pack on N editions of Windows), then restart Amuse.
+        ///
+        ///Open Optional features now?.
+        /// </summary>
+        public static string MediaPlayerMissing {
+            get {
+                return ResourceManager.GetString("MediaPlayerMissing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Playback Unavailable.
+        /// </summary>
+        public static string MediaPlayerMissingTitle {
+            get {
+                return ResourceManager.GetString("MediaPlayerMissingTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Failed to parse document..
         /// </summary>
         public static string ParseErrorDocument {
@@ -282,6 +304,24 @@ namespace Amuse.App.Resources {
         public static string PromptStudioTitle {
             get {
                 return ResourceManager.GetString("PromptStudioTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The MobileSAM model is not installed. Download it in Models to select objects..
+        /// </summary>
+        public static string SegmentModelNotInstalled {
+            get {
+                return ResourceManager.GetString("SegmentModelNotInstalled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select Object.
+        /// </summary>
+        public static string SegmentObjectTitle {
+            get {
+                return ResourceManager.GetString("SegmentObjectTitle", resourceCulture);
             }
         }
         

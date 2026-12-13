@@ -12,12 +12,14 @@ using System;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
+using System.Linq;
 using System.Net.Http.Json;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Threading;
 using TensorStack.Common;
@@ -39,7 +41,7 @@ namespace Amuse.App
         public static readonly string AppVersionTag = GetAppVersionTag();           // v0.3.0
         public static readonly string AppVersionDisplay = GetAppVersionDisplay();   // v0.3.0-dev
         public static readonly string AppDisplayName = GetAppDisplayName();         // Amuse v0.3.0-dev
-        public static readonly BackendType[] Backends = [BackendType.StableDiffusionCpp, BackendType.AudioCpp, BackendType.LlamaCpp, BackendType.VisionCpp];
+        public static readonly BackendType[] Backends = [BackendType.StableDiffusionCpp, BackendType.AudioCpp, BackendType.LlamaCpp, BackendType.VisionCpp, BackendType.FastFlowLM];
         private static readonly TimeSpan _shutdownTimeout = TimeSpan.FromSeconds(30);
         private readonly CancellationTokenSource _cancellationTokenSource;
         private readonly Splashscreen _splashscreen = new();
@@ -69,6 +71,7 @@ namespace Amuse.App
 
             RegisterExceptionHandlers();
             RenderOptions.ProcessRenderMode = System.Windows.Interop.RenderMode.SoftwareOnly;
+            EventManager.RegisterClassHandler(typeof(MediaElement), MediaElement.MediaFailedEvent, new EventHandler<ExceptionRoutedEventArgs>(OnMediaElementFailed));
 
             // Paths
             _directoryBase = AppDomain.CurrentDomain.BaseDirectory;
@@ -95,10 +98,17 @@ namespace Amuse.App
             builder.Services.AddSingleton<IHistoryService, HistoryService>();
             builder.Services.AddSingleton<IUpscaleService, UpscaleService>();
             builder.Services.AddSingleton<IExtractService, ExtractService>();
+            builder.Services.AddSingleton<ISegmentService, SegmentService>();
             builder.Services.AddSingleton<IStableDiffusionCppService, StableDiffusionCppService>();
             builder.Services.AddSingleton<IAudioCppService, AudioCppService>();
             builder.Services.AddSingleton<ILlamaCppService, LlamaCppService>();
             builder.Services.AddSingleton<IVisionCppService, VisionCppService>();
+            builder.Services.AddSingleton<IFastFlowLMService, FastFlowLMService>();
+            builder.Services.AddSingleton<IBackendService>(x => x.GetRequiredService<IStableDiffusionCppService>());
+            builder.Services.AddSingleton<IBackendService>(x => x.GetRequiredService<IAudioCppService>());
+            builder.Services.AddSingleton<IBackendService>(x => x.GetRequiredService<ILlamaCppService>());
+            builder.Services.AddSingleton<IBackendService>(x => x.GetRequiredService<IVisionCppService>());
+            builder.Services.AddSingleton<IBackendService>(x => x.GetRequiredService<IFastFlowLMService>());
             builder.Services.AddSingleton<IMemoryService, MemoryService>();
             builder.Services.AddSingleton<IEnvironmentService, EnvironmentService>();
             builder.Services.AddSingleton<IModelDownloadService, ModelDownloadService>();
@@ -270,11 +280,11 @@ namespace Amuse.App
 
             // Load Devices
             Log.Logger.Information($"[AppStartup] Loading devices...");
-            var devices = hardwareService.GetGPUDevices();
+            var devices = hardwareService.GetDevices();
             _settings.InitializeDevices(devices);
             foreach (var device in devices)
             {
-                Log.Logger.Information($"[AppStartup] Device found, Vendor: {device.Vendor}, Name: {device.Name}, DeviceId: {device.DeviceId}, PCIBusId: {device.PCIBusId}, HardwareLUID: {device.HardwareLUID}, Memory: {device.Memory}MB");
+                Log.Logger.Information($"[AppStartup] Device found, Type: {device.Type}, Vendor: {device.Vendor}, Name: {device.Name}, DeviceId: {device.DeviceId}, PCIBusId: {device.PCIBusId}, HardwareLUID: {device.HardwareLUID}, Memory: {device.Memory}MB");
             }
 
             // Run Migrations, before the main window so the app setup sees the environments already deleted
@@ -336,14 +346,7 @@ namespace Amuse.App
         /// </summary>
         private Task StopBackendsAsync()
         {
-            var services = _appHost.Services;
-            return Task.WhenAll
-            (
-                services.GetRequiredService<IStableDiffusionCppService>().StopAsync(),
-                services.GetRequiredService<IAudioCppService>().StopAsync(),
-                services.GetRequiredService<ILlamaCppService>().StopAsync(),
-                services.GetRequiredService<IVisionCppService>().StopAsync()
-            );
+            return Task.WhenAll(_appHost.Services.GetServices<IBackendService>().Select(x => x.StopAsync()));
         }
 
 
@@ -497,6 +500,20 @@ namespace Amuse.App
             // Prevent application from crashing
             e.SetObserved();
             ShowExceptionMessage(e.Exception);
+        }
+
+
+        /// <summary>
+        /// Handles the MediaFailed event of every MediaElement, a missing Windows Media Player is reported once.
+        /// </summary>
+        /// <param name="sender">The sender.</param>
+        /// <param name="e">The <see cref="ExceptionRoutedEventArgs"/> instance containing the event data.</param>
+        private static async void OnMediaElementFailed(object sender, ExceptionRoutedEventArgs e)
+        {
+            if (e.ErrorException is not InvalidWmpVersionException)
+                return;
+
+            await GetService<IMediaService>().ShowMediaPlayerMissingAsync();
         }
 
 

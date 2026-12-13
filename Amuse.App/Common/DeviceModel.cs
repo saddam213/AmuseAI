@@ -14,8 +14,8 @@ namespace Amuse.App.Common
             _baseDevice = gpuDevice;
         }
 
-        public int PCIBusId => _baseDevice.PCIBusId;
-        public long DeviceLuid => _baseDevice.HardwareLUID;
+        public int PCIBusId => _baseDevice?.PCIBusId ?? -1;
+        public long DeviceLuid => _baseDevice?.HardwareLUID ?? 0;
         public int VendorIndex { get; set; }
 
         public bool Equals(DeviceModel other) => ReferenceEquals(this, other);

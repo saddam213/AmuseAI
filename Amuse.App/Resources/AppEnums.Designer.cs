@@ -268,6 +268,15 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Object Select.
+        /// </summary>
+        public static string ExtractorType4 {
+            get {
+                return ResourceManager.GetString("ExtractorType4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Options.
         /// </summary>
         public static string InputTabOption0 {

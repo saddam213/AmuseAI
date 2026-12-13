@@ -442,4 +442,20 @@ Se o problema persistir, tente novamente mais tarde.</value>
   <data name="DownloadConnectionFailed" xml:space="preserve">
     <value>A conexão com o servidor de download falhou. Verifique sua conexão com a Internet e tente novamente. O download continua de onde parou.</value>
   </data>
+  <data name="MediaPlayerMissingTitle" xml:space="preserve">
+    <value>Reprodução indisponível</value>
+  </data>
+  <data name="MediaPlayerMissing" xml:space="preserve">
+    <value>A reprodução de vídeo e áudio no Amuse usa o Windows Media Player, que não está instalado neste PC. Todo o resto funciona e os resultados continuam sendo salvos.
+
+Para reproduzir mídia, instale o Windows Media Player Legacy em Recursos opcionais nas Configurações do Windows (Media Feature Pack nas edições N do Windows) e reinicie o Amuse.
+
+Abrir Recursos opcionais agora?</value>
+  </data>
+  <data name="SegmentObjectTitle" xml:space="preserve">
+    <value>Selecionar objeto</value>
+  </data>
+  <data name="SegmentModelNotInstalled" xml:space="preserve">
+    <value>O modelo MobileSAM não está instalado. Baixe-o em Modelos para selecionar objetos.</value>
+  </data>
 </root>

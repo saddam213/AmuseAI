@@ -129,6 +129,9 @@
   <data name="Diffusion" xml:space="preserve">
     <value>Diffusion</value>
   </data>
+  <data name="Vision" xml:space="preserve">
+    <value>Vision</value>
+  </data>
   <data name="Environment" xml:space="preserve">
     <value>Umgebung</value>
   </data>
@@ -605,9 +608,6 @@
   </data>
   <data name="Length" xml:space="preserve">
     <value>Länge</value>
-  </data>
-  <data name="RefreshRate" xml:space="preserve">
-    <value>Aktualisierungsrate</value>
   </data>
   <data name="Presets" xml:space="preserve">
     <value>Voreinstellungen</value>
@@ -1568,9 +1568,6 @@ Möchten Sie fortfahren?</value>
   </data>
   <data name="ManageEnvironments" xml:space="preserve">
     <value>Umgebungen verwalten</value>
-  </data>
-  <data name="BackendReady" xml:space="preserve">
-    <value>Bereit</value>
   </data>
   <data name="BackendNotInstalled" xml:space="preserve">
     <value>Nicht installiert</value>
@@ -2651,6 +2648,9 @@ Geladen: {1}
   <data name="BackendDescriptionVisionCpp" xml:space="preserve">
     <value>Extraktoren und Video-Frame-Interpolation</value>
   </data>
+  <data name="BackendDescriptionFastFlowLM" xml:space="preserve">
+    <value>Chat und Transkription auf der NPU</value>
+  </data>
   <data name="ModelLoadedNeeds" xml:space="preserve">
     <value>Benötigt etwa</value>
   </data>
@@ -2854,5 +2854,59 @@ Geladen: {1}
   </data>
   <data name="AccessTokenDescription_Tavily" xml:space="preserve">
     <value>Websuche und Seitenabruf für die Tools Web Search und Web Page.</value>
+  </data>
+  <data name="StyleWarm" xml:space="preserve">
+    <value>Warm</value>
+  </data>
+  <data name="StyleCheerful" xml:space="preserve">
+    <value>Fröhlich</value>
+  </data>
+  <data name="StyleExcited" xml:space="preserve">
+    <value>Aufgeregt</value>
+  </data>
+  <data name="StyleSad" xml:space="preserve">
+    <value>Traurig</value>
+  </data>
+  <data name="StyleFrightened" xml:space="preserve">
+    <value>Verängstigt</value>
+  </data>
+  <data name="StyleCalm" xml:space="preserve">
+    <value>Ruhig</value>
+  </data>
+  <data name="StyleSerious" xml:space="preserve">
+    <value>Ernst</value>
+  </data>
+  <data name="StyleWry" xml:space="preserve">
+    <value>Ironisch</value>
+  </data>
+  <data name="StyleTender" xml:space="preserve">
+    <value>Zärtlich</value>
+  </data>
+  <data name="StyleWhispering" xml:space="preserve">
+    <value>Flüsternd</value>
+  </data>
+  <data name="StyleDramatic" xml:space="preserve">
+    <value>Dramatisch</value>
+  </data>
+  <data name="StyleDocumentary" xml:space="preserve">
+    <value>Dokumentarisch</value>
+  </data>
+  <data name="Menu_ImageOutpaint" xml:space="preserve">
+    <value>Bild-Outpainting</value>
+  </data>
+  <data name="MaskGrow" xml:space="preserve">
+    <value>Maske erweitern</value>
+  </data>
+  <data name="MaskFeather" xml:space="preserve">
+    <value>Maskenkante weich</value>
+  </data>
+  <data name="Fit" xml:space="preserve">
+    <value>Einpassen</value>
+  </data>
+  <data name="Expand" xml:space="preserve">
+    <value>Erweitern</value>
+  </data>
+  <data name="AspectRatio" xml:space="preserve">
+    <value>Seitenverhältnis</value>
   </data>
 </root>

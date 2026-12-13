@@ -1,4 +1,4 @@
-﻿using Amuse.App.Resources;
+using Amuse.App.Resources;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -7,7 +7,7 @@ using System.Net.Http;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
-using TensorStack.LlamaCpp.Tools;
+using TensorStack.LLM.Tools;
 using TensorStack.WPF.Controls;
 
 namespace Amuse.App.Tools

@@ -129,6 +129,9 @@
   <data name="Diffusion" xml:space="preserve">
     <value>Диффузия</value>
   </data>
+  <data name="Vision" xml:space="preserve">
+    <value>Зрение</value>
+  </data>
   <data name="Environment" xml:space="preserve">
     <value>Среда</value>
   </data>
@@ -605,9 +608,6 @@
   </data>
   <data name="Length" xml:space="preserve">
     <value>Длина</value>
-  </data>
-  <data name="RefreshRate" xml:space="preserve">
-    <value>Частота обновления</value>
   </data>
   <data name="Presets" xml:space="preserve">
     <value>Пресеты</value>
@@ -1568,9 +1568,6 @@
   </data>
   <data name="ManageEnvironments" xml:space="preserve">
     <value>Управление средами</value>
-  </data>
-  <data name="BackendReady" xml:space="preserve">
-    <value>Готов</value>
   </data>
   <data name="BackendNotInstalled" xml:space="preserve">
     <value>Не установлен</value>
@@ -2651,6 +2648,9 @@
   <data name="BackendDescriptionVisionCpp" xml:space="preserve">
     <value>Экстракторы и интерполяция кадров видео</value>
   </data>
+  <data name="BackendDescriptionFastFlowLM" xml:space="preserve">
+    <value>Чат и расшифровка речи на NPU</value>
+  </data>
   <data name="ModelLoadedNeeds" xml:space="preserve">
     <value>Нужно около</value>
   </data>
@@ -2854,5 +2854,59 @@
   </data>
   <data name="AccessTokenDescription_Tavily" xml:space="preserve">
     <value>Веб-поиск и чтение страниц для инструментов Web Search и Web Page.</value>
+  </data>
+  <data name="StyleWarm" xml:space="preserve">
+    <value>Тёплый</value>
+  </data>
+  <data name="StyleCheerful" xml:space="preserve">
+    <value>Бодрый</value>
+  </data>
+  <data name="StyleExcited" xml:space="preserve">
+    <value>Взволнованный</value>
+  </data>
+  <data name="StyleSad" xml:space="preserve">
+    <value>Грустный</value>
+  </data>
+  <data name="StyleFrightened" xml:space="preserve">
+    <value>Испуганный</value>
+  </data>
+  <data name="StyleCalm" xml:space="preserve">
+    <value>Спокойный</value>
+  </data>
+  <data name="StyleSerious" xml:space="preserve">
+    <value>Серьёзный</value>
+  </data>
+  <data name="StyleWry" xml:space="preserve">
+    <value>Ироничный</value>
+  </data>
+  <data name="StyleTender" xml:space="preserve">
+    <value>Нежный</value>
+  </data>
+  <data name="StyleWhispering" xml:space="preserve">
+    <value>Шёпотом</value>
+  </data>
+  <data name="StyleDramatic" xml:space="preserve">
+    <value>Драматичный</value>
+  </data>
+  <data name="StyleDocumentary" xml:space="preserve">
+    <value>Документальный</value>
+  </data>
+  <data name="Menu_ImageOutpaint" xml:space="preserve">
+    <value>Аутпейнтинг</value>
+  </data>
+  <data name="MaskGrow" xml:space="preserve">
+    <value>Расширение маски</value>
+  </data>
+  <data name="MaskFeather" xml:space="preserve">
+    <value>Растушёвка маски</value>
+  </data>
+  <data name="Fit" xml:space="preserve">
+    <value>Вписать</value>
+  </data>
+  <data name="Expand" xml:space="preserve">
+    <value>Расширить</value>
+  </data>
+  <data name="AspectRatio" xml:space="preserve">
+    <value>Соотношение сторон</value>
   </data>
 </root>

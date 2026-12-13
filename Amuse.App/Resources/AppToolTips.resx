@@ -247,12 +247,6 @@ Download again to complete it.</value>
   <data name="ToolTip_MemoryEstimate" xml:space="preserve">
     <value>Estimated Memory Modes</value>
   </data>
-  <data name="ToolTip_Text_StreamEnable" xml:space="preserve">
-    <value>Enable Streaming Token Updates</value>
-  </data>
-  <data name="ToolTip_Text_StreamDisable" xml:space="preserve">
-    <value>Disable Streaming Token Updates</value>
-  </data>
   <data name="ToolTip_Text_FormatEnable" xml:space="preserve">
     <value>Enable Result Formatting (experimental)</value>
   </data>
@@ -621,5 +615,23 @@ Download again to complete it.</value>
   </data>
   <data name="ToolTip_BlockedFileTypes" xml:space="preserve">
     <value>File types the Open button on a saved file will not open, separated by commas</value>
+  </data>
+  <data name="ToolTip_MaskGrow" xml:space="preserve">
+    <value>Grows the mask by this many pixels before generating, so edges and halos around a selection are repainted too</value>
+  </data>
+  <data name="ToolTip_MaskFeather" xml:space="preserve">
+    <value>Blends the result into the original over this many pixels at the mask edge, everything outside the mask keeps its original pixels</value>
+  </data>
+  <data name="ToolTip_OutpaintFit" xml:space="preserve">
+    <value>Fits the image to the canvas</value>
+  </data>
+  <data name="ToolTip_OutpaintExpand" xml:space="preserve">
+    <value>Shrinks the image to make this much more room around it</value>
+  </data>
+  <data name="ToolTip_OutpaintAnchor" xml:space="preserve">
+    <value>Where the image sits, the free space around it is filled</value>
+  </data>
+  <data name="ToolTip_OutpaintAspect" xml:space="preserve">
+    <value>Switches to the model's closest resolution with this shape</value>
   </data>
 </root>

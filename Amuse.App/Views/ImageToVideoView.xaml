@@ -166,6 +166,7 @@
                                         CropHeight="{Binding Options.Height, Mode=OneWay}"
                                         Source="{Binding SourceImage2, Mode=TwoWay}" 
                                         IsInputEnabled="{Binding IsPipelineLoaded, Mode=OneWay}"
+                                        OnMediaImport="OnMediaImport"
                                         Title="{CommonControls:Localize LastFrame}"/>
                                 </Grid>
 

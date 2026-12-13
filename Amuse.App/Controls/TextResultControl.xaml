@@ -83,23 +83,8 @@
                 </DockPanel>
 
                 <!--Options-->
-                <DockPanel MaxWidth="400">
-                    <UniformGrid DockPanel.Dock="Left" Rows="1"   Height="26" VerticalAlignment="Center" Margin="10,0,0,0">
-                        <CommonControls:ToggleButton
-                            Width="30"
-                            IconTrue="f120"
-                            IconFalse="f120"
-                            SizeTrue="11"
-                            SizeFalse="11"
-                            ColorTrue="{StaticResource ToggleIconOnColour}"
-                            ColorFalse="{StaticResource ToggleIconOffColour}"
-                            ToolTipTrue="{CommonControls:Localize ToolTip_Text_StreamDisable}"
-                            ToolTipFalse="{CommonControls:Localize ToolTip_Text_StreamEnable}"
-                            ToolTipPlacement="Top"
-                            ToolTipInitialDelay="600"
-                            IsChecked="{Binding IsStreamUpdateEnabled, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"/>
-                    </UniformGrid>
-                    <UniformGrid DockPanel.Dock="Right" Rows="1" Height="26" VerticalAlignment="Center" Margin="10,0,0,0">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <UniformGrid Rows="1" Height="26" VerticalAlignment="Center" Margin="10,0,0,0">
                         <CommonControls:ToggleButton
                             Width="30"
                             IconTrue="f56c"
@@ -140,24 +125,13 @@
                             ToolTipInitialDelay="600"
                             IsChecked="{Binding IsThinkingVisible, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"/>
                     </UniformGrid>
-                    <Grid Margin="10,0,0,0">
-                        <CommonControls:SliderControl 
-                            Text="{CommonControls:Localize RefreshRate}" 
-                            Minimum="0" 
-                            Maximum="500" 
-                            TickFrequency="20" 
-                            ValuePostFix="ms" 
-                            Value="{Binding StreamUpdateInterval, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" 
-                            IsEnabled="{Binding IsStreamUpdateEnabled, Mode=OneWay}" />
-                    </Grid>
-
-                </DockPanel>
+                </StackPanel>
             </DockPanel>
 
             <!--Main Content-->
             <Border x:Name="DragDropContainer">
                 <Grid x:Name="MainContent" Background="Transparent">
-                    <Image Source="{StaticResource PlaceholderText}" Stretch="Uniform" IsHitTestVisible="False"/>
+                    <Image Source="{StaticResource PlaceholderText}" Stretch="Uniform" IsHitTestVisible="False" Visibility="{Binding IsContentReady, ElementName=ResultControl, Converter={StaticResource InverseBooleanToVisibilityConverter}, Mode=OneWay}"/>
 
                     <!--Result-->
                     <Grid Visibility="{Binding IsContentReady, ElementName=ResultControl, Converter={StaticResource BooleanToVisibilityConverter}, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}">
@@ -169,7 +143,7 @@
                             IsThinkingVisible="{Binding IsThinkingVisible, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}"
                             IsThinkingPanelVisible="{Binding IsThinkingPanelVisible, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}"
                             IsMarkdownEnabled="{Binding IsMarkdownEnabled, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}"
-                            IsScrollToBottomEnabled="{Binding IsStreamUpdateEnabled, UpdateSourceTrigger=PropertyChanged, Mode=OneWay}"/>
+                            IsScrollToBottomEnabled="True"/>
                     </Grid>
 
                 </Grid>

@@ -442,4 +442,20 @@
   <data name="DownloadConnectionFailed" xml:space="preserve">
     <value>与下载服务器的连接失败。请检查网络连接，然后重试。下载将从中断处继续。</value>
   </data>
+  <data name="MediaPlayerMissingTitle" xml:space="preserve">
+    <value>无法播放</value>
+  </data>
+  <data name="MediaPlayerMissing" xml:space="preserve">
+    <value>Amuse 使用 Windows Media Player 播放视频和音频，但此电脑上未安装它。其他功能均可正常使用，结果仍会保存。
+
+若要播放媒体，请在 Windows 设置的“可选功能”中安装 Windows Media Player Legacy（Windows N 版本请安装 Media Feature Pack），然后重启 Amuse。
+
+是否立即打开“可选功能”？</value>
+  </data>
+  <data name="SegmentObjectTitle" xml:space="preserve">
+    <value>选择对象</value>
+  </data>
+  <data name="SegmentModelNotInstalled" xml:space="preserve">
+    <value>未安装 MobileSAM 模型。请在“模型”中下载后再选择对象。</value>
+  </data>
 </root>

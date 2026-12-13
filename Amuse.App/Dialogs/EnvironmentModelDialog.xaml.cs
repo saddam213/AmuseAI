@@ -36,6 +36,7 @@ namespace Amuse.App.Dialogs
         public EnvironmentModelDialog(Settings settings)
         {
             Settings = settings;
+            Backends = [.. App.Backends.Where(x => settings.Environments.Any(e => e.Backend == x && e.DeviceType == DeviceType.GPU))];
             SaveCommand = new AsyncRelayCommand(SaveAsync, CanExecuteSave);
             CancelCommand = new AsyncRelayCommand(CancelAsync);
             AddVariableCommand = new AsyncRelayCommand(AddVariableAsync, CanAddVariable);
@@ -47,6 +48,7 @@ namespace Amuse.App.Dialogs
         }
 
         public Settings Settings { get; }
+        public BackendType[] Backends { get; }
         public AsyncRelayCommand SaveCommand { get; }
         public AsyncRelayCommand CancelCommand { get; }
         public ObservableCollection<string> Errors { get; }

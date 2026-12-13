@@ -43,7 +43,8 @@ namespace Amuse.App.Views
         private bool _isAutomating;
         private bool _isPipelineBusy;
         private DiffusionHistory _pendingHistory;
-        private readonly ModelOwnerType _ownerType;
+        private ModelOwnerType _ownerType;
+        private BackendHost _host;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ViewBaseDiffusion"/> class.
@@ -60,7 +61,7 @@ namespace Amuse.App.Views
             ProgressCallback = new Progress<RunProgress>(OnProgress);
             ExecuteCommand = new AsyncRelayCommand(() => ExecutePipelineAsync(ExecuteAsync), CanExecute);
             ExecuteAutomationCommand = new AsyncRelayCommand(() => ExecutePipelineAsync(ExecuteAutomationAsync), CanExecuteAutomation);
-            StopCommand = new AsyncRelayCommand(Host.StopAsync);
+            StopCommand = new AsyncRelayCommand(() => Host.StopAsync());
             PipelineProgressCallback = new Progress<PipelineProgress>(OnProgress);
             AutomationProgress = new ProgressInfo();
             AllowDrop = true;
@@ -72,7 +73,11 @@ namespace Amuse.App.Views
         /// <summary>
         /// Gets the host the view's pipelines run in, hosts of other roles stay loaded next to it.
         /// </summary>
-        public BackendHost Host { get; }
+        public BackendHost Host
+        {
+            get { return _host; }
+            protected set { SetProperty(ref _host, value); }
+        }
 
         /// <summary>
         /// Gets the extract service.
@@ -750,6 +755,8 @@ namespace Amuse.App.Views
             {
                 IsPipelineBusy = true;
                 IsPipelineLoaded = false;
+                Host = await ModelAccessService.SwitchHostAsync(Host, pipeline);
+                _ownerType = Host.OwnerType;
                 CurrentPipeline = pipeline;
                 Logger.LogInformation("[{View}] [SelectedPipelineChanged] A new pipeline has been created.", ViewName);
                 if (pipeline?.DiffusionModel == null)

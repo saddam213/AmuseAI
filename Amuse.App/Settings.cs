@@ -273,8 +273,52 @@ namespace Amuse.App
         public void InitializeDevices(IReadOnlyList<DeviceModel> devices)
         {
             Devices = devices
-                .Where(x => x.Type == DeviceType.GPU)
+                .Where(x => x.Type == DeviceType.GPU || Environments.Any(e => e.IsSupported(x)))
                 .ToList();
+        }
+
+
+        /// <summary>
+        /// Determines whether the backend runs on the device. A GPU runs every backend that has a GPU environment, or none listed,
+        /// any other device (an NPU) only the backends with an environment for its type, vendor and, for device environments, hardware id.
+        /// </summary>
+        /// <param name="backend">The backend.</param>
+        /// <param name="device">The device.</param>
+        public bool IsBackendSupported(BackendType backend, DeviceModel device)
+        {
+            if (device is null)
+                return false;
+
+            var environments = Environments.Where(x => x.Backend == backend).ToList();
+            if (device.Type == DeviceType.GPU)
+                return environments.Count == 0 || environments.Any(x => x.DeviceType == DeviceType.GPU);
+
+            return environments.Any(x => x.IsSupported(device));
+        }
+
+
+        /// <summary>
+        /// Determines whether the backend can be used on this system, a backend that only runs on other devices than a GPU needs one of them.
+        /// </summary>
+        /// <param name="backend">The backend.</param>
+        public bool IsBackendAvailable(BackendType backend)
+        {
+            var environments = Environments.Where(x => x.Backend == backend).ToList();
+            if (environments.Count == 0 || environments.Any(x => x.DeviceType == DeviceType.GPU))
+                return true;
+
+            return Devices?.Any(x => IsBackendSupported(backend, x)) == true;
+        }
+
+
+        /// <summary>
+        /// Determines whether the model can run on the device, its backend runs on the device and the model supports the device vendor.
+        /// </summary>
+        /// <param name="model">The model.</param>
+        /// <param name="device">The device.</param>
+        public bool IsCompatible(IGenerateModel model, DeviceModel device)
+        {
+            return model.IsCompatible(device) && IsBackendSupported(model.Backend, device);
         }
 
 
@@ -293,7 +337,7 @@ namespace Amuse.App
 
         public DeviceModel GetDefaultDevice()
         {
-            var vendorDevices = Devices.Where(x => Vendors.Contains(x.Vendor));
+            var vendorDevices = Devices.Where(x => x.Type == DeviceType.GPU && Vendors.Contains(x.Vendor));
             return vendorDevices.FirstOrDefault(x => x.Id == DefaultDeviceId) ?? vendorDevices.FirstOrDefault();
         }
 

@@ -50,11 +50,11 @@
       "Backend": "StableDiffusionCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 1218,
+      "Version": 1233,
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_sd-master-1f84309-bin-win-vulkan-x64.zip"
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1233-571e42f/sd-master-571e42f-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -67,12 +67,12 @@
       "Backend": "StableDiffusionCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 1218,
+      "Version": 1233,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_sd-master-1f84309-bin-win-vulkan-x64.zip"
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1233-571e42f/sd-master-571e42f-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -85,12 +85,12 @@
       "Backend": "StableDiffusionCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 1218,
+      "Version": 1233,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_sd-master-1f84309-bin-win-vulkan-x64.zip"
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1233-571e42f/sd-master-571e42f-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -103,13 +103,13 @@
       "Backend": "StableDiffusionCpp",
       "Environment": "cuda",
       "HostVersion": "CUDA",
-      "Version": 1218,
+      "Version": 1233,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_cudart-sd-bin-win-cu12-x64.zip",
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_sd-master-1f84309-bin-win-cuda12-x64.zip"
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1233-571e42f/cudart-sd-bin-win-cu12-x64.zip",
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1233-571e42f/sd-master-571e42f-bin-win-cuda12-x64.zip"
       ]
     },
     {
@@ -122,11 +122,11 @@
       "Backend": "StableDiffusionCpp",
       "Environment": "rocm",
       "HostVersion": "ROCM",
-      "Version": 1218,
+      "Version": 1233,
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_sd-master-1f84309-bin-win-rocm-10.1.0-x64.zip",
+        "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1233-571e42f/sd-master-571e42f-bin-win-rocm-10.1.0-x64.zip",
         "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-multiarch-10.1.0.tar.gz"
       ]
     },
@@ -234,11 +234,11 @@
       "Backend": "LlamaCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 13120,
+      "Version": 13171,
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_llama-b13120-bin-win-vulkan-x64.zip"
+        "https://github.com/ggml-org/llama.cpp/releases/download/b13171/llama-b13171-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -251,12 +251,12 @@
       "Backend": "LlamaCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 13120,
+      "Version": 13171,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_llama-b13120-bin-win-vulkan-x64.zip"
+        "https://github.com/ggml-org/llama.cpp/releases/download/b13171/llama-b13171-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -269,12 +269,12 @@
       "Backend": "LlamaCpp",
       "Environment": "vulkan",
       "HostVersion": "Vulkan",
-      "Version": 13120,
+      "Version": 13171,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_llama-b13120-bin-win-vulkan-x64.zip"
+        "https://github.com/ggml-org/llama.cpp/releases/download/b13171/llama-b13171-bin-win-vulkan-x64.zip"
       ]
     },
     {
@@ -287,12 +287,12 @@
       "Backend": "LlamaCpp",
       "Environment": "cuda-12",
       "HostVersion": "CUDA",
-      "Version": 13120,
+      "Version": 13171,
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_cudart-llama-bin-win-cuda-12.4-x64.zip",
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_llama-b13120-bin-win-cuda-12.4-x64.zip"
+        "https://github.com/ggml-org/llama.cpp/releases/download/b13171/cudart-llama-bin-win-cuda-12.4-x64.zip",
+        "https://github.com/ggml-org/llama.cpp/releases/download/b13171/llama-b13171-bin-win-cuda-12.4-x64.zip"
       ]
     },
     {
@@ -305,13 +305,13 @@
       "Backend": "LlamaCpp",
       "Environment": "cuda-13",
       "HostVersion": "CUDA",
-      "Version": 13120,
+      "Version": 13171,
       "Status": "Create",
       "IsDefault": true,
       "Variables": {},
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_cudart-llama-bin-win-cuda-13.5-x64.zip",
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_llama-b13120-bin-win-cuda-13.5-x64.zip"
+        "https://github.com/ggml-org/llama.cpp/releases/download/b13171/cudart-llama-bin-win-cuda-13.5-x64.zip",
+        "https://github.com/ggml-org/llama.cpp/releases/download/b13171/llama-b13171-bin-win-cuda-13.5-x64.zip"
       ]
     },
     {
@@ -324,11 +324,11 @@
       "Backend": "LlamaCpp",
       "Environment": "rocm",
       "HostVersion": "ROCM",
-      "Version": 13120,
+      "Version": 13171,
       "Status": "Create",
       "Variables": {},
       "Requirements": [
-        "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_llama-b13120-bin-win-rocm-10.0-x64.zip",
+        "https://github.com/ggml-org/llama.cpp/releases/download/b13171/llama-b13171-bin-win-rocm-10.0-x64.zip",
         "https://stable.repo.amd.com/rocm/core/tarball/therock-dist-windows-multiarch-10.1.0.tar.gz"
       ]
     },
@@ -388,6 +388,26 @@
         "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_visioncpp-windows-x64-0.3.0.zip",
         "https://github.com/saddam213/Providers/releases/download/v4.2.0/Amuse_v4.2.0_ncnn-20261020-windows-vs2022-shared.zip"
       ]
+    },
+    {
+      "Id": 500,
+      "Name": "FastFlowLM NPU",
+      "Description": "Language models on the Ryzen AI NPU, needs NPU driver 32.0.203.311 or newer. Powered by FastFlowLM",
+      "DownloadSize": 0.05,
+      "Type": "Device",
+      "Vendor": "AMD",
+      "DeviceType": "NPU",
+      "Device": 6128,
+      "Backend": "FastFlowLM",
+      "Environment": "npu",
+      "HostVersion": "NPU",
+      "Version": 10161,
+      "Status": "Create",
+      "IsDefault": true,
+      "Variables": {},
+      "Requirements": [
+        "https://github.com/saddam213/Providers/releases/download/v4.3.0/Amuse_v4.3.0_fastflowlm-1.0.16-bin-win-npu-x64.zip"
+      ]
     }
   ],
   "Publishers": [
@@ -396,6 +416,11 @@
       "Name": "ACE-Step",
       "Link": "https://huggingface.co/ACE-Step",
       "Icon": "ACE-Step.png"
+    },
+    {
+      "Key": "ai-sage",
+      "Name": "ai-sage",
+      "Link": "https://huggingface.co/ai-sage"
     },
     {
       "Key": "aidealab",
@@ -611,6 +636,11 @@
       "Link": "https://huggingface.co/cebeuq"
     },
     {
+      "Key": "ChaoningZhang",
+      "Name": "Chaoning Zhang",
+      "Link": "https://github.com/ChaoningZhang"
+    },
+    {
       "Key": "chflame163",
       "Name": "chflame163",
       "Link": "https://huggingface.co/chflame163"
@@ -760,6 +790,11 @@
       "Name": "_Envy_",
       "Link": "https://huggingface.co/e-n-v-y",
       "Icon": "e-n-v-y.png"
+    },
+    {
+      "Key": "Ekam",
+      "Name": "Ekam Singh Brar",
+      "Link": "https://huggingface.co/Ekam"
     },
     {
       "Key": "elix3r",
@@ -1197,6 +1232,12 @@
       "Link": "https://huggingface.co/nerijs"
     },
     {
+      "Key": "netease-youdao",
+      "Name": "NetEase Youdao",
+      "Link": "https://huggingface.co/netease-youdao",
+      "Icon": "netease-youdao.png"
+    },
+    {
       "Key": "neuphonic",
       "Name": "Neuphonic",
       "Link": "https://huggingface.co/neuphonic",
@@ -1469,6 +1510,12 @@
       "Link": "https://huggingface.co/SnJake"
     },
     {
+      "Key": "software-mansion",
+      "Name": "Software Mansion AI Labs",
+      "Link": "https://huggingface.co/software-mansion",
+      "Icon": "software-mansion.png"
+    },
+    {
       "Key": "sorryhyun",
       "Name": "Ji Seunghyun",
       "Link": "https://huggingface.co/sorryhyun"
@@ -1572,6 +1619,12 @@
       "Name": "TheMisto.ai",
       "Link": "https://huggingface.co/TheMistoAI",
       "Icon": "TheMistoAI.png"
+    },
+    {
+      "Key": "TheStageAI",
+      "Name": "thestage.ai",
+      "Link": "https://huggingface.co/TheStageAI",
+      "Icon": "TheStageAI.png"
     },
     {
       "Key": "thinkingmachines",
@@ -32166,6 +32219,80 @@
       }
     },
     {
+      "Id": 736,
+      "Backend": "AudioCpp",
+      "Name": "Cohere Transcribe 2.0",
+      "Template": "AudioCpp_CohereASR2",
+      "Pipeline": "CohereASR2Pipeline",
+      "ModelType": "Base",
+      "MediaType": "Audio",
+      "ProcessTypes": [ "AudioToText" ],
+      "ViewFilter": [ "AudioToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q8_0",
+          "MemorySize": 4,
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFile",
+            "DownloadFiles": [
+              "https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/main/Cohere-Transcribe-2-GGUF/cohere-transcribe-2.0-q8_0.gguf"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "SampleRate": 16000,
+        "Channels": 1,
+        "MaxLength": 0,
+        "ChunkSize": 0
+      },
+      "Link": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0",
+      "Metadata": {
+        "Publisher": "CohereLabs",
+        "License": "Apache 2.0",
+        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
+        "SourceLink": "https://huggingface.co/audio-cpp/audio.cpp-gguf/tree/main/Cohere-Transcribe-2-GGUF"
+      }
+    },
+    {
+      "Id": 737,
+      "Backend": "AudioCpp",
+      "Name": "Cohere Transcribe 2.0 Nano",
+      "Template": "AudioCpp_CohereASR2",
+      "Pipeline": "CohereASR2Pipeline",
+      "ModelType": "Base",
+      "MediaType": "Audio",
+      "ProcessTypes": [ "AudioToText" ],
+      "ViewFilter": [ "AudioToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q8_0",
+          "MemorySize": 2,
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFile",
+            "DownloadFiles": [
+              "https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/main/Cohere-Transcribe-2-GGUF/cohere-transcribe-2.0-nano-q8_0.gguf"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "SampleRate": 16000,
+        "Channels": 1,
+        "MaxLength": 0,
+        "ChunkSize": 0
+      },
+      "Link": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+      "Metadata": {
+        "Publisher": "CohereLabs",
+        "License": "Apache 2.0",
+        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
+        "SourceLink": "https://huggingface.co/audio-cpp/audio.cpp-gguf/tree/main/Cohere-Transcribe-2-GGUF"
+      }
+    },
+    {
       "Id": 740,
       "Backend": "AudioCpp",
       "Name": "CrisperWhisper 2.0",
@@ -32249,6 +32376,83 @@
         "License": "Fish Audio Research",
         "LicenseLink": "https://huggingface.co/fishaudio/s2-pro/blob/main/LICENSE.md",
         "SourceLink": "https://huggingface.co/audio-cpp/audio.cpp-gguf/tree/main/Fish-Audio-S2-Pro-GGUF"
+      }
+    },
+    {
+      "Id": 746,
+      "Backend": "AudioCpp",
+      "Name": "GigaAM Multilingual v2",
+      "Template": "AudioCpp_GigaAM",
+      "Pipeline": "GigaAMPipeline",
+      "ModelType": "Base",
+      "MediaType": "Audio",
+      "ProcessTypes": [ "AudioToText" ],
+      "ViewFilter": [ "AudioToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q8_0",
+          "MemorySize": 2,
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFile",
+            "DownloadFiles": [
+              "https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/main/GigaAM-ASR-GGUF/gigaam-multilingual-v2-rnnt-q8_0.gguf"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "SampleRate": 16000,
+        "Channels": 1,
+        "MaxLength": 0,
+        "ChunkSize": 0,
+        "IsLiveSupported": true
+      },
+      "Link": "https://huggingface.co/ai-sage/GigaAM-Multilingual-v2",
+      "Metadata": {
+        "Publisher": "ai-sage",
+        "License": "MIT",
+        "LicenseLink": "https://opensource.org/license/mit",
+        "SourceLink": "https://huggingface.co/audio-cpp/audio.cpp-gguf/tree/main/GigaAM-ASR-GGUF"
+      }
+    },
+    {
+      "Id": 747,
+      "Backend": "AudioCpp",
+      "Name": "GigaEdge TTS",
+      "Template": "AudioCpp_GigaEdgeTTS",
+      "Pipeline": "GigaEdgeTTSPipeline",
+      "ModelType": "Base",
+      "MediaType": "Audio",
+      "ProcessTypes": [ "TextToAudio" ],
+      "ViewFilter": [ "TextToAudio" ],
+      "Checkpoints": [
+        {
+          "Type": "Float32",
+          "MemorySize": 1,
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFile",
+            "DownloadFiles": [
+              "https://huggingface.co/amx-community/GigaEdge-TTS-GGUF/resolve/main/gigaedge-tts-f32.gguf"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "SampleRate": 24000,
+        "Channels": 1,
+        "MaxLength": 512,
+        "Speed": 1,
+        "Task": "voice_1",
+        "Tasks": [ "voice_1", "voice_2" ]
+      },
+      "Link": "https://huggingface.co/ai-sage/GigaEdge-Models",
+      "Metadata": {
+        "Publisher": "ai-sage",
+        "License": "MIT",
+        "LicenseLink": "https://opensource.org/license/mit",
+        "SourceLink": "https://huggingface.co/amx-community/GigaEdge-TTS-GGUF"
       }
     },
     {
@@ -32437,6 +32641,46 @@
         "License": "Boson Higgs TTS 3 Non-Commercial",
         "LicenseLink": "https://huggingface.co/bosonai/higgs-tts-3-4b/blob/main/LICENSE",
         "SourceLink": "https://huggingface.co/audio-cpp/audio.cpp-gguf/tree/main/Higgs-Audio-v3-TTS-4B-GGUF"
+      }
+    },
+    {
+      "Id": 771,
+      "Backend": "AudioCpp",
+      "Name": "Libra TTS",
+      "Template": "AudioCpp_LibraTTS",
+      "Pipeline": "LibraTTSPipeline",
+      "ModelType": "Base",
+      "MediaType": "Audio",
+      "ProcessTypes": [ "TextToAudio" ],
+      "ViewFilter": [ "TextToAudio" ],
+      "Checkpoints": [
+        {
+          "Type": "Q8_0",
+          "MemorySize": 4,
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFile",
+            "DownloadFiles": [
+              "https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/main/Libra-TTS-GGUF/libra-tts-q8_0.gguf"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "SampleRate": 24000,
+        "Channels": 1,
+        "MaxLength": 512,
+        "Task": "nina",
+        "Tasks": [ "nina", "sofia", "aliya", "omar", "jon", "bob", "maya", "sam" ],
+        "Language": "Auto",
+        "Languages": [ "Auto", "English", "Chinese", "Japanese", "Korean", "German", "French", "Spanish", "Italian", "Portuguese", "Russian", "Arabic", "Hindi", "Punjabi", "Bengali", "Urdu", "Indonesian" ]
+      },
+      "Link": "https://huggingface.co/Ekam/Libra-TTS",
+      "Metadata": {
+        "Publisher": "Ekam",
+        "License": "Apache 2.0",
+        "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
+        "SourceLink": "https://huggingface.co/audio-cpp/audio.cpp-gguf/tree/main/Libra-TTS-GGUF"
       }
     },
     {
@@ -32850,6 +33094,46 @@
       }
     },
     {
+      "Id": 821,
+      "Backend": "AudioCpp",
+      "Name": "Reverb TTS",
+      "Template": "AudioCpp_ReverbTTS",
+      "Pipeline": "ReverbTTSPipeline",
+      "ModelType": "Base",
+      "MediaType": "Audio",
+      "ProcessTypes": [ "TextToAudio" ],
+      "ViewFilter": [ "TextToAudio", "VoiceClone" ],
+      "Checkpoints": [
+        {
+          "Type": "Q8_0",
+          "MemorySize": 2,
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFile",
+            "DownloadFiles": [
+              "https://huggingface.co/JRufer/Reverb-TTS-GGUF/resolve/main/reverb-tts-q8_0.gguf"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "Steps": 8,
+        "SampleRate": 24000,
+        "Channels": 1,
+        "MaxLength": 512,
+        "Speed": 1,
+        "Task": "en_female_narrator",
+        "Tasks": [ "en_female_narrator", "en_female_whisper", "en_male_narrator_1", "en_male_narrator_2", "en_male_angry", "de_female_standard", "de_male_standard", "es_male_standard_1", "es_male_standard_2", "fr_female_standard", "fr_male_standard", "it_male_expressive", "it_male_standard", "pl_male_standard", "pt_female_standard", "pt_male_standard" ]
+      },
+      "Link": "https://huggingface.co/software-mansion/Reverb-TTS",
+      "Metadata": {
+        "Publisher": "software-mansion",
+        "License": "CC BY-NC 4.0",
+        "LicenseLink": "https://creativecommons.org/licenses/by-nc/4.0/",
+        "SourceLink": "https://huggingface.co/JRufer/Reverb-TTS-GGUF"
+      }
+    },
+    {
       "Id": 830,
       "Backend": "AudioCpp",
       "Name": "Stable Audio 3 Medium",
@@ -33016,6 +33300,45 @@
         "License": "BigScience OpenRAIL-M",
         "LicenseLink": "https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE",
         "SourceLink": "https://huggingface.co/audio-cpp/audio.cpp-gguf/tree/main/Supertonic-3-GGUF"
+      }
+    },
+    {
+      "Id": 846,
+      "Backend": "AudioCpp",
+      "Name": "TheWhisper Large v3 Turbo",
+      "Template": "AudioCpp_Whisper",
+      "Pipeline": "WhisperPipeline",
+      "ModelType": "Base",
+      "MediaType": "Audio",
+      "ProcessTypes": [ "AudioToText" ],
+      "ViewFilter": [ "AudioToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q8_0",
+          "MemorySize": 2,
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFile",
+            "DownloadFiles": [
+              "https://huggingface.co/amx-community/TheWhisper-large-v3-turbo-GGUF/resolve/main/thewhisper-large-v3-turbo-q8_0.gguf"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "SampleRate": 16000,
+        "Channels": 1,
+        "MaxLength": 0,
+        "ChunkSize": 0,
+        "Language": "English",
+        "Languages": [ "English", "Afrikaans", "Albanian", "Amharic", "Arabic", "Armenian", "Assamese", "Azerbaijani", "Bashkir", "Basque", "Belarusian", "Bengali", "Bosnian", "Breton", "Bulgarian", "Burmese", "Catalan", "Chinese", "Croatian", "Czech", "Danish", "Dutch", "Estonian", "Faroese", "Finnish", "French", "Galician", "Georgian", "German", "Greek", "Gujarati", "Haitian", "Hausa", "Hawaiian", "Hebrew", "Hindi", "Hungarian", "Icelandic", "Indonesian", "Italian", "Japanese", "Javanese", "Kannada", "Kazakh", "Khmer", "Korean", "Lao", "Latin", "Latvian", "Lingala", "Lithuanian", "Luxembourgish", "Macedonian", "Malagasy", "Malay", "Malayalam", "Maltese", "Maori", "Marathi", "Mongolian", "Nepali", "Norwegian", "NorwegianNynorsk", "Occitan", "Persian", "Polish", "Portuguese", "Punjabi", "Romanian", "Russian", "Sanskrit", "Serbian", "Shona", "Sindhi", "Sinhala", "Slovak", "Slovenian", "Somali", "Spanish", "Sundanese", "Swahili", "Swedish", "Tagalog", "Tajik", "Tamil", "Tatar", "Telugu", "Thai", "Tibetan", "Turkish", "Turkmen", "Ukrainian", "Urdu", "Uzbek", "Vietnamese", "Welsh", "Yiddish", "Yoruba" ]
+      },
+      "Link": "https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo",
+      "Metadata": {
+        "Publisher": "TheStageAI",
+        "License": "CC BY 4.0",
+        "LicenseLink": "https://creativecommons.org/licenses/by/4.0/",
+        "SourceLink": "https://huggingface.co/amx-community/TheWhisper-large-v3-turbo-GGUF"
       }
     },
     {
@@ -33256,6 +33579,137 @@
         "License": "Apache 2.0",
         "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
         "SourceLink": "https://huggingface.co/audio-cpp/audio.cpp-gguf/tree/main/Voxtral-Mini-4B-Realtime-2602-GGUF"
+      }
+    },
+    {
+      "Id": 874,
+      "Backend": "FastFlowLM",
+      "Name": "Confucius4 R2T2 (NPU)",
+      "Template": "FastFlowLM",
+      "Pipeline": "ConfuciusPipeline",
+      "ModelType": "Base",
+      "MediaType": "Audio",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "AudioToText" ],
+      "ViewFilter": [ "AudioToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q8_0",
+          "MemorySize": 4,
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFolder",
+            "Folder": "Confucius4-R2T2-NPU2",
+            "MainFile": "model.q4nx",
+            "DownloadFiles": [
+              "https://huggingface.co/FastFlowLM/Confucius4-R2T2-NPU2/resolve/main/config.json",
+              "https://huggingface.co/FastFlowLM/Confucius4-R2T2-NPU2/resolve/main/model.q4nx",
+              "https://huggingface.co/FastFlowLM/Confucius4-R2T2-NPU2/resolve/main/audio_weight.q4nx",
+              "https://huggingface.co/FastFlowLM/Confucius4-R2T2-NPU2/resolve/main/npu_q41.q4nx",
+              "https://huggingface.co/FastFlowLM/Confucius4-R2T2-NPU2/resolve/main/tokenizer.json",
+              "https://huggingface.co/FastFlowLM/Confucius4-R2T2-NPU2/resolve/main/tokenizer_config.json",
+              "https://huggingface.co/FastFlowLM/Confucius4-R2T2-NPU2/resolve/main/chat_template.jinja",
+              "https://huggingface.co/FastFlowLM/Confucius4-R2T2-NPU2/resolve/main/MODEL_LICENSE"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "SampleRate": 16000,
+        "Channels": 1,
+        "MaxLength": 0,
+        "ChunkSize": 0,
+        "IsLiveSupported": true
+      },
+      "Link": "https://huggingface.co/FastFlowLM/Confucius4-R2T2-NPU2",
+      "Metadata": {
+        "Publisher": "netease-youdao",
+        "License": "NetEase Youdao Model Use License",
+        "LicenseLink": "https://huggingface.co/FastFlowLM/Confucius4-R2T2-NPU2/blob/main/MODEL_LICENSE",
+        "SourceLink": "https://huggingface.co/FastFlowLM/Confucius4-R2T2-NPU2"
+      }
+    },
+    {
+      "Id": 873,
+      "Backend": "FastFlowLM",
+      "Name": "Whisper V3 Turbo (NPU)",
+      "Template": "FastFlowLM",
+      "Pipeline": "WhisperPipeline",
+      "ModelType": "Base",
+      "MediaType": "Audio",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "AudioToText" ],
+      "ViewFilter": [ "AudioToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q4_1",
+          "MemorySize": 1,
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFolder",
+            "Folder": "Whisper-V3-Turbo-NPU2",
+            "MainFile": "model.q4nx",
+            "DownloadFiles": [
+              "https://huggingface.co/FastFlowLM/Whisper-V3-Turbo-NPU2/resolve/main/config.json",
+              "https://huggingface.co/FastFlowLM/Whisper-V3-Turbo-NPU2/resolve/main/tokenizer.json",
+              "https://huggingface.co/FastFlowLM/Whisper-V3-Turbo-NPU2/resolve/main/tokenizer_config.json",
+              "https://huggingface.co/FastFlowLM/Whisper-V3-Turbo-NPU2/resolve/main/model.q4nx"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "SampleRate": 16000,
+        "Channels": 1,
+        "MaxLength": 0,
+        "ChunkSize": 0,
+        "IsLiveSupported": true
+      },
+      "Link": "https://huggingface.co/FastFlowLM/Whisper-V3-Turbo-NPU2",
+      "Metadata": {
+        "Publisher": "openai",
+        "License": "See model card",
+        "LicenseLink": "https://huggingface.co/FastFlowLM/Whisper-V3-Turbo-NPU2",
+        "SourceLink": "https://huggingface.co/FastFlowLM/Whisper-V3-Turbo-NPU2"
+      }
+    },
+    {
+      "Id": 872,
+      "Backend": "AudioCpp",
+      "Name": "Whisper Large v3 Turbo",
+      "Template": "AudioCpp_Whisper",
+      "Pipeline": "WhisperPipeline",
+      "ModelType": "Base",
+      "MediaType": "Audio",
+      "ProcessTypes": [ "AudioToText" ],
+      "ViewFilter": [ "AudioToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q8_0",
+          "MemorySize": 2,
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFile",
+            "DownloadFiles": [
+              "https://huggingface.co/amx-community/whisper-large-v3-turbo-GGUF/resolve/main/whisper-large-v3-turbo-q8_0.gguf"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "SampleRate": 16000,
+        "Channels": 1,
+        "MaxLength": 0,
+        "ChunkSize": 0,
+        "Language": "English",
+        "Languages": [ "English", "Afrikaans", "Albanian", "Amharic", "Arabic", "Armenian", "Assamese", "Azerbaijani", "Bashkir", "Basque", "Belarusian", "Bengali", "Bosnian", "Breton", "Bulgarian", "Burmese", "Catalan", "Chinese", "Croatian", "Czech", "Danish", "Dutch", "Estonian", "Faroese", "Finnish", "French", "Galician", "Georgian", "German", "Greek", "Gujarati", "Haitian", "Hausa", "Hawaiian", "Hebrew", "Hindi", "Hungarian", "Icelandic", "Indonesian", "Italian", "Japanese", "Javanese", "Kannada", "Kazakh", "Khmer", "Korean", "Lao", "Latin", "Latvian", "Lingala", "Lithuanian", "Luxembourgish", "Macedonian", "Malagasy", "Malay", "Malayalam", "Maltese", "Maori", "Marathi", "Mongolian", "Nepali", "Norwegian", "NorwegianNynorsk", "Occitan", "Persian", "Polish", "Portuguese", "Punjabi", "Romanian", "Russian", "Sanskrit", "Serbian", "Shona", "Sindhi", "Sinhala", "Slovak", "Slovenian", "Somali", "Spanish", "Sundanese", "Swahili", "Swedish", "Tagalog", "Tajik", "Tamil", "Tatar", "Telugu", "Thai", "Tibetan", "Turkish", "Turkmen", "Ukrainian", "Urdu", "Uzbek", "Vietnamese", "Welsh", "Yiddish", "Yoruba" ]
+      },
+      "Link": "https://huggingface.co/openai/whisper-large-v3-turbo",
+      "Metadata": {
+        "Publisher": "openai",
+        "License": "MIT",
+        "LicenseLink": "https://opensource.org/license/mit",
+        "SourceLink": "https://huggingface.co/amx-community/whisper-large-v3-turbo-GGUF"
       }
     },
     {
@@ -42836,6 +43290,7 @@
         "ImageToImage",
         "ImageEdit",
         "ImageInpaint",
+        "ImageOutpaint",
         "PaintToImage",
         "ImageUpscale"
       ],
@@ -42873,6 +43328,7 @@
         "ImageToImage",
         "ImageEdit",
         "ImageInpaint",
+        "ImageOutpaint",
         "PaintToImage",
         "ImageUpscale"
       ],
@@ -43299,6 +43755,35 @@
         "License": "MIT",
         "LicenseLink": "https://github.com/hzwer/Practical-RIFE/blob/main/LICENSE",
         "SourceLink": "https://huggingface.co/saddam213/Amuse/tree/main/Vision/Interpolation"
+      }
+    },
+    {
+      "Id": 116,
+      "Backend": "VisionCpp",
+      "Name": "MobileSAM",
+      "RepoName": "MobileSAM",
+      "Pipeline": "ExtractPipeline",
+      "Type": "Segment",
+      "ViewFilter": [
+        "ImageInpaint"
+      ],
+      "Checkpoint": {
+        "Name": "Extract Model",
+        "Type": "OnlineFolder",
+        "Folder": "MobileSAM",
+        "MainFile": "MobileSAM-F16.gguf",
+        "DownloadFiles": [
+          "https://huggingface.co/Acly/MobileSAM-GGUF/resolve/main/MobileSAM-F16.gguf"
+        ]
+      },
+      "DefaultOptions": {},
+      "MemorySize": 1,
+      "Link": "https://github.com/ChaoningZhang/MobileSAM",
+      "Metadata": {
+        "Publisher": "ChaoningZhang",
+        "License": "Apache 2.0",
+        "LicenseLink": "https://github.com/ChaoningZhang/MobileSAM/blob/master/LICENSE",
+        "SourceLink": "https://huggingface.co/Acly/MobileSAM-GGUF"
       }
     }
   ],
@@ -45726,6 +46211,994 @@
         "License": "Apache 2.0",
         "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
         "SourceLink": "https://huggingface.co/unsloth/Mistral-Small-4-119B-2603-GGUF"
+      }
+    },
+    {
+      "Id": 885,
+      "Backend": "FastFlowLM",
+      "Name": "Inkling 2 Mini - 26B A3B (NPU)",
+      "Template": "Inkling2_IT",
+      "Pipeline": "Inkling2Pipeline",
+      "ModelType": "Vision",
+      "ModelSize": 18,
+      "ModelParams": 26,
+      "MediaType": "Text",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToText", "ImageToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q4_K",
+          "MemorySize": 20,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Inkling-2-Mini-NPU2",
+            "MainFile": "model.q4nx",
+            "DownloadFiles": [
+              "https://huggingface.co/FastFlowLM/Inkling-2-Mini-NPU2/resolve/main/config.json",
+              "https://huggingface.co/FastFlowLM/Inkling-2-Mini-NPU2/resolve/main/model.q4nx",
+              "https://huggingface.co/FastFlowLM/Inkling-2-Mini-NPU2/resolve/main/tokenizer.json",
+              "https://huggingface.co/FastFlowLM/Inkling-2-Mini-NPU2/resolve/main/tokenizer_config.json",
+              "https://huggingface.co/FastFlowLM/Inkling-2-Mini-NPU2/resolve/main/chat_template.jinja",
+              "https://huggingface.co/FastFlowLM/Inkling-2-Mini-NPU2/resolve/main/vision_weight.q4nx"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 65536,
+        "Beams": 1,
+        "TopK": 20,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 0.7,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "InputImageMaxCount": 4,
+        "IsToolCallsSupported": true
+      },
+      "Link": "https://huggingface.co/FastFlowLM/Inkling-2-Mini-NPU2",
+      "Metadata": {
+        "Publisher": "thinkingmachines",
+        "License": "See model card",
+        "LicenseLink": "https://huggingface.co/FastFlowLM/Inkling-2-Mini-NPU2",
+        "SourceLink": "https://huggingface.co/FastFlowLM/Inkling-2-Mini-NPU2"
+      }
+    },
+    {
+      "Id": 887,
+      "Backend": "FastFlowLM",
+      "Name": "Qwen 3.0 - 4B VL (NPU)",
+      "Template": "Qwen30_VL",
+      "Pipeline": "Qwen3Pipeline",
+      "ModelType": "Vision",
+      "ModelSize": 5,
+      "ModelParams": 4,
+      "MediaType": "Text",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToText", "ImageToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q4_1",
+          "MemorySize": 3.9,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Qwen3-VL-4B-Instruct-NPU2",
+            "MainFile": "model.q4nx",
+            "DownloadFiles": [
+              "https://huggingface.co/FastFlowLM/Qwen3-VL-4B-Instruct-NPU2/resolve/main/config.json",
+              "https://huggingface.co/FastFlowLM/Qwen3-VL-4B-Instruct-NPU2/resolve/main/model.q4nx",
+              "https://huggingface.co/FastFlowLM/Qwen3-VL-4B-Instruct-NPU2/resolve/main/tokenizer.json",
+              "https://huggingface.co/FastFlowLM/Qwen3-VL-4B-Instruct-NPU2/resolve/main/tokenizer_config.json",
+              "https://huggingface.co/FastFlowLM/Qwen3-VL-4B-Instruct-NPU2/resolve/main/vision_weight.q4nx"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 32768,
+        "Beams": 1,
+        "TopK": 20,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 0.7,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "InputImageMaxCount": 4,
+        "IsToolCallsSupported": true
+      },
+      "Link": "https://huggingface.co/FastFlowLM/Qwen3-VL-4B-Instruct-NPU2",
+      "Metadata": {
+        "Publisher": "Qwen",
+        "License": "See model card",
+        "LicenseLink": "https://huggingface.co/FastFlowLM/Qwen3-VL-4B-Instruct-NPU2",
+        "SourceLink": "https://huggingface.co/FastFlowLM/Qwen3-VL-4B-Instruct-NPU2"
+      }
+    },
+    {
+      "Id": 888,
+      "Backend": "FastFlowLM",
+      "Name": "Gemma 4 - E2B (NPU)",
+      "Template": "Gemma4_IT",
+      "Pipeline": "Gemma4Pipeline",
+      "ModelType": "Multi",
+      "ModelSize": 6,
+      "ModelParams": 5,
+      "MediaType": "Text",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToText", "ImageToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q4_1",
+          "MemorySize": 5.6,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Gemma4-E2B-IT-NPU2",
+            "MainFile": "model.q4nx",
+            "DownloadFiles": [
+              "https://huggingface.co/FastFlowLM/Gemma4-E2B-IT-NPU2/resolve/flm_1.0.16/config.json",
+              "https://huggingface.co/FastFlowLM/Gemma4-E2B-IT-NPU2/resolve/flm_1.0.16/model.q4nx",
+              "https://huggingface.co/FastFlowLM/Gemma4-E2B-IT-NPU2/resolve/flm_1.0.16/tokenizer.json",
+              "https://huggingface.co/FastFlowLM/Gemma4-E2B-IT-NPU2/resolve/flm_1.0.16/tokenizer_config.json",
+              "https://huggingface.co/FastFlowLM/Gemma4-E2B-IT-NPU2/resolve/flm_1.0.16/vision_weight.q4nx",
+              "https://huggingface.co/FastFlowLM/Gemma4-E2B-IT-NPU2/resolve/flm_1.0.16/audio_weight.q4nx",
+              "https://huggingface.co/FastFlowLM/Gemma4-E2B-IT-NPU2/resolve/flm_1.0.16/chat_template.jinja"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 32768,
+        "Beams": 1,
+        "TopK": 20,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 0.7,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "SampleRate": 16000,
+        "Channels": 1,
+        "InputImageMaxCount": 4,
+        "InputAudioMaxCount": 1,
+        "IsToolCallsSupported": true
+      },
+      "Link": "https://huggingface.co/FastFlowLM/Gemma4-E2B-IT-NPU2",
+      "Metadata": {
+        "Publisher": "google",
+        "License": "See model card",
+        "LicenseLink": "https://huggingface.co/FastFlowLM/Gemma4-E2B-IT-NPU2",
+        "SourceLink": "https://huggingface.co/FastFlowLM/Gemma4-E2B-IT-NPU2"
+      }
+    },
+    {
+      "Id": 889,
+      "Backend": "FastFlowLM",
+      "Name": "Gemma 4 - E4B (NPU)",
+      "Template": "Gemma4_IT",
+      "Pipeline": "Gemma4Pipeline",
+      "ModelType": "Multi",
+      "ModelSize": 10,
+      "ModelParams": 8,
+      "MediaType": "Text",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToText", "ImageToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q4_1",
+          "MemorySize": 8.5,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Gemma4-E4B-IT-NPU2",
+            "MainFile": "model.q4nx",
+            "DownloadFiles": [
+              "https://huggingface.co/FastFlowLM/Gemma4-E4B-IT-NPU2/resolve/flm_1.0.16/config.json",
+              "https://huggingface.co/FastFlowLM/Gemma4-E4B-IT-NPU2/resolve/flm_1.0.16/model.q4nx",
+              "https://huggingface.co/FastFlowLM/Gemma4-E4B-IT-NPU2/resolve/flm_1.0.16/tokenizer.json",
+              "https://huggingface.co/FastFlowLM/Gemma4-E4B-IT-NPU2/resolve/flm_1.0.16/tokenizer_config.json",
+              "https://huggingface.co/FastFlowLM/Gemma4-E4B-IT-NPU2/resolve/flm_1.0.16/vision_weight.q4nx",
+              "https://huggingface.co/FastFlowLM/Gemma4-E4B-IT-NPU2/resolve/flm_1.0.16/audio_weight.q4nx",
+              "https://huggingface.co/FastFlowLM/Gemma4-E4B-IT-NPU2/resolve/flm_1.0.16/chat_template.jinja"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 32768,
+        "Beams": 1,
+        "TopK": 20,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 0.7,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "SampleRate": 16000,
+        "Channels": 1,
+        "InputImageMaxCount": 4,
+        "InputAudioMaxCount": 1,
+        "IsToolCallsSupported": true
+      },
+      "Link": "https://huggingface.co/FastFlowLM/Gemma4-E4B-IT-NPU2",
+      "Metadata": {
+        "Publisher": "google",
+        "License": "See model card",
+        "LicenseLink": "https://huggingface.co/FastFlowLM/Gemma4-E4B-IT-NPU2",
+        "SourceLink": "https://huggingface.co/FastFlowLM/Gemma4-E4B-IT-NPU2"
+      }
+    },
+    {
+      "Id": 890,
+      "Backend": "FastFlowLM",
+      "Name": "Gemma 4 - 12B (NPU)",
+      "Template": "Gemma4_IT",
+      "Pipeline": "Gemma4Pipeline",
+      "ModelType": "Multi",
+      "ModelSize": 10,
+      "ModelParams": 12,
+      "MediaType": "Text",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToText", "ImageToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q4_0",
+          "MemorySize": 8.7,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Gemma4-12B-IT-NPU2",
+            "MainFile": "model.q4nx",
+            "DownloadFiles": [
+              "https://huggingface.co/FastFlowLM/Gemma4-12B-IT-NPU2/resolve/flm_1.0.16/config.json",
+              "https://huggingface.co/FastFlowLM/Gemma4-12B-IT-NPU2/resolve/flm_1.0.16/model.q4nx",
+              "https://huggingface.co/FastFlowLM/Gemma4-12B-IT-NPU2/resolve/flm_1.0.16/tokenizer.json",
+              "https://huggingface.co/FastFlowLM/Gemma4-12B-IT-NPU2/resolve/flm_1.0.16/tokenizer_config.json",
+              "https://huggingface.co/FastFlowLM/Gemma4-12B-IT-NPU2/resolve/flm_1.0.16/chat_template.jinja",
+              "https://huggingface.co/FastFlowLM/Gemma4-12B-IT-NPU2/resolve/flm_1.0.16/image_audio_weights.q4nx"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 32768,
+        "Beams": 1,
+        "TopK": 20,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 0.7,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "SampleRate": 16000,
+        "Channels": 1,
+        "InputImageMaxCount": 4,
+        "InputAudioMaxCount": 1,
+        "IsToolCallsSupported": true
+      },
+      "Link": "https://huggingface.co/FastFlowLM/Gemma4-12B-IT-NPU2",
+      "Metadata": {
+        "Publisher": "google",
+        "License": "See model card",
+        "LicenseLink": "https://huggingface.co/FastFlowLM/Gemma4-12B-IT-NPU2",
+        "SourceLink": "https://huggingface.co/FastFlowLM/Gemma4-12B-IT-NPU2"
+      }
+    },
+    {
+      "Id": 891,
+      "Backend": "FastFlowLM",
+      "Name": "Nemotron 3.5 Bolt - E4B (NPU)",
+      "Template": "Nemotron35_IT",
+      "Pipeline": "Nemotron3Pipeline",
+      "ModelType": "Multi",
+      "ModelSize": 10,
+      "ModelParams": 8,
+      "MediaType": "Text",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToText", "ImageToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q4_1",
+          "MemorySize": 8.5,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Nemotron-3.5-Bolt-E4B-NPU2",
+            "MainFile": "model.q4nx",
+            "DownloadFiles": [
+              "https://huggingface.co/FastFlowLM/Nemotron-3.5-Bolt-E4B-NPU2/resolve/main/config.json",
+              "https://huggingface.co/FastFlowLM/Nemotron-3.5-Bolt-E4B-NPU2/resolve/main/model.q4nx",
+              "https://huggingface.co/FastFlowLM/Nemotron-3.5-Bolt-E4B-NPU2/resolve/main/tokenizer.json",
+              "https://huggingface.co/FastFlowLM/Nemotron-3.5-Bolt-E4B-NPU2/resolve/main/tokenizer_config.json",
+              "https://huggingface.co/FastFlowLM/Nemotron-3.5-Bolt-E4B-NPU2/resolve/main/vision_weight.q4nx",
+              "https://huggingface.co/FastFlowLM/Nemotron-3.5-Bolt-E4B-NPU2/resolve/main/audio_weight.q4nx",
+              "https://huggingface.co/FastFlowLM/Nemotron-3.5-Bolt-E4B-NPU2/resolve/main/chat_template.jinja"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 32768,
+        "Beams": 1,
+        "TopK": 20,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 0.7,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "SampleRate": 16000,
+        "Channels": 1,
+        "InputImageMaxCount": 4,
+        "InputAudioMaxCount": 1,
+        "IsToolCallsSupported": true
+      },
+      "Link": "https://huggingface.co/FastFlowLM/Nemotron-3.5-Bolt-E4B-NPU2",
+      "Metadata": {
+        "Publisher": "nvidia",
+        "License": "See model card",
+        "LicenseLink": "https://huggingface.co/FastFlowLM/Nemotron-3.5-Bolt-E4B-NPU2",
+        "SourceLink": "https://huggingface.co/FastFlowLM/Nemotron-3.5-Bolt-E4B-NPU2"
+      }
+    },
+    {
+      "Id": 894,
+      "Backend": "FastFlowLM",
+      "Name": "Qwen 3.5 - 4B (NPU)",
+      "Template": "Qwen35_IT",
+      "Pipeline": "Qwen3Pipeline",
+      "ModelType": "Vision",
+      "ModelSize": 4,
+      "ModelParams": 4,
+      "MediaType": "Text",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToText", "ImageToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q4_K",
+          "MemorySize": 3.2,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Qwen3.5-4B-NPU2",
+            "MainFile": "model.q4nx",
+            "DownloadFiles": [
+              "https://huggingface.co/FastFlowLM/Qwen3.5-4B-NPU2/resolve/flm_q4k_high_precision/config.json",
+              "https://huggingface.co/FastFlowLM/Qwen3.5-4B-NPU2/resolve/flm_q4k_high_precision/model.q4nx",
+              "https://huggingface.co/FastFlowLM/Qwen3.5-4B-NPU2/resolve/flm_q4k_high_precision/tokenizer.json",
+              "https://huggingface.co/FastFlowLM/Qwen3.5-4B-NPU2/resolve/flm_q4k_high_precision/tokenizer_config.json",
+              "https://huggingface.co/FastFlowLM/Qwen3.5-4B-NPU2/resolve/flm_q4k_high_precision/vision_weight.q4nx",
+              "https://huggingface.co/FastFlowLM/Qwen3.5-4B-NPU2/resolve/flm_q4k_high_precision/chat_template.jinja"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 32768,
+        "Beams": 1,
+        "TopK": 20,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 0.7,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "InputImageMaxCount": 4,
+        "IsToolCallsSupported": true
+      },
+      "Link": "https://huggingface.co/FastFlowLM/Qwen3.5-4B-NPU2",
+      "Metadata": {
+        "Publisher": "Qwen",
+        "License": "See model card",
+        "LicenseLink": "https://huggingface.co/FastFlowLM/Qwen3.5-4B-NPU2",
+        "SourceLink": "https://huggingface.co/FastFlowLM/Qwen3.5-4B-NPU2"
+      }
+    },
+    {
+      "Id": 895,
+      "Backend": "FastFlowLM",
+      "Name": "Qwen 3.5 - 9B (NPU)",
+      "Template": "Qwen35_IT",
+      "Pipeline": "Qwen3Pipeline",
+      "ModelType": "Vision",
+      "ModelSize": 9,
+      "ModelParams": 9,
+      "MediaType": "Text",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToText", "ImageToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q4_K",
+          "MemorySize": 7.6,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Qwen3.5-9B-NPU2",
+            "MainFile": "model.q4nx",
+            "DownloadFiles": [
+              "https://huggingface.co/FastFlowLM/Qwen3.5-9B-NPU2/resolve/flm_q4k_high_precision/config.json",
+              "https://huggingface.co/FastFlowLM/Qwen3.5-9B-NPU2/resolve/flm_q4k_high_precision/model.q4nx",
+              "https://huggingface.co/FastFlowLM/Qwen3.5-9B-NPU2/resolve/flm_q4k_high_precision/tokenizer.json",
+              "https://huggingface.co/FastFlowLM/Qwen3.5-9B-NPU2/resolve/flm_q4k_high_precision/tokenizer_config.json",
+              "https://huggingface.co/FastFlowLM/Qwen3.5-9B-NPU2/resolve/flm_q4k_high_precision/vision_weight.q4nx",
+              "https://huggingface.co/FastFlowLM/Qwen3.5-9B-NPU2/resolve/flm_q4k_high_precision/chat_template.jinja"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 32768,
+        "Beams": 1,
+        "TopK": 20,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 0.7,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "InputImageMaxCount": 4,
+        "IsToolCallsSupported": true
+      },
+      "Link": "https://huggingface.co/FastFlowLM/Qwen3.5-9B-NPU2",
+      "Metadata": {
+        "Publisher": "Qwen",
+        "License": "See model card",
+        "LicenseLink": "https://huggingface.co/FastFlowLM/Qwen3.5-9B-NPU2",
+        "SourceLink": "https://huggingface.co/FastFlowLM/Qwen3.5-9B-NPU2"
+      }
+    },
+    {
+      "Id": 900,
+      "Backend": "FastFlowLM",
+      "Name": "Qwen 3.6 - 35B A3B (NPU)",
+      "Template": "Qwen36_IT",
+      "Pipeline": "Qwen3Pipeline",
+      "ModelType": "Vision",
+      "ModelSize": 23,
+      "ModelParams": 35,
+      "MediaType": "Text",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToText", "ImageToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q4_K",
+          "MemorySize": 20.6,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Qwen3.6-35B-A3B-NPU2",
+            "MainFile": "model.q4nx",
+            "DownloadFiles": [
+              "https://huggingface.co/FastFlowLM/Qwen3.6-35B-A3B-NPU2/resolve/flm_q4k_high_precision/config.json",
+              "https://huggingface.co/FastFlowLM/Qwen3.6-35B-A3B-NPU2/resolve/flm_q4k_high_precision/model.q4nx",
+              "https://huggingface.co/FastFlowLM/Qwen3.6-35B-A3B-NPU2/resolve/flm_q4k_high_precision/tokenizer.json",
+              "https://huggingface.co/FastFlowLM/Qwen3.6-35B-A3B-NPU2/resolve/flm_q4k_high_precision/tokenizer_config.json",
+              "https://huggingface.co/FastFlowLM/Qwen3.6-35B-A3B-NPU2/resolve/flm_q4k_high_precision/vision_weight.q4nx",
+              "https://huggingface.co/FastFlowLM/Qwen3.6-35B-A3B-NPU2/resolve/flm_q4k_high_precision/chat_template.jinja"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 32768,
+        "Beams": 1,
+        "TopK": 20,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 0.7,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "InputImageMaxCount": 4,
+        "IsToolCallsSupported": true
+      },
+      "Link": "https://huggingface.co/FastFlowLM/Qwen3.6-35B-A3B-NPU2",
+      "Metadata": {
+        "Publisher": "Qwen",
+        "License": "See model card",
+        "LicenseLink": "https://huggingface.co/FastFlowLM/Qwen3.6-35B-A3B-NPU2",
+        "SourceLink": "https://huggingface.co/FastFlowLM/Qwen3.6-35B-A3B-NPU2"
+      }
+    },
+    {
+      "Id": 901,
+      "Backend": "FastFlowLM",
+      "Name": "Qwen 3.8 - 27B (NPU)",
+      "Template": "Qwen38_IT",
+      "Pipeline": "Qwen3Pipeline",
+      "ModelType": "Vision",
+      "ModelSize": 19,
+      "ModelParams": 27,
+      "MediaType": "Text",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToText", "ImageToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q4_K",
+          "MemorySize": 16.8,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Qwen3.8-27B-NPU2",
+            "MainFile": "model.q4nx",
+            "DownloadFiles": [
+              "https://huggingface.co/FastFlowLM/Qwen3.8-27B-NPU2/resolve/main/config.json",
+              "https://huggingface.co/FastFlowLM/Qwen3.8-27B-NPU2/resolve/main/model.q4nx",
+              "https://huggingface.co/FastFlowLM/Qwen3.8-27B-NPU2/resolve/main/tokenizer.json",
+              "https://huggingface.co/FastFlowLM/Qwen3.8-27B-NPU2/resolve/main/tokenizer_config.json",
+              "https://huggingface.co/FastFlowLM/Qwen3.8-27B-NPU2/resolve/main/chat_template.jinja",
+              "https://huggingface.co/FastFlowLM/Qwen3.8-27B-NPU2/resolve/main/vision_weight.q4nx"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 4096,
+        "Beams": 1,
+        "TopK": 20,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 0.7,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "InputImageMaxCount": 4,
+        "IsToolCallsSupported": true
+      },
+      "Link": "https://huggingface.co/FastFlowLM/Qwen3.8-27B-NPU2",
+      "Metadata": {
+        "Publisher": "Qwen",
+        "License": "See model card",
+        "LicenseLink": "https://huggingface.co/FastFlowLM/Qwen3.8-27B-NPU2",
+        "SourceLink": "https://huggingface.co/FastFlowLM/Qwen3.8-27B-NPU2"
+      }
+    },
+    {
+      "Id": 902,
+      "Backend": "FastFlowLM",
+      "Name": "Qwen 4 - 35B A3B (NPU)",
+      "Template": "Qwen4_IT",
+      "Pipeline": "Qwen4Pipeline",
+      "ModelType": "Vision",
+      "ModelSize": 45,
+      "ModelParams": 35,
+      "MediaType": "Text",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToText", "ImageToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q4_K",
+          "MemorySize": 25,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Qwen4-35B-A3B-NPU2",
+            "MainFile": "model.q4nx",
+            "DownloadFiles": [
+              "https://huggingface.co/FastFlowLM/Qwen4-35B-A3B-NPU2/resolve/main/config.json",
+              "https://huggingface.co/FastFlowLM/Qwen4-35B-A3B-NPU2/resolve/main/model.q4nx",
+              "https://huggingface.co/FastFlowLM/Qwen4-35B-A3B-NPU2/resolve/main/Qwen4-35B-A3B-engram-Q8_0.gguf_file",
+              "https://huggingface.co/FastFlowLM/Qwen4-35B-A3B-NPU2/resolve/main/tokenizer.json",
+              "https://huggingface.co/FastFlowLM/Qwen4-35B-A3B-NPU2/resolve/main/tokenizer_config.json",
+              "https://huggingface.co/FastFlowLM/Qwen4-35B-A3B-NPU2/resolve/main/vision_weight.q4nx",
+              "https://huggingface.co/FastFlowLM/Qwen4-35B-A3B-NPU2/resolve/main/chat_template.jinja"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 131072,
+        "Beams": 1,
+        "TopK": 20,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 0.7,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "InputImageMaxCount": 4,
+        "IsToolCallsSupported": true
+      },
+      "Link": "https://huggingface.co/FastFlowLM/Qwen4-35B-A3B-NPU2",
+      "Metadata": {
+        "Publisher": "Qwen",
+        "License": "See model card",
+        "LicenseLink": "https://huggingface.co/FastFlowLM/Qwen4-35B-A3B-NPU2",
+        "SourceLink": "https://huggingface.co/FastFlowLM/Qwen4-35B-A3B-NPU2"
+      }
+    },
+    {
+      "Id": 903,
+      "Backend": "FastFlowLM",
+      "Name": "Qwen 4 - 35B A3B Low Memory (NPU)",
+      "Template": "Qwen4_IT",
+      "Pipeline": "Qwen4Pipeline",
+      "ModelType": "Vision",
+      "ModelSize": 38,
+      "ModelParams": 35,
+      "MediaType": "Text",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToText", "ImageToText" ],
+      "Checkpoints": [
+        {
+          "Type": "IQ3_XXS",
+          "MemorySize": 16,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Qwen4-35B-A3B-lowmem-NPU2",
+            "MainFile": "model.q4nx",
+            "DownloadFiles": [
+              "https://huggingface.co/FastFlowLM/Qwen4-35B-A3B-lowmem-NPU2/resolve/main/config.json",
+              "https://huggingface.co/FastFlowLM/Qwen4-35B-A3B-lowmem-NPU2/resolve/main/model.q4nx",
+              "https://huggingface.co/FastFlowLM/Qwen4-35B-A3B-lowmem-NPU2/resolve/main/Qwen4-35B-A3B-engram-Q8_0.gguf_file",
+              "https://huggingface.co/FastFlowLM/Qwen4-35B-A3B-lowmem-NPU2/resolve/main/tokenizer.json",
+              "https://huggingface.co/FastFlowLM/Qwen4-35B-A3B-lowmem-NPU2/resolve/main/tokenizer_config.json",
+              "https://huggingface.co/FastFlowLM/Qwen4-35B-A3B-lowmem-NPU2/resolve/main/vision_weight.q4nx",
+              "https://huggingface.co/FastFlowLM/Qwen4-35B-A3B-lowmem-NPU2/resolve/main/chat_template.jinja"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 131072,
+        "Beams": 1,
+        "TopK": 20,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 0.7,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "InputImageMaxCount": 4,
+        "IsToolCallsSupported": true
+      },
+      "Link": "https://huggingface.co/FastFlowLM/Qwen4-35B-A3B-lowmem-NPU2",
+      "Metadata": {
+        "Publisher": "Qwen",
+        "License": "See model card",
+        "LicenseLink": "https://huggingface.co/FastFlowLM/Qwen4-35B-A3B-lowmem-NPU2",
+        "SourceLink": "https://huggingface.co/FastFlowLM/Qwen4-35B-A3B-lowmem-NPU2"
+      }
+    },
+    {
+      "Id": 922,
+      "Backend": "FastFlowLM",
+      "Name": "Qwen 3.0 - 4B (NPU)",
+      "Template": "Qwen30_IT",
+      "Pipeline": "Qwen3Pipeline",
+      "ModelType": "Base",
+      "ModelSize": 4,
+      "ModelParams": 4,
+      "MediaType": "Text",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q4_1",
+          "MemorySize": 3.1,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Qwen3-4B-NPU2",
+            "MainFile": "model.q4nx",
+            "DownloadFiles": [
+              "https://huggingface.co/FastFlowLM/Qwen3-4B-NPU2/resolve/main/config.json",
+              "https://huggingface.co/FastFlowLM/Qwen3-4B-NPU2/resolve/main/model.q4nx",
+              "https://huggingface.co/FastFlowLM/Qwen3-4B-NPU2/resolve/main/tokenizer.json",
+              "https://huggingface.co/FastFlowLM/Qwen3-4B-NPU2/resolve/main/tokenizer_config.json"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 32768,
+        "Beams": 1,
+        "TopK": 20,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 0.7,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "IsToolCallsSupported": true
+      },
+      "Link": "https://huggingface.co/FastFlowLM/Qwen3-4B-NPU2",
+      "Metadata": {
+        "Publisher": "Qwen",
+        "License": "See model card",
+        "LicenseLink": "https://huggingface.co/FastFlowLM/Qwen3-4B-NPU2",
+        "SourceLink": "https://huggingface.co/FastFlowLM/Qwen3-4B-NPU2"
+      }
+    },
+    {
+      "Id": 923,
+      "Backend": "FastFlowLM",
+      "Name": "Qwen 3.0 - 8B (NPU)",
+      "Template": "Qwen30_IT",
+      "Pipeline": "Qwen3Pipeline",
+      "ModelType": "Base",
+      "ModelSize": 6,
+      "ModelParams": 8,
+      "MediaType": "Text",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q4_1",
+          "MemorySize": 5.6,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Qwen3-8B-NPU2",
+            "MainFile": "model.q4nx",
+            "DownloadFiles": [
+              "https://huggingface.co/FastFlowLM/Qwen3-8B-NPU2/resolve/main/config.json",
+              "https://huggingface.co/FastFlowLM/Qwen3-8B-NPU2/resolve/main/model.q4nx",
+              "https://huggingface.co/FastFlowLM/Qwen3-8B-NPU2/resolve/main/tokenizer.json",
+              "https://huggingface.co/FastFlowLM/Qwen3-8B-NPU2/resolve/main/tokenizer_config.json"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 16384,
+        "Beams": 1,
+        "TopK": 20,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 0.7,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "IsToolCallsSupported": true
+      },
+      "Link": "https://huggingface.co/FastFlowLM/Qwen3-8B-NPU2",
+      "Metadata": {
+        "Publisher": "Qwen",
+        "License": "See model card",
+        "LicenseLink": "https://huggingface.co/FastFlowLM/Qwen3-8B-NPU2",
+        "SourceLink": "https://huggingface.co/FastFlowLM/Qwen3-8B-NPU2"
+      }
+    },
+    {
+      "Id": 924,
+      "Backend": "FastFlowLM",
+      "Name": "Qwen 3.0 - 4B Thinking 2507 (NPU)",
+      "Template": "Qwen30_IT",
+      "Pipeline": "Qwen3Pipeline",
+      "ModelType": "Base",
+      "ModelSize": 4,
+      "ModelParams": 4,
+      "MediaType": "Text",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q4_1",
+          "MemorySize": 3.1,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Qwen3-4B-Thinking-2507-NPU2",
+            "MainFile": "model.q4nx",
+            "DownloadFiles": [
+              "https://huggingface.co/FastFlowLM/Qwen3-4B-Thinking-2507-NPU2/resolve/main/config.json",
+              "https://huggingface.co/FastFlowLM/Qwen3-4B-Thinking-2507-NPU2/resolve/main/model.q4nx",
+              "https://huggingface.co/FastFlowLM/Qwen3-4B-Thinking-2507-NPU2/resolve/main/tokenizer.json",
+              "https://huggingface.co/FastFlowLM/Qwen3-4B-Thinking-2507-NPU2/resolve/main/tokenizer_config.json"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 32768,
+        "Beams": 1,
+        "TopK": 20,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 0.7,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "IsToolCallsSupported": true
+      },
+      "Link": "https://huggingface.co/FastFlowLM/Qwen3-4B-Thinking-2507-NPU2",
+      "Metadata": {
+        "Publisher": "Qwen",
+        "License": "See model card",
+        "LicenseLink": "https://huggingface.co/FastFlowLM/Qwen3-4B-Thinking-2507-NPU2",
+        "SourceLink": "https://huggingface.co/FastFlowLM/Qwen3-4B-Thinking-2507-NPU2"
+      }
+    },
+    {
+      "Id": 925,
+      "Backend": "FastFlowLM",
+      "Name": "Qwen 3.0 - 4B Instruct 2507 (NPU)",
+      "Template": "Qwen30_IT",
+      "Pipeline": "Qwen3Pipeline",
+      "ModelType": "Base",
+      "ModelSize": 4,
+      "ModelParams": 4,
+      "MediaType": "Text",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q4_1",
+          "MemorySize": 3.1,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "Qwen3-4B-Instruct-2507-NPU2",
+            "MainFile": "model.q4nx",
+            "DownloadFiles": [
+              "https://huggingface.co/FastFlowLM/Qwen3-4B-Instruct-2507-NPU2/resolve/main/config.json",
+              "https://huggingface.co/FastFlowLM/Qwen3-4B-Instruct-2507-NPU2/resolve/main/model.q4nx",
+              "https://huggingface.co/FastFlowLM/Qwen3-4B-Instruct-2507-NPU2/resolve/main/tokenizer.json",
+              "https://huggingface.co/FastFlowLM/Qwen3-4B-Instruct-2507-NPU2/resolve/main/tokenizer_config.json"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 32768,
+        "Beams": 1,
+        "TopK": 20,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 0.7,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "IsToolCallsSupported": true
+      },
+      "Link": "https://huggingface.co/FastFlowLM/Qwen3-4B-Instruct-2507-NPU2",
+      "Metadata": {
+        "Publisher": "Qwen",
+        "License": "See model card",
+        "LicenseLink": "https://huggingface.co/FastFlowLM/Qwen3-4B-Instruct-2507-NPU2",
+        "SourceLink": "https://huggingface.co/FastFlowLM/Qwen3-4B-Instruct-2507-NPU2"
+      }
+    },
+    {
+      "Id": 926,
+      "Backend": "FastFlowLM",
+      "Name": "GPT-OSS - 20B (NPU)",
+      "Template": "GptOss_IT",
+      "Pipeline": "GptOssPipeline",
+      "ModelType": "Base",
+      "ModelSize": 15,
+      "ModelParams": 20,
+      "MediaType": "Text",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q4_1",
+          "MemorySize": 13.5,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "GPT-OSS-20B-NPU2",
+            "MainFile": "model.q4nx",
+            "DownloadFiles": [
+              "https://huggingface.co/FastFlowLM/GPT-OSS-20B-NPU2/resolve/main/config.json",
+              "https://huggingface.co/FastFlowLM/GPT-OSS-20B-NPU2/resolve/main/model.q4nx",
+              "https://huggingface.co/FastFlowLM/GPT-OSS-20B-NPU2/resolve/main/tokenizer.json",
+              "https://huggingface.co/FastFlowLM/GPT-OSS-20B-NPU2/resolve/main/tokenizer_config.json"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 8192,
+        "Beams": 1,
+        "TopK": 20,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 0.7,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "IsToolCallsSupported": false
+      },
+      "Link": "https://huggingface.co/FastFlowLM/GPT-OSS-20B-NPU2",
+      "Metadata": {
+        "Publisher": "openai",
+        "License": "See model card",
+        "LicenseLink": "https://huggingface.co/FastFlowLM/GPT-OSS-20B-NPU2",
+        "SourceLink": "https://huggingface.co/FastFlowLM/GPT-OSS-20B-NPU2"
+      }
+    },
+    {
+      "Id": 927,
+      "Backend": "FastFlowLM",
+      "Name": "GPT-OSS Safeguard - 20B (NPU)",
+      "Template": "GptOss_IT",
+      "Pipeline": "GptOssPipeline",
+      "ModelType": "Base",
+      "ModelSize": 15,
+      "ModelParams": 20,
+      "MediaType": "Text",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToText" ],
+      "Checkpoints": [
+        {
+          "Type": "Q4_1",
+          "MemorySize": 13.5,
+          "TextModel": {
+            "Name": "TextEncoder",
+            "Type": "OnlineFolder",
+            "Folder": "GPT-OSS-Safeguard-20b-NPU2",
+            "MainFile": "model.q4nx",
+            "DownloadFiles": [
+              "https://huggingface.co/FastFlowLM/GPT-OSS-Safeguard-20b-NPU2/resolve/main/config.json",
+              "https://huggingface.co/FastFlowLM/GPT-OSS-Safeguard-20b-NPU2/resolve/main/model.q4nx",
+              "https://huggingface.co/FastFlowLM/GPT-OSS-Safeguard-20b-NPU2/resolve/main/tokenizer.json",
+              "https://huggingface.co/FastFlowLM/GPT-OSS-Safeguard-20b-NPU2/resolve/main/tokenizer_config.json"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "MaxLength": 8192,
+        "Beams": 1,
+        "TopK": 20,
+        "TopP": 0.95,
+        "TopH": 1,
+        "TypicalP": 1,
+        "LengthPenalty": 0,
+        "RepetitionPenalty": 1,
+        "Temperature": 0.7,
+        "IsSamplingEnabled": true,
+        "NoRepeatNgramSize": 0,
+        "IsToolCallsSupported": false
+      },
+      "Link": "https://huggingface.co/FastFlowLM/GPT-OSS-Safeguard-20b-NPU2",
+      "Metadata": {
+        "Publisher": "openai",
+        "License": "See model card",
+        "LicenseLink": "https://huggingface.co/FastFlowLM/GPT-OSS-Safeguard-20b-NPU2",
+        "SourceLink": "https://huggingface.co/FastFlowLM/GPT-OSS-Safeguard-20b-NPU2"
       }
     }
   ]

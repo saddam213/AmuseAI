@@ -129,6 +129,9 @@
   <data name="Diffusion" xml:space="preserve">
     <value>Diffusion</value>
   </data>
+  <data name="Vision" xml:space="preserve">
+    <value>Vision</value>
+  </data>
   <data name="Environment" xml:space="preserve">
     <value>Environment</value>
   </data>
@@ -617,9 +620,6 @@
   </data>
   <data name="Length" xml:space="preserve">
     <value>Length</value>
-  </data>
-  <data name="RefreshRate" xml:space="preserve">
-    <value>Refresh Rate</value>
   </data>
   <data name="Presets" xml:space="preserve">
     <value>Presets</value>
@@ -1590,9 +1590,6 @@ Do you want to continue?</value>
   <data name="ManageEnvironments" xml:space="preserve">
     <value>Manage Environments</value>
   </data>
-  <data name="BackendReady" xml:space="preserve">
-    <value>Ready</value>
-  </data>
   <data name="BackendNotInstalled" xml:space="preserve">
     <value>Not Installed</value>
   </data>
@@ -1640,6 +1637,9 @@ Do you want to continue?</value>
   </data>
   <data name="BackendDescriptionVisionCpp" xml:space="preserve">
     <value>Extractors and video frame interpolation</value>
+  </data>
+  <data name="BackendDescriptionFastFlowLM" xml:space="preserve">
+    <value>Chat and transcription on the NPU</value>
   </data>
   <data name="Apply" xml:space="preserve">
     <value>Apply</value>
@@ -2854,5 +2854,59 @@ Load Pipeline replaces the loaded models with the models of the item. Just Setti
   </data>
   <data name="BlockedFileTypes" xml:space="preserve">
     <value>Blocked File Types</value>
+  </data>
+  <data name="StyleWarm" xml:space="preserve">
+    <value>Warm</value>
+  </data>
+  <data name="StyleCheerful" xml:space="preserve">
+    <value>Cheerful</value>
+  </data>
+  <data name="StyleExcited" xml:space="preserve">
+    <value>Excited</value>
+  </data>
+  <data name="StyleSad" xml:space="preserve">
+    <value>Sad</value>
+  </data>
+  <data name="StyleFrightened" xml:space="preserve">
+    <value>Frightened</value>
+  </data>
+  <data name="StyleCalm" xml:space="preserve">
+    <value>Calm</value>
+  </data>
+  <data name="StyleSerious" xml:space="preserve">
+    <value>Serious</value>
+  </data>
+  <data name="StyleWry" xml:space="preserve">
+    <value>Wry</value>
+  </data>
+  <data name="StyleTender" xml:space="preserve">
+    <value>Tender</value>
+  </data>
+  <data name="StyleWhispering" xml:space="preserve">
+    <value>Whispering</value>
+  </data>
+  <data name="StyleDramatic" xml:space="preserve">
+    <value>Dramatic</value>
+  </data>
+  <data name="StyleDocumentary" xml:space="preserve">
+    <value>Documentary</value>
+  </data>
+  <data name="Menu_ImageOutpaint" xml:space="preserve">
+    <value>Image Outpaint</value>
+  </data>
+  <data name="MaskGrow" xml:space="preserve">
+    <value>Mask Grow</value>
+  </data>
+  <data name="MaskFeather" xml:space="preserve">
+    <value>Mask Feather</value>
+  </data>
+  <data name="Fit" xml:space="preserve">
+    <value>Fit</value>
+  </data>
+  <data name="Expand" xml:space="preserve">
+    <value>Expand</value>
+  </data>
+  <data name="AspectRatio" xml:space="preserve">
+    <value>Aspect Ratio</value>
   </data>
 </root>

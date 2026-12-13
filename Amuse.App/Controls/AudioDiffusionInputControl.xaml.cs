@@ -50,6 +50,7 @@ namespace Amuse.App.Controls
         private bool _isReferenceTextRequired;
         private bool _isInstructionSupported;
         private bool _isEmotionSupported;
+        private bool _isStyleSupported;
         private string _rangeText;
         private readonly PresetModel _lastUsedPreset = new PresetModel { Name = AppDefault.PresetLastUsed, IsLastUsed = true };
         private PresetModel _selectedPreset;
@@ -68,6 +69,7 @@ namespace Amuse.App.Controls
             KeyScales = GetKeyScales();
             TimeSignatures = GetTimeSignatures();
             Emotions = GetEmotions();
+            Styles = GetStyles();
             SeedCommand = new RelayCommand<bool>(GenerateSeed);
             AddTriggerWordCommand = new AsyncRelayCommand<string>(AddTriggerWordAsync);
             SelectRangeCommand = new AsyncRelayCommand(SelectRangeAsync, CanSelectRange);
@@ -277,7 +279,7 @@ namespace Amuse.App.Controls
         }
 
         /// <summary>
-        /// Gets or sets a value indicating whether voice cloning takes the transcript of the voice reference (Fish Audio, Higgs Audio, OmniVoice, VoxMel), VoxCPM2 clones from the audio alone.
+        /// Gets or sets a value indicating whether voice cloning takes the transcript of the voice reference (Fish Audio, Higgs Audio, OmniVoice, Reverb, VoxMel), VoxCPM2 clones from the audio alone.
         /// </summary>
         public bool IsReferenceTextSupported
         {
@@ -286,7 +288,7 @@ namespace Amuse.App.Controls
         }
 
         /// <summary>
-        /// Gets or sets a value indicating whether voice cloning needs the transcript of the voice reference (Fish Audio, OmniVoice, VoxMel).
+        /// Gets or sets a value indicating whether voice cloning needs the transcript of the voice reference (Fish Audio, OmniVoice, Reverb, VoxMel).
         /// </summary>
         public bool IsReferenceTextRequired
         {
@@ -307,6 +309,15 @@ namespace Amuse.App.Controls
         {
             get { return _isEmotionSupported; }
             set { SetProperty(ref _isEmotionSupported, value); }
+        }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the speech takes one of a set of speaking styles (Libra TTS), sent as the instruction.
+        /// </summary>
+        public bool IsStyleSupported
+        {
+            get { return _isStyleSupported; }
+            set { SetProperty(ref _isStyleSupported, value); }
         }
 
 
@@ -384,18 +395,22 @@ namespace Amuse.App.Controls
                 || newModel.Pipeline == PipelineType.ChatterboxPipeline
                 || newModel.Pipeline == PipelineType.OmniVoicePipeline
                 || newModel.Pipeline == PipelineType.FishAudioPipeline
+                || newModel.Pipeline == PipelineType.GigaEdgeTTSPipeline
                 || newModel.Pipeline == PipelineType.HiggsAudioTTSPipeline
+                || newModel.Pipeline == PipelineType.LibraTTSPipeline
                 || newModel.Pipeline == PipelineType.MagpieTTSPipeline
                 || newModel.Pipeline == PipelineType.NeuTTSPipeline
+                || newModel.Pipeline == PipelineType.ReverbTTSPipeline
                 || newModel.Pipeline == PipelineType.TinyVocaPipeline
                 || newModel.Pipeline == PipelineType.VoxCPMPipeline
                 || newModel.Pipeline == PipelineType.VoxMelPipeline;
             IsNegativePromptSupported = newModel.Pipeline == PipelineType.StableAudioPipeline
                 || newModel.Pipeline == PipelineType.MossSoundEffectPipeline;
-            IsReferenceTextRequired = isAudioCpp && (newModel.Pipeline == PipelineType.FishAudioPipeline || newModel.Pipeline == PipelineType.OmniVoicePipeline || newModel.Pipeline == PipelineType.VoxMelPipeline);
+            IsReferenceTextRequired = isAudioCpp && (newModel.Pipeline == PipelineType.FishAudioPipeline || newModel.Pipeline == PipelineType.OmniVoicePipeline || newModel.Pipeline == PipelineType.ReverbTTSPipeline || newModel.Pipeline == PipelineType.VoxMelPipeline);
             IsReferenceTextSupported = IsReferenceTextRequired || (isAudioCpp && newModel.Pipeline == PipelineType.HiggsAudioTTSPipeline);
             IsInstructionSupported = isAudioCpp && ViewType == View.TextToAudio && (newModel.Pipeline == PipelineType.OmniVoicePipeline || newModel.Pipeline == PipelineType.Qwen3TTSPipeline);
             IsEmotionSupported = isAudioCpp && ViewType == View.TextToAudio && newModel.Pipeline == PipelineType.NeuTTSPipeline;
+            IsStyleSupported = isAudioCpp && ViewType == View.TextToAudio && newModel.Pipeline == PipelineType.LibraTTSPipeline;
 
             if (previousOptions != null)
                 previousOptions.PropertyChanged -= OnOptionsPropertyChanged;
@@ -937,6 +952,7 @@ namespace Amuse.App.Controls
         public List<ComboBoxOption> Languages { get; set; }
         public List<ComboBoxOption> TimeSignatures { get; set; }
         public List<ComboBoxOption> Emotions { get; set; }
+        public List<ComboBoxOption> Styles { get; set; }
 
 
         private List<ComboBoxOption> GetDurations()
@@ -974,6 +990,30 @@ namespace Amuse.App.Controls
                 new ComboBoxOption { Label = AppDefault.EmotionFearful, Value = "fearful" },
                 new ComboBoxOption { Label = AppDefault.EmotionDisgusted, Value = "disgusted" },
                 new ComboBoxOption { Label = AppDefault.EmotionSurprised, Value = "surprised" },
+            ];
+        }
+
+
+        /// <summary>
+        /// Gets the speaking styles (Libra TTS), auto leaves the style to the model.
+        /// </summary>
+        private List<ComboBoxOption> GetStyles()
+        {
+            return
+            [
+                new ComboBoxOption { Label = AppDefault.Auto, Value = null },
+                new ComboBoxOption { Label = AppDefault.StyleWarm, Value = "warm" },
+                new ComboBoxOption { Label = AppDefault.StyleCheerful, Value = "cheerful" },
+                new ComboBoxOption { Label = AppDefault.StyleExcited, Value = "excited" },
+                new ComboBoxOption { Label = AppDefault.StyleSad, Value = "sad" },
+                new ComboBoxOption { Label = AppDefault.StyleFrightened, Value = "frightened" },
+                new ComboBoxOption { Label = AppDefault.StyleCalm, Value = "calm" },
+                new ComboBoxOption { Label = AppDefault.StyleSerious, Value = "serious" },
+                new ComboBoxOption { Label = AppDefault.StyleWry, Value = "wry" },
+                new ComboBoxOption { Label = AppDefault.StyleTender, Value = "tender" },
+                new ComboBoxOption { Label = AppDefault.StyleWhispering, Value = "whispering" },
+                new ComboBoxOption { Label = AppDefault.StyleDramatic, Value = "dramatic" },
+                new ComboBoxOption { Label = AppDefault.StyleDocumentary, Value = "documentary" },
             ];
         }
 

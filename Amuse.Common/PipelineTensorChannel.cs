@@ -159,7 +159,7 @@ namespace Amuse.Common
                     foreach (var metadata in tensorMetadata)
                     {
                         int elementCount = GetElementCount(metadata);
-                        var tensor = new Tensor<float>(metadata);
+                        var tensor = new Tensor<float>(GC.AllocateUninitializedArray<float>(elementCount), metadata);
                         var source = new ReadOnlySpan<float>(ptr + accessor.PointerOffset + floatOffset * sizeof(float), elementCount);
                         source.CopyTo(tensor.Memory.Span);
                         tensors.Add(tensor);
@@ -181,7 +181,7 @@ namespace Amuse.Common
         /// <param name="dimensions">The dimensions.</param>
         /// <returns>System.Int32.</returns>
         /// <exception cref="System.ArgumentOutOfRangeException">dimensions - Tensor dimensions cannot be negative.</exception>
-        private static int GetElementCount(int[] dimensions)
+        internal static int GetElementCount(int[] dimensions)
         {
             int count = 1;
             foreach (int dimension in dimensions)

@@ -15,6 +15,9 @@ namespace Amuse.App.Common
         Pose = 2,
 
         [Display(Name = "ExtractorType3", ResourceType = typeof(AppEnums))]
-        Interpolation = 3
+        Interpolation = 3,
+
+        [Display(Name = "ExtractorType4", ResourceType = typeof(AppEnums))]
+        Segment = 4
     }
 }

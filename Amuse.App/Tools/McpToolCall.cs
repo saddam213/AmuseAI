@@ -1,4 +1,4 @@
-﻿using Amuse.App.Resources;
+using Amuse.App.Resources;
 using ModelContextProtocol.Client;
 using ModelContextProtocol.Protocol;
 using System;
@@ -11,7 +11,7 @@ using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
 using TensorStack.Common.Common;
-using TensorStack.LlamaCpp.Tools;
+using TensorStack.LLM.Tools;
 using TensorStack.WPF.Controls;
 
 namespace Amuse.App.Tools

@@ -241,6 +241,15 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Aspect Ratio.
+        /// </summary>
+        public static string AspectRatio {
+            get {
+                return ResourceManager.GetString("AspectRatio", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Attach Documents / Media.
         /// </summary>
         public static string AttachDocumentsMedia {
@@ -403,6 +412,15 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Chat and transcription on the NPU.
+        /// </summary>
+        public static string BackendDescriptionFastFlowLM {
+            get {
+                return ResourceManager.GetString("BackendDescriptionFastFlowLM", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Chat and text assistant (language models).
         /// </summary>
         public static string BackendDescriptionLlamaCpp {
@@ -435,15 +453,6 @@ namespace Amuse.App.Resources {
         public static string BackendNotInstalled {
             get {
                 return ResourceManager.GetString("BackendNotInstalled", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Ready.
-        /// </summary>
-        public static string BackendReady {
-            get {
-                return ResourceManager.GetString("BackendReady", resourceCulture);
             }
         }
         
@@ -799,6 +808,24 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Expand.
+        /// </summary>
+        public static string Expand {
+            get {
+                return ResourceManager.GetString("Expand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fit.
+        /// </summary>
+        public static string Fit {
+            get {
+                return ResourceManager.GetString("Fit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Initial Context Size.
         /// </summary>
         public static string InitialContextSize {
@@ -1104,6 +1131,15 @@ namespace Amuse.App.Resources {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Vision.
+        /// </summary>
+        public static string Vision {
+            get {
+                return ResourceManager.GetString("Vision", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Cache.
         /// </summary>
@@ -2028,6 +2064,141 @@ namespace Amuse.App.Resources {
         public static string History {
             get {
                 return ResourceManager.GetString("History", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mask Feather.
+        /// </summary>
+        public static string MaskFeather {
+            get {
+                return ResourceManager.GetString("MaskFeather", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mask Grow.
+        /// </summary>
+        public static string MaskGrow {
+            get {
+                return ResourceManager.GetString("MaskGrow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Image Outpaint.
+        /// </summary>
+        public static string Menu_ImageOutpaint {
+            get {
+                return ResourceManager.GetString("Menu_ImageOutpaint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Calm.
+        /// </summary>
+        public static string StyleCalm {
+            get {
+                return ResourceManager.GetString("StyleCalm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cheerful.
+        /// </summary>
+        public static string StyleCheerful {
+            get {
+                return ResourceManager.GetString("StyleCheerful", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Documentary.
+        /// </summary>
+        public static string StyleDocumentary {
+            get {
+                return ResourceManager.GetString("StyleDocumentary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dramatic.
+        /// </summary>
+        public static string StyleDramatic {
+            get {
+                return ResourceManager.GetString("StyleDramatic", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Excited.
+        /// </summary>
+        public static string StyleExcited {
+            get {
+                return ResourceManager.GetString("StyleExcited", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Frightened.
+        /// </summary>
+        public static string StyleFrightened {
+            get {
+                return ResourceManager.GetString("StyleFrightened", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sad.
+        /// </summary>
+        public static string StyleSad {
+            get {
+                return ResourceManager.GetString("StyleSad", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Serious.
+        /// </summary>
+        public static string StyleSerious {
+            get {
+                return ResourceManager.GetString("StyleSerious", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tender.
+        /// </summary>
+        public static string StyleTender {
+            get {
+                return ResourceManager.GetString("StyleTender", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Warm.
+        /// </summary>
+        public static string StyleWarm {
+            get {
+                return ResourceManager.GetString("StyleWarm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Whispering.
+        /// </summary>
+        public static string StyleWhispering {
+            get {
+                return ResourceManager.GetString("StyleWhispering", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wry.
+        /// </summary>
+        public static string StyleWry {
+            get {
+                return ResourceManager.GetString("StyleWry", resourceCulture);
             }
         }
         
@@ -4820,15 +4991,6 @@ namespace Amuse.App.Resources {
         public static string ReferenceVideo {
             get {
                 return ResourceManager.GetString("ReferenceVideo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Refresh Rate.
-        /// </summary>
-        public static string RefreshRate {
-            get {
-                return ResourceManager.GetString("RefreshRate", resourceCulture);
             }
         }
         

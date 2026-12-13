@@ -255,6 +255,11 @@ namespace Amuse.App.Dialogs
                 if (_executionOptions.ContextGrowthSize < ExecutionOptionsModel.MinimumContextGrowthSize)
                     yield return string.Format(AppErrors.ValidationMinimum, AppDefault.ContextGrowthSize, ExecutionOptionsModel.MinimumContextGrowthSize);
             }
+            else if (_backend == BackendType.FastFlowLM)
+            {
+                if (_executionOptions.ContextSize < 0)
+                    yield return string.Format(AppErrors.ValidationZeroOrGreater, AppDefault.ContextSize);
+            }
             else if (_backend == BackendType.StableDiffusionCpp)
             {
                 if (_executionOptions.MemoryReserve < 0)

@@ -26,6 +26,10 @@ namespace Amuse.Common
         public bool IsTransparent { get; set; }
         public bool IsHandEnabled { get; set; } = true;
         public bool IsFaceEnabled { get; set; } = true;
+        public int PosX { get; set; }
+        public int PosY { get; set; }
+        public int Width { get; set; }
+        public int Height { get; set; }
 
         [JsonIgnore]
         public List<ImageTensor> InputImages { get; set; } = [];

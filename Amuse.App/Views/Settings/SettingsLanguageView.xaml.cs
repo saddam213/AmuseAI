@@ -30,7 +30,7 @@ namespace Amuse.App.Views
         public SettingsLanguageView(Settings settings, NavigationService navigationService, IModelDownloadService downloadService, IModelAccessService modelAccessService, IHistoryService historyService, ILogger<SettingsLanguageView> logger)
             : base(settings, navigationService, downloadService, modelAccessService, historyService, logger)
         {
-            FilterBackends = [FilterOption.ShowAll(), .. App.Backends.Select(x => FilterOption.FromEnum(x))];
+            FilterBackends = FilterOption.Backends(settings);
             FilterStatuses = FilterOption.ModelStatuses();
             FilterPipelines = [FilterOption.ShowAll(), .. settings.LanguagePipelines.Select(x => FilterOption.FromValue(x.ToString()))];
             FilterMediaTypes = [FilterOption.ShowAll(), .. Enum.GetValues<MediaType>().Select(x => FilterOption.FromEnum(x))];
@@ -126,6 +126,9 @@ namespace Amuse.App.Views
             return (obj) =>
             {
                 if (obj is not LanguageModel model)
+                    return false;
+
+                if (!Settings.IsBackendAvailable(model.Backend))
                     return false;
 
                 if (model.Id <= Utils.FixedIdRange && model.Status != ModelStatusType.Installed && model.Status != ModelStatusType.Unknown)

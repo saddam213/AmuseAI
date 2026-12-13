@@ -442,4 +442,20 @@ Si le problème persiste, veuillez réessayer plus tard.</value>
   <data name="DownloadConnectionFailed" xml:space="preserve">
     <value>La connexion au serveur de téléchargement a échoué. Vérifiez votre connexion Internet, puis réessayez. Le téléchargement reprend là où il s'est arrêté.</value>
   </data>
+  <data name="MediaPlayerMissingTitle" xml:space="preserve">
+    <value>Lecture indisponible</value>
+  </data>
+  <data name="MediaPlayerMissing" xml:space="preserve">
+    <value>La lecture vidéo et audio dans Amuse utilise le Lecteur Windows Media, qui n'est pas installé sur ce PC. Tout le reste fonctionne et les résultats sont toujours enregistrés.
+
+Pour lire des médias, installez Windows Media Player Legacy depuis Fonctionnalités facultatives dans les Paramètres Windows (Media Feature Pack sur les éditions N de Windows), puis redémarrez Amuse.
+
+Ouvrir Fonctionnalités facultatives maintenant ?</value>
+  </data>
+  <data name="SegmentObjectTitle" xml:space="preserve">
+    <value>Sélectionner un objet</value>
+  </data>
+  <data name="SegmentModelNotInstalled" xml:space="preserve">
+    <value>Le modèle MobileSAM n'est pas installé. Téléchargez-le dans Modèles pour sélectionner des objets.</value>
+  </data>
 </root>

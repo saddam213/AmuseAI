@@ -31,6 +31,8 @@ namespace Amuse.App.Dialogs
         private string _position;
         private bool _isHistory = true;
         private MediaType _mediaType;
+        private bool _isTextMarkdownEnabled = true;
+        private bool _isTextThinkingVisible;
         private readonly ILogger<MediaPreviewDialog> _logger;
 
         /// <summary>
@@ -112,6 +114,18 @@ namespace Amuse.App.Dialogs
         {
             get { return _mediaType; }
             set { SetProperty(ref _mediaType, value); }
+        }
+
+        public bool IsTextMarkdownEnabled
+        {
+            get { return _isTextMarkdownEnabled; }
+            set { SetProperty(ref _isTextMarkdownEnabled, value); }
+        }
+
+        public bool IsTextThinkingVisible
+        {
+            get { return _isTextThinkingVisible; }
+            set { SetProperty(ref _isTextThinkingVisible, value); }
         }
 
 

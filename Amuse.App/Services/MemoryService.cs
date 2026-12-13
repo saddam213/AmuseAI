@@ -11,24 +11,15 @@ namespace Amuse.App.Services
     /// </summary>
     public sealed class MemoryService : IMemoryService
     {
-        private readonly IStableDiffusionCppService _stableDiffusionCppService;
-        private readonly IAudioCppService _audioCppService;
-        private readonly ILlamaCppService _llamaCppService;
-        private readonly IVisionCppService _visionCppService;
+        private readonly IReadOnlyList<IBackendService> _backendServices;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="MemoryService"/> class.
         /// </summary>
-        /// <param name="stableDiffusionCppService">The StableDiffusion.cpp service.</param>
-        /// <param name="audioCppService">The audio.cpp service.</param>
-        /// <param name="llamaCppService">The llama.cpp service.</param>
-        /// <param name="visionCppService">The Vision.cpp service.</param>
-        public MemoryService(IStableDiffusionCppService stableDiffusionCppService, IAudioCppService audioCppService, ILlamaCppService llamaCppService, IVisionCppService visionCppService)
+        /// <param name="backendServices">The backend services.</param>
+        public MemoryService(IEnumerable<IBackendService> backendServices)
         {
-            _stableDiffusionCppService = stableDiffusionCppService;
-            _audioCppService = audioCppService;
-            _llamaCppService = llamaCppService;
-            _visionCppService = visionCppService;
+            _backendServices = [.. backendServices];
         }
 
 
@@ -92,10 +83,7 @@ namespace Amuse.App.Services
         /// </summary>
         private IEnumerable<BackendHost> GetHosts()
         {
-            return _stableDiffusionCppService.Hosts
-                .Concat(_audioCppService.Hosts)
-                .Concat(_llamaCppService.Hosts)
-                .Concat(_visionCppService.Hosts);
+            return _backendServices.SelectMany(x => x.Hosts);
         }
     }
 

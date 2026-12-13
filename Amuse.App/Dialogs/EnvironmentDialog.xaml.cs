@@ -152,6 +152,7 @@ namespace Amuse.App.Dialogs
                 BackendType.AudioCpp => "Audio.cpp",
                 BackendType.LlamaCpp => "Llama.cpp",
                 BackendType.VisionCpp => "Vision.cpp",
+                BackendType.FastFlowLM => "FastFlowLM",
                 _ => AppDefault.EnvironmentNameVirtual
             };
         }

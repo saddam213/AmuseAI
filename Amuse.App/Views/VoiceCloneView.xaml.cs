@@ -17,7 +17,7 @@ using TensorStack.WPF.Services;
 namespace Amuse.App.Views
 {
     /// <summary>
-    /// Interaction logic for VoiceCloneView.xaml, speech in the voice of a reference recording (Fish Audio, Higgs Audio, OmniVoice, VoxCPM2, VoxMel).
+    /// Interaction logic for VoiceCloneView.xaml, speech in the voice of a reference recording (Fish Audio, Higgs Audio, OmniVoice, Reverb, VoxCPM2, VoxMel).
     /// </summary>
     public partial class VoiceCloneView : ViewBaseDiffusion
     {
@@ -200,7 +200,7 @@ namespace Amuse.App.Views
 
 
         /// <summary>
-        /// Validates the inputs, a voice reference is required and Fish Audio, OmniVoice and VoxMel also need its transcript.
+        /// Validates the inputs, a voice reference is required and Fish Audio, OmniVoice, Reverb and VoxMel also need its transcript.
         /// </summary>
         /// <returns><c>true</c> if the speech can be generated, otherwise the missing input is shown.</returns>
         private async Task<bool> ValidateInputsAsync()

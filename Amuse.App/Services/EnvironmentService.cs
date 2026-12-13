@@ -18,7 +18,7 @@ namespace Amuse.App.Services
     /// </summary>
     public sealed class EnvironmentService : IEnvironmentService
     {
-        private static readonly BackendType[] SetupBackends = [BackendType.StableDiffusionCpp, BackendType.AudioCpp, BackendType.LlamaCpp, BackendType.VisionCpp];
+        private static readonly BackendType[] SetupBackends = [BackendType.StableDiffusionCpp, BackendType.AudioCpp, BackendType.LlamaCpp, BackendType.VisionCpp, BackendType.FastFlowLM];
         private readonly ILogger _logger;
         private readonly Settings _settings;
 
@@ -219,6 +219,7 @@ namespace Amuse.App.Services
                 BackendType.AudioCpp => ServerType.AudioCpp,
                 BackendType.LlamaCpp => ServerType.LlamaCpp,
                 BackendType.VisionCpp => ServerType.VisionCpp,
+                BackendType.FastFlowLM => ServerType.FastFlowLM,
                 _ => throw new NotImplementedException()
             };
         }
@@ -246,6 +247,7 @@ namespace Amuse.App.Services
                 BackendType.AudioCpp => Path.Combine(App.DirectoryData, "RuntimeAudioCpp"),
                 BackendType.LlamaCpp => Path.Combine(App.DirectoryData, "RuntimeLlamaCpp"),
                 BackendType.VisionCpp => Path.Combine(App.DirectoryData, "RuntimeVisionCpp"),
+                BackendType.FastFlowLM => Path.Combine(App.DirectoryData, "RuntimeFastFlowLM"),
                 _ => Path.Combine(App.DirectoryData, "RuntimeStableDiffusionCpp")
             };
         }
@@ -273,7 +275,7 @@ namespace Amuse.App.Services
             {
                 if (!Exists(environment))
                     continue;
-                if (!systemDevices.Any(x => x.Vendor == environment.Vendor))
+                if (!systemDevices.Any(x => x.Vendor == environment.Vendor && x.Type == environment.DeviceType))
                     continue;
                 if (results.Any(x => x.Environments.Any(e => IsSameFolder(e, environment))))
                     continue;
@@ -295,7 +297,7 @@ namespace Amuse.App.Services
                 {
                     // Pipeline specific environments are installed on demand when the pipeline is used
                     var environments = _settings.Environments
-                        .Where(x => x.Backend == backend && x.Vendor == vendorDevices.Key)
+                        .Where(x => x.Backend == backend && x.Vendor == vendorDevices.Key && vendorDevices.Any(d => d.Type == x.DeviceType))
                         .Where(x => x.Type == EnvironmentType.Vendor || (x.Type == EnvironmentType.Device && vendorDevices.Any(d => d.HardwareID == x.Device)))
                         .ToList();
                     if (environments.Count == 0)

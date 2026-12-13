@@ -155,6 +155,7 @@ namespace Amuse.App.Views
             finally
             {
                 Progress.Clear();
+                VideoFrameProgress.Clear();
                 AutomationProgress.Clear();
                 IsAutomating = false;
                 ResultImage = default;
@@ -264,7 +265,7 @@ namespace Amuse.App.Views
                 // Result
                 ResultImage = await resultTensor.ToImageInputAsync();
                 yield return new VideoFrame(videoFrame.Index, ResultImage, videoFrame.SourceFrameRate);
-                VideoFrameProgress.Update(videoFrame.Index + 1, _sourceVideo.FrameCount, string.Format(AppDefault.VideoFrameProgress, videoFrame.Index, _sourceVideo.FrameCount));
+                VideoFrameProgress.Update(videoFrame.Index + 1, _sourceVideo.FrameCount, string.Format(AppDefault.VideoFrameProgress, videoFrame.Index + 1, _sourceVideo.FrameCount));
             }
         }
 

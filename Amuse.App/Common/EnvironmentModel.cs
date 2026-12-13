@@ -13,6 +13,7 @@ namespace Amuse.App.Common
         private string _description;
         private EnvironmentType _type;
         private VendorType _vendor;
+        private DeviceType _deviceType = DeviceType.GPU;
         private int _device;
         private PipelineType? _pipeline;
         private bool _isDefault;
@@ -60,6 +61,12 @@ namespace Amuse.App.Common
         {
             get { return _vendor; }
             set { SetProperty(ref _vendor, value); }
+        }
+
+        public DeviceType DeviceType
+        {
+            get { return _deviceType; }
+            set { SetProperty(ref _deviceType, value); }
         }
 
         public int Device
@@ -112,10 +119,24 @@ namespace Amuse.App.Common
                 Requirements = Requirements.ToArray(),
                 Pipeline = Pipeline,
                 Device = Device,
+                DeviceType = DeviceType,
                 Type = Type,
                 Backend = Backend,
                 Version = Version,
             };
+        }
+
+
+        /// <summary>
+        /// Determines whether the environment runs on the device: its device type and vendor, and for a device environment its hardware id.
+        /// </summary>
+        /// <param name="device">The device.</param>
+        public bool IsSupported(DeviceModel device)
+        {
+            if (device is null || device.Type != DeviceType || device.Vendor != Vendor)
+                return false;
+
+            return Type != EnvironmentType.Device || device.HardwareID == Device;
         }
 
 

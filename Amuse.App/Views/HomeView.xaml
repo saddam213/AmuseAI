@@ -55,7 +55,7 @@
             <Setter Property="VerticalAlignment" Value="Center"/>
             <Style.Triggers>
                 <DataTrigger Binding="{Binding Status}" Value="Ready">
-                    <Setter Property="Text" Value="{CommonControls:Localize BackendReady}"/>
+                    <Setter Property="Text" Value="{Binding Names}"/>
                     <Setter Property="Foreground" Value="{StaticResource SuccessColour}"/>
                     <Setter Property="Opacity" Value="1"/>
                 </DataTrigger>
@@ -269,12 +269,6 @@
                                 <TextBlock Text="{Binding SystemMemory, StringFormat={}{0} GB RAM}" FontSize="12" Margin="6,0,0,0" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Border>
-                        <Border Style="{StaticResource ChipBorder}" Visibility="{Binding NPUName, Converter={StaticResource NullVisibilityConverter}}">
-                            <StackPanel Orientation="Horizontal">
-                                <CommonControls:FontAwesome Icon="f544" IconStyle="Light" Size="12" Color="{StaticResource DefaultForeground}" VerticalAlignment="Center"/>
-                                <TextBlock Text="{Binding NPUName}" FontSize="12" Margin="6,0,0,0" VerticalAlignment="Center"/>
-                            </StackPanel>
-                        </Border>
                     </WrapPanel>
                 </DockPanel>
                 <Border Style="{StaticResource HomeCard}" Padding="16,10,16,12">
@@ -292,9 +286,9 @@
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
                                         <TextBlock
-                                            Text="{Binding ., Converter={StaticResource EnumShortNameConverter}}"
+                                            Text="{Binding Name}"
                                             FontSize="11" FontWeight="SemiBold" Opacity=".55"
-                                            ToolTip="{Binding ., Converter={StaticResource EnumDescriptionConverter}}"
+                                            ToolTip="{Binding BackendNames}"
                                             ToolTipService.InitialShowDelay="200"/>
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>

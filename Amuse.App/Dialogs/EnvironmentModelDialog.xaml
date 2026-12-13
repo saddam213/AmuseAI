@@ -70,7 +70,7 @@
                     <UniformGrid Columns="3" VerticalAlignment="Top" IsEnabled="{Binding IsFixedEnvironment, Converter={StaticResource InverseBoolConverter}}">
                         <StackPanel Margin="0,0,4,4" Visibility="{Binding IsCreate, Converter={StaticResource BooleanToVisibilityConverter}}">
                             <TextBlock Text="{CommonControls:Localize Backend}" Style="{StaticResource FieldTextBlockStyle}"/>
-                            <ComboBox ItemsSource="{Binding Source={StaticResource BackendType}}" SelectedItem="{Binding BackendType}" Style="{StaticResource EnumComboBox}"/>
+                            <ComboBox ItemsSource="{Binding Backends}" SelectedItem="{Binding BackendType}" Style="{StaticResource EnumComboBox}"/>
                         </StackPanel>
                         <StackPanel Margin="0,0,4,4" Visibility="{Binding HostVersions.Count, Converter={StaticResource GreaterThanToVisibilityConverter}, ConverterParameter=0}">
                             <TextBlock Text="{CommonControls:Localize Version}" Style="{StaticResource FieldTextBlockStyle}"/>

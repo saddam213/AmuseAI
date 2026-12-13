@@ -221,10 +221,7 @@ namespace Amuse.Host.StableDiffusionCpp
 
             var keepStart = skipSamples * channels;
             var keepLength = keepSamples * channels;
-            for (var i = 0; i < keepLength; i++)
-            {
-                audio.Add(samples[keepStart + i]);
-            }
+            audio.AddRange(samples.Slice(keepStart, keepLength));
         }
 
 

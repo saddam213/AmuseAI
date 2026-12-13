@@ -124,6 +124,8 @@ namespace Amuse.App.Common
                     return [AutomationType.Seed, AutomationType.PromptLines, AutomationType.PromptFiles, AutomationType.InputFiles];
                 case View.ImageInpaint:
                     return [AutomationType.Seed, AutomationType.PromptLines, AutomationType.PromptFiles];
+                case View.ImageOutpaint:
+                    return [AutomationType.Seed, AutomationType.PromptLines, AutomationType.PromptFiles];
                 case View.PaintToImage:
                     return [AutomationType.Seed, AutomationType.PromptLines, AutomationType.PromptFiles];
                 case View.TextToVideo:

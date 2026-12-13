@@ -239,6 +239,26 @@ namespace Amuse.App.Views
 
 
         /// <summary>
+        /// Determines whether this process can execute, a source image is required.
+        /// </summary>
+        protected override bool CanExecute()
+        {
+            return base.CanExecute() && _sourceImage is not null;
+        }
+
+
+        /// <summary>
+        /// Determines whether this process can execute automations, the input files automation brings its own source images.
+        /// </summary>
+        protected override bool CanExecuteAutomation()
+        {
+            return base.CanExecute()
+                && AutomationOptions?.IsValid() == true
+                && (_sourceImage is not null || AutomationOptions.Type == AutomationType.InputFiles);
+        }
+
+
+        /// <summary>
         /// Unloads the pipeline
         /// </summary>
         protected override Task<bool> UnloadPipelineAsync()

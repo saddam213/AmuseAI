@@ -295,7 +295,7 @@ namespace Amuse.App.Controls
                 if (!Settings.Vendors.Contains(device.Vendor))
                     return false;
 
-                return true;
+                return device.Type == DeviceType.GPU || Settings.LanguageModels.Any(x => IsViewModel(x) && Settings.IsCompatible(x, device));
             };
 
             // Base Models
@@ -312,16 +312,10 @@ namespace Amuse.App.Controls
                 if (Settings.IsInstalledModelsOnly && viewModel.Status == ModelStatusType.Available)
                     return false;
 
-                if (!viewModel.IsCompatible(_selectedDevice))
+                if (!Settings.IsCompatible(viewModel, _selectedDevice))
                     return false;
 
-                if (!viewModel.ProcessTypes.Contains(_processType))
-                    return false;
-
-                if (!viewModel.ViewFilter.IsNullOrEmpty() && !viewModel.ViewFilter.Contains(ViewType))
-                    return false;
-
-                return true;
+                return IsViewModel(viewModel);
             };
 
             SelectedDevice = Settings.GetDefaultDevice();
@@ -341,6 +335,19 @@ namespace Amuse.App.Controls
             };
 
             return Task.CompletedTask;
+        }
+
+
+        /// <summary>
+        /// Determines whether the model is listed in the view, it has the process type and the view passes its view filter.
+        /// </summary>
+        /// <param name="model">The model.</param>
+        private bool IsViewModel(LanguageModel model)
+        {
+            if (!model.ProcessTypes.Contains(_processType))
+                return false;
+
+            return model.ViewFilter.IsNullOrEmpty() || model.ViewFilter.Contains(ViewType);
         }
 
 

@@ -1,4 +1,5 @@
 ﻿using Amuse.App.Common;
+using Amuse.App.Controls;
 using Amuse.App.Resources;
 using Amuse.App.Runtime;
 using Amuse.App.Services;
@@ -58,7 +59,6 @@ namespace Amuse.App.Views
 
             try
             {
-                Progress.Clear();
                 Statistics.Clear();
                 Statistics.Start();
 
@@ -107,7 +107,7 @@ namespace Amuse.App.Views
             }
             finally
             {
-                Progress.Clear();
+                ShowTokenProgress();
                 ConversationElement.AddResponseFiles(textResult?.Result?.OutputFiles);
                 await ConversationElement.EndStreamResponseAsync();
                 await SaveHistoryAsync(currentOptions);
@@ -183,6 +183,7 @@ namespace Amuse.App.Views
         protected void OnConversationClear(object sender, EventArgs e)
         {
             InputControl.EndConversation();
+            ClearTokenProgress();
             _conversationId = HistoryService.GetRandomName();
         }
 
@@ -198,6 +199,19 @@ namespace Amuse.App.Views
             var newConversationId = HistoryService.GetRandomName();
             await HistoryService.BranchAsync(_conversationId, newConversationId);
             _conversationId = newConversationId;
+        }
+
+
+        /// <summary>
+        /// Called when the conversation goes back to a user message, the prompt is restored and sent again on a retry.
+        /// </summary>
+        /// <param name="sender">The sender.</param>
+        /// <param name="e">The prompt of the user message.</param>
+        protected void OnConversationRewind(object sender, ConversationRewind e)
+        {
+            Options.Prompt = e.Prompt;
+            if (e.IsRetry && ExecuteCommand.CanExecute(null))
+                ExecuteCommand.Execute(null);
         }
 
 

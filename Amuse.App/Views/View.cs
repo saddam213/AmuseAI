@@ -32,6 +32,8 @@ namespace Amuse.App.Views
         ImageInpaint = 103,
         [Display(Name = nameof(AppDefault.Menu_PaintToImage), ResourceType = typeof(AppDefault))]
         PaintToImage = 104,
+        [Display(Name = nameof(AppDefault.Menu_ImageOutpaint), ResourceType = typeof(AppDefault))]
+        ImageOutpaint = 105,
 
         [Display(Name = nameof(AppDefault.Menu_ImageUpscale), ResourceType = typeof(AppDefault))]
         ImageUpscale = 150,
@@ -137,6 +139,7 @@ namespace Amuse.App.Views
             { View.ImageToImage, ViewCategory.Image  },
             { View.ImageEdit, ViewCategory.Image  },
             { View.ImageInpaint, ViewCategory.Image  },
+            { View.ImageOutpaint, ViewCategory.Image  },
             { View.PaintToImage, ViewCategory.Image  },
             { View.ImageExtract, ViewCategory.Image  },
             { View.ImageUpscale, ViewCategory.Image  },

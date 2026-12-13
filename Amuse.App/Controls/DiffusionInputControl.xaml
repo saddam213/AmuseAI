@@ -286,6 +286,10 @@
                         <!--ImageInpaint-->
                         <StackPanel Visibility="{Binding ProcessType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=ImageInpaint}">
                             <CommonControls:SliderControl Text="{CommonControls:Localize Strength}" Value="{Binding Options.Strength}"  IsPercent="True"  Minimum="0.01" Maximum="1" TickFrequency="0.01"/>
+                            <UniformGrid Columns="2">
+                                <CommonControls:SliderControl Text="{CommonControls:Localize MaskGrow}" Value="{Binding Options.MaskGrow}" Minimum="0" Maximum="64" TickFrequency="1" ValuePostFix="px" Margin="0,0,3,0" ToolTip="{CommonControls:Localize ToolTip_MaskGrow}" ToolTipService.InitialShowDelay="200"/>
+                                <CommonControls:SliderControl Text="{CommonControls:Localize MaskFeather}" Value="{Binding Options.MaskFeather}" Minimum="0" Maximum="64" TickFrequency="1" ValuePostFix="px" Margin="3,0,0,0" ToolTip="{CommonControls:Localize ToolTip_MaskFeather}" ToolTipService.InitialShowDelay="200"/>
+                            </UniformGrid>
                         </StackPanel>
 
 

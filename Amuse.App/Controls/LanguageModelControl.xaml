@@ -115,7 +115,7 @@
 
                 <DockPanel>
                     <TextBox DockPanel.Dock="Left" Text="{CommonControls:Localize Memory}" IsReadOnly="True" IsHitTestVisible="False" Width="60" FontStyle="Italic" FontSize="11" Opacity="0.7" Padding="4,2,0,0"/>
-                    <Button DockPanel.Dock="Right" Height="22" Width="22" Command="{Binding ExecutionOptionsCommand}" Visibility="{Binding SelectedModel.Backend, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=StableDiffusionCpp|LlamaCpp|AudioCpp}">
+                    <Button DockPanel.Dock="Right" Height="22" Width="22" Command="{Binding ExecutionOptionsCommand}" Visibility="{Binding SelectedModel.Backend, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=StableDiffusionCpp|LlamaCpp|AudioCpp|FastFlowLM}">
                         <CommonControls:FontAwesome Icon="f013" Size="11" Opacity=".8" />
                     </Button>
                     <UniformGrid Rows="1">

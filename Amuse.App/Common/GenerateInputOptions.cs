@@ -85,6 +85,8 @@ namespace Amuse.App.Common
         private float _moeBoundary;
         private bool _isCircularXEnabled;
         private bool _isCircularYEnabled;
+        private int _maskGrow = 8;
+        private int _maskFeather = 8;
         private bool _isToolCallsEnabled = true;
         private List<string> _selectedTools;
 
@@ -572,6 +574,18 @@ namespace Amuse.App.Common
         {
             get { return _isCircularYEnabled; }
             set { SetProperty(ref _isCircularYEnabled, value); }
+        }
+
+        public int MaskGrow
+        {
+            get { return _maskGrow; }
+            set { SetProperty(ref _maskGrow, value); }
+        }
+
+        public int MaskFeather
+        {
+            get { return _maskFeather; }
+            set { SetProperty(ref _maskFeather, value); }
         }
 
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]

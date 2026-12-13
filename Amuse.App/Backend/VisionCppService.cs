@@ -26,12 +26,15 @@ namespace Amuse.App.Runtime
         {
             Extract = new BackendHost(ModelOwnerType.Extract, BackendType.VisionCpp, ServerType.VisionCpp, settings, environmentService, mediaService, null, logger);
             Interpolate = new BackendHost(ModelOwnerType.Interpolate, BackendType.VisionCpp, ServerType.VisionCpp, settings, environmentService, mediaService, null, logger);
-            Hosts = [Extract, Interpolate];
+            Segment = new BackendHost(ModelOwnerType.Segment, BackendType.VisionCpp, ServerType.VisionCpp, settings, environmentService, mediaService, null, logger);
+            Hosts = [Extract, Interpolate, Segment];
         }
 
         public BackendHost Extract { get; }
         public BackendHost Interpolate { get; }
+        public BackendHost Segment { get; }
         public IReadOnlyList<BackendHost> Hosts { get; }
+        public BackendType Backend => BackendType.VisionCpp;
 
 
         /// <summary>
@@ -58,12 +61,10 @@ namespace Amuse.App.Runtime
     }
 
 
-    public interface IVisionCppService
+    public interface IVisionCppService : IBackendService
     {
         BackendHost Extract { get; }
         BackendHost Interpolate { get; }
-        IReadOnlyList<BackendHost> Hosts { get; }
-        BackendHost GetHost(View view);
-        Task StopAsync();
+        BackendHost Segment { get; }
     }
 }

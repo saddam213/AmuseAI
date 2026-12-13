@@ -427,6 +427,7 @@
                                     <CheckBox x:Name="CheckBoxViewImageToImage" Content="{CommonControls:Localize Menu_ImageToImage}" Margin="0,2"/>
                                     <CheckBox x:Name="CheckBoxViewImageEdit" Content="{CommonControls:Localize Menu_ImageEdit}" Margin="0,2"/>
                                     <CheckBox x:Name="CheckBoxViewImageInpaint" Content="{CommonControls:Localize Menu_ImageInpaint}" Margin="0,2"/>
+                                    <CheckBox x:Name="CheckBoxViewImageOutpaint" Content="{CommonControls:Localize Menu_ImageOutpaint}" Margin="0,2"/>
                                     <CheckBox x:Name="CheckBoxViewPaintToImage" Content="{CommonControls:Localize Menu_PaintToImage}" Margin="0,2"/>
                                     <CheckBox x:Name="CheckBoxViewFrameToFrame" Content="{CommonControls:Localize Menu_FrameToFrame}" Margin="0,2"/>
                                 </UniformGrid>

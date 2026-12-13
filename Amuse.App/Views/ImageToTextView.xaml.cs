@@ -99,7 +99,7 @@ namespace Amuse.App.Views
 
             try
             {
-                Progress.Clear();
+                ClearTokenProgress();
                 Statistics.Clear();
                 await TextResultElement.ResetAsync();
                 Statistics.Start();
@@ -149,7 +149,7 @@ namespace Amuse.App.Views
             }
             finally
             {
-                Progress.Clear();
+                ShowTokenProgress();
                 await TextResultElement.EndStreamResponseAsync();
             }
         }
@@ -166,7 +166,7 @@ namespace Amuse.App.Views
 
             try
             {
-                Progress.Clear();
+                ClearTokenProgress();
                 AutomationProgress.Clear();
                 Statistics.Clear();
                 Statistics.Start();
@@ -237,7 +237,7 @@ namespace Amuse.App.Views
             }
             finally
             {
-                Progress.Clear();
+                ShowTokenProgress();
                 AutomationProgress.Clear();
                 IsAutomating = false;
                 CancellationTokenSource?.Dispose();

@@ -23,7 +23,7 @@ namespace Amuse.App.Dialogs
     {
         private static readonly View[] _loraViews =
         [
-            View.TextToImage, View.ImageToImage, View.ImageEdit, View.ImageInpaint, View.PaintToImage, View.FrameToFrame,
+            View.TextToImage, View.ImageToImage, View.ImageEdit, View.ImageInpaint, View.ImageOutpaint, View.PaintToImage, View.FrameToFrame,
             View.TextToVideo, View.ImageToVideo, View.VideoToVideo, View.MediaToVideo,
             View.TextToMusic, View.AudioToMusic, View.TextToAudio, View.VoiceClone
         ];
@@ -328,7 +328,7 @@ namespace Amuse.App.Dialogs
                 ProcessType.TextToImage or ProcessType.ImageControlNet => [View.TextToImage],
                 ProcessType.ImageToImage or ProcessType.ImageToImageControlNet => [View.ImageToImage, View.PaintToImage],
                 ProcessType.ImageEdit => [View.ImageEdit, View.FrameToFrame],
-                ProcessType.ImageInpaint => [View.ImageInpaint],
+                ProcessType.ImageInpaint => [View.ImageInpaint, View.ImageOutpaint],
                 ProcessType.TextToVideo => [View.TextToVideo],
                 ProcessType.ImageToVideo => [View.ImageToVideo],
                 ProcessType.VideoToVideo => [View.VideoToVideo],

@@ -162,7 +162,7 @@
                         </StackPanel>
                         <StackPanel>
                             <TextBlock Text="{CommonControls:Localize BackendType}" Style="{StaticResource FieldTextBlockStyle}"/>
-                            <CommonControls:NullableComboBox ItemsSource="{Binding Source={StaticResource BackendType}}" SelectedItem="{Binding FilterBackendType}" NullPrefix="{x:Static Resources:AppDefault.AllBackends}"/>
+                            <CommonControls:NullableComboBox ItemsSource="{Binding Backends}" SelectedItem="{Binding FilterBackendType}" NullPrefix="{x:Static Resources:AppDefault.AllBackends}"/>
                         </StackPanel>
 
                     </UniformGrid>

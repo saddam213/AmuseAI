@@ -243,12 +243,6 @@
   <data name="ToolTip_MemoryEstimate" xml:space="preserve">
     <value>예상 메모리 모드</value>
   </data>
-  <data name="ToolTip_Text_StreamEnable" xml:space="preserve">
-    <value>스트리밍 토큰 업데이트 사용</value>
-  </data>
-  <data name="ToolTip_Text_StreamDisable" xml:space="preserve">
-    <value>스트리밍 토큰 업데이트 사용 안 함</value>
-  </data>
   <data name="ToolTip_Text_FormatEnable" xml:space="preserve">
     <value>결과 서식 사용 (실험적)</value>
   </data>
@@ -617,5 +611,23 @@
   </data>
   <data name="ToolTip_PromptReferenceCrop" xml:space="preserve">
     <value>이 입력을 자릅니다. 추가된 원본 이미지 또는 오디오에서 잘라냅니다</value>
+  </data>
+  <data name="ToolTip_MaskGrow" xml:space="preserve">
+    <value>생성 전에 마스크를 이 픽셀 수만큼 넓혀 선택 영역의 가장자리와 번짐도 다시 그립니다</value>
+  </data>
+  <data name="ToolTip_MaskFeather" xml:space="preserve">
+    <value>마스크 가장자리에서 이 픽셀 수만큼 결과를 원본에 자연스럽게 섞습니다. 마스크 밖은 원본 픽셀이 유지됩니다</value>
+  </data>
+  <data name="ToolTip_OutpaintFit" xml:space="preserve">
+    <value>이미지를 캔버스에 맞춥니다</value>
+  </data>
+  <data name="ToolTip_OutpaintExpand" xml:space="preserve">
+    <value>이미지를 줄여 주변에 이만큼 공간을 더 만듭니다</value>
+  </data>
+  <data name="ToolTip_OutpaintAnchor" xml:space="preserve">
+    <value>이미지 위치입니다. 주변의 빈 공간이 채워집니다</value>
+  </data>
+  <data name="ToolTip_OutpaintAspect" xml:space="preserve">
+    <value>이 비율에 가장 가까운 모델 해상도로 바꿉니다</value>
   </data>
 </root>

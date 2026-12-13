@@ -251,6 +251,12 @@
                                 <ComboBox ItemsSource="{Binding Emotions}" SelectedValue="{Binding Options.Emotion}" SelectedValuePath="Value" DisplayMemberPath="Label" />
                             </StackPanel>
 
+                            <!--Style-->
+                            <StackPanel Margin="2,0,0,0" Visibility="{Binding IsStyleSupported, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                <TextBlock Text="{CommonControls:Localize Style}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <ComboBox ItemsSource="{Binding Styles}" SelectedValue="{Binding Options.Instruction}" SelectedValuePath="Value" DisplayMemberPath="Label" />
+                            </StackPanel>
+
                         </UniformGrid>
 
                         <!--Instruction-->

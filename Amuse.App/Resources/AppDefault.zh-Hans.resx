@@ -129,6 +129,9 @@
   <data name="Diffusion" xml:space="preserve">
     <value>扩散模型</value>
   </data>
+  <data name="Vision" xml:space="preserve">
+    <value>视觉</value>
+  </data>
   <data name="Environment" xml:space="preserve">
     <value>环境</value>
   </data>
@@ -605,9 +608,6 @@
   </data>
   <data name="Length" xml:space="preserve">
     <value>长度</value>
-  </data>
-  <data name="RefreshRate" xml:space="preserve">
-    <value>刷新率</value>
   </data>
   <data name="Presets" xml:space="preserve">
     <value>预设</value>
@@ -1568,9 +1568,6 @@
   </data>
   <data name="ManageEnvironments" xml:space="preserve">
     <value>管理环境</value>
-  </data>
-  <data name="BackendReady" xml:space="preserve">
-    <value>就绪</value>
   </data>
   <data name="BackendNotInstalled" xml:space="preserve">
     <value>未安装</value>
@@ -2651,6 +2648,9 @@
   <data name="BackendDescriptionVisionCpp" xml:space="preserve">
     <value>提取模型和视频帧插值</value>
   </data>
+  <data name="BackendDescriptionFastFlowLM" xml:space="preserve">
+    <value>在 NPU 上聊天和转录语音</value>
+  </data>
   <data name="ModelLoadedNeeds" xml:space="preserve">
     <value>需要约</value>
   </data>
@@ -2854,5 +2854,59 @@
   </data>
   <data name="AccessTokenDescription_Tavily" xml:space="preserve">
     <value>为 Web Search 和 Web Page 工具提供网页搜索和页面读取。</value>
+  </data>
+  <data name="StyleWarm" xml:space="preserve">
+    <value>温暖</value>
+  </data>
+  <data name="StyleCheerful" xml:space="preserve">
+    <value>欢快</value>
+  </data>
+  <data name="StyleExcited" xml:space="preserve">
+    <value>兴奋</value>
+  </data>
+  <data name="StyleSad" xml:space="preserve">
+    <value>悲伤</value>
+  </data>
+  <data name="StyleFrightened" xml:space="preserve">
+    <value>惊恐</value>
+  </data>
+  <data name="StyleCalm" xml:space="preserve">
+    <value>平静</value>
+  </data>
+  <data name="StyleSerious" xml:space="preserve">
+    <value>严肃</value>
+  </data>
+  <data name="StyleWry" xml:space="preserve">
+    <value>调侃</value>
+  </data>
+  <data name="StyleTender" xml:space="preserve">
+    <value>温柔</value>
+  </data>
+  <data name="StyleWhispering" xml:space="preserve">
+    <value>耳语</value>
+  </data>
+  <data name="StyleDramatic" xml:space="preserve">
+    <value>戏剧化</value>
+  </data>
+  <data name="StyleDocumentary" xml:space="preserve">
+    <value>纪录片</value>
+  </data>
+  <data name="Menu_ImageOutpaint" xml:space="preserve">
+    <value>图像扩展</value>
+  </data>
+  <data name="MaskGrow" xml:space="preserve">
+    <value>蒙版扩展</value>
+  </data>
+  <data name="MaskFeather" xml:space="preserve">
+    <value>蒙版羽化</value>
+  </data>
+  <data name="Fit" xml:space="preserve">
+    <value>适应</value>
+  </data>
+  <data name="Expand" xml:space="preserve">
+    <value>扩展</value>
+  </data>
+  <data name="AspectRatio" xml:space="preserve">
+    <value>宽高比</value>
   </data>
 </root>

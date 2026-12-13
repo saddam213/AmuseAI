@@ -442,4 +442,20 @@
   <data name="DownloadConnectionFailed" xml:space="preserve">
     <value>Не удалось подключиться к серверу загрузки. Проверьте подключение к интернету и повторите попытку. Загрузка продолжится с места остановки.</value>
   </data>
+  <data name="MediaPlayerMissingTitle" xml:space="preserve">
+    <value>Воспроизведение недоступно</value>
+  </data>
+  <data name="MediaPlayerMissing" xml:space="preserve">
+    <value>Для воспроизведения видео и аудио Amuse использует проигрыватель Windows Media, который не установлен на этом компьютере. Всё остальное работает, и результаты по-прежнему сохраняются.
+
+Чтобы воспроизводить медиа, установите проигрыватель Windows Media (Windows Media Player Legacy) в разделе «Дополнительные компоненты» параметров Windows (в N-выпусках Windows — Media Feature Pack), затем перезапустите Amuse.
+
+Открыть «Дополнительные компоненты» сейчас?</value>
+  </data>
+  <data name="SegmentObjectTitle" xml:space="preserve">
+    <value>Выбор объекта</value>
+  </data>
+  <data name="SegmentModelNotInstalled" xml:space="preserve">
+    <value>Модель MobileSAM не установлена. Скачайте её в разделе «Модели», чтобы выбирать объекты.</value>
+  </data>
 </root>

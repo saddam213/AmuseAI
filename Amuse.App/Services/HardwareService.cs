@@ -7,6 +7,7 @@ using System.Linq;
 using System.Management;
 using System.Runtime.InteropServices;
 using System.Threading;
+using TensorStack.Common;
 using TensorStack.Common.Hardware;
 
 namespace Amuse.App.Services
@@ -22,6 +23,8 @@ namespace Amuse.App.Services
         private readonly int _refreshRate = 500;
         private readonly TimeSpan _shutdownTimeout = TimeSpan.FromSeconds(2);
         private readonly int _processId;
+        private const uint AmdProcessorVendorId = 0x1022;
+
         private readonly CPUDevice _cpuDevice;
         private readonly HardwareDevices _hardwareDevices;
         private readonly ManualResetEvent _updateThreadResetEvent;
@@ -73,6 +76,33 @@ namespace Amuse.App.Services
             return [.. _hardwareDevices
                 .GetSupportedGPUDevices()
                 .Select(x => new DeviceModel(x.Device, x.GPUDevice) { VendorIndex = x.VendorIndex })];
+        }
+
+
+        /// <summary>
+        /// Gets the devices models can run on, the GPU devices then the NPU when the system has one, the settings keep an NPU only when an environment supports it.
+        /// </summary>
+        public IReadOnlyList<DeviceModel> GetDevices()
+        {
+            var devices = new List<DeviceModel>(GetGPUDevices());
+            var npuDevice = NPUDevice;
+            if (npuDevice is null)
+                return devices;
+
+            var adapter = npuDevice.AdapterInfo;
+
+            devices.Add(new DeviceModel(new Device
+            {
+                Id = npuDevice.Id,
+                DeviceId = devices.Count,
+                Name = npuDevice.Name,
+                Type = DeviceType.NPU,
+                Vendor = adapter.VendorId == AmdProcessorVendorId ? VendorType.AMD : (VendorType)(int)adapter.VendorId,
+                Memory = (int)npuDevice.MemoryTotal,
+                HardwareID = (int)adapter.DeviceId,
+                HardwareVendorId = (int)adapter.VendorId
+            }, null));
+            return devices;
         }
 
 
@@ -516,6 +546,7 @@ namespace Amuse.App.Services
         void Resume();
 
         IReadOnlyList<DeviceModel> GetGPUDevices();
+        IReadOnlyList<DeviceModel> GetDevices();
         IReadOnlyList<DiskDevice> GetDisks();
     }
 

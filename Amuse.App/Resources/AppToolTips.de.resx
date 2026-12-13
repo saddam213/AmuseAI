@@ -243,12 +243,6 @@
   <data name="ToolTip_MemoryEstimate" xml:space="preserve">
     <value>Geschätzte Speichermodi</value>
   </data>
-  <data name="ToolTip_Text_StreamEnable" xml:space="preserve">
-    <value>Token-Streaming aktivieren</value>
-  </data>
-  <data name="ToolTip_Text_StreamDisable" xml:space="preserve">
-    <value>Token-Streaming deaktivieren</value>
-  </data>
   <data name="ToolTip_Text_FormatEnable" xml:space="preserve">
     <value>Ergebnisformatierung aktivieren (experimentell)</value>
   </data>
@@ -617,5 +611,23 @@
   </data>
   <data name="ToolTip_PromptReferenceCrop" xml:space="preserve">
     <value>Diese Eingabe zuschneiden, der Zuschnitt erfolgt aus dem Bild oder Audio, wie es hinzugefügt wurde</value>
+  </data>
+  <data name="ToolTip_MaskGrow" xml:space="preserve">
+    <value>Erweitert die Maske vor dem Generieren um so viele Pixel, damit auch Ränder und Säume einer Auswahl neu gemalt werden</value>
+  </data>
+  <data name="ToolTip_MaskFeather" xml:space="preserve">
+    <value>Blendet das Ergebnis am Maskenrand über so viele Pixel in das Original über, alles außerhalb der Maske behält seine Originalpixel</value>
+  </data>
+  <data name="ToolTip_OutpaintFit" xml:space="preserve">
+    <value>Passt das Bild in die Leinwand ein</value>
+  </data>
+  <data name="ToolTip_OutpaintExpand" xml:space="preserve">
+    <value>Verkleinert das Bild, um so viel mehr Platz drumherum zu schaffen</value>
+  </data>
+  <data name="ToolTip_OutpaintAnchor" xml:space="preserve">
+    <value>Wo das Bild sitzt, der freie Platz drumherum wird ergänzt</value>
+  </data>
+  <data name="ToolTip_OutpaintAspect" xml:space="preserve">
+    <value>Wechselt zur Auflösung des Modells, die dieser Form am nächsten kommt</value>
   </data>
 </root>

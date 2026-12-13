@@ -89,6 +89,7 @@
                         OnConversationClear="OnConversationClear"
                         OnConversationBranch="OnConversationBranch"
                         OnConversationLoaded="OnConversationLoaded"
+                        OnConversationRewind="OnConversationRewind"
                         MaxTokenLength="{Binding Options.MaxLength, Mode=OneWay}"
                         IsInputEnabled="{Binding IsPipelineLoaded}"/>
                 </Border>

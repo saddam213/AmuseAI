@@ -278,7 +278,7 @@ namespace Amuse.App.Controls
         /// Adds an image reference.
         /// </summary>
         /// <param name="filename">The filename.</param>
-        /// <param name="isImport">if set to <c>true</c> the file is reported as a media import, a capture is not.</param>
+        /// <param name="isImport">if set to <c>true</c> the file is reported as a media import, an input restored from history is not.</param>
         private async Task AddImageAsync(string filename, bool isImport = true)
         {
             if (!CanAdd(MediaType.Image, filename))
@@ -301,10 +301,10 @@ namespace Amuse.App.Controls
         /// </summary>
         private async Task CaptureImageAsync()
         {
-            var filename = await DialogService.CaptureFileAsync(MediaType.Image, GetCaptureOptions());
+            var filename = await DialogService.CaptureFileAsync(MediaType.Image, GetCaptureOptions(), true);
             if (!string.IsNullOrEmpty(filename))
             {
-                await AddImageAsync(filename, false);
+                await AddImageAsync(filename);
             }
         }
 
@@ -326,7 +326,7 @@ namespace Amuse.App.Controls
         /// Adds a video reference.
         /// </summary>
         /// <param name="filename">The filename.</param>
-        /// <param name="isImport">if set to <c>true</c> the file is reported as a media import, a capture is not.</param>
+        /// <param name="isImport">if set to <c>true</c> the file is reported as a media import, an input restored from history is not.</param>
         private async Task AddVideoAsync(string filename, bool isImport = true)
         {
             if (!CanAdd(MediaType.Video, filename))
@@ -349,10 +349,10 @@ namespace Amuse.App.Controls
         /// </summary>
         private async Task CaptureVideoAsync()
         {
-            var filename = await DialogService.CaptureFileAsync(MediaType.Video, GetCaptureOptions());
+            var filename = await DialogService.CaptureFileAsync(MediaType.Video, GetCaptureOptions(), true);
             if (!string.IsNullOrEmpty(filename))
             {
-                await AddVideoAsync(filename, false);
+                await AddVideoAsync(filename);
             }
         }
 
@@ -374,7 +374,7 @@ namespace Amuse.App.Controls
         /// Adds an audio reference.
         /// </summary>
         /// <param name="filename">The filename.</param>
-        /// <param name="isImport">if set to <c>true</c> the file is reported as a media import, a capture is not.</param>
+        /// <param name="isImport">if set to <c>true</c> the file is reported as a media import, an input restored from history is not.</param>
         private async Task AddAudioAsync(string filename, bool isImport = true)
         {
             if (!CanAdd(MediaType.Audio, filename))
@@ -397,10 +397,10 @@ namespace Amuse.App.Controls
         /// </summary>
         private async Task CaptureAudioAsync()
         {
-            var filename = await DialogService.CaptureFileAsync(MediaType.Audio, GetCaptureOptions());
+            var filename = await DialogService.CaptureFileAsync(MediaType.Audio, GetCaptureOptions(), true);
             if (!string.IsNullOrEmpty(filename))
             {
-                await AddAudioAsync(filename, false);
+                await AddAudioAsync(filename);
             }
         }
 
@@ -441,7 +441,7 @@ namespace Amuse.App.Controls
 
         /// <summary>
         /// Crops a video or audio reference to a clip in the format the model uses, the section of it is chosen in the crop dialog.
-        /// The clip is in the temporary directory and takes the place of the reference.
+        /// The clip is a new creation, it is kept in the history folder, reported as a media import and takes the place of the reference.
         /// </summary>
         /// <param name="model">The model.</param>
         private async Task CropAsync(ReferenceItemModel model)
@@ -476,10 +476,11 @@ namespace Amuse.App.Controls
                 FrameRate = CaptureFrameRate,
                 FrameCount = CaptureFrameCount
             };
-            var video = await DialogService.CropVideoAsync(model.Video, cropOptions);
+            var video = await DialogService.CropVideoAsync(model.Video, cropOptions, true);
             if (video == null)
                 return null;
 
+            OnMediaImport?.Invoke(this, new MediaImportEventArgs(video.SourceFile, video));
             return new ReferenceItemModel
             {
                 Id = model.Id,
@@ -504,10 +505,11 @@ namespace Amuse.App.Controls
                 Channels = CaptureChannels,
                 MaxDuration = CaptureFrameRate > 0 && CaptureFrameCount > 0 ? TimeSpan.FromSeconds(CaptureFrameCount / CaptureFrameRate) : TimeSpan.Zero
             };
-            var audio = await DialogService.CropAudioAsync(model.Audio, cropOptions);
+            var audio = await DialogService.CropAudioAsync(model.Audio, cropOptions, true);
             if (audio == null)
                 return null;
 
+            OnMediaImport?.Invoke(this, new MediaImportEventArgs(audio.SourceFile, audio));
             return new ReferenceItemModel
             {
                 Id = model.Id,

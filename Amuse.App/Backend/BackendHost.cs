@@ -369,6 +369,20 @@ namespace Amuse.App.Runtime
 
 
         /// <summary>
+        /// Creates the mask of the object at a point or in a box.
+        /// </summary>
+        /// <param name="inputImage">The input image.</param>
+        /// <param name="x">The point or box left.</param>
+        /// <param name="y">The point or box top.</param>
+        /// <param name="width">The box width, 0 for a point.</param>
+        /// <param name="height">The box height, 0 for a point.</param>
+        public Task<ImageTensor> SegmentImageAsync(ImageTensor inputImage, int x, int y, int width, int height)
+        {
+            return ExecuteAsync(client => client.SegmentImageAsync(inputImage, x, y, width, height), null);
+        }
+
+
+        /// <summary>
         /// Extracts a video frame stream, the frames are returned as they are extracted.
         /// </summary>
         /// <param name="inputFrames">The input frames.</param>

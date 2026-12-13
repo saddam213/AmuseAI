@@ -8,6 +8,7 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Channels;
 using System.Threading.Tasks;
+using TensorStack.Common.Tensor;
 
 namespace Amuse.Common
 {
@@ -21,14 +22,20 @@ namespace Amuse.Common
         private readonly PipeStream _pipe;
         private readonly string _mapName;
         private readonly object _stateLock = new object();
+        private readonly object _writeLock = new object();
+        private readonly object _readLock = new object();
         private readonly SemaphoreSlim _sendLock = new SemaphoreSlim(1, 1);
         private Channel<PipelineStreamItem> _inbound;
         private TaskCompletionSource _readySource;
         private TaskCompletionSource _ackSource;
         private MemoryMappedFile _map;
+        private MemoryMappedViewAccessor _mapView;
         private string _mapCurrentName;
         private long _mapCapacity;
         private int _mapGeneration;
+        private MemoryMappedFile _readMap;
+        private MemoryMappedViewAccessor _readView;
+        private string _readMapName;
         private int _streamId;
         private bool _isOpen;
 
@@ -115,12 +122,14 @@ namespace Amuse.Common
         /// <param name="cancellationToken">The cancellation token.</param>
         public async Task WriteAsync(PipelineStreamItem item, CancellationToken cancellationToken = default)
         {
-            PipelineStreamMessage message;
+            var message = await Task.Run(() => WriteItem(item), cancellationToken);
             TaskCompletionSource ackSource;
             lock (_stateLock)
             {
                 ThrowIfClosed();
-                message = WriteItem(item);
+                if (message.StreamId != _streamId)
+                    throw new InvalidOperationException("The pipeline stream is not open.");
+
                 ackSource = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
                 _ackSource = ackSource;
             }
@@ -173,9 +182,24 @@ namespace Amuse.Common
                 _inbound?.Writer.TryComplete();
                 _readySource?.TrySetCanceled();
                 _ackSource?.TrySetCanceled();
+            }
+
+            lock (_writeLock)
+            {
+                _mapView?.Dispose();
+                _mapView = null;
                 _map?.Dispose();
                 _map = null;
                 _mapCapacity = 0;
+            }
+
+            lock (_readLock)
+            {
+                _readView?.Dispose();
+                _readView = null;
+                _readMap?.Dispose();
+                _readMap = null;
+                _readMapName = null;
             }
         }
 
@@ -196,6 +220,7 @@ namespace Amuse.Common
         /// <param name="message">The message.</param>
         private void Receive(PipelineStreamMessage message)
         {
+            Channel<PipelineStreamItem> inbound = null;
             lock (_stateLock)
             {
                 if (!_isOpen || message.StreamId != _streamId)
@@ -215,15 +240,22 @@ namespace Amuse.Common
                 }
                 else if (message.Type == PipelineStreamMessageType.Item)
                 {
-                    try
-                    {
-                        _inbound.Writer.TryWrite(ReadItem(message));
-                    }
-                    catch (Exception ex)
-                    {
-                        _inbound.Writer.TryComplete(ex);
-                    }
+                    inbound = _inbound;
                 }
+            }
+
+            if (inbound is null)
+                return;
+
+            try
+            {
+                var item = ReadItem(message);
+                if (item is not null)
+                    inbound.Writer.TryWrite(item);
+            }
+            catch (Exception ex)
+            {
+                inbound.Writer.TryComplete(ex);
             }
         }
 
@@ -313,61 +345,142 @@ namespace Amuse.Common
                 totalBytes = checked(totalBytes + tensor.Length * sizeof(float));
             }
 
-            if (totalBytes > 0)
+            lock (_writeLock)
             {
-                EnsureMap(totalBytes);
-                using (var accessor = _map.CreateViewAccessor(0, totalBytes, MemoryMappedFileAccess.ReadWrite))
+                int streamId;
+                lock (_stateLock)
                 {
+                    ThrowIfClosed();
+                    streamId = _streamId;
+                }
+
+                if (totalBytes > 0)
+                {
+                    EnsureMap(totalBytes);
                     byte* pointer = null;
-                    accessor.SafeMemoryMappedViewHandle.AcquirePointer(ref pointer);
+                    _mapView.SafeMemoryMappedViewHandle.AcquirePointer(ref pointer);
                     try
                     {
                         long offset = 0;
                         foreach (var tensor in tensors)
                         {
-                            var destination = new Span<float>(pointer + accessor.PointerOffset + offset, tensor.Span.Length);
+                            var destination = new Span<float>(pointer + _mapView.PointerOffset + offset, tensor.Span.Length);
                             tensor.Span.CopyTo(destination);
                             offset += tensor.Length * sizeof(float);
                         }
                     }
                     finally
                     {
-                        accessor.SafeMemoryMappedViewHandle.ReleasePointer();
+                        _mapView.SafeMemoryMappedViewHandle.ReleasePointer();
                     }
                 }
-            }
 
-            return new PipelineStreamMessage
-            {
-                StreamId = _streamId,
-                Type = PipelineStreamMessageType.Item,
-                Index = item.Index,
-                Rate = item.Rate,
-                Text = item.Text,
-                MapName = totalBytes > 0 ? _mapCurrentName : null,
-                Dimensions = dimensions
-            };
+                return new PipelineStreamMessage
+                {
+                    StreamId = streamId,
+                    Type = PipelineStreamMessageType.Item,
+                    Index = item.Index,
+                    Rate = item.Rate,
+                    Text = item.Text,
+                    MapName = totalBytes > 0 ? _mapCurrentName : null,
+                    Dimensions = dimensions
+                };
+            }
         }
 
 
         /// <summary>
-        /// Reads the item described by the header, copying its tensors out of shared memory.
+        /// Reads the item described by the header, copying its tensors out of shared memory, null when the stream has closed.
         /// </summary>
         /// <param name="message">The message.</param>
-        private static PipelineStreamItem ReadItem(PipelineStreamMessage message)
+        private unsafe PipelineStreamItem ReadItem(PipelineStreamMessage message)
         {
-            return new PipelineStreamItem
+            if (message.MapName is null)
             {
-                Index = message.Index,
-                Rate = message.Rate,
-                Text = message.Text,
-                Tensors = message.MapName is null ? [] : PipelineTensorChannel.ReadFromMappedFile(message.MapName, message.Dimensions)
-            };
+                return new PipelineStreamItem
+                {
+                    Index = message.Index,
+                    Rate = message.Rate,
+                    Text = message.Text,
+                    Tensors = []
+                };
+            }
+
+            lock (_readLock)
+            {
+                lock (_stateLock)
+                {
+                    if (!_isOpen || message.StreamId != _streamId)
+                        return null;
+                }
+
+                OpenReadMap(message.MapName);
+                byte* pointer = null;
+                _readView.SafeMemoryMappedViewHandle.AcquirePointer(ref pointer);
+                try
+                {
+                    long offset = 0;
+                    var tensors = new List<Tensor<float>>(message.Dimensions.Count);
+                    foreach (var dimensions in message.Dimensions)
+                    {
+                        var elementCount = PipelineTensorChannel.GetElementCount(dimensions);
+                        if (offset + (long)elementCount * sizeof(float) > _readView.Capacity)
+                            throw new InvalidOperationException("The stream item is larger than its shared memory.");
+
+                        var buffer = GC.AllocateUninitializedArray<float>(elementCount);
+                        new ReadOnlySpan<float>(pointer + _readView.PointerOffset + offset, elementCount).CopyTo(buffer);
+                        tensors.Add(new Tensor<float>(buffer, dimensions));
+                        offset += (long)elementCount * sizeof(float);
+                    }
+
+                    return new PipelineStreamItem
+                    {
+                        Index = message.Index,
+                        Rate = message.Rate,
+                        Text = message.Text,
+                        Tensors = tensors
+                    };
+                }
+                finally
+                {
+                    _readView.SafeMemoryMappedViewHandle.ReleasePointer();
+                }
+            }
         }
 
 
         /// <summary>
-        /// Ensures the shared memory can hold an item of the given size, the map is kept and reused between items.
+        /// Opens the shared memory of the other end, kept and reused until the other end replaces it with a larger one.
+        /// </summary>
+        /// <param name="mapName">The map name.</param>
+        private void OpenReadMap(string mapName)
+        {
+            if (_readMapName == mapName)
+                return;
+
+            _readView?.Dispose();
+            _readMap?.Dispose();
+            _readView = null;
+            _readMap = null;
+            _readMapName = null;
+
+            var map = MemoryMappedFile.OpenExisting(mapName, MemoryMappedFileRights.Read);
+            try
+            {
+                _readView = map.CreateViewAccessor(0, 0, MemoryMappedFileAccess.Read);
+            }
+            catch
+            {
+                map.Dispose();
+                throw;
+            }
+            _readMap = map;
+            _readMapName = mapName;
+        }
+
+
+        /// <summary>
+        /// Ensures the shared memory can hold an item of the given size, the map and its view are kept and reused between items.
         /// </summary>
         /// <param name="totalBytes">The item size in bytes.</param>
         private void EnsureMap(long totalBytes)
@@ -375,10 +488,26 @@ namespace Amuse.Common
             if (_map != null && _mapCapacity >= totalBytes)
                 return;
 
+            _mapView?.Dispose();
             _map?.Dispose();
+            _mapView = null;
+            _map = null;
+            _mapCapacity = 0;
+
             _mapGeneration++;
-            _mapCurrentName = $"{_mapName}.{_mapGeneration}";
-            _map = MemoryMappedFile.CreateNew(_mapCurrentName, totalBytes, MemoryMappedFileAccess.ReadWrite);
+            var mapName = $"{_mapName}.{_mapGeneration}";
+            var map = MemoryMappedFile.CreateNew(mapName, totalBytes, MemoryMappedFileAccess.ReadWrite);
+            try
+            {
+                _mapView = map.CreateViewAccessor(0, totalBytes, MemoryMappedFileAccess.ReadWrite);
+            }
+            catch
+            {
+                map.Dispose();
+                throw;
+            }
+            _map = map;
+            _mapCurrentName = mapName;
             _mapCapacity = totalBytes;
         }
     }

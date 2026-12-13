@@ -93,6 +93,8 @@ namespace Amuse.App.Services
                 {
                     FileHelper.QueueDeleteFiles(historyItem.FilePath, historyItem.ThumbPath);
                 }
+                if (IsHistoryFile(historyItem.MediaPath))
+                    FileHelper.QueueDeleteFiles(historyItem.MediaPath);
             }
             else
             {
@@ -591,6 +593,20 @@ namespace Amuse.App.Services
         private static UpscaleHistory CreateSnapshot(UpscaleHistory history)
         {
             return history with { Options = history.Options?.DeepClone() };
+        }
+
+
+        /// <summary>
+        /// Determines whether a file is in the history folder, a crop or a capture, rather than a file of the user.
+        /// </summary>
+        /// <param name="filename">The filename.</param>
+        private bool IsHistoryFile(string filename)
+        {
+            if (string.IsNullOrEmpty(filename))
+                return false;
+
+            var directory = Path.GetDirectoryName(Path.GetFullPath(filename));
+            return string.Equals(directory, Path.GetFullPath(_settings.DirectoryHistory).TrimEnd(Path.DirectorySeparatorChar), StringComparison.OrdinalIgnoreCase);
         }
 
 

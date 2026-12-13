@@ -26,6 +26,7 @@ namespace Amuse.App.Services
         private readonly IAudioCppService _audioCppService;
         private readonly ILlamaCppService _llamaCppService;
         private readonly IVisionCppService _visionCppService;
+        private readonly IReadOnlyList<IBackendService> _backendServices;
         private readonly IUpscaleService _upscaleService;
         private readonly IExtractService _extractService;
         private readonly IMemoryService _memoryService;
@@ -37,17 +38,19 @@ namespace Amuse.App.Services
         /// <param name="audioCppService">The audio.cpp service.</param>
         /// <param name="llamaCppService">The llama.cpp service.</param>
         /// <param name="visionCppService">The Vision.cpp service.</param>
+        /// <param name="backendServices">The backend services, a host is found by the backend of its model.</param>
         /// <param name="upscaleService">The upscale service.</param>
         /// <param name="extractService">The extract service.</param>
         /// <param name="memoryService">The memory service, the loaded models list shows the memory the new model needs.</param>
         /// <param name="logger">The logger.</param>
-        public ModelAccessService(IStableDiffusionCppService stableDiffusionCppService, IAudioCppService audioCppService, ILlamaCppService llamaCppService, IVisionCppService visionCppService, IUpscaleService upscaleService, IExtractService extractService, IMemoryService memoryService, ILogger<ModelAccessService> logger)
+        public ModelAccessService(IStableDiffusionCppService stableDiffusionCppService, IAudioCppService audioCppService, ILlamaCppService llamaCppService, IVisionCppService visionCppService, IEnumerable<IBackendService> backendServices, IUpscaleService upscaleService, IExtractService extractService, IMemoryService memoryService, ILogger<ModelAccessService> logger)
         {
             _logger = logger;
             _stableDiffusionCppService = stableDiffusionCppService;
             _audioCppService = audioCppService;
             _llamaCppService = llamaCppService;
             _visionCppService = visionCppService;
+            _backendServices = [.. backendServices];
             _upscaleService = upscaleService;
             _extractService = extractService;
             _memoryService = memoryService;
@@ -162,13 +165,14 @@ namespace Amuse.App.Services
 
 
         /// <summary>
-        /// Determines whether the loaded pipeline is the upscaler or extractor of a view that the pipeline to load uses too, it is kept as it is.
+        /// Determines whether a loaded pipeline is kept, a shared upscaler or extractor, or object select.
         /// </summary>
         /// <param name="loadedOwner">The kind of the loaded pipeline.</param>
         /// <param name="pipeline">The pipeline to load.</param>
         private bool IsLoadedModelKept(ModelOwnerType loadedOwner, PipelineModel pipeline)
         {
-            return (loadedOwner == ModelOwnerType.Upscale && IsUpscaleModelLoaded(pipeline))
+            return loadedOwner == ModelOwnerType.Segment
+                || (loadedOwner == ModelOwnerType.Upscale && IsUpscaleModelLoaded(pipeline))
                 || (loadedOwner == ModelOwnerType.Extract && IsExtractModelLoaded(pipeline));
         }
 
@@ -411,16 +415,38 @@ namespace Amuse.App.Services
         /// Gets the host a pipeline loads into, from the backend of its model and the view that loads it.
         /// </summary>
         /// <param name="pipeline">The pipeline.</param>
-        private BackendHost GetHost(PipelineModel pipeline)
+        public BackendHost GetHost(PipelineModel pipeline)
         {
-            return pipeline.Backend switch
+            if (pipeline is null)
+                return null;
+
+            return _backendServices.FirstOrDefault(x => x.Backend == pipeline.Backend)?.GetHost(pipeline.ViewType);
+        }
+
+
+        /// <summary>
+        /// Gets the host a view runs the pipeline in, the model in the view's current host is unloaded when the pipeline belongs to another host.
+        /// </summary>
+        /// <param name="currentHost">The host the view uses now.</param>
+        /// <param name="pipeline">The pipeline the view is about to load.</param>
+        /// <returns>The host of the pipeline's backend, the current host when the pipeline has none.</returns>
+        public async Task<BackendHost> SwitchHostAsync(BackendHost currentHost, PipelineModel pipeline)
+        {
+            var host = GetHost(pipeline);
+            if (host is null || host == currentHost)
+                return currentHost;
+
+            try
             {
-                BackendType.StableDiffusionCpp => _stableDiffusionCppService.GetHost(pipeline.ViewType),
-                BackendType.AudioCpp => _audioCppService.GetHost(pipeline.ViewType),
-                BackendType.LlamaCpp => _llamaCppService.GetHost(pipeline.ViewType),
-                BackendType.VisionCpp => _visionCppService.GetHost(pipeline.ViewType),
-                _ => null
-            };
+                if (currentHost is not null && currentHost.IsLoaded)
+                    await currentHost.UnloadAsync();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "[ModelAccess] [SwitchHost] An exception occurred unloading the {Owner} host.", currentHost.OwnerType);
+            }
+
+            return host;
         }
 
 
@@ -429,10 +455,7 @@ namespace Amuse.App.Services
         /// </summary>
         private IEnumerable<BackendHost> GetHosts()
         {
-            return _stableDiffusionCppService.Hosts
-                .Concat(_audioCppService.Hosts)
-                .Concat(_llamaCppService.Hosts)
-                .Concat(_visionCppService.Hosts);
+            return _backendServices.SelectMany(x => x.Hosts);
         }
 
 
@@ -725,6 +748,8 @@ namespace Amuse.App.Services
     public interface IModelAccessService
     {
         Task<bool> RequestAccessAsync(PipelineModel pipeline);
+        BackendHost GetHost(PipelineModel pipeline);
+        Task<BackendHost> SwitchHostAsync(BackendHost currentHost, PipelineModel pipeline);
         Task<bool> RequestModelReleaseAsync(IDownloadModel model);
         Task<bool> RequestEnvironmentReleaseAsync(EnvironmentModel environment, PipelineModel loadingPipeline = null);
         Task<bool> RequestReleaseAllAsync();

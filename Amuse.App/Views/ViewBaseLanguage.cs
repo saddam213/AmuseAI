@@ -31,11 +31,16 @@ namespace Amuse.App.Views
         private bool _isAutomating;
         private bool _isPipelineBusy;
         private DiffusionHistory _pendingHistory;
+        private const int TokenProgressInterval = 50;
+        private int _tokenCount;
+        private int _maxContextSize;
+        private long _tokenProgressTimestamp;
+        private BackendHost _host;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ViewBaseLanguage"/> class.
         /// </summary>
-        /// <param name="host">The llama.cpp host the view's language models run in.</param>
+        /// <param name="host">The host the view's language models run in.</param>
         public ViewBaseLanguage(Settings settings, NavigationService navigationService, IModelDownloadService downloadService, IModelAccessService modelAccessService, BackendHost host, IHistoryService historyService, IToolService toolService, ILogger logger)
             : base(settings, navigationService, downloadService, modelAccessService, historyService, logger)
         {
@@ -45,7 +50,7 @@ namespace Amuse.App.Views
             ProgressCallback = new Progress<RunProgress>(OnProgress);
             ExecuteCommand = new AsyncRelayCommand(() => ExecutePipelineAsync(ExecuteAsync), CanExecute);
             ExecuteAutomationCommand = new AsyncRelayCommand(() => ExecutePipelineAsync(ExecuteAutomationAsync), CanExecuteAutomation);
-            StopCommand = new AsyncRelayCommand(Host.StopAsync);
+            StopCommand = new AsyncRelayCommand(() => Host.StopAsync());
             PipelineProgressCallback = new Progress<PipelineProgress>(OnProgress);
             AutomationProgress = new ProgressInfo();
             AllowDrop = true;
@@ -57,7 +62,11 @@ namespace Amuse.App.Views
         /// <summary>
         /// Gets the host the view's language models run in.
         /// </summary>
-        public BackendHost Host { get; }
+        public BackendHost Host
+        {
+            get { return _host; }
+            protected set { SetProperty(ref _host, value); }
+        }
 
         /// <summary>
         /// Gets the tool service.
@@ -377,6 +386,7 @@ namespace Amuse.App.Views
             {
                 IsPipelineBusy = true;
                 IsPipelineLoaded = false;
+                Host = await ModelAccessService.SwitchHostAsync(Host, pipeline);
                 CurrentPipeline = pipeline;
                 Logger.LogInformation("[{View}] [SelectedPipelineChanged] A new pipeline has been created.", ViewName);
                 if (pipeline?.LanguageModel == null)
@@ -397,7 +407,7 @@ namespace Amuse.App.Views
             {
                 _pendingHistory = null;
                 IsPipelineBusy = false;
-                Progress.Clear();
+                ClearTokenProgress();
                 Statistics.Clear();
             }
         }
@@ -415,6 +425,29 @@ namespace Amuse.App.Views
                 Progress.Indeterminate($"{AppDefault.RenderingImage}...");
 
             Logger.LogDebug("[{View}] [OnProgress] Step: {Value}/{Max}, Elapsed: {Elapsed:c}", ViewName, progress.Value, progress.Maximum, progress.Elapsed);
+        }
+
+
+        /// <summary>
+        /// Clears the token progress.
+        /// </summary>
+        protected void ClearTokenProgress()
+        {
+            _tokenCount = 0;
+            _maxContextSize = 0;
+            Progress.Clear();
+        }
+
+
+        /// <summary>
+        /// Shows the token progress of the last run.
+        /// </summary>
+        protected void ShowTokenProgress()
+        {
+            if (_maxContextSize > 0)
+                Progress.Update(_tokenCount, _maxContextSize);
+            else
+                Progress.Clear();
         }
 
 
@@ -440,6 +473,16 @@ namespace Amuse.App.Views
                 else if (progress.Subkey == "Token")
                 {
                     Statistics.UpdateToken(progress);
+                    if (progress.BatchMaximum > 0)
+                    {
+                        _tokenCount = progress.Value;
+                        _maxContextSize = progress.BatchMaximum;
+                        if (Stopwatch.GetElapsedTime(_tokenProgressTimestamp).TotalMilliseconds >= TokenProgressInterval)
+                        {
+                            _tokenProgressTimestamp = Stopwatch.GetTimestamp();
+                            Progress.Update(_tokenCount, _maxContextSize);
+                        }
+                    }
                 }
                 else
                 {

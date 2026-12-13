@@ -39,8 +39,6 @@
                 </ObjectDataProvider.MethodParameters>
             </ObjectDataProvider>
 
-            <x:Static x:Key="BackendType" Member="local:App.Backends" />
-
             <ObjectDataProvider x:Key="MediaType" MethodName="GetValues" ObjectType="{x:Type System:Enum}">
                 <ObjectDataProvider.MethodParameters>
                     <x:Type TypeName="CoreCommon:MediaType"/>

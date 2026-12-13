@@ -243,12 +243,6 @@
   <data name="ToolTip_MemoryEstimate" xml:space="preserve">
     <value>Estimation des modes mémoire</value>
   </data>
-  <data name="ToolTip_Text_StreamEnable" xml:space="preserve">
-    <value>Activer l'affichage des tokens en continu</value>
-  </data>
-  <data name="ToolTip_Text_StreamDisable" xml:space="preserve">
-    <value>Désactiver l'affichage des tokens en continu</value>
-  </data>
   <data name="ToolTip_Text_FormatEnable" xml:space="preserve">
     <value>Activer la mise en forme du résultat (expérimental)</value>
   </data>
@@ -617,5 +611,23 @@
   </data>
   <data name="ToolTip_PromptReferenceCrop" xml:space="preserve">
     <value>Recadrer cette entrée, le recadrage est effectué à partir de l'image ou de l'audio tel qu'il a été ajouté</value>
+  </data>
+  <data name="ToolTip_MaskGrow" xml:space="preserve">
+    <value>Agrandit le masque de ce nombre de pixels avant la génération, pour repeindre aussi les bords et halos d'une sélection</value>
+  </data>
+  <data name="ToolTip_MaskFeather" xml:space="preserve">
+    <value>Fond le résultat dans l'original sur ce nombre de pixels au bord du masque, tout ce qui est hors du masque garde ses pixels d'origine</value>
+  </data>
+  <data name="ToolTip_OutpaintFit" xml:space="preserve">
+    <value>Ajuste l'image à la toile</value>
+  </data>
+  <data name="ToolTip_OutpaintExpand" xml:space="preserve">
+    <value>Réduit l'image pour laisser autant de place en plus autour</value>
+  </data>
+  <data name="ToolTip_OutpaintAnchor" xml:space="preserve">
+    <value>Position de l'image, l'espace libre autour est complété</value>
+  </data>
+  <data name="ToolTip_OutpaintAspect" xml:space="preserve">
+    <value>Passe à la résolution du modèle la plus proche de ce format</value>
   </data>
 </root>

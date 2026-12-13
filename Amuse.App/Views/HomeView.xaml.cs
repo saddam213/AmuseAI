@@ -1,9 +1,11 @@
 using Amuse.App.Common;
 using Amuse.App.Dialogs;
 using Amuse.App.Resources;
+using Amuse.App.Runtime;
 using Amuse.App.Services;
 using Microsoft.Extensions.Logging;
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Linq;
@@ -12,6 +14,7 @@ using System.Windows.Threading;
 using TensorStack.Common;
 using TensorStack.WPF;
 using TensorStack.WPF.Controls;
+using TensorStack.WPF.Resources;
 using TensorStack.WPF.Services;
 
 namespace Amuse.App.Views
@@ -24,8 +27,8 @@ namespace Amuse.App.Views
         private const int ModelCount = 6;
         private readonly IHardwareService _hardwareService;
         private readonly IEnvironmentService _environmentService;
+        private readonly IReadOnlyList<IBackendService> _backendServices;
         private string _cpuName;
-        private string _npuName;
         private int _systemMemory;
         private bool _isAppSetupShown;
 
@@ -39,12 +42,19 @@ namespace Amuse.App.Views
         /// <param name="hardwareService">The hardware service.</param>
         /// <param name="environmentService">The environment service.</param>
         /// <param name="logger">The logger.</param>
-        public HomeView(Settings settings, NavigationService navigationService, IModelDownloadService downloadService, IModelAccessService modelAccessService, IHistoryService historyService, IHardwareService hardwareService, IEnvironmentService environmentService, ILogger<HomeView> logger)
+        public HomeView(Settings settings, NavigationService navigationService, IModelDownloadService downloadService, IModelAccessService modelAccessService, IHistoryService historyService, IHardwareService hardwareService, IEnvironmentService environmentService, IEnumerable<IBackendService> backendServices, ILogger<HomeView> logger)
             : base(settings, navigationService, downloadService, modelAccessService, historyService, logger)
         {
             _hardwareService = hardwareService;
             _environmentService = environmentService;
-            Backends = [BackendType.AudioCpp, BackendType.LlamaCpp, BackendType.StableDiffusionCpp, BackendType.VisionCpp];
+            _backendServices = [.. backendServices];
+            Backends =
+            [
+                CreateBackendGroup(Default.Audio, ModelOwnerType.Audio, ModelOwnerType.Speech, ModelOwnerType.Transcribe),
+                CreateBackendGroup(Default.Language, ModelOwnerType.Language, ModelOwnerType.Assistant),
+                CreateBackendGroup(AppDefault.Diffusion, ModelOwnerType.Diffusion, ModelOwnerType.Upscale),
+                CreateBackendGroup(AppDefault.Vision, ModelOwnerType.Extract, ModelOwnerType.Interpolate, ModelOwnerType.Segment)
+            ];
             Devices = new ObservableCollection<HomeDeviceItem>();
             NewModels = new ObservableCollection<IGenerateModel>();
             RecommendedModels = new ObservableCollection<IGenerateModel>();
@@ -66,9 +76,9 @@ namespace Amuse.App.Views
         public string AppVersion => App.AppVersionDisplay;
 
         /// <summary>
-        /// Gets the backends shown in the device table.
+        /// Gets the backend groups shown in the device table.
         /// </summary>
-        public BackendType[] Backends { get; }
+        public HomeBackendGroup[] Backends { get; }
 
         /// <summary>
         /// Gets the devices and the state of each backend.
@@ -112,15 +122,6 @@ namespace Amuse.App.Views
         {
             get { return _cpuName; }
             set { SetProperty(ref _cpuName, value); }
-        }
-
-        /// <summary>
-        /// Gets or sets the name of the NPU, if the system has one.
-        /// </summary>
-        public string NPUName
-        {
-            get { return _npuName; }
-            set { SetProperty(ref _npuName, value); }
         }
 
         /// <summary>
@@ -168,17 +169,43 @@ namespace Amuse.App.Views
             // System
             CPUName = _hardwareService.CPUDevice?.Name;
             SystemMemory = (int)Math.Round((_hardwareService.CPUDevice?.MemoryTotal ?? 0) / 1024f);
-            NPUName = _hardwareService.NPUDevice?.Name;
 
             // Devices
             Devices.Clear();
             foreach (var device in Settings.Devices ?? [])
             {
                 var backends = Backends
-                    .Select(backend => GetBackendItem(device, backend))
+                    .Select(group => GetBackendItem(device, group))
                     .ToArray();
                 Devices.Add(new HomeDeviceItem(device, backends));
             }
+        }
+
+
+        /// <summary>
+        /// Creates a backend group from the backends this system can use that have a host for the kind of work.
+        /// </summary>
+        /// <param name="name">The group name.</param>
+        /// <param name="ownerTypes">The host roles that do this kind of work.</param>
+        private HomeBackendGroup CreateBackendGroup(string name, params ModelOwnerType[] ownerTypes)
+        {
+            var backends = _backendServices
+                .Where(x => x.Hosts.Any(h => ownerTypes.Contains(h.OwnerType)) && Settings.IsBackendAvailable(x.Backend))
+                .Select(x => x.Backend);
+            return new HomeBackendGroup(name, [.. backends]);
+        }
+
+
+        /// <summary>
+        /// Gets the state of the backend group on the device, the best state of its backends with the names of the backends in that state.
+        /// </summary>
+        /// <param name="device">The device.</param>
+        /// <param name="group">The backend group.</param>
+        private HomeBackendItem GetBackendItem(DeviceModel device, HomeBackendGroup group)
+        {
+            var status = group.Backends.Max(x => GetBackendStatus(device, x));
+            var names = group.Backends.Where(x => GetBackendStatus(device, x) == status).Select(x => x.GetShortName());
+            return new HomeBackendItem(group, status, string.Join(", ", names));
         }
 
 
@@ -187,18 +214,16 @@ namespace Amuse.App.Views
         /// </summary>
         /// <param name="device">The device.</param>
         /// <param name="backend">The backend.</param>
-        private HomeBackendItem GetBackendItem(DeviceModel device, BackendType backend)
+        private HomeBackendStatus GetBackendStatus(DeviceModel device, BackendType backend)
         {
             var environments = Settings.Environments
-                .Where(x => x.Backend == backend && x.Vendor == device.Vendor)
+                .Where(x => x.Backend == backend && x.Vendor == device.Vendor && x.DeviceType == device.Type)
                 .Where(x => x.Type != EnvironmentType.Device || x.Device == device.HardwareID)
                 .ToList();
             if (environments.Count == 0)
-                return new HomeBackendItem(backend, HomeBackendStatus.Unsupported);
+                return HomeBackendStatus.Unsupported;
 
-            return environments.Any(_environmentService.Exists)
-                ? new HomeBackendItem(backend, HomeBackendStatus.Ready)
-                : new HomeBackendItem(backend, HomeBackendStatus.NotInstalled);
+            return environments.Any(_environmentService.Exists) ? HomeBackendStatus.Ready : HomeBackendStatus.NotInstalled;
         }
 
 
@@ -317,7 +342,7 @@ namespace Amuse.App.Views
             var models = Settings.DiffusionModels
                 .Cast<IGenerateModel>()
                 .Concat(Settings.LanguageModels)
-                .Where(x => x.IsCompatible(device))
+                .Where(x => Settings.IsCompatible(x, device))
                 .ToList();
 
             // New

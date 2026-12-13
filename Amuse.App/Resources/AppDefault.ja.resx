@@ -129,6 +129,9 @@
   <data name="Diffusion" xml:space="preserve">
     <value>拡散モデル</value>
   </data>
+  <data name="Vision" xml:space="preserve">
+    <value>ビジョン</value>
+  </data>
   <data name="Environment" xml:space="preserve">
     <value>環境</value>
   </data>
@@ -617,9 +620,6 @@
   </data>
   <data name="Length" xml:space="preserve">
     <value>長さ</value>
-  </data>
-  <data name="RefreshRate" xml:space="preserve">
-    <value>リフレッシュレート</value>
   </data>
   <data name="Presets" xml:space="preserve">
     <value>プリセット</value>
@@ -1590,9 +1590,6 @@
   <data name="ManageEnvironments" xml:space="preserve">
     <value>環境を管理</value>
   </data>
-  <data name="BackendReady" xml:space="preserve">
-    <value>準備完了</value>
-  </data>
   <data name="BackendNotInstalled" xml:space="preserve">
     <value>未インストール</value>
   </data>
@@ -1640,6 +1637,9 @@
   </data>
   <data name="BackendDescriptionVisionCpp" xml:space="preserve">
     <value>抽出とビデオフレーム補間</value>
+  </data>
+  <data name="BackendDescriptionFastFlowLM" xml:space="preserve">
+    <value>NPUでのチャットと文字起こし</value>
   </data>
   <data name="Apply" xml:space="preserve">
     <value>適用</value>
@@ -2854,5 +2854,59 @@ npx で起動するサーバーには Node.js が、uvx で起動するサーバ
   </data>
   <data name="BlockedFileTypes" xml:space="preserve">
     <value>ブロックするファイルの種類</value>
+  </data>
+  <data name="StyleWarm" xml:space="preserve">
+    <value>温かい</value>
+  </data>
+  <data name="StyleCheerful" xml:space="preserve">
+    <value>明るい</value>
+  </data>
+  <data name="StyleExcited" xml:space="preserve">
+    <value>興奮した</value>
+  </data>
+  <data name="StyleSad" xml:space="preserve">
+    <value>悲しげ</value>
+  </data>
+  <data name="StyleFrightened" xml:space="preserve">
+    <value>怯えた</value>
+  </data>
+  <data name="StyleCalm" xml:space="preserve">
+    <value>落ち着いた</value>
+  </data>
+  <data name="StyleSerious" xml:space="preserve">
+    <value>真剣</value>
+  </data>
+  <data name="StyleWry" xml:space="preserve">
+    <value>皮肉っぽい</value>
+  </data>
+  <data name="StyleTender" xml:space="preserve">
+    <value>優しい</value>
+  </data>
+  <data name="StyleWhispering" xml:space="preserve">
+    <value>ささやき</value>
+  </data>
+  <data name="StyleDramatic" xml:space="preserve">
+    <value>ドラマチック</value>
+  </data>
+  <data name="StyleDocumentary" xml:space="preserve">
+    <value>ドキュメンタリー</value>
+  </data>
+  <data name="Menu_ImageOutpaint" xml:space="preserve">
+    <value>画像アウトペイント</value>
+  </data>
+  <data name="MaskGrow" xml:space="preserve">
+    <value>マスク拡張</value>
+  </data>
+  <data name="MaskFeather" xml:space="preserve">
+    <value>マスクのぼかし</value>
+  </data>
+  <data name="Fit" xml:space="preserve">
+    <value>フィット</value>
+  </data>
+  <data name="Expand" xml:space="preserve">
+    <value>拡張</value>
+  </data>
+  <data name="AspectRatio" xml:space="preserve">
+    <value>縦横比</value>
   </data>
 </root>

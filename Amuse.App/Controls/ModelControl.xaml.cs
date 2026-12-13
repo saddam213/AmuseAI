@@ -207,7 +207,7 @@ namespace Amuse.App.Controls
                 if (!Settings.Vendors.Contains(device.Vendor))
                     return false;
 
-                return true;
+                return device.Type == DeviceType.GPU;
             };
 
 
@@ -228,6 +228,9 @@ namespace Amuse.App.Controls
                     return false;
 
                 if ((viewModel.Type == ExtractorType.Interpolation) != (ViewType == View.VideoInterpolate))
+                    return false;
+
+                if (viewModel.Type == ExtractorType.Segment)
                     return false;
 
                 return true;

@@ -303,6 +303,8 @@ namespace Amuse.App.Controls
                 ControlNetStrength = IsImageControlNetSupported ? (previousOptions?.ControlNetStrength ?? 0.7f) : 1f,
                 ControlType = newPipeline.ControlNetModel?.ControlType ?? ControlNetType.None,
                 IsSource2Enabled = ProcessType == ProcessType.ImageToVideo ? (previousOptions?.IsSource2Enabled ?? false) && newOptions.IsFirstFrameLastFrameEnabled : (previousOptions?.IsSource2Enabled ?? false),
+                MaskGrow = previousOptions?.MaskGrow ?? 8,
+                MaskFeather = previousOptions?.MaskFeather ?? 8,
 
                 // Update
                 Steps = newOptions.Steps,

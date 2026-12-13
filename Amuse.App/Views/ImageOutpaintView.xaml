@@ -1,0 +1,212 @@
+﻿<Views:ViewBaseDiffusion x:Class="Amuse.App.Views.ImageOutpaintView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:Amuse.App.Views"
+    xmlns:CommonControls="clr-namespace:TensorStack.WPF.Controls;assembly=TensorStack.WPF"
+    xmlns:Controls="clr-namespace:Amuse.App.Controls"
+    xmlns:Views="clr-namespace:Amuse.App.Views">
+    <Grid DataContext="{Binding RelativeSource={RelativeSource AncestorType={x:Type local:ImageOutpaintView}}}" >
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1*" />
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0" >
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition MinWidth="380"/>
+                <ColumnDefinition Width="5" />
+                <ColumnDefinition Width="4*" />
+            </Grid.ColumnDefinitions>
+
+            <!--***Left Panel***-->
+            <Grid Grid.Column="0">
+                <Border Margin="4">
+                    <DockPanel x:Name="LeftPanelContainer" Margin="4" IsEnabled="{Binding IsViewBusy, Converter={StaticResource InverseBoolConverter}}">
+
+                        <!--ModelControl-->
+                        <Grid DockPanel.Dock="Top" IsEnabled="{Binding Host.IsLoading, Converter={StaticResource InverseBoolConverter}}">
+                            <Grid IsEnabled="{Binding Host.IsExecuting, Converter={StaticResource InverseBoolConverter}}">
+                                <Grid IsEnabled="{Binding IsPipelineBusy, Converter={StaticResource InverseBoolConverter}}">
+                                    <Controls:DiffusionModelControl
+                                        x:Name="ModelControl"
+                                        ViewType="ImageOutpaint"
+                                        ProcessType="ImageInpaint"
+                                        IsLoraSupported="True"
+                                        IsUpscalerSupported="True"
+                                        IsExtractorSupported="False"
+                                        IsControlNetSupported="False"
+                                        Settings="{Binding Settings, Mode=OneWay}"
+                                        IsPipelineLoaded="{Binding IsPipelineLoaded, Mode=OneWay}"
+                                        DownloadService="{Binding DownloadService, Mode=OneTime}"
+                                        NavigationService="{Binding NavigationService, Mode=OneTime}"
+                                        SelectionChanged="SelectedPipelineChanged"/>
+                                </Grid>
+                            </Grid>
+                        </Grid>
+
+                        <DockPanel DockPanel.Dock="Bottom">
+
+                            <!--Execute/Cancel-->
+                            <UniformGrid DockPanel.Dock="Bottom" Columns="2" Height="30" >
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Left" Width="30" Command="{Binding StopCommand}" Visibility="{Binding Host.IsCanceling, Converter={StaticResource BooleanToVisibilityConverter}}" ToolTip="{CommonControls:Localize ToolTip_GenerateStop}" ToolTipService.InitialShowDelay="200">
+                                        <CommonControls:FontAwesome Icon="f00d" Color="{StaticResource DangerColour}" />
+                                    </Button>
+                                    <Grid IsEnabled="{Binding Host.IsCanceling, Converter={StaticResource InverseBoolConverter}}">
+                                        <Button Command="{Binding CancelCommand}" >
+                                            <Button.Style>
+                                                <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Type Button}}">
+                                                    <Setter Property="Content" Value="{CommonControls:Localize Cancel}" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Host.IsCanceling}" Value="True">
+                                                            <Setter Property="Content" Value="{CommonControls:Localize Canceling}" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Button.Style>
+                                        </Button>
+                                    </Grid>
+                                </DockPanel>
+                                <Grid IsEnabled="{Binding IsSelectionValid, ElementName=ModelControl}">
+                                    <Button Content="{CommonControls:Localize Generate}" Command="{Binding ExecuteCommand}" Visibility="{Binding SelectedOption, ElementName=InputControl, Converter={StaticResource InverseEnumToVisibilityConverter}, ConverterParameter=Automation}"/>
+                                    <Button Content="{CommonControls:Localize Automate}" Command="{Binding ExecuteAutomationCommand}" Visibility="{Binding SelectedOption, ElementName=InputControl, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Automation}"/>
+                                </Grid>
+                            </UniformGrid>
+
+                            <!--Quick Expand-->
+                            <Grid DockPanel.Dock="Bottom" Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="1*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="{CommonControls:Localize Expand}" Style="{StaticResource FieldTextBlockStyle}"/>
+                                    <UniformGrid Columns="3" Height="26">
+                                        <Button Content="{CommonControls:Localize Fit}" Command="{Binding ExpandCommand}" CommandParameter="0" ToolTip="{CommonControls:Localize ToolTip_OutpaintFit}" ToolTipService.InitialShowDelay="200"/>
+                                        <Button Content="+25%" Command="{Binding ExpandCommand}" CommandParameter="25" ToolTip="{CommonControls:Localize ToolTip_OutpaintExpand}" ToolTipService.InitialShowDelay="200"/>
+                                        <Button Content="+50%" Command="{Binding ExpandCommand}" CommandParameter="50" ToolTip="{CommonControls:Localize ToolTip_OutpaintExpand}" ToolTipService.InitialShowDelay="200"/>
+                                    </UniformGrid>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Margin="8,0">
+                                    <TextBlock Text="{CommonControls:Localize Position}" Style="{StaticResource FieldTextBlockStyle}"/>
+                                    <ListBox 
+                                        ItemsSource="{Binding AnchorNames}" 
+                                        SelectedItem="{Binding AnchorName, Mode=TwoWay}" 
+                                        IsEnabled="{Binding IsPipelineLoaded}"
+                                        Width="54" Height="26" Padding="0" BorderThickness="0" Background="Transparent"
+                                        ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                                        ToolTip="{CommonControls:Localize ToolTip_OutpaintAnchor}" ToolTipService.InitialShowDelay="200">
+                                        <ListBox.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <UniformGrid Columns="3" Rows="3"/>
+                                            </ItemsPanelTemplate>
+                                        </ListBox.ItemsPanel>
+                                        <ListBox.ItemContainerStyle>
+                                            <Style TargetType="{x:Type ListBoxItem}" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                                                <Setter Property="Padding" Value="0"/>
+                                                <Setter Property="Margin" Value="1"/>
+                                                <Setter Property="MinHeight" Value="0"/>
+                                                <Setter Property="MinWidth" Value="0"/>
+                                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                                <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+                                            </Style>
+                                        </ListBox.ItemContainerStyle>
+                                        <ListBox.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border BorderThickness="1" BorderBrush="{StaticResource ButtonBorderBrush}"/>
+                                            </DataTemplate>
+                                        </ListBox.ItemTemplate>
+                                    </ListBox>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="{CommonControls:Localize AspectRatio}" Style="{StaticResource FieldTextBlockStyle}"/>
+                                    <UniformGrid Columns="3" Height="26">
+                                        <Button Content="1:1" Command="{Binding AspectCommand}" CommandParameter="1:1" ToolTip="{CommonControls:Localize ToolTip_OutpaintAspect}" ToolTipService.InitialShowDelay="200"/>
+                                        <Button Content="16:9" Command="{Binding AspectCommand}" CommandParameter="16:9" ToolTip="{CommonControls:Localize ToolTip_OutpaintAspect}" ToolTipService.InitialShowDelay="200"/>
+                                        <Button Content="9:16" Command="{Binding AspectCommand}" CommandParameter="9:16" ToolTip="{CommonControls:Localize ToolTip_OutpaintAspect}" ToolTipService.InitialShowDelay="200"/>
+                                    </UniformGrid>
+                                </StackPanel>
+                            </Grid>
+
+                            <!--InputControl-->
+                            <Grid IsEnabled="{Binding Host.IsLoaded}">
+                                <Controls:DiffusionInputControl
+                                    x:Name="InputControl"
+                                    ViewType="ImageOutpaint"
+                                    ProcessType="ImageInpaint"
+                                    Options="{Binding Options, Mode=OneWayToSource}"
+                                    UpscaleOptions="{Binding UpscaleOptions, Mode=OneWayToSource}"
+                                    AutomationOptions="{Binding AutomationOptions, Mode=OneWayToSource}"
+                                    AutomationProgress="{Binding AutomationProgress, Mode=OneWay}"
+                                    Pipeline="{Binding CurrentPipeline, Mode=OneWay}"
+                                    IsExecuting="{Binding Host.IsExecuting, Mode=OneWay}"
+                                    IsAutomating="{Binding IsAutomating, Mode=OneWay}"
+                                    IsImageInputEnabled="True"
+                                    IsControlNetEnabled="False"
+                                    IsEnabled="{Binding CurrentPipeline, Mode=OneWay, Converter={StaticResource InverseNullBooleanConverter}}"/>
+                            </Grid>
+
+                        </DockPanel>
+                    </DockPanel>
+                </Border>
+            </Grid>
+
+
+            <!--GridSplitter-->
+            <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" Width="5" Opacity=".4" Margin="0,20" />
+
+
+            <!--***Right Panel***-->
+            <Grid Grid.Column="2" Grid.Row="0" >
+
+                <!--Content-->
+                <DockPanel>
+
+                    <!--Statistics-->
+                    <Controls:StatisticsControl
+                        DockPanel.Dock="Bottom"
+                        Margin="14,0,14,8"
+                        Statistics="{Binding Statistics}"
+                        Progress="{Binding Progress}" />
+
+                    <Border Margin="4" IsEnabled="{Binding IsViewBusy, Converter={StaticResource InverseBoolConverter}}">
+                        <UniformGrid Columns="2" IsEnabled="{Binding Host.IsExecuting, Converter={StaticResource InverseBoolConverter}}">
+
+                            <!--Input-->
+                            <Grid Margin="10,10,10,2" >
+                                <CommonControls:ImageEditElement
+                                    x:Name="ImageEditControl"
+                                    IsMaskEnabled="False"
+                                    IsResizeEnabled="True"
+                                    IsSelectEnabled="False"
+                                    SelectedEditMode="Resize"
+                                    IsLoadEnabled="True"
+                                    IsSaveEnabled="False"
+                                    Source="{Binding SourceImage, Mode=TwoWay}"
+                                    CanvasWidth="{Binding Options.Width, Mode=OneWay}"
+                                    CanvasHeight="{Binding Options.Height, Mode=OneWay}"
+                                    IsInputEnabled="{Binding IsPipelineLoaded}"
+                                    OnMediaImport="OnMediaImport"/>
+                            </Grid>
+
+                            <!--Output-->
+                            <Grid Margin="10,10,10,2" >
+                                <CommonControls:ImageElement
+                                    SplitterVisibility="Auto"
+                                    SplitterPosition="Source"
+                                    SplitterDirection="LeftToRight"
+                                    Source="{Binding ResultImage, Mode=TwoWay}"
+                                    OverlaySource="{Binding CompareImage, Mode=TwoWay}"
+                                    Preview="{Binding PreviewImage, Mode=OneWay}"
+                                    IsLoadEnabled="False"
+                                    IsLoadOverlayEnabled="False"/>
+                            </Grid>
+                        </UniformGrid>
+                    </Border>
+                </DockPanel>
+
+            </Grid>
+        </Grid>
+    </Grid>
+</Views:ViewBaseDiffusion>

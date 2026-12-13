@@ -32,6 +32,7 @@ namespace Amuse.App.Runtime
         public BackendHost Generate { get; }
         public BackendHost Assistant { get; }
         public IReadOnlyList<BackendHost> Hosts { get; }
+        public BackendType Backend => BackendType.LlamaCpp;
 
 
         /// <summary>
@@ -54,12 +55,9 @@ namespace Amuse.App.Runtime
     }
 
 
-    public interface ILlamaCppService
+    public interface ILlamaCppService : IBackendService
     {
         BackendHost Generate { get; }
         BackendHost Assistant { get; }
-        IReadOnlyList<BackendHost> Hosts { get; }
-        BackendHost GetHost(View view);
-        Task StopAsync();
     }
 }

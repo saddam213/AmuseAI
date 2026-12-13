@@ -34,6 +34,7 @@ namespace Amuse.App.Runtime
         public BackendHost Transcribe { get; }
         public BackendHost Generate { get; }
         public IReadOnlyList<BackendHost> Hosts { get; }
+        public BackendType Backend => BackendType.AudioCpp;
 
 
         /// <summary>
@@ -61,13 +62,10 @@ namespace Amuse.App.Runtime
     }
 
 
-    public interface IAudioCppService
+    public interface IAudioCppService : IBackendService
     {
         BackendHost Speech { get; }
         BackendHost Transcribe { get; }
         BackendHost Generate { get; }
-        IReadOnlyList<BackendHost> Hosts { get; }
-        BackendHost GetHost(View view);
-        Task StopAsync();
     }
 }

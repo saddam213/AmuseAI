@@ -3,8 +3,10 @@ using Amuse.App.Resources;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using System.Reflection;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -12,6 +14,7 @@ using System.Windows.Ink;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Threading;
 using TensorStack.Common;
 using TensorStack.WPF;
 using TensorStack.WPF.Controls;
@@ -59,6 +62,9 @@ namespace Amuse.App.Controls
             InitializeComponent();
             SetRecentColors();
             SelectedColor = Colors.Black;
+            TurnHighContrastOff();
+            Loaded += PaintSurfaceControl_Loaded;
+            Unloaded += PaintSurfaceControl_Unloaded;
         }
 
         public static readonly DependencyProperty SettingsProperty = DependencyProperty.Register(nameof(Settings), typeof(Settings), typeof(PaintSurfaceControl));
@@ -673,6 +679,57 @@ namespace Amuse.App.Controls
                 }
             }
             return null;
+        }
+
+
+        /// <summary>
+        /// Keeps the stroke colours when Windows switches to high contrast.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="RoutedEventArgs"/> instance containing the event data.</param>
+        private void PaintSurfaceControl_Loaded(object sender, RoutedEventArgs e)
+        {
+            SystemParameters.StaticPropertyChanged += SystemParameters_StaticPropertyChanged;
+            TurnHighContrastOff();
+        }
+
+
+        /// <summary>
+        /// Stops listening for high contrast changes.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="RoutedEventArgs"/> instance containing the event data.</param>
+        private void PaintSurfaceControl_Unloaded(object sender, RoutedEventArgs e)
+        {
+            SystemParameters.StaticPropertyChanged -= SystemParameters_StaticPropertyChanged;
+        }
+
+
+        /// <summary>
+        /// Turns high contrast off again after WPF turns it on for the canvas.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="PropertyChangedEventArgs"/> instance containing the event data.</param>
+        private void SystemParameters_StaticPropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(SystemParameters.HighContrast))
+                Dispatcher.InvokeAsync(TurnHighContrastOff, DispatcherPriority.Background);
+        }
+
+
+        /// <summary>
+        /// Stops WPF drawing the strokes in the system text colour under high contrast.
+        /// </summary>
+        private void TurnHighContrastOff()
+        {
+            var inkPresenter = typeof(InkCanvas).GetProperty("InkPresenter", BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(PaintCanvas);
+            var callbackType = typeof(InkPresenter).GetNestedType("InkPresenterHighContrastCallback", BindingFlags.NonPublic);
+            var callbackConstructor = callbackType?.GetConstructor(BindingFlags.Instance | BindingFlags.NonPublic, [typeof(InkPresenter)]);
+            var turnOffMethod = callbackType?.GetMethod("TurnHighContrastOff", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+            if (inkPresenter is null || callbackConstructor is null || turnOffMethod is null)
+                return;
+
+            turnOffMethod.Invoke(callbackConstructor.Invoke([inkPresenter]), null);
         }
 
 

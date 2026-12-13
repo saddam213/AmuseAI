@@ -1,4 +1,4 @@
-﻿using Amuse.Common.Config;
+using Amuse.Common.Config;
 using Amuse.Common.Message;
 using Microsoft.Extensions.Logging;
 using System;
@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.IO.MemoryMappedFiles;
 using System.IO.Pipes;
+using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Channels;
 using System.Threading.Tasks;
@@ -438,6 +439,23 @@ namespace Amuse.Common
         protected virtual IAsyncEnumerable<PipelineStreamItem> RunPipelineStreamAsync(PipelineRequest request, IAsyncEnumerable<PipelineStreamItem> input, CancellationToken cancellationToken)
         {
             throw new NotSupportedException("Stream requests are not supported by this host.");
+        }
+
+
+        /// <summary>
+        /// Converts the stream items to audio chunks as the pipeline takes them.
+        /// </summary>
+        /// <param name="input">The items streamed from the client.</param>
+        /// <param name="cancellationToken">The cancellation token.</param>
+        protected static async IAsyncEnumerable<AudioTensor> CreateAudioChunksAsync(IAsyncEnumerable<PipelineStreamItem> input, [EnumeratorCancellation] CancellationToken cancellationToken)
+        {
+            await foreach (var item in input.WithCancellation(cancellationToken))
+            {
+                if (item.Tensors.Count == 0)
+                    continue;
+
+                yield return new AudioTensor(item.Tensors[0], (int)item.Rate);
+            }
         }
 
 

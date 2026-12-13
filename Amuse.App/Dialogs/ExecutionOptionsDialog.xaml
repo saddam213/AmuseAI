@@ -84,6 +84,24 @@
                 </Border>
                 </StackPanel>
 
+                <!--FastFlowLM-->
+                <StackPanel Visibility="{Binding Backend, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=FastFlowLM}">
+                <Border Style="{StaticResource WizardSection}">
+                    <DockPanel>
+                        <StackPanel Style="{StaticResource WizardSectionHeader}">
+                            <TextBlock Text="{CommonControls:Localize Memory}" FontWeight="SemiBold" FontSize="13"/>
+                            <TextBlock Text="{CommonControls:Localize ExecutionMemoryDescription}" FontSize="11" Opacity=".7" TextWrapping="Wrap"/>
+                        </StackPanel>
+                        <UniformGrid Columns="3" VerticalAlignment="Top">
+                            <StackPanel>
+                                <TextBlock Text="{CommonControls:Localize ContextSize}" Style="{StaticResource FieldTextBlockStyle}"/>
+                                <TextBox Text="{Binding ExecutionOptions.ContextSize, UpdateSourceTrigger=PropertyChanged}" ToolTip="{CommonControls:Localize ToolTip_ContextSize}" ToolTipService.InitialShowDelay="200" ToolTipService.Placement="Bottom"/>
+                            </StackPanel>
+                        </UniformGrid>
+                    </DockPanel>
+                </Border>
+                </StackPanel>
+
                 <!--StableDiffusionCpp-->
                 <StackPanel Visibility="{Binding Backend, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=StableDiffusionCpp}">
                 <Border Style="{StaticResource WizardSection}">

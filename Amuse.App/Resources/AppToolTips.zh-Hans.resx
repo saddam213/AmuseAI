@@ -243,12 +243,6 @@
   <data name="ToolTip_MemoryEstimate" xml:space="preserve">
     <value>预估内存模式</value>
   </data>
-  <data name="ToolTip_Text_StreamEnable" xml:space="preserve">
-    <value>启用流式 Token 更新</value>
-  </data>
-  <data name="ToolTip_Text_StreamDisable" xml:space="preserve">
-    <value>禁用流式 Token 更新</value>
-  </data>
   <data name="ToolTip_Text_FormatEnable" xml:space="preserve">
     <value>启用结果格式化（实验性）</value>
   </data>
@@ -617,5 +611,23 @@
   </data>
   <data name="ToolTip_PromptReferenceCrop" xml:space="preserve">
     <value>裁剪此输入，裁剪基于添加时的原始图像或音频</value>
+  </data>
+  <data name="ToolTip_MaskGrow" xml:space="preserve">
+    <value>生成前将蒙版扩展这么多像素，以便同时重绘选区边缘和光晕</value>
+  </data>
+  <data name="ToolTip_MaskFeather" xml:space="preserve">
+    <value>在蒙版边缘按这么多像素将结果与原图融合，蒙版外的像素保持原样</value>
+  </data>
+  <data name="ToolTip_OutpaintFit" xml:space="preserve">
+    <value>使图像适应画布</value>
+  </data>
+  <data name="ToolTip_OutpaintExpand" xml:space="preserve">
+    <value>缩小图像，在周围留出这么多空间</value>
+  </data>
+  <data name="ToolTip_OutpaintAnchor" xml:space="preserve">
+    <value>图像所在位置，周围的空白区域会被补全</value>
+  </data>
+  <data name="ToolTip_OutpaintAspect" xml:space="preserve">
+    <value>切换到模型中最接近此比例的分辨率</value>
   </data>
 </root>

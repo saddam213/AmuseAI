@@ -1,4 +1,4 @@
-﻿using Amuse.App.Common;
+using Amuse.App.Common;
 using Amuse.App.Resources;
 using Amuse.App.Services;
 using Amuse.App.Tools;
@@ -17,7 +17,7 @@ using System.Threading.Tasks;
 using TensorStack.Common;
 using TensorStack.Common.Tensor;
 using TensorStack.Common.Video;
-using TensorStack.LlamaCpp.Tools;
+using TensorStack.LLM.Tools;
 using TensorStack.Media;
 using TensorStack.Media.Audio;
 using TensorStack.Media.Video;
@@ -639,6 +639,41 @@ namespace Amuse.App.Runtime
                 extractOptions.InputImages = [inputImage];
 
                 var imageTensors = await PipelineClient.ExtractImageAsync(extractOptions);
+                if (imageTensors.IsNullOrEmpty())
+                    throw new Exception(AppErrors.ExtractedImageNotFound);
+
+                return imageTensors[0];
+            }
+            catch (IOException ex)
+            {
+                HandlePipelineClientError(ex);
+                throw new Exception(AppErrors.PipelineClosedUnexpectedly);
+            }
+        }
+
+
+        /// <summary>
+        /// Creates the mask of the object at a point or in a box.
+        /// </summary>
+        /// <param name="inputImage">The input image.</param>
+        /// <param name="x">The point or box left.</param>
+        /// <param name="y">The point or box top.</param>
+        /// <param name="width">The box width, 0 for a point.</param>
+        /// <param name="height">The box height, 0 for a point.</param>
+        public async Task<ImageTensor> SegmentImageAsync(ImageTensor inputImage, int x, int y, int width, int height)
+        {
+            try
+            {
+                var segmentOptions = new ExtractImageRunOptions
+                {
+                    PosX = x,
+                    PosY = y,
+                    Width = width,
+                    Height = height,
+                    InputImages = [inputImage]
+                };
+
+                var imageTensors = await PipelineClient.ExtractImageAsync(segmentOptions);
                 if (imageTensors.IsNullOrEmpty())
                     throw new Exception(AppErrors.ExtractedImageNotFound);
 

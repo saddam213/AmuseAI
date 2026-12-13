@@ -1,6 +1,7 @@
 ﻿using Amuse.App.Common;
 using Amuse.App.Resources;
 using System;
+using System.Linq;
 using TensorStack.Common;
 
 namespace Amuse.App.Views
@@ -38,6 +39,16 @@ namespace Amuse.App.Views
         public static FilterOption FromEnum(Enum value)
         {
             return new FilterOption(value.GetDisplayName(), value.ToString());
+        }
+
+
+        /// <summary>
+        /// Creates the backend options, show all and the backends this system can use.
+        /// </summary>
+        /// <param name="settings">The settings.</param>
+        public static FilterOption[] Backends(Settings settings)
+        {
+            return [ShowAll(), .. App.Backends.Where(settings.IsBackendAvailable).Select(x => FromEnum(x))];
         }
 
 

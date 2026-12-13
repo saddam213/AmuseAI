@@ -109,6 +109,7 @@ namespace Amuse.App
                     DataType.Q8_0, DataType.Q6_K, DataType.Q5_K, DataType.Q5_0, DataType.Q4_K, DataType.Q4_0, DataType.Q3_K, DataType.Q2_K,
                     DataType.IQ4_XS, DataType.IQ4_NL, DataType.MXFP4
                 ],
+                BackendType.FastFlowLM => [DataType.BFloat16, DataType.Q8_0, DataType.Q4_K, DataType.Q4_1, DataType.Q4_0],
                 _ => []
             };
         }
@@ -230,7 +231,7 @@ namespace Amuse.App
 
 
         /// <summary>
-        /// Determines whether the model can run on the device, the model supports the device vendor.
+        /// Determines whether the model supports the device vendor, <see cref="Settings.IsCompatible"/> also checks its backend runs on the device.
         /// </summary>
         /// <param name="model">The model.</param>
         /// <param name="device">The device.</param>

@@ -7,7 +7,8 @@ namespace Amuse.Common
         StableDiffusionCpp = 20,
         AudioCpp = 30,
         LlamaCpp = 40,
-        VisionCpp = 50
+        VisionCpp = 50,
+        FastFlowLM = 60
     }
 
     public enum PipelineType
@@ -137,11 +138,23 @@ namespace Amuse.Common
         [Display(Name = "Cohere Transcribe Pipeline", ShortName = "Cohere", Description = "Cohere Transcribe is an open automatic speech recognition model designed for accurate, multilingual transcription of long-form audio.")]
         CohereASRPipeline = 20030,
 
+        [Display(Name = "Cohere Transcribe 2 Pipeline", ShortName = "Cohere-2", Description = "Cohere Transcribe 2.0 and its smaller Nano variant are multilingual speech recognition models for 14 languages with automatic language detection, producing punctuated transcripts and splitting long recordings automatically.")]
+        CohereASR2Pipeline = 20035,
+
+        [Display(Name = "Confucius Pipeline", ShortName = "Confucius", Description = "Confucius4 R2T2 is a NetEase Youdao speech recognition model that transcribes audio to text, run on the NPU with FastFlowLM.")]
+        ConfuciusPipeline = 20038,
+
         [Display(Name = "CrisperWhisper Pipeline", ShortName = "CrisperWhisper", Description = "CrisperWhisper is a Whisper Large based speech recognition model tuned for verbatim transcription, capturing every spoken word including fillers, stutters and false starts. The language is selected explicitly rather than detected.")]
         CrisperWhisperPipeline = 20040,
 
         [Display(Name = "Fish Audio Pipeline", ShortName = "FishAudio", Description = "Fish Audio S2 Pro is an expressive text-to-speech model covering more than 80 languages with automatic language handling and inline prosody and emotion tags, generating speech with an automatic voice when no reference is supplied.")]
         FishAudioPipeline = 20050,
+
+        [Display(Name = "GigaAM Pipeline", ShortName = "GigaAM", Description = "GigaAM Multilingual-v2 is a Conformer RNN-T speech recognition model for 21 languages, including Russian, English and the languages of Europe and Central Asia, with automatic language detection and low latency live transcription.")]
+        GigaAMPipeline = 20053,
+
+        [Display(Name = "GigaEdge TTS Pipeline", ShortName = "GigaEdge", Description = "GigaEdge TTS is a compact Russian text-to-speech model with a female and a male voice and its own Russian text preparation for numbers, dates, stress and homographs, small enough to run on the CPU.")]
+        GigaEdgeTTSPipeline = 20056,
 
         [Display(Name = "Granite Speech Pipeline", ShortName = "Granite", Description = "IBM's Granite Speech 5.0 TurboCTC is a compact, very fast speech recognition model for English, French, German, Spanish, Portuguese, Italian and Japanese, producing punctuated and capitalized transcripts.")]
         GraniteSpeechPipeline = 20060,
@@ -157,6 +170,9 @@ namespace Amuse.Common
 
         [Display(Name = "Higgs Audio TTS Pipeline", ShortName = "Higgs-TTS", Description = "Boson AI's Higgs Audio v3 TTS is a conversational text-to-speech model for expressive speech across 100+ languages, with inline control over emotion, style, prosody, pauses and sound effects.")]
         HiggsAudioTTSPipeline = 20100,
+
+        [Display(Name = "Libra TTS Pipeline", ShortName = "Libra", Description = "Libra-TTS is a multilingual text-to-speech model with eight built-in voices across 16 languages and a set of speaking styles such as calm, cheerful, whispering or documentary.")]
+        LibraTTSPipeline = 20105,
 
         [Display(Name = "MagpieTTS Pipeline", ShortName = "Magpie", Description = "NVIDIA's MagpieTTS Multilingual is a compact text-to-speech model with a set of built-in speakers that can each speak any of the supported languages.")]
         MagpieTTSPipeline = 20110,
@@ -185,6 +201,9 @@ namespace Amuse.Common
         [Display(Name = "Qwen3 TTS Pipeline", ShortName = "Qwen3-TTS", Description = "Alibaba's Qwen3-TTS is a multilingual text-to-speech model family. The CustomVoice variant provides a set of packaged speakers with natural prosody across Chinese, English and other major languages.")]
         Qwen3TTSPipeline = 20190,
 
+        [Display(Name = "Reverb TTS Pipeline", ShortName = "Reverb", Description = "Software Mansion's Reverb-TTS is a compact voice cloning text-to-speech model for English, German, French, Spanish, Italian, Polish and Portuguese, with 16 built-in voices that each speak their own language most naturally.")]
+        ReverbTTSPipeline = 20195,
+
         [Display(Name = "SenseVoice Pipeline", ShortName = "SenseVoice", Description = "SenseVoice Small is a very fast multilingual speech recognition model with automatic language detection, strong on Chinese, Cantonese, English, Japanese and Korean and covering many other major languages.")]
         SenseVoicePipeline = 20200,
 
@@ -211,6 +230,9 @@ namespace Amuse.Common
 
         [Display(Name = "Voxtral TTS Pipeline", ShortName = "Voxtral", Description = "Mistral's Voxtral TTS is a multilingual text-to-speech model with a set of built-in preset voices covering English and several European, Arabic and Hindi voices, producing natural, expressive speech.")]
         VoxtralTTSPipeline = 20270,
+
+        [Display(Name = "Whisper Pipeline", ShortName = "Whisper", Description = "OpenAI's Whisper large-v3-turbo is a fast multilingual speech recognition model for 99 languages, robust to accents and background noise. The language of the audio is chosen, it is not detected automatically.")]
+        WhisperPipeline = 20280,
 
         [Display(Name = "YuE Pipeline", ShortName = "YuE", Description = "YuE is an open lyrics-to-song model family that generates full songs with vocals and accompaniment from lyrics and a style prompt, using symbolic score planning followed by acoustic rendering.")]
         YuEPipeline = 20290,
@@ -856,7 +878,8 @@ namespace Amuse.Common
         Default = 0,
         Background = 1,
         Pose = 2,
-        Interpolation = 3
+        Interpolation = 3,
+        Segment = 4
     }
 
     public enum ControlNetType

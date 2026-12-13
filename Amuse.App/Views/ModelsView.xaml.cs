@@ -1,6 +1,7 @@
 ﻿using Amuse.App.Common;
 using Amuse.App.Dialogs;
 using Amuse.App.Resources;
+using Amuse.App.Runtime;
 using Amuse.App.Services;
 using Amuse.Common;
 using Microsoft.Extensions.Logging;
@@ -48,7 +49,7 @@ namespace Amuse.App.Views
         private bool _filterComponents;
         private readonly ModelGroupDescription _groupDescription = new ModelGroupDescription();
 
-        public ModelsView(Settings settings, NavigationService navigationService, IModelDownloadService downloadService, IModelAccessService modelAccessService, IHistoryService historyService, ILogger<ModelsView> logger)
+        public ModelsView(Settings settings, NavigationService navigationService, IModelDownloadService downloadService, IModelAccessService modelAccessService, IHistoryService historyService, IEnumerable<IBackendService> backendServices, ILogger<ModelsView> logger)
             : base(settings, navigationService, downloadService, modelAccessService, historyService, logger)
         {
             _downloadService = downloadService;
@@ -64,8 +65,8 @@ namespace Amuse.App.Views
             DownloadCollection = new ListCollectionView(_downloadService.Queue) { IsLiveSorting = true };
             DownloadCollection.SortDescriptions.Add(new SortDescription(nameof(DownloadQueueItem.Index), ListSortDirection.Ascending));
             var composite = new List<IDownloadModel>();
-            composite.AddRange(Settings.DiffusionModels.OrderByDescending(x => x.Backend).ThenBy(x => x.Name));
-            composite.AddRange(Settings.LanguageModels.OrderByDescending(x => x.Backend).ThenBy(x => x.Name));
+            composite.AddRange(Settings.DiffusionModels.Where(x => Settings.IsBackendAvailable(x.Backend)).OrderByDescending(x => x.Backend).ThenBy(x => x.Name));
+            composite.AddRange(Settings.LanguageModels.Where(x => Settings.IsBackendAvailable(x.Backend)).OrderByDescending(x => x.Backend).ThenBy(x => x.Name));
             composite.AddRange(Settings.LoraAdapterModels.OrderBy(x => x.Name));
             composite.AddRange(Settings.ControlNetModels.OrderBy(x => x.Name));
             composite.AddRange(Settings.UpscaleModels.OrderByDescending(x => x.Backend).ThenBy(x => x.Name));
@@ -73,6 +74,8 @@ namespace Amuse.App.Views
             composite.AddRange(Settings.Components.OrderBy(x => x.Name));
             ModelCollection = new ListCollectionView(composite) { Filter = CollectionFilter() };
             Populate();
+            Backends = [.. backendServices.Select(x => x.Backend).Where(Settings.IsBackendAvailable)];
+
             InitializeComponent();
             ModelCollection.MoveCurrentToFirst();
             DownloadCollection.MoveCurrentToFirst();
@@ -81,6 +84,7 @@ namespace Amuse.App.Views
         }
 
         public override View View => View.Models;
+        public BackendType[] Backends { get; }
         public ListCollectionView ModelCollection { get; }
         public ListCollectionView DownloadCollection { get; }
         public AsyncRelayCommand DownloadCommand { get; }
@@ -446,11 +450,26 @@ namespace Amuse.App.Views
         {
             FilterPipelines.Clear();
             FilterPipelines.Add(FilterAllPipelines);
-            foreach (var pipelineName in Enum.GetValues<PipelineType>().Select(x => x.GetDisplayName()).OrderBy(x => x))
+            foreach (var pipelineName in Enum.GetValues<PipelineType>().Where(IsPipelineAvailable).Select(x => x.GetDisplayName()).OrderBy(x => x))
             {
                 FilterPipelines.Add(pipelineName);
             }
             FilterPipeline = FilterPipelines[0];
+        }
+
+
+        /// <summary>
+        /// Determines whether the pipeline is listed, a pipeline whose models all run on backends this system can't use is hidden.
+        /// </summary>
+        /// <param name="pipeline">The pipeline.</param>
+        private bool IsPipelineAvailable(PipelineType pipeline)
+        {
+            var models = Settings.DiffusionModels
+                .Cast<IGenerateModel>()
+                .Concat(Settings.LanguageModels)
+                .Where(x => x.Pipeline == pipeline)
+                .ToList();
+            return models.Count == 0 || models.Any(x => Settings.IsBackendAvailable(x.Backend));
         }
 
 

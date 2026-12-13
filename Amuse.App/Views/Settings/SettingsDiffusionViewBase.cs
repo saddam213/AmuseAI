@@ -40,9 +40,9 @@ namespace Amuse.App.Views
             : base(settings, navigationService, downloadService, modelAccessService, historyService, logger)
         {
             _mediaType = mediaType;
-            FilterBackends = [FilterOption.ShowAll(), .. App.Backends.Select(x => FilterOption.FromEnum(x))];
+            FilterBackends = FilterOption.Backends(settings);
             FilterStatuses = FilterOption.ModelStatuses();
-            FilterPipelines = [FilterOption.ShowAll(), .. settings.DiffusionModels.Where(x => x.MediaType == mediaType).Select(x => x.Pipeline.ToString()).Distinct().Order().Select(FilterOption.FromValue)];
+            FilterPipelines = [FilterOption.ShowAll(), .. settings.DiffusionModels.Where(x => x.MediaType == mediaType && settings.IsBackendAvailable(x.Backend)).Select(x => x.Pipeline.ToString()).Distinct().Order().Select(FilterOption.FromValue)];
             FilterBackend = FilterBackends[0];
             FilterStatus = FilterStatuses[0];
             FilterPipeline = FilterPipelines[0];
@@ -219,6 +219,9 @@ namespace Amuse.App.Views
                     return false;
 
                 if (model.MediaType != _mediaType)
+                    return false;
+
+                if (!Settings.IsBackendAvailable(model.Backend))
                     return false;
 
                 if (model.Id <= Utils.FixedIdRange && model.Status != ModelStatusType.Installed && model.Status != ModelStatusType.Unknown)

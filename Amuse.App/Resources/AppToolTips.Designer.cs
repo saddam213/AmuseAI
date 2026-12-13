@@ -214,11 +214,65 @@ namespace Amuse.App.Resources {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Blends the result into the original over this many pixels at the mask edge, everything outside the mask keeps its original pixels.
+        /// </summary>
+        public static string ToolTip_MaskFeather {
+            get {
+                return ResourceManager.GetString("ToolTip_MaskFeather", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Grows the mask by this many pixels before generating, so edges and halos around a selection are repainted too.
+        /// </summary>
+        public static string ToolTip_MaskGrow {
+            get {
+                return ResourceManager.GetString("ToolTip_MaskGrow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Point between 0 and 1 where sampling switches from the high noise model to the low noise model, 0 uses the default of 0.875.
         /// </summary>
         public static string ToolTip_MoeBoundary {
             get {
                 return ResourceManager.GetString("ToolTip_MoeBoundary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Where the image sits, the free space around it is filled.
+        /// </summary>
+        public static string ToolTip_OutpaintAnchor {
+            get {
+                return ResourceManager.GetString("ToolTip_OutpaintAnchor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Switches to the model's closest resolution with this shape.
+        /// </summary>
+        public static string ToolTip_OutpaintAspect {
+            get {
+                return ResourceManager.GetString("ToolTip_OutpaintAspect", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Shrinks the image to make this much more room around it.
+        /// </summary>
+        public static string ToolTip_OutpaintExpand {
+            get {
+                return ResourceManager.GetString("ToolTip_OutpaintExpand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fits the image to the canvas.
+        /// </summary>
+        public static string ToolTip_OutpaintFit {
+            get {
+                return ResourceManager.GetString("ToolTip_OutpaintFit", resourceCulture);
             }
         }
         
@@ -862,24 +916,6 @@ namespace Amuse.App.Resources {
         public static string ToolTip_Text_SaveResponseFile {
             get {
                 return ResourceManager.GetString("ToolTip_Text_SaveResponseFile", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Disable Streaming Token Updates.
-        /// </summary>
-        public static string ToolTip_Text_StreamDisable {
-            get {
-                return ResourceManager.GetString("ToolTip_Text_StreamDisable", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Enable Streaming Token Updates.
-        /// </summary>
-        public static string ToolTip_Text_StreamEnable {
-            get {
-                return ResourceManager.GetString("ToolTip_Text_StreamEnable", resourceCulture);
             }
         }
         

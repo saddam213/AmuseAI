@@ -52,6 +52,19 @@ namespace Amuse.App.Controls
                     Type = x.Type
                 }));
 
+                var npuDevice = _hardwareService.NPUDevice;
+                if (npuDevice is not null)
+                {
+                    DeviceCollection.Add(new DeviceInfo
+                    {
+                        Id = npuDevice.Id,
+                        DeviceId = npuDevice.Id,
+                        Name = npuDevice.Name,
+                        Memory = npuDevice.MemoryTotal,
+                        Type = DeviceType.NPU
+                    });
+                }
+
                 _updateTimer = new DispatcherTimer(DispatcherPriority.Background, Dispatcher)
                 {
                     Interval = TimeSpan.FromMilliseconds(500)

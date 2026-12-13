@@ -492,6 +492,17 @@
                                 <Rectangle Style="{StaticResource LoadedViewIndicator}" Visibility="{Binding LoadedViews[ImageInpaint], Converter={StaticResource BooleanToVisibilityConverter}}" />
                             </Grid>
                             <Grid>
+                                <CommonControls:IconButton
+                                    Text="{CommonControls:Localize Menu_ImageOutpaint}"
+                                    Icon="f065"
+                                    Style="{StaticResource SubmenuIconButton}"
+                                    Command="{Binding NavigateCommand}"
+                                    CommandParameter="{x:Static Views:View.ImageOutpaint}"
+                                    IsSelected="{Binding View, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=ImageOutpaint}">
+                                </CommonControls:IconButton>
+                                <Rectangle Style="{StaticResource LoadedViewIndicator}" Visibility="{Binding LoadedViews[ImageOutpaint], Converter={StaticResource BooleanToVisibilityConverter}}" />
+                            </Grid>
+                            <Grid>
                                 <CommonControls:IconButton 
                                     Text="{CommonControls:Localize Menu_PaintToImage}" 
                                     Icon="f1fc"

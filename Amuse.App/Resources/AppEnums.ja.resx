@@ -363,4 +363,7 @@
   <data name="SlideshowTransition4" xml:space="preserve">
     <value>ズーム</value>
   </data>
+  <data name="ExtractorType4" xml:space="preserve">
+    <value>オブジェクト選択</value>
+  </data>
 </root>

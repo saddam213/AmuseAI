@@ -569,6 +569,8 @@ namespace Amuse.App.Dialogs
                     yield return View.ImageEdit;
                 if (CheckBoxViewImageInpaint.IsChecked == true)
                     yield return View.ImageInpaint;
+                if (CheckBoxViewImageOutpaint.IsChecked == true)
+                    yield return View.ImageOutpaint;
                 if (CheckBoxViewPaintToImage.IsChecked == true)
                     yield return View.PaintToImage;
                 if (CheckBoxViewFrameToFrame.IsChecked == true)
@@ -624,6 +626,8 @@ namespace Amuse.App.Dialogs
                     CheckBoxViewImageEdit.IsChecked = true;
                 if (viewType == View.ImageInpaint)
                     CheckBoxViewImageInpaint.IsChecked = true;
+                if (viewType == View.ImageOutpaint)
+                    CheckBoxViewImageOutpaint.IsChecked = true;
                 if (viewType == View.PaintToImage)
                     CheckBoxViewPaintToImage.IsChecked = true;
                 if (viewType == View.FrameToFrame)

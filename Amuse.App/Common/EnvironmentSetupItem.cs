@@ -99,6 +99,7 @@ namespace Amuse.App.Common
                 BackendType.AudioCpp => "Audio.cpp ",
                 BackendType.LlamaCpp => "Llama.cpp ",
                 BackendType.VisionCpp => "Vision.cpp ",
+                BackendType.FastFlowLM => "FastFlowLM ",
                 _ => null
             };
 
@@ -144,6 +145,7 @@ namespace Amuse.App.Common
                 BackendType.AudioCpp => AppDefault.BackendDescriptionAudioCpp,
                 BackendType.LlamaCpp => AppDefault.BackendDescriptionLlamaCpp,
                 BackendType.VisionCpp => AppDefault.BackendDescriptionVisionCpp,
+                BackendType.FastFlowLM => AppDefault.BackendDescriptionFastFlowLM,
                 _ => null
             };
         }

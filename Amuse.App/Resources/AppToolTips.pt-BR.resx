@@ -243,12 +243,6 @@
   <data name="ToolTip_MemoryEstimate" xml:space="preserve">
     <value>Estimativa dos modos de memória</value>
   </data>
-  <data name="ToolTip_Text_StreamEnable" xml:space="preserve">
-    <value>Ativar atualização de tokens em streaming</value>
-  </data>
-  <data name="ToolTip_Text_StreamDisable" xml:space="preserve">
-    <value>Desativar atualização de tokens em streaming</value>
-  </data>
   <data name="ToolTip_Text_FormatEnable" xml:space="preserve">
     <value>Ativar formatação do resultado (experimental)</value>
   </data>
@@ -617,5 +611,23 @@
   </data>
   <data name="ToolTip_PromptReferenceCrop" xml:space="preserve">
     <value>Recortar esta entrada; o recorte é feito a partir da imagem ou do áudio como foi adicionado</value>
+  </data>
+  <data name="ToolTip_MaskGrow" xml:space="preserve">
+    <value>Expande a máscara nesta quantidade de pixels antes de gerar, para repintar também bordas e halos de uma seleção</value>
+  </data>
+  <data name="ToolTip_MaskFeather" xml:space="preserve">
+    <value>Mescla o resultado ao original ao longo desta quantidade de pixels na borda da máscara; fora da máscara os pixels originais são mantidos</value>
+  </data>
+  <data name="ToolTip_OutpaintFit" xml:space="preserve">
+    <value>Ajusta a imagem à tela</value>
+  </data>
+  <data name="ToolTip_OutpaintExpand" xml:space="preserve">
+    <value>Reduz a imagem para deixar este espaço extra ao redor</value>
+  </data>
+  <data name="ToolTip_OutpaintAnchor" xml:space="preserve">
+    <value>Onde a imagem fica; o espaço livre ao redor é preenchido</value>
+  </data>
+  <data name="ToolTip_OutpaintAspect" xml:space="preserve">
+    <value>Muda para a resolução do modelo mais próxima deste formato</value>
   </data>
 </root>

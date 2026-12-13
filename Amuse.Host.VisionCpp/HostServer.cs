@@ -252,6 +252,17 @@ namespace Amuse.Host.VisionCpp
                 });
             }
 
+            if (extractConfig.Type == ExtractType.Segment)
+            {
+                return SegmentPipeline.Create(new ExtractorConfig
+                {
+                    Runtime = VisionCppRuntime.VisionCpp,
+                    Family = VisionCppModelFamily.SegmentAnything,
+                    Path = extractConfig.ModelPath,
+                    DeviceIndex = deviceIndex
+                });
+            }
+
             var extractorConfig = CreateExtractorConfig(extractConfig, deviceIndex);
             return extractConfig.Type == ExtractType.Background
                 ? BackgroundPipeline.Create(extractorConfig)
@@ -481,6 +492,14 @@ namespace Amuse.Host.VisionCpp
                     IsTransparent = options.IsTransparent,
                     IsHandEnabled = options.IsHandEnabled,
                     IsFaceEnabled = options.IsFaceEnabled
+                }, _progressRelayRunCallback, cancellationToken),
+                SegmentPipeline segmentPipeline => await segmentPipeline.RunAsync(new SegmentImageOptions
+                {
+                    Image = inputImage,
+                    PosX = options.PosX,
+                    PosY = options.PosY,
+                    Width = options.Width,
+                    Height = options.Height
                 }, _progressRelayRunCallback, cancellationToken),
                 _ => throw new Exception("Extract requires an extract pipeline to be loaded.")
             };

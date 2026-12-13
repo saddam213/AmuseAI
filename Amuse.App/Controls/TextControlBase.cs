@@ -5,6 +5,7 @@ using Amuse.Common;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -20,27 +21,30 @@ namespace Amuse.App.Controls
 {
     public partial class TextControlBase : BaseControl
     {
-        private readonly StreamingTextBuffer _streamBuffer;
+        private const int StreamUpdateInterval = 15;
+        private const int StatusUpdateInterval = 50;
+        private const int StreamEndDelay = 150;
+        private readonly StringBuilder _streamBuffer;
         private readonly DispatcherTimer _streamUpdateTimer;
         private readonly StringBuilder _currentResultStream;
         private readonly ObservableCollection<ConversationModel> _conversation;
         private List<string> _currentResultFiles;
-        private float _streamUpdateInterval = 60;
         private bool _isToolbarEnabled = true;
         private int _tokenCount;
         private int _contextSize;
         private int _maxContextSize;
         private bool _isCacheInSystemMemory;
+        private long _statusUpdateTimestamp;
 
-        ///// <summary>
+        /// <summary>
         /// Initializes a new instance of the <see cref="TextControlBase"/> class.
         /// </summary>
         public TextControlBase()
         {
-            _streamBuffer = new StreamingTextBuffer();
+            _streamBuffer = new StringBuilder();
             _currentResultStream = new StringBuilder();
             _conversation = new ObservableCollection<ConversationModel>();
-            _streamUpdateTimer = new DispatcherTimer(TimeSpan.FromMilliseconds(_streamUpdateInterval), DispatcherPriority.Background, OnStreamUpdate, Dispatcher);
+            _streamUpdateTimer = new DispatcherTimer(TimeSpan.FromMilliseconds(StreamUpdateInterval), DispatcherPriority.Background, OnStreamUpdate, Dispatcher);
             _streamUpdateTimer.Stop();
             Loaded += (s, e) => _streamUpdateTimer.Start();
             Unloaded += (s, e) => _streamUpdateTimer.Stop();
@@ -55,7 +59,6 @@ namespace Amuse.App.Controls
         public static readonly DependencyProperty IsInputEnabledProperty = DependencyProperty.Register(nameof(IsInputEnabled), typeof(bool), typeof(TextControlBase), new PropertyMetadata(true));
         public static readonly DependencyProperty IsContextMenuEnabledProperty = DependencyProperty.Register(nameof(IsContextMenuEnabled), typeof(bool), typeof(TextControlBase), new PropertyMetadata(true));
         public static readonly DependencyProperty IsMarkdownEnabledProperty = DependencyProperty.Register(nameof(IsMarkdownEnabled), typeof(bool), typeof(TextControlBase), new PropertyMetadata(true));
-        public static readonly DependencyProperty IsStreamUpdateEnabledProperty = DependencyProperty.Register(nameof(IsStreamUpdateEnabled), typeof(bool), typeof(TextControlBase), new PropertyMetadata(true));
         public static readonly DependencyProperty IsThinkingVisibleProperty = DependencyProperty.Register(nameof(IsThinkingVisible), typeof(bool), typeof(TextControlBase), new PropertyMetadata(false));
         public static readonly DependencyProperty IsThinkingPanelVisibleProperty = DependencyProperty.Register(nameof(IsThinkingPanelVisible), typeof(bool), typeof(TextControlBase), new PropertyMetadata(true));
         public static readonly DependencyProperty MaxTokenLengthProperty = DependencyProperty.Register(nameof(MaxTokenLength), typeof(int), typeof(TextControlBase), new PropertyMetadata(0));
@@ -108,12 +111,6 @@ namespace Amuse.App.Controls
             set { SetValue(IsMarkdownEnabledProperty, value); }
         }
 
-        public bool IsStreamUpdateEnabled
-        {
-            get { return (bool)GetValue(IsStreamUpdateEnabledProperty); }
-            set { SetValue(IsStreamUpdateEnabledProperty, value); }
-        }
-
         public bool IsThinkingVisible
         {
             get { return (bool)GetValue(IsThinkingVisibleProperty); }
@@ -148,18 +145,6 @@ namespace Amuse.App.Controls
         public int MaxContextSize => _maxContextSize;
         public bool IsCacheInSystemMemory => _isCacheInSystemMemory;
         public string ContextToolTip => _contextSize > 0 ? string.Format(_isCacheInSystemMemory ? AppDefault.ContextSystemMemory : AppDefault.ContextDeviceMemory, _contextSize, _maxContextSize) : null;
-
-        public float StreamUpdateInterval
-        {
-            get { return _streamUpdateInterval; }
-            set
-            {
-                if (SetProperty(ref _streamUpdateInterval, value))
-                {
-                    _streamUpdateTimer.Interval = TimeSpan.FromMilliseconds(_streamUpdateInterval);
-                }
-            }
-        }
 
 
         /// <summary>
@@ -203,11 +188,15 @@ namespace Amuse.App.Controls
         /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>
         protected virtual async void OnStreamUpdate(object sender, EventArgs e)
         {
-            NotifyPropertyChanged(nameof(TokenCount));
-            NotifyContextChanged();
-            Progress.Update(TokenCount, MaxTokenLength);
-            if (IsStreamUpdateEnabled)
-                await FlushStreamAsync();
+            if (Stopwatch.GetElapsedTime(_statusUpdateTimestamp).TotalMilliseconds >= StatusUpdateInterval)
+            {
+                _statusUpdateTimestamp = Stopwatch.GetTimestamp();
+                NotifyPropertyChanged(nameof(TokenCount));
+                NotifyContextChanged();
+                Progress.Update(TokenCount, _contextSize > 0 ? _contextSize : MaxTokenLength);
+            }
+
+            await FlushStreamAsync();
         }
 
 
@@ -216,10 +205,11 @@ namespace Amuse.App.Controls
         /// </summary>
         protected virtual async Task FlushStreamAsync()
         {
-            var buffer = _streamBuffer.Flush();
-            if (string.IsNullOrEmpty(buffer))
+            if (_streamBuffer.Length == 0)
                 return;
 
+            var buffer = _streamBuffer.ToString();
+            _streamBuffer.Clear();
             _currentResultStream.Append(buffer);
             await OnStreamFlushAsync(buffer);
         }
@@ -381,11 +371,11 @@ namespace Amuse.App.Controls
 
 
         /// <summary>
-        /// End stream response
+        /// Ends the stream response, after a short wait for the last tokens: they arrive on their own channel and can trail the result.
         /// </summary>
         public virtual async Task<string> EndStreamResponseAsync()
         {
-            await Task.Delay(150);
+            await Task.Delay(StreamEndDelay);
             await FlushStreamAsync();
             var files = _currentResultFiles;
             _currentResultFiles = null;

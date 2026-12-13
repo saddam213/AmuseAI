@@ -872,6 +872,173 @@
       }
     },
     {
+      "Backend": "AudioCpp",
+      "Name": "AudioCpp_CohereASR2",
+      "Template": "AudioCpp_CohereASR2",
+      "Pipeline": "CohereASR2Pipeline",
+      "ModelType": "Base",
+      "MediaType": "Audio",
+      "ProcessTypes": [ "AudioToText" ],
+      "ViewFilter": [ "AudioToText" ],
+      "Checkpoints": [
+        {
+          "MemorySize": 4,
+          "Transformer": {
+            "Name": "Model",
+            "Type": "LocalFile",
+            "Path": ""
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "SampleRate": 16000,
+        "Channels": 1,
+        "MaxLength": 0,
+        "ChunkSize": 0
+      }
+    },
+    {
+      "Backend": "AudioCpp",
+      "Name": "AudioCpp_GigaAM",
+      "Template": "AudioCpp_GigaAM",
+      "Pipeline": "GigaAMPipeline",
+      "ModelType": "Base",
+      "MediaType": "Audio",
+      "ProcessTypes": [ "AudioToText" ],
+      "ViewFilter": [ "AudioToText" ],
+      "Checkpoints": [
+        {
+          "MemorySize": 2,
+          "Transformer": {
+            "Name": "Model",
+            "Type": "LocalFile",
+            "Path": ""
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "SampleRate": 16000,
+        "Channels": 1,
+        "MaxLength": 0,
+        "ChunkSize": 0,
+        "IsLiveSupported": true
+      }
+    },
+    {
+      "Backend": "AudioCpp",
+      "Name": "AudioCpp_GigaEdgeTTS",
+      "Template": "AudioCpp_GigaEdgeTTS",
+      "Pipeline": "GigaEdgeTTSPipeline",
+      "ModelType": "Base",
+      "MediaType": "Audio",
+      "ProcessTypes": [ "TextToAudio" ],
+      "ViewFilter": [ "TextToAudio" ],
+      "Checkpoints": [
+        {
+          "MemorySize": 1,
+          "Transformer": {
+            "Name": "Model",
+            "Type": "LocalFile",
+            "Path": ""
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "SampleRate": 24000,
+        "Channels": 1,
+        "MaxLength": 512,
+        "Speed": 1,
+        "Task": "voice_1",
+        "Tasks": [ "voice_1", "voice_2" ]
+      }
+    },
+    {
+      "Backend": "AudioCpp",
+      "Name": "AudioCpp_LibraTTS",
+      "Template": "AudioCpp_LibraTTS",
+      "Pipeline": "LibraTTSPipeline",
+      "ModelType": "Base",
+      "MediaType": "Audio",
+      "ProcessTypes": [ "TextToAudio" ],
+      "ViewFilter": [ "TextToAudio" ],
+      "Checkpoints": [
+        {
+          "MemorySize": 4,
+          "Transformer": {
+            "Name": "Model",
+            "Type": "LocalFile",
+            "Path": ""
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "SampleRate": 24000,
+        "Channels": 1,
+        "MaxLength": 512,
+        "Task": "nina",
+        "Tasks": [ "nina", "sofia", "aliya", "omar", "jon", "bob", "maya", "sam" ],
+        "Language": "Auto",
+        "Languages": [ "Auto", "English", "Chinese", "Japanese", "Korean", "German", "French", "Spanish", "Italian", "Portuguese", "Russian", "Arabic", "Hindi", "Punjabi", "Bengali", "Urdu", "Indonesian" ]
+      }
+    },
+    {
+      "Backend": "AudioCpp",
+      "Name": "AudioCpp_ReverbTTS",
+      "Template": "AudioCpp_ReverbTTS",
+      "Pipeline": "ReverbTTSPipeline",
+      "ModelType": "Base",
+      "MediaType": "Audio",
+      "ProcessTypes": [ "TextToAudio" ],
+      "ViewFilter": [ "TextToAudio", "VoiceClone" ],
+      "Checkpoints": [
+        {
+          "MemorySize": 2,
+          "Transformer": {
+            "Name": "Model",
+            "Type": "LocalFile",
+            "Path": ""
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "Steps": 8,
+        "SampleRate": 24000,
+        "Channels": 1,
+        "MaxLength": 512,
+        "Speed": 1,
+        "Task": "en_female_narrator",
+        "Tasks": [ "en_female_narrator", "en_female_whisper", "en_male_narrator_1", "en_male_narrator_2", "en_male_angry", "de_female_standard", "de_male_standard", "es_male_standard_1", "es_male_standard_2", "fr_female_standard", "fr_male_standard", "it_male_expressive", "it_male_standard", "pl_male_standard", "pt_female_standard", "pt_male_standard" ]
+      }
+    },
+    {
+      "Backend": "AudioCpp",
+      "Name": "AudioCpp_Whisper",
+      "Template": "AudioCpp_Whisper",
+      "Pipeline": "WhisperPipeline",
+      "ModelType": "Base",
+      "MediaType": "Audio",
+      "ProcessTypes": [ "AudioToText" ],
+      "ViewFilter": [ "AudioToText" ],
+      "Checkpoints": [
+        {
+          "MemorySize": 2,
+          "Transformer": {
+            "Name": "Model",
+            "Type": "LocalFile",
+            "Path": ""
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "SampleRate": 16000,
+        "Channels": 1,
+        "MaxLength": 0,
+        "ChunkSize": 0,
+        "Language": "English",
+        "Languages": [ "English", "Afrikaans", "Albanian", "Amharic", "Arabic", "Armenian", "Assamese", "Azerbaijani", "Bashkir", "Basque", "Belarusian", "Bengali", "Bosnian", "Breton", "Bulgarian", "Burmese", "Catalan", "Chinese", "Croatian", "Czech", "Danish", "Dutch", "Estonian", "Faroese", "Finnish", "French", "Galician", "Georgian", "German", "Greek", "Gujarati", "Haitian", "Hausa", "Hawaiian", "Hebrew", "Hindi", "Hungarian", "Icelandic", "Indonesian", "Italian", "Japanese", "Javanese", "Kannada", "Kazakh", "Khmer", "Korean", "Lao", "Latin", "Latvian", "Lingala", "Lithuanian", "Luxembourgish", "Macedonian", "Malagasy", "Malay", "Malayalam", "Maltese", "Maori", "Marathi", "Mongolian", "Nepali", "Norwegian", "NorwegianNynorsk", "Occitan", "Persian", "Polish", "Portuguese", "Punjabi", "Romanian", "Russian", "Sanskrit", "Serbian", "Shona", "Sindhi", "Sinhala", "Slovak", "Slovenian", "Somali", "Spanish", "Sundanese", "Swahili", "Swedish", "Tagalog", "Tajik", "Tamil", "Tatar", "Telugu", "Thai", "Tibetan", "Turkish", "Turkmen", "Ukrainian", "Urdu", "Uzbek", "Vietnamese", "Welsh", "Yiddish", "Yoruba" ]
+      }
+    },
+    {
       "Backend": "StableDiffusionCpp",
       "Name": "Anima_Base",
       "Template": "Anima",
@@ -19871,6 +20038,10 @@
         {
           "Name": "Base",
           "Template": "AudioCpp_CohereASR"
+        },
+        {
+          "Name": "2.0",
+          "Template": "AudioCpp_CohereASR2"
         }
       ]
     },
@@ -20015,6 +20186,56 @@
         {
           "Name": "0.6B",
           "Template": "AudioCpp_VoxMel"
+        }
+      ]
+    },
+    {
+      "Name": "GigaAM",
+      "Backend": "AudioCpp",
+      "Options": [
+        {
+          "Name": "Multilingual v2",
+          "Template": "AudioCpp_GigaAM"
+        }
+      ]
+    },
+    {
+      "Name": "GigaEdge TTS",
+      "Backend": "AudioCpp",
+      "Options": [
+        {
+          "Name": "Base",
+          "Template": "AudioCpp_GigaEdgeTTS"
+        }
+      ]
+    },
+    {
+      "Name": "Libra TTS",
+      "Backend": "AudioCpp",
+      "Options": [
+        {
+          "Name": "Base",
+          "Template": "AudioCpp_LibraTTS"
+        }
+      ]
+    },
+    {
+      "Name": "Reverb TTS",
+      "Backend": "AudioCpp",
+      "Options": [
+        {
+          "Name": "Base",
+          "Template": "AudioCpp_ReverbTTS"
+        }
+      ]
+    },
+    {
+      "Name": "Whisper",
+      "Backend": "AudioCpp",
+      "Options": [
+        {
+          "Name": "Large v3 Turbo",
+          "Template": "AudioCpp_Whisper"
         }
       ]
     },

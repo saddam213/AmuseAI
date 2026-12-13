@@ -14,6 +14,7 @@
         Speech = 7,
         Transcribe = 8,
         Assistant = 9,
-        Interpolate = 10
+        Interpolate = 10,
+        Segment = 11
     }
 }

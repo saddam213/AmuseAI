@@ -363,4 +363,7 @@
   <data name="PromptStructure4" xml:space="preserve">
     <value>FLUX.3 Klein</value>
   </data>
+  <data name="ExtractorType4" xml:space="preserve">
+    <value>对象选择</value>
+  </data>
 </root>

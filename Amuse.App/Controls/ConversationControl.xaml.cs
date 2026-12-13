@@ -12,6 +12,7 @@ using System.Windows;
 using System.Windows.Input;
 using TensorStack.Common;
 using TensorStack.WPF;
+using TensorStack.WPF.Controls;
 using TensorStack.WPF.Services;
 
 namespace Amuse.App.Controls
@@ -19,9 +20,17 @@ namespace Amuse.App.Controls
     /// <summary>
     /// Interaction logic for ConversationControl.xaml
     /// </summary>
+    /// <summary>
+    /// A conversation that went back to one of its user messages.
+    /// </summary>
+    /// <param name="Prompt">The prompt of the user message.</param>
+    /// <param name="IsRetry">if set to <c>true</c> the prompt is sent again, otherwise it is edited first.</param>
+    public sealed record ConversationRewind(string Prompt, bool IsRetry);
+
+
     public partial class ConversationControl : TextControlBase
     {
-        ///// <summary>
+        /// <summary>
         /// Initializes a new instance of the <see cref="ConversationControl"/> class.
         /// </summary>
         public ConversationControl()
@@ -39,6 +48,7 @@ namespace Amuse.App.Controls
         public AsyncRelayCommand BranchConversationCommand { get; }
         public event EventHandler OnConversationBranch;
         public event EventHandler<string> OnConversationLoaded;
+        public event EventHandler<ConversationRewind> OnConversationRewind;
 
         /// <summary>
         /// Resets the control
@@ -233,6 +243,52 @@ namespace Amuse.App.Controls
             Conversation.RemoveAt(Conversation.Count - 1);
             Conversation.RemoveAt(Conversation.Count - 1);
             await ReloadConversationAsync();
+        }
+
+
+        /// <summary>
+        /// Handles a button pressed on a message: copy an answer, or go back to a user message to edit or retry it.
+        /// </summary>
+        /// <param name="sender">The sender.</param>
+        /// <param name="e">The action.</param>
+        private async void OnMessageAction(object sender, MarkdownMessageAction e)
+        {
+            try
+            {
+                var role = e.Action == "edit" ? ConversationRole.User : ConversationRole.Assistant;
+                var message = Conversation.Where(x => x.Role == role).ElementAtOrDefault(e.Index);
+                if (message == null || e.Index < 0)
+                    return;
+
+                if (e.Action == "copy")
+                {
+                    await ClipboardManager.SetTextAsync(MarkdownConverter.GetResponseText(message.Content));
+                    return;
+                }
+
+                var position = Conversation.IndexOf(message) - (role == ConversationRole.Assistant ? 1 : 0);
+                if (position < 0 || Conversation[position].Role != ConversationRole.User)
+                    return;
+
+                var prompt = Conversation[position].Content;
+                while (Conversation.Count > position)
+                {
+                    Conversation.RemoveAt(Conversation.Count - 1);
+                }
+
+                ResetCurrentResult();
+                await ResultControl.ClearAsync();
+                await ReloadConversationAsync();
+                var lastMessage = Conversation.LastOrDefault();
+                if (lastMessage?.Role == ConversationRole.Assistant)
+                    SetCurrentResult(lastMessage);
+
+                OnConversationRewind?.Invoke(this, new ConversationRewind(prompt, e.Action == "retry"));
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"[ConversationControl] [Exception] OnMessageAction: {ex.Message}");
+            }
         }
 
 

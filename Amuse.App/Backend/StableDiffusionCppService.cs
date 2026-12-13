@@ -33,6 +33,7 @@ namespace Amuse.App.Runtime
         public BackendHost Generate { get; }
         public BackendHost Upscale { get; }
         public IReadOnlyList<BackendHost> Hosts { get; }
+        public BackendType Backend => BackendType.StableDiffusionCpp;
 
 
         /// <summary>
@@ -59,12 +60,9 @@ namespace Amuse.App.Runtime
     }
 
 
-    public interface IStableDiffusionCppService
+    public interface IStableDiffusionCppService : IBackendService
     {
         BackendHost Generate { get; }
         BackendHost Upscale { get; }
-        IReadOnlyList<BackendHost> Hosts { get; }
-        BackendHost GetHost(View view);
-        Task StopAsync();
     }
 }
