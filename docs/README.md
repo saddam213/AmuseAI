@@ -2,7 +2,7 @@
 
 Amuse creates images, video, music, speech and text with AI, entirely on your own Windows PC. Nothing is uploaded, and there are no accounts or subscriptions.
 
-This documentation covers every part of Amuse v4. Each guide has a short video followed by step-by-step instructions, screenshots and a reference for every option.
+This documentation covers every part of Amuse v4. Each guide has step-by-step instructions, screenshots and a reference for every option, and most start with a short video.
 
 > New to Amuse? Start with [Installing Amuse](getting-started/installation.md), then follow [First run](getting-started/first-run.md) and [Your first image](getting-started/your-first-image.md).
 
@@ -32,8 +32,9 @@ This documentation covers every part of Amuse v4. Each guide has a short video f
 | Guide | What you'll learn |
 |---|---|
 | [Installing Amuse](getting-started/installation.md) | System requirements, downloading and installing Amuse |
-| [First run](getting-started/first-run.md) | The disclaimer, the setup window (model folder, language, UI scale and backends) and a tour of the Home page |
+| [First run](getting-started/first-run.md) | The disclaimer, the setup window (model folder, language, UI scale, Quick Install and Custom) and a tour of the Home page |
 | [Your first image](getting-started/your-first-image.md) | Download a model from the Models page and generate your first image |
+| [Running on a Ryzen AI NPU](getting-started/ryzen-ai-npu.md) | Chat and transcribe speech on the NPU of an AMD Ryzen AI PC: what you need, setup and models |
 
 ## Models
 | Guide | What you'll learn |
@@ -46,7 +47,8 @@ This documentation covers every part of Amuse v4. Each guide has a short video f
 | Guide | What you'll learn |
 |---|---|
 | [Text to Image](image/text-to-image.md) | Prompts, resolution, steps, guidance, seeds, samplers and batches |
-| [Image Edit and other image tools](image/image-edit.md) | Edit an image with an instruction; Image to Image, Inpaint and Paint to Image |
+| [Image Edit and other image tools](image/image-edit.md) | Edit an image with an instruction; Image to Image and Paint to Image |
+| [Inpaint and Outpaint](image/inpaint-and-outpaint.md) | Select an object with one click and replace it, or extend a picture beyond its edges |
 | [LoRA and inline upscale](image/lora-and-upscale.md) | Add styles with LoRA adapters and upscale as you generate |
 | [Slideshow](image/slideshow.md) | Turn images into a video with music, transitions and text overlays |
 

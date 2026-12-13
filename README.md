@@ -26,7 +26,9 @@
 ## Features
 
 ### Image
-- **Text to Image**, **Image to Image**, **Image Edit**, **Inpaint** and **Paint to Image**
+- **Text to Image**, **Image to Image**, **Image Edit** and **Paint to Image**
+- **Inpaint**: click an object to select it, then replace or remove it
+- **Outpaint**: extend a picture beyond its edges
 - LoRA adapters and ControlNet
 - Upscale as you generate, or upscale any image afterwards
 - Depth, edge, pose and background extractors
@@ -42,7 +44,7 @@
 - **Text to Music** and **Audio to Music**
 - **Text to Audio** for speech and sound effects
 - **Voice Clone**
-- **Audio to Text** transcription
+- **Audio to Text** transcription, from files or live from a microphone
 - Audio Compose, a timeline editor for audio
 
 ### Text
@@ -64,6 +66,7 @@
 
 ### App
 - Runs entirely on your PC with native backends, no Python environment to install
+- Chat and transcription on the NPU of AMD Ryzen AI PCs
 - Dark and light themes, adjustable UI scale
 - English, Japanese, Chinese, Korean, German, French, Spanish, Portuguese and Russian
 
@@ -98,15 +101,15 @@ Models are downloaded from the **Models** page inside Amuse. You can also instal
 |---|---|
 | Music | ACE-Step v1.5 and v1.5 XL · HeartMuLa · MiniMax Music 3 · Stable Audio 3 · YuE2 |
 | Sound effects | MOSS SoundEffect v2 · Stable Audio 3 Small SFX |
-| Speech and voice cloning | Chatterbox Turbo · Fish Audio S2 Pro · Higgs Audio v3 TTS · MagpieTTS · NeuTTS · OmniVoice · Qwen3 TTS · Supertonic v3 · Tiny Voca · VoxCPM2 · Voxtral TTS |
-| Speech to text | Canary Flash · Cohere Transcribe · CrisperWhisper 2.0 · Granite Speech 5.0 · Higgs Audio v3 STT · MOSS Transcribe Diarize · Parakeet TDT v3 · Qwen3 ASR · VibeVoice ASR · VoxMel · Voxtral Realtime |
+| Speech and voice cloning | Chatterbox Turbo · Fish Audio S2 Pro · GigaEdge TTS · Higgs Audio v3 TTS · Libra TTS · MagpieTTS · NeuTTS · OmniVoice · Qwen3 TTS · Reverb TTS · Supertonic v3 · Tiny Voca · VoxCPM2 · Voxtral TTS |
+| Speech to text | Canary Flash · Cohere Transcribe and Transcribe 2.0 · CrisperWhisper 2.0 · GigaAM Multilingual v2 · Granite Speech 5.0 · Higgs Audio v3 STT · MOSS Transcribe Diarize · Parakeet TDT v3 · Qwen3 ASR · TheWhisper · VibeVoice ASR · VoxMel · Voxtral Realtime · Whisper Large v3 Turbo |
 
 ### Text
 | Family | Models |
 |---|---|
 | Qwen | Qwen 3.0, 3.5, 3.6 and 3.8, from 4B to 35B, with vision · Qwen 4 35B A3B, with vision |
 | Gemma | Gemma 4, from E2B to 31B, with vision |
-| gpt-oss | gpt-oss 20B and 120B |
+| GPT-OSS | GPT-OSS 20B and 120B |
 | Granite | Granite 4.2 3B, 8B and 30B |
 | Inkling | Inkling 2 Mini 26B A3B, with vision |
 | LFM | LFM3 1.7B and 2B VL, with vision |
@@ -114,8 +117,11 @@ Models are downloaded from the **Models** page inside Amuse. You can also instal
 | Muse | Muse Glimmer 30B, with vision |
 | Nemotron | Nemotron 3.5 Lightning 30B A3B · Nemotron 3.5 Bolt 74B A9B, with vision |
 
+### On the NPU (AMD Ryzen AI)
+18 language models, including Qwen 3.0, 3.5, 3.6, 3.8 and 4, Gemma 4, Nemotron 3.5 Bolt E4B, GPT-OSS 20B and Inkling 2 Mini, and two speech to text models, Whisper V3 Turbo and Confucius4 R2T2. See [Running on a Ryzen AI NPU](docs/getting-started/ryzen-ai-npu.md).
+
 ### Upscale and extract
-More than 80 upscalers, including SeedVR2, RelayVSR and Kandinsky ImageSR, plus depth, edge, pose and background removal extractors.
+More than 40 upscalers, including SeedVR2, RelayVSR and Kandinsky ImageSR, plus depth, edge, pose and background removal extractors.
 
 ---
 
@@ -126,18 +132,20 @@ More than 80 upscalers, including SeedVR2, RelayVSR and Kandinsky ImageSR, plus 
 | **Operating system** | Windows 10 (version 1809 or later), 64-bit | Windows 11, 64-bit |
 | **Graphics card** | Any GPU with Vulkan support | NVIDIA RTX, or a recent AMD Radeon card |
 | **Video memory (VRAM)** | 8 GB for smaller image models | 16 GB or more for video and larger models |
+| **NPU** (optional) | | AMD Ryzen AI with an XDNA 2 NPU, driver `32.0.203.311` or later |
 | **Disk space** | 20 GB free for a few models | 100 GB or more on a fast SSD |
 
-### GPU support
+### GPU and NPU support
 
-Amuse runs models on your graphics card through backends. You don't install any of them yourself: Amuse downloads the right one for your hardware the first time it starts.
+Amuse runs models on your graphics card or NPU through backends. You don't install any of them yourself: Amuse downloads the right one for your hardware the first time it starts.
 
 | Backend | Used for | NVIDIA | AMD | Intel |
 |---|---|---|---|---|
 | StableDiffusion.cpp | Image, Video & Upscalers | CUDA or Vulkan | ROCm or Vulkan | Vulkan |
 | Audio.cpp | Music, Speech and Transcription | CUDA or Vulkan | Vulkan | Vulkan |
 | Llama.cpp | Language models | CUDA or Vulkan | ROCm or Vulkan | Vulkan |
-| Vision.cpp | Extractors and Interpolation | Vulkan | Vulkan | Vulkan |
+| Vision.cpp | Extractors, Object selection and Interpolation | Vulkan | Vulkan | Vulkan |
+| FastFlowLM | Language models and Transcription on the NPU | – | Ryzen AI NPU | – |
 
 - **CUDA** is the fastest option on NVIDIA RTX cards. CUDA 13 needs driver version `580.65` or later; choose CUDA 12 for older cards or drivers.
 - **ROCm** is the fastest option on newer AMD Radeon cards.
@@ -151,7 +159,7 @@ Amuse runs models on your graphics card through backends. You don't install any 
 
 1. Download the installer from the **[latest release](https://github.com/saddam213/AmuseAI/releases/latest)**.
 2. Run it and start **Amuse** from the Start menu.
-3. Follow the setup window to choose a model folder and install the backends for your graphics card.
+3. In the setup window, choose a model folder and click **Install**. Amuse picks the right backends for your PC.
 4. Open the **Models** page, download a model and start creating.
 
 > **Windows 11:** If a backend fails to install, run Amuse with `Run as administrator` and install it again from **Home → Manage Environments**.
@@ -164,12 +172,12 @@ The **[Amuse documentation](docs/README.md)** has a short video and step-by-step
 
 | | |
 |---|---|
-| **Getting started** | [Installing Amuse](docs/getting-started/installation.md) · [First run](docs/getting-started/first-run.md) · [Your first image](docs/getting-started/your-first-image.md) |
+| **Getting started** | [Installing Amuse](docs/getting-started/installation.md) · [First run](docs/getting-started/first-run.md) · [Your first image](docs/getting-started/your-first-image.md) · [Running on a Ryzen AI NPU](docs/getting-started/ryzen-ai-npu.md) |
 | **Models** | [The Models page](docs/models/models-page.md) · [Installing your own models](docs/models/local-models.md) |
-| **Image** | [Text to Image](docs/image/text-to-image.md) · [Image Edit](docs/image/image-edit.md) · [LoRA and inline upscale](docs/image/lora-and-upscale.md) |
-| **Video** | [Text to Video](docs/video/text-to-video.md) · [Chunking](docs/video/chunking.md) · [Media to Video](docs/video/media-to-video.md) |
+| **Image** | [Text to Image](docs/image/text-to-image.md) · [Image Edit](docs/image/image-edit.md) · [Inpaint and Outpaint](docs/image/inpaint-and-outpaint.md) · [LoRA and inline upscale](docs/image/lora-and-upscale.md) · [Slideshow](docs/image/slideshow.md) |
+| **Video** | [Text to Video](docs/video/text-to-video.md) · [Chunking](docs/video/chunking.md) · [Long videos](docs/video/long-videos.md) · [Media to Video](docs/video/media-to-video.md) |
 | **Audio** | [Text to Music](docs/audio/text-to-music.md) · [Text to Speech](docs/audio/text-to-speech.md) · [Speech to Text](docs/audio/speech-to-text.md) |
-| **Text** | [Converse and Instruct](docs/text/converse-and-instruct.md) · [Tool calls](docs/text/tool-calls.md) |
+| **Text** | [Converse and Instruct](docs/text/converse-and-instruct.md) · [Choosing a language model](docs/text/choosing-a-language-model.md) · [Tool calls](docs/text/tool-calls.md) · [Advanced tool use](docs/text/advanced-tools.md) |
 | **Tools** | [Upscale](docs/tools/upscale.md) · [Interpolate](docs/tools/interpolate.md) · [Extract](docs/tools/extract.md) · [Compose](docs/compose.md) |
 | **Library** | [Gallery and history](docs/library/gallery-and-history.md) · [Settings](docs/settings.md) |
 
@@ -185,7 +193,7 @@ Amuse is a WPF application built on **.NET 10** and the [TensorStack](https://gi
 4. Select the `Debug` or `Release` configuration and build with **Build → Build Solution** (`Ctrl+Shift+B`).
 5. Run `Amuse.exe` from the build output directory.
 
-Each backend runs in its own host process (`Amuse.Host.StableDiffusionCpp`, `Amuse.Host.LlamaCpp`, `Amuse.Host.AudioCpp` and `Amuse.Host.VisionCpp`), which the app starts and talks to over named pipes.
+Each backend runs in its own host process (`Amuse.Host.StableDiffusionCpp`, `Amuse.Host.LlamaCpp`, `Amuse.Host.AudioCpp`, `Amuse.Host.VisionCpp` and `Amuse.Host.FastFlowLM`), which the app starts and talks to over named pipes.
 
 ---
 
@@ -225,3 +233,4 @@ Amuse is made possible in part by these excellent open-source projects:
 - `WebLookup` https://github.com/iyulab/WebLookup
 - `vision.cpp` https://github.com/Acly/vision.cpp
 - `ncnn` https://github.com/Tencent/ncnn
+- `FastFlowLM` https://github.com/ROCm/FastFlowLM

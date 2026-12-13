@@ -13,6 +13,7 @@
 | **Operating system** | Windows 10 (version 1809 or later), 64-bit | Windows 11, 64-bit |
 | **Graphics card** | Any GPU with Vulkan support | NVIDIA RTX, or a recent AMD Radeon card |
 | **Video memory (VRAM)** | 8 GB for smaller image models | 16 GB or more for video and larger models |
+| **NPU** (optional) | | AMD Ryzen AI with an XDNA 2 NPU, for chat and transcription (see [Running on a Ryzen AI NPU](ryzen-ai-npu.md)) |
 | **Disk space** | 20 GB free for a few models | 100 GB or more on a fast SSD |
 
 Amuse runs models on your graphics card through **backends**:
@@ -22,7 +23,8 @@ Amuse runs models on your graphics card through **backends**:
 | StableDiffusion.cpp | Images and video | CUDA or Vulkan | ROCm or Vulkan | Vulkan |
 | Audio.cpp | Music, speech and transcription | CUDA or Vulkan | Vulkan | Vulkan |
 | Llama.cpp | Language models (chat, instruct, image to text) | CUDA or Vulkan | ROCm or Vulkan | Vulkan |
-| Vision.cpp | Extractors and video interpolation | Vulkan | Vulkan | Vulkan |
+| Vision.cpp | Extractors, object selection and video interpolation | Vulkan | Vulkan | Vulkan |
+| FastFlowLM | Language models and transcription on an NPU | – | Ryzen AI NPU | – |
 
 You don't need to install any of these yourself. Amuse downloads the right one for your hardware the first time it starts (see [First run](first-run.md)).
 
@@ -34,8 +36,8 @@ You don't need to install any of these yourself. Amuse downloads the right one f
 
 ## Download and install
 
-1. Go to the **[Amuse releases page](https://github.com/TensorStack-AI/AmuseAI/releases/latest)**.
-2. Under **Assets**, download the Amuse installer, **Amuse_v4.2.0.exe**.
+1. Go to the **[Amuse releases page](https://github.com/saddam213/AmuseAI/releases/latest)**.
+2. Under **Assets**, download the Amuse installer, **Amuse_v4.3.0.exe**.
 3. Run the installer and follow the prompts.
 4. Start **Amuse** from the Start menu.
 
@@ -59,6 +61,8 @@ Models are the biggest files by far: a single image model is usually 4 to 20 GB,
 
 When **Check For Updates** is turned on, Amuse checks GitHub when it starts and shows **New Version!** at the top of the window when one is available. Click it for the details, then download and run the new installer from the releases page. Your settings, models and history are kept.
 
+A new version often needs newer backends. If so, the setup window opens when you start it: click **Install** to update them.
+
 ---
 
 ## Troubleshooting
@@ -68,6 +72,7 @@ When **Check For Updates** is turned on, Amuse checks GitHub when it starts and 
 | Backend install fails on Windows 11 | Close Amuse, right-click it and choose **Run as administrator**, then install the backend again from **Home → Manage Environments**. |
 | CUDA backend fails to load | Update your NVIDIA driver, or install the Vulkan backend instead. |
 | A model runs very slowly | It's probably larger than your VRAM. Download a lower quality version (for example Q4_0) or a smaller model. |
+| **Playback Unavailable**: videos and audio don't play | Amuse plays media with Windows Media Player, which isn't installed. Click **Yes** to open **Optional features** in Windows Settings, add **Windows Media Player Legacy** (on N editions of Windows, the **Media Feature Pack**), then restart Amuse. Everything else works, and results are still saved. |
 | Out of disk space | Move the model folder to another drive from **Settings → General**, or delete models you don't use from **Settings**. |
 
 ---

@@ -27,6 +27,8 @@ Under the conversation, **Tokens** counts the tokens in the conversation so far.
 
 The first number steps up each time the context grows.
 
+The progress bar under the conversation shows the same thing at a glance: the tokens the conversation uses, out of the most the context can grow to. It stays filled after each answer, so a nearly full bar means it's time to start a new conversation.
+
 A token is a piece of a word. As a rough guide, 1,000 tokens is about 750 English words.
 
 **If the cache moves to system memory** and replies get slow, any of these brings it back:

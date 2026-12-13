@@ -74,12 +74,12 @@ Each token has a link to the page where you create one. Tokens are saved in your
 
 ## Environments
 
-**Environments** are the backends (StableDiffusion.cpp, Audio.cpp and Llama.cpp) installed for each graphics card, in versions such as CUDA, ROCm and Vulkan.
+**Environments** are the backends (StableDiffusion.cpp, Audio.cpp, Llama.cpp and Vision.cpp) installed for each graphics card, in versions such as CUDA, ROCm and Vulkan. On a PC with a [Ryzen AI NPU](getting-started/ryzen-ai-npu.md), FastFlowLM is listed too.
 
 ![The Environments page](images/settings/environments.png)
 
 - Select an environment to see its vendor, version and the files it uses.
-- **Manage Environments** opens the setup window, where you can install, update or add backends for each card, as on first run (see [First run](getting-started/first-run.md#3-choose-your-backends)).
+- **Manage Environments** opens the setup window, where you can install, update or add backends for each card, with the same choices as the **Custom** tab on first run (see [First run](getting-started/first-run.md#3-choose-your-backends)).
 
   ![Manage Environments](images/settings/manage-env.png)
 - **Set Default Environment** makes the selected environment the one used for its backend on that card.

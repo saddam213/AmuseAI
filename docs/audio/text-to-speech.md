@@ -8,6 +8,14 @@
 
 **Before you start:** download a speech model from the **Models** page. **Supertonic v3** is small (about 2 GB of memory), speaks 31 languages and has ten voices.
 
+Other good choices:
+
+| Model | Memory | Good for |
+|---|---|---|
+| **Libra TTS** | 4 GB | Eight voices and 16 languages, with a **Style** for how the text is read. |
+| **Reverb TTS** | 2 GB | 16 voices in English, German, French, Spanish, Italian, Polish and Portuguese. Each voice sounds most natural in its own language. Its licence doesn't allow commercial use. |
+| **GigaEdge TTS** | 1 GB | Russian, with a female and a male voice. |
+
 ---
 
 ## 1. Load a speech model
@@ -33,7 +41,7 @@ The options depend on the model. For Supertonic v3:
 | **Speed** | How fast the voice speaks, from 0.5× to 5×. |
 | **Seed** | Small variations in delivery. |
 
-Other models add their own options, for example an **Emotion** (NeuTTS 2E) or an **Instruction** box where you describe the voice in words (OmniVoice, Qwen3 TTS). Sound-effect models such as **Stable Audio 3 Small SFX** and **MOSS SoundEffect** use **Duration** instead of a voice.
+Other models add their own options, for example a **Style** such as *calm*, *cheerful*, *whispering* or *documentary* (Libra TTS), an **Emotion** (NeuTTS 2E) or an **Instruction** box where you describe the voice in words (OmniVoice, Qwen3 TTS). Sound-effect models such as **Stable Audio 3 Small SFX** and **MOSS SoundEffect** use **Duration** instead of a voice.
 
 ## 4. Generate
 
