@@ -14,6 +14,7 @@ An **upscaler** makes an image or video larger and sharper, adding detail instea
 | **AnimeSharp** and **UltraSharp** models | 2× or 4× | Illustrations, anime and line art (AnimeSharp); crisp detail (UltraSharp). |
 | **SeedVR2 3B / 7B** | 2× | Video. It looks at several frames at once, so detail stays steady from frame to frame. Also excellent for single images. |
 | **RelayVSR** | 2× or 4× | Video, using reference frames. |
+| **Kandinsky ImageSR** | 2× or 4× | Images. A diffusion upscaler, slower than ESRGAN models. |
 
 ---
 
@@ -33,7 +34,7 @@ Drag the **< >** handle across the result to compare it with the original. The n
 |---|---|
 | **Enable Tiling** | Upscales the image in tiles, so very large images fit in memory. |
 | **Tile Size** | The tile size in pixels. Smaller tiles use less memory. |
-| **Tile Overlap** | How much neighbouring tiles overlap, to hide the joins (ONNX upscalers). |
+| **Tile Overlap** | How much neighbouring tiles overlap, to hide the joins. |
 
 > To upscale every image as it's generated, tick **Upscale** in Text to Image instead (see [LoRA and inline upscale](../image/lora-and-upscale.md)).
 

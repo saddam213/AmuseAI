@@ -17,11 +17,14 @@ This documentation covers every part of Amuse v4. Each guide has a short video f
 | 3 | [Music, speech and transcription](https://youtu.be/iKQMo2gLIuo) | 4:06 | [Text to Music](audio/text-to-music.md), [Text to Speech](audio/text-to-speech.md), [Speech to Text](audio/speech-to-text.md) |
 | 4 | [Creating videos](https://youtu.be/FsD5kBkixjc) | 4:01 | [Text to Video](video/text-to-video.md), [Chunking](video/chunking.md) |
 | 5 | [Upscale, extract and interpolate](https://youtu.be/_tvCAu2dHfg) | 4:16 | [Upscaling](tools/upscale.md), [Interpolation](tools/interpolate.md), [Extractors](tools/extract.md) |
-| 6 | [Language models](https://youtu.be/WjVUGpldI_w) | 3:27 | [Converse, Instruct and Image to Text](text/converse-and-instruct.md), [Tool calls](text/tool-calls.md) |
-| 7 | [Gallery, history and models](https://youtu.be/uREEwfhETzA) | 3:37 | [Gallery and history](library/gallery-and-history.md), [The Models page](models/models-page.md) |
+| 6 | [Language models](https://youtu.be/KmGVuBM21j4) | 3:31 | [Converse, Instruct and Image to Text](text/converse-and-instruct.md), [Tool calls](text/tool-calls.md) |
+| 7 | [Gallery, history and models](https://youtu.be/pNuyo2gnu_Q) | 3:39 | [Gallery and history](library/gallery-and-history.md), [The Models page](models/models-page.md) |
 | 8 | [Installing your own models](https://youtu.be/oGj73hxVDNY) | 4:44 | [Installing your own models](models/local-models.md) |
-| 9 | [A tour of Settings](https://youtu.be/e7Alr-Sq0vs) | 2:54 | [Settings](settings.md) |
+| 9 | [A tour of Settings](https://youtu.be/XGgJm9Uc2vk) | 3:18 | [Settings](settings.md) |
 | 10 | [Media to Video](https://youtu.be/Dr6RmL1c8rU) | 2:03 | [Media to Video](video/media-to-video.md) |
+| 11 | [Long videos with chunking](https://youtu.be/thEiabMAupY) | 4:24 | [Long videos: a short film with scenes and dialogue](video/long-videos.md) |
+| 12 | [Advanced tool use](https://youtu.be/Yd83RBbv8Zc) | 4:38 | [Advanced tool use: files and the web](text/advanced-tools.md) |
+| 13 | [Slideshow](https://youtu.be/_gwO_5WaKfw) | 2:57 | [Slideshow](image/slideshow.md) |
 
 ---
 
@@ -45,12 +48,14 @@ This documentation covers every part of Amuse v4. Each guide has a short video f
 | [Text to Image](image/text-to-image.md) | Prompts, resolution, steps, guidance, seeds, samplers and batches |
 | [Image Edit and other image tools](image/image-edit.md) | Edit an image with an instruction; Image to Image, Inpaint and Paint to Image |
 | [LoRA and inline upscale](image/lora-and-upscale.md) | Add styles with LoRA adapters and upscale as you generate |
+| [Slideshow](image/slideshow.md) | Turn images into a video with music, transitions and text overlays |
 
 ## Video
 | Guide | What you'll learn |
 |---|---|
 | [Text to Video and Image to Video](video/text-to-video.md) | Create video from a prompt or bring an image to life |
 | [Long videos with chunking](video/chunking.md) | Generate longer videos in chunks and change the prompt per chunk with `[ChunkN]` |
+| [Long videos: a short film with scenes and dialogue](video/long-videos.md) | A one minute film with a cast, spoken lines and cuts between scenes, with every prompt and setting listed |
 | [Media to Video](video/media-to-video.md) | Guide a video with image, video and audio references |
 
 ## Upscale, interpolate and extract
@@ -65,7 +70,10 @@ This documentation covers every part of Amuse v4. Each guide has a short video f
 |---|---|
 | [Converse, Instruct and Image to Text](text/converse-and-instruct.md) | Ask questions, chat, and describe images with language models |
 | [Context and attachments](text/converse-and-instruct.md#context-documents-images-and-audio) | Give a model documents, images and audio to work with |
+| [Choosing a language model](text/choosing-a-language-model.md) | Pick a model for your graphics card: sizes, memory, images and quality versions |
+| [Context and memory](text/context-and-memory.md) | How a conversation's context grows, where its cache is kept, and the settings that control it |
 | [Tool calls](text/tool-calls.md) | Let a model use the calculator, weather, Wikipedia, news and your files |
+| [Advanced tool use](text/advanced-tools.md) | Find and read files, create a brand kit and a web page, research the web and save a report |
 
 ## Audio
 | Guide | What you'll learn |
@@ -80,4 +88,4 @@ This documentation covers every part of Amuse v4. Each guide has a short video f
 | [Gallery and history](library/gallery-and-history.md) | Find, filter and reuse everything you have made |
 | [Drag and drop](library/gallery-and-history.md#drag-and-drop) | Move results between tools and out to Windows |
 | [Compose and automation](compose.md) | Layer images, edit video and audio on a timeline, and run batches |
-| [Settings](settings.md) | Folders, appearance, access tokens, environments, model pages and LLM tools |
+| [Settings](settings.md) | Folders, the Workspace, appearance, access tokens, environments, model pages and LLM tools |

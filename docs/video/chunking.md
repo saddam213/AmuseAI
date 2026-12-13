@@ -81,4 +81,6 @@ Click **Generate**. The progress bar shows "Generating chunk 1 of 2…" and so o
 
 ---
 
+**Next:** [Long videos: a short film with scenes and dialogue](long-videos.md), with cuts between scenes, spoken lines and every setting.
+
 **Related:** [Text to Video and Image to Video](text-to-video.md)

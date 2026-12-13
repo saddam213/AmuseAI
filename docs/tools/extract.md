@@ -1,6 +1,6 @@
 # Extractors
 
-[![Upscale, extract and interpolate in Amuse](../images/tools/video-05-thumbnail.jpg)](https://youtu.be/VIDEO_ID_05)
+[![Upscale, extract and interpolate in Amuse](../images/tools/video-05-thumbnail.jpg)](https://youtu.be/_tvCAu2dHfg)
 
 *Video: Upscale, extract and interpolate (extractors start at 1:35).*
 

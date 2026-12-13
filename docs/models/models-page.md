@@ -1,6 +1,6 @@
 # The Models page
 
-[![Gallery, history and models](../images/library/video-07-thumbnail.jpg)](https://youtu.be/uREEwfhETzA)
+[![Gallery, history and models](../images/library/video-07-thumbnail.jpg)](https://youtu.be/pNuyo2gnu_Q)
 
 *Video: Gallery, history and models (the Models page starts at 1:57). Downloading a model is shown in [Getting started](../getting-started/your-first-image.md).*
 
@@ -25,7 +25,7 @@ Select a model to see it in the panel on the right:
 | Description | What the model is good at. |
 | **Memory** | About how much graphics memory it needs. |
 | **Status** | Available, Download Queued, Downloading, Download Failed, Installed, or Unknown (an update is available: the Download button reads **Update**). |
-| **Backend** | StableDiffusion.cpp, Audio.cpp, Llama.cpp or ONNX Runtime. That backend must be installed for your card. |
+| **Backend** | StableDiffusion.cpp, Audio.cpp, Llama.cpp or Vision.cpp. That backend must be installed for your card. |
 | **Type** / **Output** | Base, Distilled or Turbo, and the kind of media it makes. |
 | **Licence** / **Source** | The model's licence, and where it's downloaded from. |
 

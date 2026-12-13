@@ -202,7 +202,7 @@ Thank you to everyone who contributes to Amuse and helps make the project better
 
 Amuse is licensed under the [Apache License 2.0](LICENSE).
 
-> **Note:** Compiled binaries are licensed under the Amuse 2.0 License due to the inclusion of bundled third-party software and dependencies, which may be subject to their own licensing requirements.
+> **Note:** Compiled binaries are licensed under the [Amuse 2.0 License](AMUSELICENSE) due to the inclusion of bundled third-party software and dependencies, which may be subject to their own licensing requirements.
 
 ---
 
