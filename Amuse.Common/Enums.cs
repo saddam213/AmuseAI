@@ -245,7 +245,7 @@ namespace Amuse.Common
         [Display(Name = "Gemma4 Pipeline", ShortName = "Gemma4", Description = "Gemma 4 is Google's latest open model family designed for efficient, high-quality text and multimodal generation. It provides strong instruction following, reasoning, coding, and general-purpose language capabilities while offering model sizes suitable for both local and resource-constrained inference.")]
         Gemma4Pipeline = 30010,
 
-        [Display(Name = "gpt-oss Pipeline", ShortName = "gpt-oss", Description = "gpt-oss is OpenAI's open-weight reasoning model family, built for agentic tasks with adjustable reasoning effort and tool calling. The 20B model runs on a single consumer GPU, while the 120B model targets high-memory systems.")]
+        [Display(Name = "GPT-OSS Pipeline", ShortName = "GPT-OSS", Description = "GPT-OSS is OpenAI's open-weight reasoning model family, built for agentic tasks with adjustable reasoning effort and tool calling. The 20B model runs on a single consumer GPU, while the 120B model targets high-memory systems.")]
         GptOssPipeline = 30011,
 
         [Display(Name = "Granite4 Pipeline", ShortName = "Granite4", Description = "Granite 4 is IBM's open enterprise language model family, with built-in step-by-step reasoning that can be switched off, tool calling and a long context window, in sizes from small on-device models to larger general-purpose ones.")]

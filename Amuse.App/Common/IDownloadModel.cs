@@ -6,6 +6,7 @@
         string Name { get; set; }
         ModelStatusType Status { get; set; }
         string Link { get; set; }
+        string[] Tags { get; set; }
         ModelMetadata Metadata { get; set; }
 
         void Initialize(Settings settings);

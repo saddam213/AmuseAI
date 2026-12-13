@@ -2909,4 +2909,19 @@ Geladen: {1}
   <data name="AspectRatio" xml:space="preserve">
     <value>Seitenverhältnis</value>
   </data>
+  <data name="QuickInstall" xml:space="preserve">
+    <value>Schnellinstallation</value>
+  </data>
+  <data name="CustomInstall" xml:space="preserve">
+    <value>Benutzerdefiniert</value>
+  </data>
+  <data name="QuickInstallDownloadSize" xml:space="preserve">
+    <value>Download insgesamt: etwa {0}</value>
+  </data>
+  <data name="QuickInstallSubMessage" xml:space="preserve">
+    <value>Amuse muss die folgenden Funktionen installieren oder aktualisieren. Klicken Sie auf „Installieren“, um die empfohlene Einrichtung für Ihren PC zu verwenden, oder öffnen Sie „Benutzerdefiniert“, um selbst auszuwählen.</value>
+  </data>
+  <data name="FirstRunQuickInstallSubMessage" xml:space="preserve">
+    <value>Wählen Sie Ihre Ersteinstellungen und klicken Sie dann auf „Installieren“, um die empfohlene Einrichtung für Ihren PC zu verwenden, oder öffnen Sie „Benutzerdefiniert“, um selbst auszuwählen.</value>
+  </data>
 </root>

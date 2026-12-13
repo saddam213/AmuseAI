@@ -234,7 +234,8 @@ namespace Amuse.App.Views
                         isValid = isValid && pipelineName == _filterPipeline;
                     if (!string.IsNullOrEmpty(_filterText))
                         isValid = isValid && (model.Name.Contains(_filterText, StringComparison.OrdinalIgnoreCase)
-                                         || pipelineName.Contains(_filterText, StringComparison.OrdinalIgnoreCase));
+                                         || pipelineName.Contains(_filterText, StringComparison.OrdinalIgnoreCase)
+                                         || IsTagMatch(model));
                 }
                 else if (model is LoraAdapterModel loraAdapterModel)
                 {
@@ -250,7 +251,8 @@ namespace Amuse.App.Views
                         isValid = isValid && pipelineName == _filterPipeline;
                     if (!string.IsNullOrEmpty(_filterText))
                         isValid = isValid && (model.Name.Contains(_filterText, StringComparison.OrdinalIgnoreCase)
-                                         || pipelineName.Contains(_filterText, StringComparison.OrdinalIgnoreCase));
+                                         || pipelineName.Contains(_filterText, StringComparison.OrdinalIgnoreCase)
+                                         || IsTagMatch(model));
                 }
                 else if (model is ControlNetModel controlnet)
                 {
@@ -266,7 +268,8 @@ namespace Amuse.App.Views
                         isValid = isValid && pipelineName == _filterPipeline;
                     if (!string.IsNullOrEmpty(_filterText))
                         isValid = isValid && (model.Name.Contains(_filterText, StringComparison.OrdinalIgnoreCase)
-                                         || pipelineName.Contains(_filterText, StringComparison.OrdinalIgnoreCase));
+                                         || pipelineName.Contains(_filterText, StringComparison.OrdinalIgnoreCase)
+                                         || IsTagMatch(model));
                 }
                 else if (model is UpscaleModel upscaleModel)
                 {
@@ -281,7 +284,8 @@ namespace Amuse.App.Views
                         isValid = isValid && pipelineName == _filterPipeline;
                     if (!string.IsNullOrEmpty(_filterText))
                         isValid = isValid && (model.Name.Contains(_filterText, StringComparison.OrdinalIgnoreCase)
-                                         || pipelineName.Contains(_filterText, StringComparison.OrdinalIgnoreCase));
+                                         || pipelineName.Contains(_filterText, StringComparison.OrdinalIgnoreCase)
+                                         || IsTagMatch(model));
                 }
                 else if (model is ExtractModel extractModel)
                 {
@@ -296,7 +300,8 @@ namespace Amuse.App.Views
                         isValid = isValid && pipelineName == _filterPipeline;
                     if (!string.IsNullOrEmpty(_filterText))
                         isValid = isValid && (model.Name.Contains(_filterText, StringComparison.OrdinalIgnoreCase)
-                                         || pipelineName.Contains(_filterText, StringComparison.OrdinalIgnoreCase));
+                                         || pipelineName.Contains(_filterText, StringComparison.OrdinalIgnoreCase)
+                                         || IsTagMatch(model));
                 }
                 else if (model is LanguageModel languageModel)
                 {
@@ -311,7 +316,8 @@ namespace Amuse.App.Views
                         isValid = isValid && pipelineName == _filterPipeline;
                     if (!string.IsNullOrEmpty(_filterText))
                         isValid = isValid && (model.Name.Contains(_filterText, StringComparison.OrdinalIgnoreCase)
-                                         || pipelineName.Contains(_filterText, StringComparison.OrdinalIgnoreCase));
+                                         || pipelineName.Contains(_filterText, StringComparison.OrdinalIgnoreCase)
+                                         || IsTagMatch(model));
                 }
                 else if (model is ComponentModel componentModel)
                 {
@@ -324,10 +330,21 @@ namespace Amuse.App.Views
                     if (_filterCategoryType.HasValue)
                         isValid = isValid && _filterCategoryType == ModelCategoryType.Component;
                     if (!string.IsNullOrEmpty(_filterText))
-                        isValid = isValid && model.Name.Contains(_filterText, StringComparison.OrdinalIgnoreCase);
+                        isValid = isValid && (model.Name.Contains(_filterText, StringComparison.OrdinalIgnoreCase)
+                                         || IsTagMatch(model));
                 }
                 return isValid;
             };
+        }
+
+
+        /// <summary>
+        /// Determines whether a tag of the model contains the filter text.
+        /// </summary>
+        /// <param name="model">The model.</param>
+        private bool IsTagMatch(IDownloadModel model)
+        {
+            return model.Tags?.Any(x => x.Contains(_filterText, StringComparison.OrdinalIgnoreCase)) == true;
         }
 
 

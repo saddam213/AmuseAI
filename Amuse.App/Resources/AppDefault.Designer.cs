@@ -808,11 +808,29 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Custom.
+        /// </summary>
+        public static string CustomInstall {
+            get {
+                return ResourceManager.GetString("CustomInstall", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Expand.
         /// </summary>
         public static string Expand {
             get {
                 return ResourceManager.GetString("Expand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Choose your first time settings, then click Install to use the recommended setup for your PC, or open Custom to choose for yourself..
+        /// </summary>
+        public static string FirstRunQuickInstallSubMessage {
+            get {
+                return ResourceManager.GetString("FirstRunQuickInstallSubMessage", resourceCulture);
             }
         }
         
@@ -1128,6 +1146,33 @@ namespace Amuse.App.Resources {
         public static string Diffusion {
             get {
                 return ResourceManager.GetString("Diffusion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Quick Install.
+        /// </summary>
+        public static string QuickInstall {
+            get {
+                return ResourceManager.GetString("QuickInstall", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Total download: about {0}.
+        /// </summary>
+        public static string QuickInstallDownloadSize {
+            get {
+                return ResourceManager.GetString("QuickInstallDownloadSize", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Amuse needs to install or update the features below. Click Install to use the recommended setup for your PC, or open Custom to choose for yourself..
+        /// </summary>
+        public static string QuickInstallSubMessage {
+            get {
+                return ResourceManager.GetString("QuickInstallSubMessage", resourceCulture);
             }
         }
         

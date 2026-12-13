@@ -167,6 +167,7 @@ namespace Amuse.App.Common
                 ModelType = ModelType,
                 MediaType = MediaType,
                 Link = Link,
+                Tags = Tags?.ToArray(),
                 Metadata = Metadata?.DeepClone(),
                 Vendor = Vendor?.ToArray(),
                 Resolutions = Resolutions.Copy(),

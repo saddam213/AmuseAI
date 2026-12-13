@@ -228,7 +228,7 @@ namespace Amuse.App.Dialogs
         {
             if (string.IsNullOrWhiteSpace(LanguageModel.Name))
                 yield return AppErrors.ValidationNameEmpty;
-            else if (Settings.LanguageModels.Any(x => x != _originalLanguageModel && x.Name.Equals(LanguageModel.Name.Trim(), StringComparison.OrdinalIgnoreCase)))
+            else if (Settings.LanguageModels.Any(x => x != _originalLanguageModel && x.Backend == LanguageModel.Backend && x.Name.Equals(LanguageModel.Name.Trim(), StringComparison.OrdinalIgnoreCase)))
                 yield return string.Format(AppErrors.ValidationModelNameExists, LanguageModel.Name.Trim());
 
             if (LanguageModel.ModelParams < 0)

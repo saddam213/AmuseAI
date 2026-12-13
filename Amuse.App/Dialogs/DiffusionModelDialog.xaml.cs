@@ -366,7 +366,7 @@ namespace Amuse.App.Dialogs
         {
             if (string.IsNullOrWhiteSpace(DiffusionModel.Name))
                 yield return AppErrors.ValidationNameEmpty;
-            else if (Settings.DiffusionModels.Any(x => x != _originalDiffusionModel && x.Name.Equals(DiffusionModel.Name.Trim(), StringComparison.OrdinalIgnoreCase)))
+            else if (Settings.DiffusionModels.Any(x => x != _originalDiffusionModel && x.Backend == DiffusionModel.Backend && x.Name.Equals(DiffusionModel.Name.Trim(), StringComparison.OrdinalIgnoreCase)))
                 yield return string.Format(AppErrors.ValidationModelNameExists, DiffusionModel.Name.Trim());
 
             if (DiffusionModel.MediaType == MediaType.Image)

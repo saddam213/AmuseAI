@@ -2909,4 +2909,19 @@
   <data name="AspectRatio" xml:space="preserve">
     <value>宽高比</value>
   </data>
+  <data name="QuickInstall" xml:space="preserve">
+    <value>快速安装</value>
+  </data>
+  <data name="CustomInstall" xml:space="preserve">
+    <value>自定义</value>
+  </data>
+  <data name="QuickInstallDownloadSize" xml:space="preserve">
+    <value>总下载量：约 {0}</value>
+  </data>
+  <data name="QuickInstallSubMessage" xml:space="preserve">
+    <value>Amuse 需要安装或更新以下功能。点击“安装”使用适合您电脑的推荐配置，或打开“自定义”自行选择。</value>
+  </data>
+  <data name="FirstRunQuickInstallSubMessage" xml:space="preserve">
+    <value>选择首次使用设置，然后点击“安装”使用适合您电脑的推荐配置，或打开“自定义”自行选择。</value>
+  </data>
 </root>

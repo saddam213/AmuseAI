@@ -37,6 +37,7 @@ namespace Amuse.App.Common
                 ?? installed.FirstOrDefault()
                 ?? environments.FirstOrDefault(x => x.IsDefault)
                 ?? environments[0];
+            RecommendedEnvironment = _environment;
 
             // Options, in settings order with the environment in use selected
             Options = [.. environments.Select(x => new EnvironmentSetupOption(x, GetShortName(backend, x.Name), x == _environment, installed.Contains(x)))];
@@ -48,6 +49,7 @@ namespace Amuse.App.Common
         public BackendType Backend { get; }
         public VendorType Vendor { get; }
         public IReadOnlyList<EnvironmentModel> Environments { get; }
+        public EnvironmentModel RecommendedEnvironment { get; }
         public IReadOnlyList<EnvironmentSetupOption> Options { get; }
 
         public bool IsSelected
@@ -66,6 +68,18 @@ namespace Amuse.App.Common
         {
             get { return _status; }
             set { SetProperty(ref _status, value); }
+        }
+
+
+        /// <summary>
+        /// Selects the item with its recommended environment.
+        /// </summary>
+        public void SelectRecommended()
+        {
+            foreach (var option in Options.Where(x => x.Environment == RecommendedEnvironment))
+                option.IsSelected = true;
+
+            IsSelected = true;
         }
 
 

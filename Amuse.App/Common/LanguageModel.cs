@@ -183,6 +183,7 @@ namespace Amuse.App.Common
                 ModelParams = ModelParams,
                 MediaType = MediaType,
                 Link = Link,
+                Tags = Tags?.ToArray(),
                 Metadata = Metadata?.DeepClone(),
                 Vendor = Vendor?.ToArray(),
                 ViewFilter = ViewFilter?.ToArray(),

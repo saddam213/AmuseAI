@@ -36,6 +36,22 @@
             </Style.Triggers>
         </Style>
 
+        <!--Quick Install / Custom Tab, hidden when managing environments-->
+        <Style x:Key="SetupTab" TargetType="{x:Type TabItem}" BasedOn="{StaticResource {x:Type TabItem}}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsManage}" Value="True">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                </DataTrigger>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding IsExecuting}" Value="True"/>
+                        <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="False"/>
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="IsEnabled" Value="False"/>
+                </MultiDataTrigger>
+            </Style.Triggers>
+        </Style>
+
     </CommonControls:DialogControl.Resources>
     <DockPanel DataContext="{Binding RelativeSource={RelativeSource AncestorType={x:Type local:AppSetupDialog}}}" Margin="15, 15, 15, 10">
 
@@ -63,6 +79,16 @@
                                 <DataTrigger Binding="{Binding IsFirstRun}" Value="True">
                                     <Setter Property="Text" Value="{CommonControls:Localize FirstRunSetupSubMessage}"/>
                                 </DataTrigger>
+                                <DataTrigger Binding="{Binding IsQuickInstall}" Value="True">
+                                    <Setter Property="Text" Value="{CommonControls:Localize QuickInstallSubMessage}"/>
+                                </DataTrigger>
+                                <MultiDataTrigger>
+                                    <MultiDataTrigger.Conditions>
+                                        <Condition Binding="{Binding IsFirstRun}" Value="True"/>
+                                        <Condition Binding="{Binding IsQuickInstall}" Value="True"/>
+                                    </MultiDataTrigger.Conditions>
+                                    <Setter Property="Text" Value="{CommonControls:Localize FirstRunQuickInstallSubMessage}"/>
+                                </MultiDataTrigger>
                                 <MultiDataTrigger>
                                     <MultiDataTrigger.Conditions>
                                         <Condition Binding="{Binding IsFirstRun}" Value="True"/>
@@ -165,85 +191,163 @@
         </Border>
 
         <!--Backends-->
-        <ItemsControl ItemsSource="{Binding Groups}">
-            <ItemsControl.ItemTemplate>
-                <DataTemplate DataType="{x:Type Common:EnvironmentSetupGroup}">
-                    <Border Style="{StaticResource WizardSection}">
-                        <DockPanel>
+        <TabControl Margin="0,8,0,0" SelectedIndex="{Binding SelectedTab}">
+            <TabControl.Style>
+                <Style TargetType="{x:Type TabControl}" BasedOn="{StaticResource {x:Type TabControl}}">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Groups.Count}" Value="0">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TabControl.Style>
+            <TabControl.Template>
+                <ControlTemplate TargetType="{x:Type TabControl}">
+                    <DockPanel>
+                        <UniformGrid DockPanel.Dock="Top" IsItemsHost="True" Rows="1"/>
+                        <ContentPresenter x:Name="PART_SelectedContentHost" ContentSource="SelectedContent"/>
+                    </DockPanel>
+                </ControlTemplate>
+            </TabControl.Template>
 
-                            <!--Backend-->
-                            <StackPanel Style="{StaticResource WizardSectionHeader}">
-                                <TextBlock Text="{Binding Backend, Converter={StaticResource EnumShortNameConverter}}" FontWeight="SemiBold" FontSize="13"/>
-                                <TextBlock Text="{Binding Description}" FontSize="11" Opacity=".7" TextWrapping="Wrap" Visibility="{Binding Description, Converter={StaticResource NullOrEmptyVisibilityConverter}}"/>
-                            </StackPanel>
+            <!--Quick Install-->
+            <TabItem Style="{StaticResource SetupTab}">
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="3">
+                        <CommonControls:FontAwesome Icon="f0e7" IconStyle="SharpSolid" Color="{StaticResource AccentColour2}" Size="12"/>
+                        <TextBlock Text="{CommonControls:Localize QuickInstall}" FontSize="11" FontWeight="DemiBold" Opacity=".9" Margin="5,0,0,0"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <Border Style="{StaticResource WizardSection}">
+                    <StackPanel>
+                        <ItemsControl ItemsSource="{Binding Groups}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type Common:EnvironmentSetupGroup}">
+                                    <DockPanel Margin="0,5">
 
-                            <!--Devices-->
-                            <ItemsControl ItemsSource="{Binding Items}">
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate DataType="{x:Type Common:EnvironmentSetupItem}">
-                                        <DockPanel Margin="0,2">
-
-                                            <!--Status-->
-                                            <Grid DockPanel.Dock="Right" Width="90" Margin="10,0,0,0">
-                                                <StackPanel Style="{StaticResource SetupStatusPanel}" Visibility="{Binding Status, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Installing}">
-                                                    <CommonControls:FontAwesome Icon="f110" Size="12" Color="{StaticResource InfoColour}" IsSpinner="True" Margin="0,0,5,0"/>
-                                                    <TextBlock Text="{CommonControls:Localize Installing}" FontSize="11"/>
-                                                </StackPanel>
-                                                <StackPanel Style="{StaticResource SetupStatusPanel}" Visibility="{Binding Status, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Installed}">
-                                                    <CommonControls:FontAwesome Icon="f00c" Size="12" Color="{StaticResource SuccessColour}" Margin="0,0,5,0"/>
-                                                    <TextBlock Text="{CommonControls:Localize Installed}" FontSize="11"/>
-                                                </StackPanel>
-                                                <StackPanel Style="{StaticResource SetupStatusPanel}" Visibility="{Binding Status, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Failed}">
-                                                    <CommonControls:FontAwesome Icon="f00d" Size="12" Color="{StaticResource DangerColour}" Margin="0,0,5,0"/>
-                                                    <TextBlock Text="{CommonControls:Localize Failed}" FontSize="11"/>
-                                                </StackPanel>
-                                            </Grid>
-
-                                            <Grid IsEnabled="{Binding IsExecuting, RelativeSource={RelativeSource AncestorType={x:Type local:AppSetupDialog}}, Converter={StaticResource InverseBoolConverter}}">
-                                                <DockPanel IsEnabled="{Binding IsComplete, RelativeSource={RelativeSource AncestorType={x:Type local:AppSetupDialog}}, Converter={StaticResource InverseBoolConverter}}">
-                                                    <StackPanel DockPanel.Dock="Left"  Width="100" VerticalAlignment="Center">
-                                                        <DockPanel>
-                                                            <CheckBox DockPanel.Dock="Left" Style="{StaticResource SwitchBox}"   IsChecked="{Binding IsSelected}" />
-                                                            <TextBlock Text="{Binding Vendor}" FontSize="15" FontWeight="SemiBold" Margin="2,-1,0,0"/>
-                                                        </DockPanel>
-                                                        <StackPanel Margin="1,2,0,0">
-                                                            <TextBlock Text="{CommonControls:Localize EnvironmentUpdateRequired}" FontSize="11" Foreground="{StaticResource WarningColour}" Visibility="{Binding IsUpdateRequired, Converter={StaticResource BooleanToHiddenConverter}}"/>
-                                                        </StackPanel>
+                                        <!--Devices-->
+                                        <ItemsControl DockPanel.Dock="Right" ItemsSource="{Binding Items}" VerticalAlignment="Center">
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <StackPanel Orientation="Horizontal"/>
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate DataType="{x:Type Common:EnvironmentSetupItem}">
+                                                    <StackPanel Orientation="Horizontal" Margin="16,0,0,0">
+                                                        <CommonControls:FontAwesome Icon="f110" IconStyle="SharpSolid" Size="12" Color="{StaticResource InfoColour}" IsSpinner="True" Margin="0,0,5,0" Visibility="{Binding Status, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Installing}"/>
+                                                        <CommonControls:FontAwesome Icon="f00c" IconStyle="SharpSolid" Size="12" Color="{StaticResource SuccessColour}" Margin="0,0,5,0" Visibility="{Binding Status, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Installed}"/>
+                                                        <CommonControls:FontAwesome Icon="f00d" IconStyle="SharpSolid" Size="12" Color="{StaticResource DangerColour}" Margin="0,0,5,0" Visibility="{Binding Status, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Failed}"/>
+                                                        <Border Style="{StaticResource TagBorder}">
+                                                            <TextBlock Text="{Binding Vendor}" Style="{StaticResource TagTextBlock}"/>
+                                                        </Border>
                                                     </StackPanel>
-                                                    <ItemsControl ItemsSource="{Binding Options}" VerticalAlignment="Center" Margin="10,0,0,0" IsEnabled="{Binding IsSelected}">
-                                                        <ItemsControl.ItemsPanel>
-                                                            <ItemsPanelTemplate>
-                                                                <UniformGrid Columns="{Binding EnvironmentColumns, RelativeSource={RelativeSource AncestorType={x:Type local:AppSetupDialog}}}"/>
-                                                            </ItemsPanelTemplate>
-                                                        </ItemsControl.ItemsPanel>
-                                                        <ItemsControl.ItemTemplate>
-                                                            <DataTemplate DataType="{x:Type Common:EnvironmentSetupOption}">
-                                                                <RadioButton IsChecked="{Binding IsSelected}" VerticalAlignment="Top" VerticalContentAlignment="Top" Margin="0,2,10,2">
-                                                                    <StackPanel Margin="2,0,0,0">
-                                                                        <StackPanel Orientation="Horizontal">
-                                                                            <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold"/>
-                                                                            <TextBlock Text="{CommonControls:Localize Installed}" Margin="6,0,0,0" FontSize="10" VerticalAlignment="Center" Foreground="{StaticResource SuccessColour}" Visibility="{Binding IsInstalled, Converter={StaticResource BooleanToVisibilityConverter}}"/>
-                                                                            <Grid Visibility="{Binding IsInstalled, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
-                                                                                <TextBlock Text="{Binding Environment.DownloadSizeText}" Margin="6,0,0,0" FontSize="10" VerticalAlignment="Center" Opacity=".6" Visibility="{Binding Environment.DownloadSizeText, Converter={StaticResource NullOrEmptyVisibilityConverter}}"/>
-                                                                            </Grid>
-                                                                        </StackPanel>
-                                                                        <TextBlock Text="{Binding Environment.Description}" Margin="0,1,0,0" FontSize="10" Opacity=".7" TextWrapping="Wrap" Visibility="{Binding Environment.Description, Converter={StaticResource NullOrEmptyVisibilityConverter}}"/>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+
+                                        <!--Backend-->
+                                        <TextBlock Text="{Binding Description}" FontSize="13" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="{Binding QuickDownloadSize}" FontSize="11" Opacity=".7" Margin="0,6,0,2"/>
+                    </StackPanel>
+                </Border>
+            </TabItem>
+
+            <!--Custom-->
+            <TabItem Style="{StaticResource SetupTab}">
+                <TabItem.Header>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="3">
+                        <CommonControls:FontAwesome Icon="f1de" IconStyle="SharpSolid" Color="{StaticResource AccentColour2}" Size="12"/>
+                        <TextBlock Text="{CommonControls:Localize CustomInstall}" FontSize="11" FontWeight="DemiBold" Opacity=".9" Margin="5,0,0,0"/>
+                    </StackPanel>
+                </TabItem.Header>
+                <ScrollViewer MaxHeight="450" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding Groups}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type Common:EnvironmentSetupGroup}">
+                                <Border Style="{StaticResource WizardSection}">
+                                    <DockPanel>
+
+                                        <!--Backend-->
+                                        <StackPanel Style="{StaticResource WizardSectionHeader}">
+                                            <TextBlock Text="{Binding Backend, Converter={StaticResource EnumShortNameConverter}}" FontWeight="SemiBold" FontSize="13"/>
+                                            <TextBlock Text="{Binding Description}" FontSize="11" Opacity=".7" TextWrapping="Wrap" Visibility="{Binding Description, Converter={StaticResource NullOrEmptyVisibilityConverter}}"/>
+                                        </StackPanel>
+
+                                        <!--Devices-->
+                                        <ItemsControl ItemsSource="{Binding Items}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate DataType="{x:Type Common:EnvironmentSetupItem}">
+                                                    <DockPanel Margin="0,2">
+
+                                                        <!--Status-->
+                                                        <Grid DockPanel.Dock="Right" Width="90" Margin="10,0,0,0">
+                                                            <StackPanel Style="{StaticResource SetupStatusPanel}" Visibility="{Binding Status, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Installing}">
+                                                                <CommonControls:FontAwesome Icon="f110" Size="12" Color="{StaticResource InfoColour}" IsSpinner="True" Margin="0,0,5,0"/>
+                                                                <TextBlock Text="{CommonControls:Localize Installing}" FontSize="11"/>
+                                                            </StackPanel>
+                                                            <StackPanel Style="{StaticResource SetupStatusPanel}" Visibility="{Binding Status, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Installed}">
+                                                                <CommonControls:FontAwesome Icon="f00c" Size="12" Color="{StaticResource SuccessColour}" Margin="0,0,5,0"/>
+                                                                <TextBlock Text="{CommonControls:Localize Installed}" FontSize="11"/>
+                                                            </StackPanel>
+                                                            <StackPanel Style="{StaticResource SetupStatusPanel}" Visibility="{Binding Status, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Failed}">
+                                                                <CommonControls:FontAwesome Icon="f00d" Size="12" Color="{StaticResource DangerColour}" Margin="0,0,5,0"/>
+                                                                <TextBlock Text="{CommonControls:Localize Failed}" FontSize="11"/>
+                                                            </StackPanel>
+                                                        </Grid>
+
+                                                        <Grid IsEnabled="{Binding IsExecuting, RelativeSource={RelativeSource AncestorType={x:Type local:AppSetupDialog}}, Converter={StaticResource InverseBoolConverter}}">
+                                                            <DockPanel IsEnabled="{Binding IsComplete, RelativeSource={RelativeSource AncestorType={x:Type local:AppSetupDialog}}, Converter={StaticResource InverseBoolConverter}}">
+                                                                <StackPanel DockPanel.Dock="Left"  Width="100" VerticalAlignment="Center">
+                                                                    <DockPanel>
+                                                                        <CheckBox DockPanel.Dock="Left" Style="{StaticResource SwitchBox}"   IsChecked="{Binding IsSelected}" />
+                                                                        <TextBlock Text="{Binding Vendor}" FontSize="15" FontWeight="SemiBold" Margin="2,-1,0,0"/>
+                                                                    </DockPanel>
+                                                                    <StackPanel Margin="1,2,0,0">
+                                                                        <TextBlock Text="{CommonControls:Localize EnvironmentUpdateRequired}" FontSize="11" Foreground="{StaticResource WarningColour}" Visibility="{Binding IsUpdateRequired, Converter={StaticResource BooleanToHiddenConverter}}"/>
                                                                     </StackPanel>
-                                                                </RadioButton>
-                                                            </DataTemplate>
-                                                        </ItemsControl.ItemTemplate>
-                                                    </ItemsControl>
-                                                </DockPanel>
-                                            </Grid>
-                                        </DockPanel>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-                        </DockPanel>
-                    </Border>
-                </DataTemplate>
-            </ItemsControl.ItemTemplate>
-        </ItemsControl>
+                                                                </StackPanel>
+                                                                <ItemsControl ItemsSource="{Binding Options}" VerticalAlignment="Center" Margin="10,0,0,0" IsEnabled="{Binding IsSelected}">
+                                                                    <ItemsControl.ItemsPanel>
+                                                                        <ItemsPanelTemplate>
+                                                                            <UniformGrid Columns="{Binding EnvironmentColumns, RelativeSource={RelativeSource AncestorType={x:Type local:AppSetupDialog}}}"/>
+                                                                        </ItemsPanelTemplate>
+                                                                    </ItemsControl.ItemsPanel>
+                                                                    <ItemsControl.ItemTemplate>
+                                                                        <DataTemplate DataType="{x:Type Common:EnvironmentSetupOption}">
+                                                                            <RadioButton IsChecked="{Binding IsSelected}" VerticalAlignment="Top" VerticalContentAlignment="Top" Margin="0,2,10,2">
+                                                                                <StackPanel Margin="2,0,0,0">
+                                                                                    <StackPanel Orientation="Horizontal">
+                                                                                        <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold"/>
+                                                                                        <TextBlock Text="{CommonControls:Localize Installed}" Margin="6,0,0,0" FontSize="10" VerticalAlignment="Center" Foreground="{StaticResource SuccessColour}" Visibility="{Binding IsInstalled, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                                                                                        <Grid Visibility="{Binding IsInstalled, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
+                                                                                            <TextBlock Text="{Binding Environment.DownloadSizeText}" Margin="6,0,0,0" FontSize="10" VerticalAlignment="Center" Opacity=".6" Visibility="{Binding Environment.DownloadSizeText, Converter={StaticResource NullOrEmptyVisibilityConverter}}"/>
+                                                                                        </Grid>
+                                                                                    </StackPanel>
+                                                                                    <TextBlock Text="{Binding Environment.Description}" Margin="0,1,0,0" FontSize="10" Opacity=".7" TextWrapping="Wrap" Visibility="{Binding Environment.Description, Converter={StaticResource NullOrEmptyVisibilityConverter}}"/>
+                                                                                </StackPanel>
+                                                                            </RadioButton>
+                                                                        </DataTemplate>
+                                                                    </ItemsControl.ItemTemplate>
+                                                                </ItemsControl>
+                                                            </DockPanel>
+                                                        </Grid>
+                                                    </DockPanel>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </DockPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
 
     </DockPanel>
 </CommonControls:DialogControl>

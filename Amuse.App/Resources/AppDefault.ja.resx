@@ -2909,4 +2909,19 @@ npx で起動するサーバーには Node.js が、uvx で起動するサーバ
   <data name="AspectRatio" xml:space="preserve">
     <value>縦横比</value>
   </data>
+  <data name="QuickInstall" xml:space="preserve">
+    <value>クイックインストール</value>
+  </data>
+  <data name="CustomInstall" xml:space="preserve">
+    <value>カスタム</value>
+  </data>
+  <data name="QuickInstallDownloadSize" xml:space="preserve">
+    <value>合計ダウンロード: 約 {0}</value>
+  </data>
+  <data name="QuickInstallSubMessage" xml:space="preserve">
+    <value>以下の機能をインストールまたは更新する必要があります。「インストール」をクリックするとお使いのPCに推奨される構成でセットアップします。自分で選ぶ場合は「カスタム」を開いてください。</value>
+  </data>
+  <data name="FirstRunQuickInstallSubMessage" xml:space="preserve">
+    <value>初回設定を選択し、「インストール」をクリックするとお使いのPCに推奨される構成でセットアップします。自分で選ぶ場合は「カスタム」を開いてください。</value>
+  </data>
 </root>

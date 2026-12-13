@@ -33584,7 +33584,8 @@
     {
       "Id": 874,
       "Backend": "FastFlowLM",
-      "Name": "Confucius4 R2T2 (NPU)",
+      "Name": "Confucius4 R2T2",
+      "Tags": [ "NPU" ],
       "Template": "FastFlowLM",
       "Pipeline": "ConfuciusPipeline",
       "ModelType": "Base",
@@ -33632,7 +33633,8 @@
     {
       "Id": 873,
       "Backend": "FastFlowLM",
-      "Name": "Whisper V3 Turbo (NPU)",
+      "Name": "Whisper V3 Turbo",
+      "Tags": [ "NPU" ],
       "Template": "FastFlowLM",
       "Pipeline": "WhisperPipeline",
       "ModelType": "Base",
@@ -46216,7 +46218,8 @@
     {
       "Id": 885,
       "Backend": "FastFlowLM",
-      "Name": "Inkling 2 Mini - 26B A3B (NPU)",
+      "Name": "Inkling 2 Mini - 26B A3B",
+      "Tags": [ "NPU" ],
       "Template": "Inkling2_IT",
       "Pipeline": "Inkling2Pipeline",
       "ModelType": "Vision",
@@ -46271,7 +46274,8 @@
     {
       "Id": 887,
       "Backend": "FastFlowLM",
-      "Name": "Qwen 3.0 - 4B VL (NPU)",
+      "Name": "Qwen 3.0 - 4B VL",
+      "Tags": [ "NPU" ],
       "Template": "Qwen30_VL",
       "Pipeline": "Qwen3Pipeline",
       "ModelType": "Vision",
@@ -46325,7 +46329,8 @@
     {
       "Id": 888,
       "Backend": "FastFlowLM",
-      "Name": "Gemma 4 - E2B (NPU)",
+      "Name": "Gemma 4 - E2B",
+      "Tags": [ "NPU" ],
       "Template": "Gemma4_IT",
       "Pipeline": "Gemma4Pipeline",
       "ModelType": "Multi",
@@ -46384,7 +46389,8 @@
     {
       "Id": 889,
       "Backend": "FastFlowLM",
-      "Name": "Gemma 4 - E4B (NPU)",
+      "Name": "Gemma 4 - E4B",
+      "Tags": [ "NPU" ],
       "Template": "Gemma4_IT",
       "Pipeline": "Gemma4Pipeline",
       "ModelType": "Multi",
@@ -46443,7 +46449,8 @@
     {
       "Id": 890,
       "Backend": "FastFlowLM",
-      "Name": "Gemma 4 - 12B (NPU)",
+      "Name": "Gemma 4 - 12B",
+      "Tags": [ "NPU" ],
       "Template": "Gemma4_IT",
       "Pipeline": "Gemma4Pipeline",
       "ModelType": "Multi",
@@ -46501,7 +46508,8 @@
     {
       "Id": 891,
       "Backend": "FastFlowLM",
-      "Name": "Nemotron 3.5 Bolt - E4B (NPU)",
+      "Name": "Nemotron 3.5 Bolt - E4B",
+      "Tags": [ "NPU" ],
       "Template": "Nemotron35_IT",
       "Pipeline": "Nemotron3Pipeline",
       "ModelType": "Multi",
@@ -46560,7 +46568,8 @@
     {
       "Id": 894,
       "Backend": "FastFlowLM",
-      "Name": "Qwen 3.5 - 4B (NPU)",
+      "Name": "Qwen 3.5 - 4B",
+      "Tags": [ "NPU" ],
       "Template": "Qwen35_IT",
       "Pipeline": "Qwen3Pipeline",
       "ModelType": "Vision",
@@ -46615,7 +46624,8 @@
     {
       "Id": 895,
       "Backend": "FastFlowLM",
-      "Name": "Qwen 3.5 - 9B (NPU)",
+      "Name": "Qwen 3.5 - 9B",
+      "Tags": [ "NPU" ],
       "Template": "Qwen35_IT",
       "Pipeline": "Qwen3Pipeline",
       "ModelType": "Vision",
@@ -46670,7 +46680,8 @@
     {
       "Id": 900,
       "Backend": "FastFlowLM",
-      "Name": "Qwen 3.6 - 35B A3B (NPU)",
+      "Name": "Qwen 3.6 - 35B A3B",
+      "Tags": [ "NPU" ],
       "Template": "Qwen36_IT",
       "Pipeline": "Qwen3Pipeline",
       "ModelType": "Vision",
@@ -46725,7 +46736,8 @@
     {
       "Id": 901,
       "Backend": "FastFlowLM",
-      "Name": "Qwen 3.8 - 27B (NPU)",
+      "Name": "Qwen 3.8 - 27B",
+      "Tags": [ "NPU" ],
       "Template": "Qwen38_IT",
       "Pipeline": "Qwen3Pipeline",
       "ModelType": "Vision",
@@ -46780,7 +46792,8 @@
     {
       "Id": 902,
       "Backend": "FastFlowLM",
-      "Name": "Qwen 4 - 35B A3B (NPU)",
+      "Name": "Qwen 4 - 35B A3B",
+      "Tags": [ "NPU" ],
       "Template": "Qwen4_IT",
       "Pipeline": "Qwen4Pipeline",
       "ModelType": "Vision",
@@ -46836,7 +46849,8 @@
     {
       "Id": 903,
       "Backend": "FastFlowLM",
-      "Name": "Qwen 4 - 35B A3B Low Memory (NPU)",
+      "Name": "Qwen 4 - 35B A3B Low Memory",
+      "Tags": [ "NPU" ],
       "Template": "Qwen4_IT",
       "Pipeline": "Qwen4Pipeline",
       "ModelType": "Vision",
@@ -46892,7 +46906,8 @@
     {
       "Id": 922,
       "Backend": "FastFlowLM",
-      "Name": "Qwen 3.0 - 4B (NPU)",
+      "Name": "Qwen 3.0 - 4B",
+      "Tags": [ "NPU" ],
       "Template": "Qwen30_IT",
       "Pipeline": "Qwen3Pipeline",
       "ModelType": "Base",
@@ -46944,7 +46959,8 @@
     {
       "Id": 923,
       "Backend": "FastFlowLM",
-      "Name": "Qwen 3.0 - 8B (NPU)",
+      "Name": "Qwen 3.0 - 8B",
+      "Tags": [ "NPU" ],
       "Template": "Qwen30_IT",
       "Pipeline": "Qwen3Pipeline",
       "ModelType": "Base",
@@ -46996,7 +47012,8 @@
     {
       "Id": 924,
       "Backend": "FastFlowLM",
-      "Name": "Qwen 3.0 - 4B Thinking 2507 (NPU)",
+      "Name": "Qwen 3.0 - 4B Thinking 2507",
+      "Tags": [ "NPU" ],
       "Template": "Qwen30_IT",
       "Pipeline": "Qwen3Pipeline",
       "ModelType": "Base",
@@ -47048,7 +47065,8 @@
     {
       "Id": 925,
       "Backend": "FastFlowLM",
-      "Name": "Qwen 3.0 - 4B Instruct 2507 (NPU)",
+      "Name": "Qwen 3.0 - 4B Instruct 2507",
+      "Tags": [ "NPU" ],
       "Template": "Qwen30_IT",
       "Pipeline": "Qwen3Pipeline",
       "ModelType": "Base",
@@ -47100,7 +47118,8 @@
     {
       "Id": 926,
       "Backend": "FastFlowLM",
-      "Name": "GPT-OSS - 20B (NPU)",
+      "Name": "GPT-OSS - 20B",
+      "Tags": [ "NPU" ],
       "Template": "GptOss_IT",
       "Pipeline": "GptOssPipeline",
       "ModelType": "Base",
@@ -47152,7 +47171,8 @@
     {
       "Id": 927,
       "Backend": "FastFlowLM",
-      "Name": "GPT-OSS Safeguard - 20B (NPU)",
+      "Name": "GPT-OSS Safeguard - 20B",
+      "Tags": [ "NPU" ],
       "Template": "GptOss_IT",
       "Pipeline": "GptOssPipeline",
       "ModelType": "Base",

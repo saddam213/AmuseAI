@@ -14,6 +14,7 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Windows;
 using TensorStack.WPF;
 using TensorStack.WPF.Controls;
 using TensorStack.WPF.Services;
@@ -33,6 +34,8 @@ namespace Amuse.App.Dialogs
         private bool _isComplete;
         private bool _isDontAskAgain;
         private bool _isManage;
+        private int _selectedTab;
+        private bool _isTabChanged;
         private string _downloadPercent;
         private string _downloadSize;
         private string _downloadSpeed;
@@ -124,6 +127,18 @@ namespace Amuse.App.Dialogs
             set { SetProperty(ref _isManage, value); }
         }
 
+        public int SelectedTab
+        {
+            get { return _selectedTab; }
+            set
+            {
+                _isTabChanged = SetProperty(ref _selectedTab, value) && IsLoaded;
+                NotifyPropertyChanged(nameof(IsQuickInstall));
+                NotifyPropertyChanged(nameof(IsSaveOnly));
+                InstallCommand.RaiseCanExecuteChanged();
+            }
+        }
+
         public int EnvironmentColumns
         {
             get { return _environmentColumns; }
@@ -144,6 +159,12 @@ namespace Amuse.App.Dialogs
 
 
         /// <summary>
+        /// Gets a value indicating whether the quick install tab is selected, the custom tab is the only one when managing environments.
+        /// </summary>
+        public bool IsQuickInstall => SelectedTab == 0;
+
+
+        /// <summary>
         /// Gets a value indicating whether any backend has no installed environment on startup, the don't ask again option only applies to these.
         /// </summary>
         public bool HasMissingEnvironments => !IsManage && Items.Any(x => !x.IsUpdateRequired);
@@ -152,7 +173,30 @@ namespace Amuse.App.Dialogs
         /// <summary>
         /// Gets a value indicating whether the first run has no environment selected, so there are only the first time settings to save.
         /// </summary>
-        public bool IsSaveOnly => IsFirstRun && !Items.Any(x => x.IsSelected);
+        public bool IsSaveOnly => IsFirstRun && !HasSelection;
+
+
+        /// <summary>
+        /// Gets a value indicating whether there is anything to install, a quick install always installs every item.
+        /// </summary>
+        public bool HasSelection => IsQuickInstall ? Items.Count > 0 : Items.Any(x => x.IsSelected);
+
+
+        /// <summary>
+        /// Gets the approximate download size of a quick install, environments that share a folder are downloaded once.
+        /// </summary>
+        public string QuickDownloadSize
+        {
+            get
+            {
+                var downloadSize = Items
+                    .Where(x => x.IsUpdateRequired || !_environmentService.Exists(x.RecommendedEnvironment))
+                    .Select(x => x.RecommendedEnvironment)
+                    .DistinctBy(x => $"{x.Backend}/{x.Environment}")
+                    .Sum(x => x.DownloadSize);
+                return string.Format(AppDefault.QuickInstallDownloadSize, downloadSize < 1 ? $"{downloadSize * 1024:N0} MB" : $"{downloadSize:0.0} GB");
+            }
+        }
 
 
         /// <summary>
@@ -176,6 +220,7 @@ namespace Amuse.App.Dialogs
         public override Task<bool> ShowDialogAsync()
         {
             IsManage = true;
+            SelectedTab = 1;
             LoadItems(_environmentService.GetSetupEnvironments(true, true));
             return base.ShowDialogAsync();
         }
@@ -200,6 +245,7 @@ namespace Amuse.App.Dialogs
             EnvironmentColumns = items.Select(x => x.Environments.Count).DefaultIfEmpty(1).Max();
             NotifyPropertyChanged(nameof(HasMissingEnvironments));
             NotifyPropertyChanged(nameof(IsSaveOnly));
+            NotifyPropertyChanged(nameof(QuickDownloadSize));
         }
 
 
@@ -210,6 +256,12 @@ namespace Amuse.App.Dialogs
         {
             if (!await SaveFirstRunAsync())
                 return;
+
+            if (IsQuickInstall)
+            {
+                foreach (var item in Items)
+                    item.SelectRecommended();
+            }
 
             IsExecuting = true;
             var selectedItems = Items.Where(x => x.IsSelected).ToList();
@@ -428,7 +480,7 @@ namespace Amuse.App.Dialogs
         /// </summary>
         private bool CanInstall()
         {
-            return !IsExecuting && !IsComplete && (IsSaveOnly || Items.Any(x => x.IsSelected));
+            return !IsExecuting && !IsComplete && (IsSaveOnly || HasSelection);
         }
 
 
@@ -453,6 +505,22 @@ namespace Amuse.App.Dialogs
         {
             await _cancellation.CancelAsync();
             await base.CloseAsync();
+        }
+
+
+        /// <summary>
+        /// Keeps the dialog centered when changing tab changes its height.
+        /// </summary>
+        /// <param name="sizeInfo">The size change.</param>
+        protected override void OnRenderSizeChanged(SizeChangedInfo sizeInfo)
+        {
+            if (_isTabChanged)
+            {
+                _isTabChanged = false;
+                Top -= (sizeInfo.NewSize.Height - sizeInfo.PreviousSize.Height) / 2;
+            }
+
+            base.OnRenderSizeChanged(sizeInfo);
         }
 
 

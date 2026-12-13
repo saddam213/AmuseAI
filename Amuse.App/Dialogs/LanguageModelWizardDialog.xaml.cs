@@ -338,7 +338,7 @@ namespace Amuse.App.Dialogs
 
             if (string.IsNullOrWhiteSpace(_selectedName))
                 yield return AppErrors.ValidationModelNameEmpty;
-            if (Settings.LanguageModels.Any(x => x.Name.Equals(_selectedName, StringComparison.OrdinalIgnoreCase)))
+            if (Settings.LanguageModels.Any(x => x.Backend == _backend && x.Name.Equals(_selectedName, StringComparison.OrdinalIgnoreCase)))
                 yield return string.Format(AppErrors.ValidationModelNameExists, _selectedName);
 
             if (_selectedSource == ModelSourceType.LocalFile || _selectedSource == ModelSourceType.LocalFileVision)

@@ -110,6 +110,34 @@
                 <CommonControls:HyperlinkControl Grid.Row="1" Grid.Column="1" Link="{Binding SourceLink}" Label="{Binding SourceLink}" Foreground="DeepSkyBlue" Opacity=".9" ToolTip="{Binding SourceLink}" ToolTipService.InitialShowDelay="200" Visibility="{Binding SourceLink, Converter={StaticResource NullVisibilityConverter}}" />
             </Grid>
         </DataTemplate>
+
+        <!--ModelName, a single line when the model has tags-->
+        <Style x:Key="ModelNameTextBlock" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
+            <Setter Property="Text" Value="{Binding Name}"/>
+            <Setter Property="ToolTip" Value="{Binding Name}"/>
+            <Setter Property="ToolTipService.InitialShowDelay" Value="200"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="DemiBold"/>
+            <Setter Property="Margin" Value="4,0,0,10"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Tags}" Value="{x:Null}">
+                    <Setter Property="ToolTip" Value="{x:Null}"/>
+                    <Setter Property="TextWrapping" Value="Wrap"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!--Tags-->
+        <DataTemplate x:Key="TagTemplate">
+            <Border Background="{StaticResource AccentColour1}" CornerRadius="2" Margin="0,0,4,0">
+                <TextBlock Style="{StaticResource TagTextBlock}" Foreground="White" Opacity=".9" Text="{Binding ., Mode=OneWay}"/>
+            </Border>
+        </DataTemplate>
+
+        <ItemsPanelTemplate x:Key="TagPanel">
+            <StackPanel Orientation="Horizontal"/>
+        </ItemsPanelTemplate>
     </Views:ViewBase.Resources>
     <Grid DataContext="{Binding RelativeSource={RelativeSource AncestorType={x:Type local:ModelsView}}}" >
         <Grid.ColumnDefinitions>
@@ -233,10 +261,11 @@
                                                 </Grid>
                                             </Grid>
                                         </Grid>
-                                        <TextBlock DockPanel.Dock="Bottom" Text="{Binding Name}" FontSize="13" FontWeight="DemiBold" TextWrapping="Wrap" Margin="4,0,0,10"/>
-                                        <StackPanel Margin="4,6,0,0" Opacity=".7">
-                                            <TextBlock Text="{Binding Pipeline, Converter={StaticResource EnumShortNameConverter}}"/>
-                                            <TextBlock Text="{Binding Backend}" Margin="0,-2,0,0"/>
+                                        <TextBlock DockPanel.Dock="Bottom" Style="{StaticResource ModelNameTextBlock}"/>
+                                        <StackPanel Margin="4,6,0,0">
+                                            <TextBlock Text="{Binding Pipeline, Converter={StaticResource EnumShortNameConverter}}" Opacity=".7"/>
+                                            <TextBlock Text="{Binding Backend}" Margin="0,-2,0,0" Opacity=".7"/>
+                                            <ItemsControl ItemsSource="{Binding Tags}" ItemTemplate="{StaticResource TagTemplate}" ItemsPanel="{StaticResource TagPanel}" Margin="0,2,0,0" Focusable="False"/>
                                         </StackPanel>
                                     </DockPanel>
                                     <CommonControls:FontAwesome Style="{StaticResource StatusIcon}" Tag="{Binding Status}" Icon="f0ed" IconStyle="Solid" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,8,8,0" />
@@ -256,10 +285,11 @@
                                                 </Grid>
                                             </Grid>
                                         </Grid>
-                                        <TextBlock DockPanel.Dock="Bottom" Text="{Binding Name}" FontSize="13" FontWeight="DemiBold" TextWrapping="Wrap" Margin="4,0,0,10"/>
-                                        <StackPanel Margin="4,6,0,0" Opacity=".7">
-                                            <TextBlock Text="{Binding Pipeline, Converter={StaticResource EnumShortNameConverter}}"/>
-                                            <TextBlock Text="{Binding Backend}" Margin="0,-2,0,0"/>
+                                        <TextBlock DockPanel.Dock="Bottom" Style="{StaticResource ModelNameTextBlock}"/>
+                                        <StackPanel Margin="4,6,0,0">
+                                            <TextBlock Text="{Binding Pipeline, Converter={StaticResource EnumShortNameConverter}}" Opacity=".7"/>
+                                            <TextBlock Text="{Binding Backend}" Margin="0,-2,0,0" Opacity=".7"/>
+                                            <ItemsControl ItemsSource="{Binding Tags}" ItemTemplate="{StaticResource TagTemplate}" ItemsPanel="{StaticResource TagPanel}" Margin="0,2,0,0" Focusable="False"/>
                                         </StackPanel>
                                     </DockPanel>
                                     <CommonControls:FontAwesome Style="{StaticResource StatusIcon}" Tag="{Binding Status}" Icon="f0ed" IconStyle="Solid" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,8,8,0" />
@@ -276,10 +306,11 @@
                                                 <CommonControls:FontAwesome Icon="f1e0" IconStyle="SharpLight" Size="70" Color="{StaticResource DefaultForeground}" Opacity=".2" />
                                             </Grid>
                                         </Grid>
-                                        <TextBlock DockPanel.Dock="Bottom" Text="{Binding Name}" FontSize="13" FontWeight="DemiBold" TextWrapping="Wrap" Margin="4,0,0,10"/>
-                                        <StackPanel Margin="4,6,0,0" Opacity=".7">
-                                            <TextBlock Text="{Binding Pipeline, Converter={StaticResource EnumShortNameConverter}}"/>
-                                            <TextBlock Text="{CommonControls:Localize LoraAdapter}" Margin="0,-2,0,0"/>
+                                        <TextBlock DockPanel.Dock="Bottom" Style="{StaticResource ModelNameTextBlock}"/>
+                                        <StackPanel Margin="4,6,0,0">
+                                            <TextBlock Text="{Binding Pipeline, Converter={StaticResource EnumShortNameConverter}}" Opacity=".7"/>
+                                            <TextBlock Text="{CommonControls:Localize LoraAdapter}" Margin="0,-2,0,0" Opacity=".7"/>
+                                            <ItemsControl ItemsSource="{Binding Tags}" ItemTemplate="{StaticResource TagTemplate}" ItemsPanel="{StaticResource TagPanel}" Margin="0,2,0,0" Focusable="False"/>
                                         </StackPanel>
                                     </DockPanel>
                                     <CommonControls:FontAwesome Style="{StaticResource StatusIcon}" Tag="{Binding Status}" Icon="f0ed" IconStyle="Solid" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,8,8,0" />
@@ -296,10 +327,11 @@
                                                 <CommonControls:FontAwesome Icon="f78a" IconStyle="SharpLight" Size="60" Color="{StaticResource DefaultForeground}" Opacity=".2" />
                                             </Grid>
                                         </Grid>
-                                        <TextBlock DockPanel.Dock="Bottom" Text="{Binding Name}" FontSize="13" FontWeight="DemiBold" TextWrapping="Wrap" Margin="4,0,0,10" />
-                                        <StackPanel Margin="4,6,0,0" Opacity=".7">
-                                            <TextBlock Text="{Binding Pipeline, Converter={StaticResource EnumShortNameConverter}}"/>
-                                            <TextBlock Text="{CommonControls:Localize ControlNet}" Margin="0,-2,0,0"/>
+                                        <TextBlock DockPanel.Dock="Bottom" Style="{StaticResource ModelNameTextBlock}"/>
+                                        <StackPanel Margin="4,6,0,0">
+                                            <TextBlock Text="{Binding Pipeline, Converter={StaticResource EnumShortNameConverter}}" Opacity=".7"/>
+                                            <TextBlock Text="{CommonControls:Localize ControlNet}" Margin="0,-2,0,0" Opacity=".7"/>
+                                            <ItemsControl ItemsSource="{Binding Tags}" ItemTemplate="{StaticResource TagTemplate}" ItemsPanel="{StaticResource TagPanel}" Margin="0,2,0,0" Focusable="False"/>
                                         </StackPanel>
                                     </DockPanel>
                                     <CommonControls:FontAwesome Style="{StaticResource StatusIcon}" Tag="{Binding Status}" Icon="f0ed" IconStyle="Solid" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,8,8,0" />
@@ -316,10 +348,11 @@
                                                 <CommonControls:FontAwesome Icon="f424" IconStyle="SharpLight" Size="68" Color="{StaticResource DefaultForeground}" Opacity=".2" />
                                             </Grid>
                                         </Grid>
-                                        <TextBlock DockPanel.Dock="Bottom" Text="{Binding Name}" FontSize="13" FontWeight="DemiBold" TextWrapping="Wrap" Margin="4,0,0,10"/>
-                                        <StackPanel Margin="4,6,0,0" Opacity=".7">
-                                            <TextBlock Text="{Binding Pipeline, Converter={StaticResource EnumShortNameConverter}}"/>
-                                            <TextBlock Text="{Binding Backend}" Margin="0,-2,0,0"/>
+                                        <TextBlock DockPanel.Dock="Bottom" Style="{StaticResource ModelNameTextBlock}"/>
+                                        <StackPanel Margin="4,6,0,0">
+                                            <TextBlock Text="{Binding Pipeline, Converter={StaticResource EnumShortNameConverter}}" Opacity=".7"/>
+                                            <TextBlock Text="{Binding Backend}" Margin="0,-2,0,0" Opacity=".7"/>
+                                            <ItemsControl ItemsSource="{Binding Tags}" ItemTemplate="{StaticResource TagTemplate}" ItemsPanel="{StaticResource TagPanel}" Margin="0,2,0,0" Focusable="False"/>
                                         </StackPanel>
                                     </DockPanel>
                                     <CommonControls:FontAwesome Style="{StaticResource StatusIcon}" Tag="{Binding Status}" Icon="f0ed" IconStyle="Solid" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,8,8,0" />
@@ -336,10 +369,11 @@
                                                 <CommonControls:FontAwesome Icon="f302" IconStyle="SharpLight" Size="68" Color="{StaticResource DefaultForeground}" Opacity=".2" />
                                             </Grid>
                                         </Grid>
-                                        <TextBlock DockPanel.Dock="Bottom" Text="{Binding Name}" FontSize="13" FontWeight="DemiBold" TextWrapping="Wrap" Margin="4,0,0,10"/>
-                                        <StackPanel Margin="4,6,0,0" Opacity=".7">
-                                            <TextBlock Text="{Binding Pipeline, Converter={StaticResource EnumShortNameConverter}}"/>
-                                            <TextBlock Text="{Binding Backend}" Margin="0,-2,0,0"/>
+                                        <TextBlock DockPanel.Dock="Bottom" Style="{StaticResource ModelNameTextBlock}"/>
+                                        <StackPanel Margin="4,6,0,0">
+                                            <TextBlock Text="{Binding Pipeline, Converter={StaticResource EnumShortNameConverter}}" Opacity=".7"/>
+                                            <TextBlock Text="{Binding Backend}" Margin="0,-2,0,0" Opacity=".7"/>
+                                            <ItemsControl ItemsSource="{Binding Tags}" ItemTemplate="{StaticResource TagTemplate}" ItemsPanel="{StaticResource TagPanel}" Margin="0,2,0,0" Focusable="False"/>
                                         </StackPanel>
                                     </DockPanel>
                                     <CommonControls:FontAwesome Style="{StaticResource StatusIcon}" Tag="{Binding Status}" Icon="f0ed" IconStyle="Solid" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,8,8,0" />
@@ -356,10 +390,11 @@
                                                 <CommonControls:FontAwesome Icon="e479" IconStyle="SharpLight" Size="78" Color="{StaticResource DefaultForeground}" Opacity=".2" />
                                             </Grid>
                                         </Grid>
-                                        <TextBlock DockPanel.Dock="Bottom" Text="{Binding Name}" FontSize="13" FontWeight="DemiBold" TextWrapping="Wrap" Margin="4,0,0,10"/>
-                                        <StackPanel Margin="4,6,0,0" Opacity=".7">
-                                            <TextBlock Text="{Binding Checkpoint.Folder}"/>
-                                            <TextBlock Text="{CommonControls:Localize Component}" Margin="0,-2,0,0"/>
+                                        <TextBlock DockPanel.Dock="Bottom" Style="{StaticResource ModelNameTextBlock}"/>
+                                        <StackPanel Margin="4,6,0,0">
+                                            <TextBlock Text="{Binding Checkpoint.Folder}" Opacity=".7"/>
+                                            <TextBlock Text="{CommonControls:Localize Component}" Margin="0,-2,0,0" Opacity=".7"/>
+                                            <ItemsControl ItemsSource="{Binding Tags}" ItemTemplate="{StaticResource TagTemplate}" ItemsPanel="{StaticResource TagPanel}" Margin="0,2,0,0" Focusable="False"/>
                                         </StackPanel>
                                     </DockPanel>
                                     <CommonControls:FontAwesome Style="{StaticResource StatusIcon}" Tag="{Binding Status}" Icon="f0ed" IconStyle="Solid" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,8,8,0" />

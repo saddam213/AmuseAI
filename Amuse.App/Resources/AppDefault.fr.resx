@@ -2909,4 +2909,19 @@ Chargé : {1}
   <data name="AspectRatio" xml:space="preserve">
     <value>Format</value>
   </data>
+  <data name="QuickInstall" xml:space="preserve">
+    <value>Installation rapide</value>
+  </data>
+  <data name="CustomInstall" xml:space="preserve">
+    <value>Personnalisée</value>
+  </data>
+  <data name="QuickInstallDownloadSize" xml:space="preserve">
+    <value>Téléchargement total : environ {0}</value>
+  </data>
+  <data name="QuickInstallSubMessage" xml:space="preserve">
+    <value>Amuse doit installer ou mettre à jour les fonctionnalités ci-dessous. Cliquez sur Installer pour utiliser la configuration recommandée pour votre PC, ou ouvrez Personnalisée pour choisir vous-même.</value>
+  </data>
+  <data name="FirstRunQuickInstallSubMessage" xml:space="preserve">
+    <value>Choisissez vos paramètres initiaux, puis cliquez sur Installer pour utiliser la configuration recommandée pour votre PC, ou ouvrez Personnalisée pour choisir vous-même.</value>
+  </data>
 </root>

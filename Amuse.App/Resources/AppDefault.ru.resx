@@ -2909,4 +2909,19 @@
   <data name="AspectRatio" xml:space="preserve">
     <value>Соотношение сторон</value>
   </data>
+  <data name="QuickInstall" xml:space="preserve">
+    <value>Быстрая установка</value>
+  </data>
+  <data name="CustomInstall" xml:space="preserve">
+    <value>Выборочная</value>
+  </data>
+  <data name="QuickInstallDownloadSize" xml:space="preserve">
+    <value>Общий объём загрузки: около {0}</value>
+  </data>
+  <data name="QuickInstallSubMessage" xml:space="preserve">
+    <value>Amuse нужно установить или обновить перечисленные ниже функции. Нажмите «Установить», чтобы использовать рекомендуемую конфигурацию для вашего ПК, или откройте «Выборочная», чтобы выбрать самостоятельно.</value>
+  </data>
+  <data name="FirstRunQuickInstallSubMessage" xml:space="preserve">
+    <value>Выберите начальные настройки и нажмите «Установить», чтобы использовать рекомендуемую конфигурацию для вашего ПК, или откройте «Выборочная», чтобы выбрать самостоятельно.</value>
+  </data>
 </root>

@@ -2909,4 +2909,19 @@ Carregado: {1}
   <data name="AspectRatio" xml:space="preserve">
     <value>Proporção</value>
   </data>
+  <data name="QuickInstall" xml:space="preserve">
+    <value>Instalação rápida</value>
+  </data>
+  <data name="CustomInstall" xml:space="preserve">
+    <value>Personalizada</value>
+  </data>
+  <data name="QuickInstallDownloadSize" xml:space="preserve">
+    <value>Download total: cerca de {0}</value>
+  </data>
+  <data name="QuickInstallSubMessage" xml:space="preserve">
+    <value>O Amuse precisa instalar ou atualizar os recursos abaixo. Clique em Instalar para usar a configuração recomendada para o seu PC ou abra Personalizada para escolher por conta própria.</value>
+  </data>
+  <data name="FirstRunQuickInstallSubMessage" xml:space="preserve">
+    <value>Escolha as configurações iniciais e clique em Instalar para usar a configuração recomendada para o seu PC ou abra Personalizada para escolher por conta própria.</value>
+  </data>
 </root>

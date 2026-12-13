@@ -15,6 +15,7 @@ namespace Amuse.App.Common
         private List<TCheckpoint> _checkpoints = [];
         private ModelStatusType _status;
         private DataType? _currentCheckpointType;
+        private string[] _tags;
         private ModelMetadata _metadata;
 
         public List<TCheckpoint> Checkpoints
@@ -60,6 +61,13 @@ namespace Amuse.App.Common
                 SetProperty(ref _currentCheckpointType, value);
                 NotifyCheckpointChanged();
             }
+        }
+
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string[] Tags
+        {
+            get { return _tags; }
+            set { SetProperty(ref _tags, value); }
         }
 
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]

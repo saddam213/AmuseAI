@@ -1,4 +1,5 @@
-﻿using System.Text.Json.Serialization;
+﻿using System.Linq;
+using System.Text.Json.Serialization;
 using TensorStack.WPF;
 
 namespace Amuse.App.Common
@@ -8,6 +9,7 @@ namespace Amuse.App.Common
         private string _name;
         private string _key;
         private string _link;
+        private string[] _tags;
         private ModelMetadata _metadata;
         private ModelStatusType _status;
 
@@ -38,6 +40,13 @@ namespace Amuse.App.Common
         {
             get { return _link; }
             set { SetProperty(ref _link, value); }
+        }
+
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string[] Tags
+        {
+            get { return _tags; }
+            set { SetProperty(ref _tags, value); }
         }
 
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -97,6 +106,7 @@ namespace Amuse.App.Common
                 Name = Name,
                 Key = Key,
                 Link = Link,
+                Tags = Tags?.ToArray(),
                 Metadata = Metadata?.DeepClone(),
                 Checkpoint = Checkpoint.DeepClone()
             };

@@ -17,6 +17,7 @@ namespace Amuse.App.Common
         private ModelStatusType _status;
         private bool _isDefault;
         private string _link;
+        private string[] _tags;
         private ModelMetadata _metadata;
 
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
@@ -78,6 +79,13 @@ namespace Amuse.App.Common
         {
             get { return _link; }
             set { SetProperty(ref _link, value); }
+        }
+
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string[] Tags
+        {
+            get { return _tags; }
+            set { SetProperty(ref _tags, value); }
         }
 
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -145,6 +153,7 @@ namespace Amuse.App.Common
                 ViewFilter = ViewFilter?.ToArray(),
                 Checkpoint = Checkpoint.DeepClone(),
                 Link = Link,
+                Tags = Tags?.ToArray(),
                 Metadata = Metadata?.DeepClone()
             };
         }
