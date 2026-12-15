@@ -2924,4 +2924,16 @@
   <data name="FirstRunQuickInstallSubMessage" xml:space="preserve">
     <value>Выберите начальные настройки и нажмите «Установить», чтобы использовать рекомендуемую конфигурацию для вашего ПК, или откройте «Выборочная», чтобы выбрать самостоятельно.</value>
   </data>
+  <data name="MaskedArea" xml:space="preserve">
+    <value>Область маски</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>Заменить</value>
+  </data>
+  <data name="ImageList" xml:space="preserve">
+    <value>5+</value>
+  </data>
+  <data name="ReferenceEmptyImageMessage" xml:space="preserve">
+    <value>Изображения для правки или задающие её направление</value>
+  </data>
 </root>

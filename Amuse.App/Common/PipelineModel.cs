@@ -1,6 +1,7 @@
 ﻿
 using Amuse.App.Views;
 using Amuse.Common;
+using System.Linq;
 using TensorStack.Common;
 using TensorStack.WPF;
 
@@ -57,6 +58,8 @@ namespace Amuse.App.Common
         public bool IsUpscaleOnly => GenerateModel is null && UpscaleModel is not null;
 
         public bool IsExtractOnly => GenerateModel is null && UpscaleModel is null && ExtractModel is not null;
+
+        public bool IsReferenceSupported => DiffusionModel is not null && DiffusionModel.ProcessTypes.Contains(ProcessType.ImageEdit) && !DiffusionModel.ProcessTypes.Contains(ProcessType.ImageToImage);
 
         public ControlNetModel ControlNetModel
         {

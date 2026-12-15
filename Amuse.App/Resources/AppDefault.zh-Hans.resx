@@ -2924,4 +2924,16 @@
   <data name="FirstRunQuickInstallSubMessage" xml:space="preserve">
     <value>选择首次使用设置，然后点击“安装”使用适合您电脑的推荐配置，或打开“自定义”自行选择。</value>
   </data>
+  <data name="MaskedArea" xml:space="preserve">
+    <value>蒙版区域</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>替换</value>
+  </data>
+  <data name="ImageList" xml:space="preserve">
+    <value>5+</value>
+  </data>
+  <data name="ReferenceEmptyImageMessage" xml:space="preserve">
+    <value>要编辑的图像或用于引导编辑的图像</value>
+  </data>
 </root>

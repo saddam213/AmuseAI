@@ -620,7 +620,7 @@
     <value>生成前にマスクをこのピクセル数だけ広げ、選択範囲の縁やにじみも描き直します</value>
   </data>
   <data name="ToolTip_MaskFeather" xml:space="preserve">
-    <value>マスクの縁でこのピクセル数をかけて結果を元画像になじませます。マスクの外側は元のピクセルのままです</value>
+    <value>マスクの周囲で結果を元画像になじませる滑らかさです。それより外側は元のピクセルのままです</value>
   </data>
   <data name="ToolTip_OutpaintFit" xml:space="preserve">
     <value>画像をキャンバスに合わせます</value>
@@ -633,5 +633,8 @@
   </data>
   <data name="ToolTip_OutpaintAspect" xml:space="preserve">
     <value>この形に最も近いモデルの解像度に切り替えます</value>
+  </data>
+  <data name="ToolTip_MaskedArea" xml:space="preserve">
+    <value>「置き換え」は新しく描きます。そこに何があるべきかを説明するか、プロンプトを空のままにしてそこにあるものを消します。「編集」はマスクの下の内容をモデルに見せます。何を変えるかを指示してください</value>
   </data>
 </root>

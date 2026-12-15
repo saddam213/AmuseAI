@@ -2924,4 +2924,16 @@ Chargé : {1}
   <data name="FirstRunQuickInstallSubMessage" xml:space="preserve">
     <value>Choisissez vos paramètres initiaux, puis cliquez sur Installer pour utiliser la configuration recommandée pour votre PC, ou ouvrez Personnalisée pour choisir vous-même.</value>
   </data>
+  <data name="MaskedArea" xml:space="preserve">
+    <value>Zone masquée</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>Remplacer</value>
+  </data>
+  <data name="ImageList" xml:space="preserve">
+    <value>5+</value>
+  </data>
+  <data name="ReferenceEmptyImageMessage" xml:space="preserve">
+    <value>Images à modifier ou pour guider la modification</value>
+  </data>
 </root>

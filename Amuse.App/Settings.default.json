@@ -4429,7 +4429,7 @@
       "Pipeline": "BooguImagePipeline",
       "ModelType": "Base",
       "MediaType": "Image",
-      "ProcessTypes": [ "ImageEdit" ],
+      "ProcessTypes": [ "ImageEdit", "ImageInpaint" ],
       "Checkpoints": [
         {
           "Type": "bfloat16",
@@ -4679,7 +4679,7 @@
       "Pipeline": "BooguImagePipeline",
       "ModelType": "Base",
       "MediaType": "Image",
-      "ProcessTypes": [ "ImageEdit" ],
+      "ProcessTypes": [ "ImageEdit", "ImageInpaint" ],
       "Checkpoints": [
         {
           "Type": "bfloat16",
@@ -4929,7 +4929,7 @@
       "Pipeline": "ChromaPipeline",
       "ModelType": "Base",
       "MediaType": "Image",
-      "ProcessTypes": [ "TextToImage", "ImageToImage" ],
+      "ProcessTypes": [ "TextToImage", "ImageToImage", "ImageInpaint" ],
       "Checkpoints": [
         {
           "Type": "Q8_0",
@@ -5195,7 +5195,7 @@
       "Pipeline": "ChromaPipeline",
       "ModelType": "Radiance",
       "MediaType": "Image",
-      "ProcessTypes": [ "TextToImage", "ImageToImage" ],
+      "ProcessTypes": [ "TextToImage", "ImageToImage", "ImageInpaint" ],
       "Checkpoints": [
         {
           "Type": "Q8_0",
@@ -7074,7 +7074,7 @@
       "Pipeline": "FluxPipeline",
       "ModelType": "Base",
       "MediaType": "Image",
-      "ProcessTypes": [ "ImageEdit" ],
+      "ProcessTypes": [ "ImageEdit", "ImageInpaint" ],
       "Checkpoints": [
         {
           "Type": "Q8_0",
@@ -7403,6 +7403,7 @@
         "Height": 1024,
         "GuidanceScale": 0,
         "GuidanceScale2": 4,
+        "InputImageMaxCount": 6,
         "Sampler": "EulerAncestral",
         "Samplers": [
           {
@@ -8735,6 +8736,7 @@
         "Width": 1024,
         "Height": 1024,
         "GuidanceScale": 0,
+        "InputImageMaxCount": 10,
         "Sampler": "Euler",
         "Samplers": [
           {
@@ -9001,6 +9003,7 @@
         "Width": 1024,
         "Height": 1024,
         "GuidanceScale": 3.5,
+        "InputImageMaxCount": 10,
         "Sampler": "Euler",
         "Samplers": [
           {
@@ -9717,7 +9720,7 @@
       "Pipeline": "IdeogramPipeline",
       "ModelType": "Base",
       "MediaType": "Image",
-      "ProcessTypes": [ "TextToImage" ],
+      "ProcessTypes": [ "TextToImage", "ImageInpaint" ],
       "Checkpoints": [
         {
           "Type": "Q8_0",
@@ -9955,7 +9958,7 @@
       "Pipeline": "IdeogramPipeline",
       "ModelType": "Distilled",
       "MediaType": "Image",
-      "ProcessTypes": [ "TextToImage", "ImageEdit" ],
+      "ProcessTypes": [ "TextToImage", "ImageEdit", "ImageInpaint" ],
       "Checkpoints": [
         {
           "Type": "Q8_0",
@@ -11500,7 +11503,7 @@
       "Pipeline": "LladaImagePipeline",
       "ModelType": "Base",
       "MediaType": "Image",
-      "ProcessTypes": [ "TextToImage", "ImageEdit" ],
+      "ProcessTypes": [ "TextToImage", "ImageEdit", "ImageInpaint" ],
       "Checkpoints": [
         {
           "Type": "Q8_0",
@@ -11539,6 +11542,7 @@
         "Width": 1024,
         "Height": 1024,
         "GuidanceScale": 5,
+        "InputImageMaxCount": 1,
         "Sampler": "Euler",
         "Samplers": [
           {
@@ -11755,7 +11759,7 @@
       "Pipeline": "LladaImagePipeline",
       "ModelType": "Turbo",
       "MediaType": "Image",
-      "ProcessTypes": [ "TextToImage", "ImageEdit" ],
+      "ProcessTypes": [ "TextToImage", "ImageEdit", "ImageInpaint" ],
       "Checkpoints": [
         {
           "Type": "Q8_0",
@@ -11794,6 +11798,7 @@
         "Width": 1024,
         "Height": 1024,
         "GuidanceScale": 0,
+        "InputImageMaxCount": 1,
         "Sampler": "Euler",
         "Samplers": [
           {
@@ -12255,7 +12260,7 @@
       "Pipeline": "LongCatImagePipeline",
       "ModelType": "Edit",
       "MediaType": "Image",
-      "ProcessTypes": [ "ImageEdit" ],
+      "ProcessTypes": [ "ImageEdit", "ImageInpaint" ],
       "Checkpoints": [
         {
           "Type": "bfloat16",
@@ -12500,7 +12505,7 @@
       "Pipeline": "LongCatImagePipeline",
       "ModelType": "Turbo",
       "MediaType": "Image",
-      "ProcessTypes": [ "ImageEdit" ],
+      "ProcessTypes": [ "ImageEdit", "ImageInpaint" ],
       "Checkpoints": [
         {
           "Type": "bfloat16",
@@ -13277,7 +13282,7 @@
       "Pipeline": "MageFlowPipeline",
       "ModelType": "Edit",
       "MediaType": "Image",
-      "ProcessTypes": [ "ImageEdit" ],
+      "ProcessTypes": [ "ImageEdit", "ImageInpaint" ],
       "Checkpoints": [
         {
           "Type": "bfloat16",
@@ -13553,7 +13558,7 @@
       "Pipeline": "MageFlowPipeline",
       "ModelType": "Edit",
       "MediaType": "Image",
-      "ProcessTypes": [ "ImageEdit" ],
+      "ProcessTypes": [ "ImageEdit", "ImageInpaint" ],
       "Checkpoints": [
         {
           "Type": "bfloat16",
@@ -14105,7 +14110,7 @@
       "Pipeline": "MiniMaxImagePipeline",
       "ModelType": "Base",
       "MediaType": "Image",
-      "ProcessTypes": [ "TextToImage", "ImageEdit" ],
+      "ProcessTypes": [ "TextToImage", "ImageEdit", "ImageInpaint" ],
       "Checkpoints": [
         {
           "Type": "Int8",
@@ -14134,6 +14139,7 @@
         "Width": 1024,
         "Height": 1024,
         "GuidanceScale": 1,
+        "InputImageMaxCount": 16,
         "Sampler": "Euler",
         "Samplers": [
           {
@@ -14382,7 +14388,7 @@
       "Pipeline": "MiniMaxImagePipeline",
       "ModelType": "Base",
       "MediaType": "Image",
-      "ProcessTypes": [ "TextToImage", "ImageEdit" ],
+      "ProcessTypes": [ "TextToImage", "ImageEdit", "ImageInpaint" ],
       "Checkpoints": [
         {
           "Type": "Int8",
@@ -14421,6 +14427,7 @@
         "Width": 1024,
         "Height": 1024,
         "GuidanceScale": 1,
+        "InputImageMaxCount": 16,
         "Sampler": "Euler",
         "Samplers": [
           {
@@ -14669,7 +14676,7 @@
       "Pipeline": "MiniMaxImagePipeline",
       "ModelType": "Base",
       "MediaType": "Image",
-      "ProcessTypes": [ "TextToImage", "ImageEdit" ],
+      "ProcessTypes": [ "TextToImage", "ImageEdit", "ImageInpaint" ],
       "Checkpoints": [
         {
           "Type": "Int8",
@@ -14708,6 +14715,7 @@
         "Width": 1024,
         "Height": 1024,
         "GuidanceScale": 1,
+        "InputImageMaxCount": 16,
         "Sampler": "Euler",
         "Samplers": [
           {
@@ -15509,7 +15517,7 @@
       "Pipeline": "NucleusImagePipeline",
       "ModelType": "Base",
       "MediaType": "Image",
-      "ProcessTypes": [ "TextToImage" ],
+      "ProcessTypes": [ "TextToImage", "ImageInpaint" ],
       "Checkpoints": [
         {
           "Type": "Q8_0",
@@ -16033,7 +16041,7 @@
       "Pipeline": "PH3ImagePipeline",
       "ModelType": "Distilled",
       "MediaType": "Image",
-      "ProcessTypes": [ "TextToImage", "ImageEdit" ],
+      "ProcessTypes": [ "TextToImage", "ImageEdit", "ImageInpaint" ],
       "Checkpoints": [
         {
           "Type": "bfloat16",
@@ -17046,7 +17054,7 @@
       "Pipeline": "QwenImagePipeline",
       "ModelType": "Base",
       "MediaType": "Image",
-      "ProcessTypes": [ "ImageEdit" ],
+      "ProcessTypes": [ "ImageEdit", "ImageInpaint" ],
       "Checkpoints": [
         {
           "Type": "Q8_0",
@@ -17314,7 +17322,7 @@
       "Pipeline": "QwenImagePipeline",
       "ModelType": "Base",
       "MediaType": "Image",
-      "ProcessTypes": [ "TextToImage", "ImageEdit" ],
+      "ProcessTypes": [ "TextToImage", "ImageEdit", "ImageInpaint" ],
       "Checkpoints": [
         {
           "Type": "bfloat16",
@@ -17348,6 +17356,7 @@
         "Width": 1024,
         "Height": 1024,
         "GuidanceScale": 6,
+        "InputImageMaxCount": 10,
         "Sampler": "Euler",
         "Samplers": [
           {
@@ -17608,7 +17617,8 @@
       "Pipeline": "SenseNovaPipeline",
       "ModelType": "Base",
       "MediaType": "Image",
-      "ProcessTypes": [ "TextToImage" ],
+      "ProcessTypes": [ "TextToImage", "ImageInpaint" ],
+      "ViewFilter": [ "TextToImage", "ImageInpaint" ],
       "Checkpoints": [
         {
           "Type": "Q8_0",
@@ -19991,7 +20001,7 @@
       "Pipeline": "QwenImagePipeline",
       "ModelType": "Turbo",
       "MediaType": "Image",
-      "ProcessTypes": [ "TextToImage", "ImageEdit" ],
+      "ProcessTypes": [ "TextToImage", "ImageEdit", "ImageInpaint" ],
       "Checkpoints": [
         {
           "Type": "bfloat16",
@@ -20051,6 +20061,7 @@
         "Width": 1024,
         "Height": 1024,
         "GuidanceScale": 0,
+        "InputImageMaxCount": 10,
         "Sampler": "Euler",
         "Samplers": [
           {
@@ -21329,7 +21340,7 @@
       "Pipeline": "ChromaPipeline",
       "ModelType": "Base",
       "MediaType": "Image",
-      "ProcessTypes": [ "TextToImage", "ImageToImage" ],
+      "ProcessTypes": [ "TextToImage", "ImageToImage", "ImageInpaint" ],
       "Checkpoints": [
         {
           "Type": "bfloat16",
@@ -37889,7 +37900,7 @@
       "Name": "Edit 2511 Lightning 4-step",
       "Pipeline": "QwenImagePipeline",
       "Key": "edit2511lightning4step",
-      "ViewFilter": [ "ImageEdit" ],
+      "ViewFilter": [ "ImageEdit", "ImageInpaint", "ImageOutpaint" ],
       "Checkpoint": {
         "Name": "LoraAdapter Model",
         "Type": "OnlineFile",
@@ -37909,7 +37920,7 @@
       "Name": "Edit 2511 Lightning 8-step",
       "Pipeline": "QwenImagePipeline",
       "Key": "edit2511lightning8step",
-      "ViewFilter": [ "ImageEdit" ],
+      "ViewFilter": [ "ImageEdit", "ImageInpaint", "ImageOutpaint" ],
       "Checkpoint": {
         "Name": "LoraAdapter Model",
         "Type": "OnlineFile",

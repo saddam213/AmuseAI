@@ -10,8 +10,11 @@ using System.Diagnostics;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Data;
 using TensorStack.Common;
 using TensorStack.Common.Tensor;
+using TensorStack.WPF;
 using TensorStack.WPF.Controls;
 using TensorStack.WPF.Image;
 using TensorStack.WPF.Services;
@@ -23,6 +26,8 @@ namespace Amuse.App.Views
     /// </summary>
     public partial class ImageEditView : ViewBaseDiffusion, IPromptImageSource
     {
+        private const int GridImageCount = 4;
+
         private ImageInput _sourceImage1;
         private ImageInput _sourceImage2;
         private ImageInput _sourceImage3;
@@ -32,9 +37,20 @@ namespace Amuse.App.Views
             : base(settings, navigationService, downloadService, modelAccessService, stableDiffusionCppService.GetHost(View.ImageEdit), extractService, upscaleService, historyService, logger)
         {
             InitializeComponent();
+            SetBinding(IsSourceListEnabledProperty, new Binding($"{nameof(Options)}.{nameof(GenerateInputOptions.IsSourceListEnabled)}") { Source = this, Mode = BindingMode.OneWay });
         }
 
+        public static readonly DependencyProperty IsSourceListEnabledProperty = DependencyProperty.Register(nameof(IsSourceListEnabled), typeof(bool), typeof(ImageEditView), new PropertyMetadata<ImageEditView>((c) => c.OnSourceListChanged()));
+
         public override View View => View.ImageEdit;
+
+        /// <summary>
+        /// Gets a value indicating whether the source images are in the reference list, for more images than the grid has.
+        /// </summary>
+        public bool IsSourceListEnabled
+        {
+            get { return (bool)GetValue(IsSourceListEnabledProperty); }
+        }
 
         /// <summary>
         /// Gets or sets the source image1.
@@ -76,13 +92,16 @@ namespace Amuse.App.Views
         /// <summary>
         /// Gets a value indicating whether the view needs its input images at the size it generates at.
         /// </summary>
-        public bool IsPromptImageCropRequired => true;
+        public bool IsPromptImageCropRequired => false;
 
         /// <summary>
         /// Gets the number of input images the view has with the model that is loaded.
         /// </summary>
         public int GetPromptImageMaxCount()
         {
+            if (IsSourceListEnabled)
+                return ReferenceControl.ImageMaxCount;
+
             return Options is null ? 0 : PromptImageSlots.GetMaxCount(GetPromptImageSlots());
         }
 
@@ -107,6 +126,9 @@ namespace Amuse.App.Views
         /// </summary>
         public List<ImageInput> GetPromptImages()
         {
+            if (IsSourceListEnabled)
+                return ReferenceControl.GetImageReferences();
+
             return Options is null ? [] : PromptImageSlots.GetImages(GetPromptImageSlots());
         }
 
@@ -119,6 +141,12 @@ namespace Amuse.App.Views
         {
             if (Options is null)
                 return;
+
+            if (IsSourceListEnabled)
+            {
+                ReferenceControl.SetImageReferences(images);
+                return;
+            }
 
             var slots = PromptImageSlots.Assign(images, GetPromptImageSlots());
             SourceImage1 = slots[0].Image;
@@ -144,6 +172,45 @@ namespace Amuse.App.Views
 
 
         /// <summary>
+        /// Loads the inputs of a history item, into the reference list when the item was made with it.
+        /// </summary>
+        /// <param name="inputs">The inputs of the history item.</param>
+        /// <returns>The files of the inputs that no longer exist.</returns>
+        protected override Task<List<string>> LoadHistoryInputsAsync(HistoryInput[] inputs)
+        {
+            if (IsSourceListEnabled && inputs.Any(x => x.Slot == nameof(SourceImage1)))
+                return ReferenceControl.SetReferencesAsync(inputs);
+
+            return base.LoadHistoryInputsAsync(inputs);
+        }
+
+
+        /// <summary>
+        /// Moves the source images to the reference list or back to the grid, images the grid has no place for stay in the list.
+        /// </summary>
+        private Task OnSourceListChanged()
+        {
+            if (IsSourceListEnabled)
+            {
+                var images = new List<ImageInput>();
+                images.AddIfNotNull(_sourceImage1);
+                images.AddIfNotNull(_sourceImage2);
+                images.AddIfNotNull(_sourceImage3);
+                images.AddIfNotNull(_sourceImage4);
+                ReferenceControl.SetLeadingImages(images, GridImageCount);
+                return Task.CompletedTask;
+            }
+
+            var references = ReferenceControl.ReferenceCollection.Select(x => x.Image).ToArray();
+            SourceImage1 = references.ElementAtOrDefault(0);
+            SourceImage2 = references.ElementAtOrDefault(1);
+            SourceImage3 = references.ElementAtOrDefault(2);
+            SourceImage4 = references.ElementAtOrDefault(3);
+            return Task.CompletedTask;
+        }
+
+
+        /// <summary>
         /// Execute thge pipeline.
         /// </summary>
         protected override async Task ExecuteAsync()
@@ -161,7 +228,7 @@ namespace Amuse.App.Views
                 Statistics.Start();
 
                 // Options
-                var options = Options with { InputImages = GetInputTensors(ImageEditControl.GetImageCanvas()) };
+                var options = Options with { InputImages = GetInputTensors() };
 
                 // Execute
                 var resultTensor = await ExecuteImageDiffusionAsync(options);
@@ -172,7 +239,7 @@ namespace Amuse.App.Views
                 // Result
                 Statistics.Stop();
                 ResultImage = await resultTensor.ToImageInputAsync();
-                CompareImage = _sourceImage1;
+                CompareImage = GetCompareImage();
 
                 // History
                 await SaveHistoryAsync(options);
@@ -226,15 +293,11 @@ namespace Amuse.App.Views
                     cancellationToken.ThrowIfCancellationRequested();
 
                     // Source
-                    var inputImage = ImageEditControl.GetImageCanvas();
                     if (!automationJob.InputImages.IsNullOrEmpty())
-                    {
-                        inputImage = automationJob.InputImages[0];
-                        SourceImage1 = inputImage;
-                    }
+                        SetSourceImage(automationJob.InputImages[0]);
 
                     // Options
-                    var options = automationJob.GenerateOptions with { InputImages = GetInputTensors(inputImage) };
+                    var options = automationJob.GenerateOptions with { InputImages = GetInputTensors() };
 
                     // Execute
                     var resultTensor = await ExecuteImageDiffusionAsync(options);
@@ -244,7 +307,7 @@ namespace Amuse.App.Views
 
                     // Result
                     ResultImage = await resultTensor.ToImageInputAsync();
-                    CompareImage = _sourceImage1;
+                    CompareImage = GetCompareImage();
 
                     // History
                     if (AutomationOptions.IsHistoryEnabled)
@@ -286,12 +349,14 @@ namespace Amuse.App.Views
         /// <summary>
         /// Gets the input tensors.
         /// </summary>
-        /// <param name="inputImage">The first source image, the edit canvas or an automation input.</param>
-        private List<ImageTensor> GetInputTensors(ImageInput inputImage)
+        private List<ImageTensor> GetInputTensors()
         {
+            if (IsSourceListEnabled)
+                return [.. ReferenceControl.GetImageReferences()];
+
             var inputImages = new List<ImageTensor>();
             if (Options.IsSource1Enabled)
-                inputImages.AddIfNotNull(inputImage);
+                inputImages.AddIfNotNull(_sourceImage1);
             if (Options.IsSource2Enabled)
                 inputImages.AddIfNotNull(_sourceImage2);
             if (Options.IsSource3Enabled)
@@ -300,6 +365,40 @@ namespace Amuse.App.Views
                 inputImages.AddIfNotNull(_sourceImage4);
 
             return inputImages;
+        }
+
+
+        /// <summary>
+        /// Sets the first source image, in the grid or the reference list.
+        /// </summary>
+        /// <param name="image">The image.</param>
+        private void SetSourceImage(ImageInput image)
+        {
+            if (IsSourceListEnabled)
+                ReferenceControl.SetImageReferences([image, .. ReferenceControl.GetImageReferences().Skip(1)]);
+            else
+                SourceImage1 = image;
+        }
+
+
+        /// <summary>
+        /// Gets the first source image, the result is compared with it.
+        /// </summary>
+        private ImageInput GetCompareImage()
+        {
+            return IsSourceListEnabled ? ReferenceControl.GetImageReferences().FirstOrDefault() : _sourceImage1;
+        }
+
+
+        /// <summary>
+        /// Gets the source images and the files they were loaded from, for a history item.
+        /// </summary>
+        private HistoryInput[] GetHistoryInputs()
+        {
+            if (IsSourceListEnabled)
+                return HistoryInput.CreateList([.. ReferenceControl.GetImageReferences().Select((x, i) => HistoryInput.Create($"SourceImage{i + 1}", x))]);
+
+            return HistoryInput.CreateList(HistoryInput.Create(nameof(SourceImage1), _sourceImage1), HistoryInput.Create(nameof(SourceImage2), _sourceImage2), HistoryInput.Create(nameof(SourceImage3), _sourceImage3), HistoryInput.Create(nameof(SourceImage4), _sourceImage4));
         }
 
 
@@ -315,7 +414,7 @@ namespace Amuse.App.Views
                 Options = options,
                 Model = CurrentPipeline.DiffusionModel.Name,
                 Models = HistoryModels.Create(CurrentPipeline),
-                Inputs = HistoryInput.CreateList(HistoryInput.Create(nameof(SourceImage1), _sourceImage1), HistoryInput.Create(nameof(SourceImage2), _sourceImage2), HistoryInput.Create(nameof(SourceImage3), _sourceImage3), HistoryInput.Create(nameof(SourceImage4), _sourceImage4)),
+                Inputs = GetHistoryInputs(),
                 LoraModels = CurrentPipeline.LoraAdapterModel?.Select(x => x.Name).ToArray(),
                 UpscaleModel = CurrentPipeline?.UpscaleModel?.Name,
                 UpscaleOptions = CurrentPipeline?.UpscaleModel is not null ? UpscaleOptions : null,

@@ -14,7 +14,6 @@ using System.Windows;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using TensorStack.Common;
-using TensorStack.Common.Tensor;
 using TensorStack.WPF;
 using TensorStack.WPF.Controls;
 using TensorStack.WPF.Image;
@@ -106,16 +105,14 @@ namespace Amuse.App.Views
                 CompareImage = default;
                 Statistics.Start();
 
-                var outpaintInput = CreateOutpaintInput();
-                var options = Options with { };
-                options.InputImages = [outpaintInput.Image, outpaintInput.Mask];
+                var canvasImage = CreateCanvasImage(ImageEditControl.GetImageBounds(), Options.Width, Options.Height);
+                var options = CreateOutpaintOptions();
                 var resultTensor = await ExecuteImageDiffusionAsync(options);
-                resultTensor = MaskBlend.Composite(outpaintInput.Image, resultTensor, outpaintInput.Mask, options.MaskFeather);
                 resultTensor = await ExecuteImageUpscaleAsync(resultTensor);
 
                 Statistics.Stop();
                 ResultImage = await resultTensor.ToImageInputAsync();
-                CompareImage = outpaintInput.Image;
+                CompareImage = canvasImage;
                 await SaveHistoryAsync(options);
                 Logger.LogInformation("[ImageOutpaint] [Execute] Executing pipeline complete, Elapsed: {Elapsed:c}", Stopwatch.GetElapsedTime(timestamp));
             }
@@ -160,22 +157,18 @@ namespace Amuse.App.Views
 
                 AutomationProgress.Indeterminate(AppDefault.AutomationStarted);
                 var cancellationToken = CancellationTokenSource.Token;
-                var outpaintInput = CreateOutpaintInput();
-                await foreach (var automationJob in AutomationManager.CreateJobsAsync(AutomationOptions, Options, MediaType.Image, MediaType.Image))
+                var canvasImage = CreateCanvasImage(ImageEditControl.GetImageBounds(), Options.Width, Options.Height);
+                await foreach (var automationJob in AutomationManager.CreateJobsAsync(AutomationOptions, CreateOutpaintOptions(), MediaType.Image, MediaType.Image))
                 {
                     PreviewImage = default;
                     cancellationToken.ThrowIfCancellationRequested();
 
-                    var options = automationJob.GenerateOptions with
-                    {
-                        InputImages = [outpaintInput.Image, outpaintInput.Mask]
-                    };
+                    var options = automationJob.GenerateOptions;
                     var resultTensor = await ExecuteImageDiffusionAsync(options);
-                    resultTensor = MaskBlend.Composite(outpaintInput.Image, resultTensor, outpaintInput.Mask, options.MaskFeather);
                     resultTensor = await ExecuteImageUpscaleAsync(resultTensor);
 
                     ResultImage = await resultTensor.ToImageInputAsync();
-                    CompareImage = outpaintInput.Image;
+                    CompareImage = canvasImage;
                     if (AutomationOptions.IsHistoryEnabled)
                         await SaveHistoryAsync(options);
 
@@ -319,77 +312,43 @@ namespace Amuse.App.Views
 
 
         /// <summary>
-        /// Creates the image on its canvas and the mask of the empty canvas around it.
+        /// Creates the generate options with the image and where it is placed on the canvas.
         /// </summary>
-        private OutpaintInput CreateOutpaintInput()
+        private GenerateInputOptions CreateOutpaintOptions()
         {
-            var width = Options.Width;
-            var height = Options.Height;
             var bounds = ImageEditControl.GetImageBounds();
-            var image = CreateCanvasImage(ImageEditControl.Source.Image, bounds, width, height, ImageEditControl.CanvasColor);
-            var mask = CreateOutpaintMask(bounds, width, height);
-            return new OutpaintInput(new ImageInput(image), MaskBlend.Grow(new ImageInput(mask), Options.MaskGrow));
+            var source = ImageEditControl.Source;
+            return Options with
+            {
+                PosX = (int)Math.Round(bounds.X),
+                PosY = (int)Math.Round(bounds.Y),
+                ImageWidth = (int)Math.Round(bounds.Width),
+                ImageHeight = (int)Math.Round(bounds.Height),
+                InputImages = [CreateCanvasImage(new Rect(0, 0, source.Width, source.Height), source.Width, source.Height)]
+            };
         }
 
 
         /// <summary>
-        /// Draws the image on a canvas filled with the canvas colour.
+        /// Draws the image on a canvas, transparent parts show the canvas colour.
         /// </summary>
-        /// <param name="image">The image.</param>
         /// <param name="bounds">Where the image is drawn, in canvas pixels.</param>
         /// <param name="width">The canvas width.</param>
         /// <param name="height">The canvas height.</param>
-        /// <param name="fillColor">The colour of the empty canvas.</param>
-        private static BitmapSource CreateCanvasImage(BitmapSource image, Rect bounds, int width, int height, Color fillColor)
+        private ImageInput CreateCanvasImage(Rect bounds, int width, int height)
         {
             var drawingVisual = new DrawingVisual();
             RenderOptions.SetBitmapScalingMode(drawingVisual, BitmapScalingMode.Fant);
             using (var drawingContext = drawingVisual.RenderOpen())
             {
-                drawingContext.DrawRectangle(new SolidColorBrush(fillColor), null, new Rect(0, 0, width, height));
-                drawingContext.DrawImage(image, bounds);
+                drawingContext.DrawRectangle(new SolidColorBrush(ImageEditControl.CanvasColor), null, new Rect(0, 0, width, height));
+                drawingContext.DrawImage(ImageEditControl.Source.Image, bounds);
             }
-            return RenderVisual(drawingVisual, width, height);
-        }
 
-
-        /// <summary>
-        /// Creates the mask of the empty canvas, reaching a little into the image along the edges that border it.
-        /// </summary>
-        /// <param name="bounds">Where the image is drawn, in canvas pixels.</param>
-        /// <param name="width">The canvas width.</param>
-        /// <param name="height">The canvas height.</param>
-        private static BitmapSource CreateOutpaintMask(Rect bounds, int width, int height)
-        {
-            var overlap = Math.Max(8, Math.Min(width, height) / 64);
-            var left = bounds.Left >= 1 ? Math.Round(bounds.Left) + overlap : 0;
-            var top = bounds.Top >= 1 ? Math.Round(bounds.Top) + overlap : 0;
-            var right = bounds.Right <= width - 1 ? Math.Round(bounds.Right) - overlap : width;
-            var bottom = bounds.Bottom <= height - 1 ? Math.Round(bounds.Bottom) - overlap : height;
-            var drawingVisual = new DrawingVisual();
-            RenderOptions.SetEdgeMode(drawingVisual, EdgeMode.Aliased);
-            using (var drawingContext = drawingVisual.RenderOpen())
-            {
-                drawingContext.DrawRectangle(Brushes.White, null, new Rect(0, 0, width, height));
-                if (right > left && bottom > top)
-                    drawingContext.DrawRectangle(Brushes.Black, null, new Rect(left, top, right - left, bottom - top));
-            }
-            return RenderVisual(drawingVisual, width, height);
-        }
-
-
-        /// <summary>
-        /// Renders a visual to a bitmap.
-        /// </summary>
-        /// <param name="drawingVisual">The visual.</param>
-        /// <param name="width">The width.</param>
-        /// <param name="height">The height.</param>
-        private static BitmapSource RenderVisual(DrawingVisual drawingVisual, int width, int height)
-        {
             var renderBitmap = new RenderTargetBitmap(width, height, 96, 96, PixelFormats.Pbgra32);
             renderBitmap.Render(drawingVisual);
             renderBitmap.Freeze();
-            return renderBitmap;
+            return new ImageInput(renderBitmap);
         }
 
 
@@ -414,12 +373,6 @@ namespace Amuse.App.Views
             Logger.LogInformation("[ImageOutpaint] [SaveHistory] History saved.");
             return result;
         }
-
-
-        /// <summary>
-        /// The image on its canvas and the mask of the area to fill.
-        /// </summary>
-        private sealed record OutpaintInput(ImageInput Image, ImageTensor Mask);
 
 
         /// <summary>

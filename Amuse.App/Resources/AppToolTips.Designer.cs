@@ -214,7 +214,16 @@ namespace Amuse.App.Resources {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Blends the result into the original over this many pixels at the mask edge, everything outside the mask keeps its original pixels.
+        ///   Looks up a localized string similar to Replace paints something new, describe what should be there or leave the prompt empty to remove what is there. Edit shows the model what is under the mask, tell it what to change.
+        /// </summary>
+        public static string ToolTip_MaskedArea {
+            get {
+                return ResourceManager.GetString("ToolTip_MaskedArea", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to How gradually the result blends into the original around the mask, everything further out keeps its original pixels.
         /// </summary>
         public static string ToolTip_MaskFeather {
             get {

@@ -421,7 +421,7 @@ namespace Amuse.Host.StableDiffusionCpp
                 CircularY = generateOptions.EnableCircularY,
                 Loras = GetLoraOptions(pipelineOptions.LoraAdapters, generateOptions.LoraOptions),
                 InitImage = GetInitImage(generateOptions, pipelineOptions.ProcessType),
-                RefImages = GetReferenceImages(generateOptions, pipelineOptions.ProcessType),
+                RefImages = GetReferenceImages(generateOptions, pipelineOptions.ProcessType, pipelineOptions.Pipeline),
                 ControlImage = GetControlNetImage(generateOptions, pipelineOptions.ProcessType),
                 MaskImage = GetMaskImage(generateOptions, pipelineOptions.ProcessType),
                 Hires = hiresDefaults.GetHiresOptions(generateOptions, pipelineOptions),
@@ -755,19 +755,23 @@ namespace Amuse.Host.StableDiffusionCpp
 
 
         /// <summary>
-        /// Gets the reference images.
+        /// Gets the reference images, a model that stretches them to the output size gets them center cropped to it instead.
         /// </summary>
         /// <param name="options">The options.</param>
         /// <param name="processType">Type of the process.</param>
-        private static ImageTensor[] GetReferenceImages(GenerateImageOptions options, ProcessType processType)
+        /// <param name="pipelineType">Type of the pipeline.</param>
+        private static ImageTensor[] GetReferenceImages(GenerateImageOptions options, ProcessType processType, PipelineType pipelineType)
         {
             if (options.InputImages.IsNullOrEmpty())
                 return default;
 
-            if (processType == ProcessType.ImageEdit)
-                return [.. options.InputImages];
+            if (processType != ProcessType.ImageEdit)
+                return default;
 
-            return default;
+            if (pipelineType == PipelineType.LladaImagePipeline || pipelineType == PipelineType.MageFlowPipeline)
+                return [.. options.InputImages.Select(x => x.ResizeImage(options.Width, options.Height, ResizeMode.Crop))];
+
+            return [.. options.InputImages];
         }
 
 

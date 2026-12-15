@@ -233,8 +233,18 @@ namespace Amuse.Host.StableDiffusionCpp
                         ThrowIfUpscalePipeline();
                         var options = request.RunOptions.ImageOptions;
                         var generateOptions = _pipeline.DefaultImageOptions.CreateImageOptions(options, _pipelineOptions);
-                        var imageResult = await _pipeline.GenerateImageAsync(generateOptions, PipelineCancellation.Token);
-                        await SendTensorResponse(cancellationToken, imageResult);
+                        if (_pipelineOptions.ProcessType == ProcessType.ImageInpaint)
+                        {
+                            var generator = new ImageEditGenerator(_pipeline, Logger);
+                            var editOptions = new ImageEditOptions(options.EnableReference, options.EnableMaskEdit, options.MaskGrow, options.MaskFeather, options.PosX, options.PosY, options.ImageWidth, options.ImageHeight);
+                            var editResult = await generator.GenerateAsync(generateOptions, editOptions, PipelineCancellation.Token);
+                            await SendTensorResponse(cancellationToken, editResult);
+                        }
+                        else
+                        {
+                            var imageResult = await _pipeline.GenerateImageAsync(generateOptions, PipelineCancellation.Token);
+                            await SendTensorResponse(cancellationToken, imageResult);
+                        }
                     }
                     else if (request.RunOptions.VideoOptions != null)
                     {

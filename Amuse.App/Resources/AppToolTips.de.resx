@@ -616,7 +616,7 @@
     <value>Erweitert die Maske vor dem Generieren um so viele Pixel, damit auch Ränder und Säume einer Auswahl neu gemalt werden</value>
   </data>
   <data name="ToolTip_MaskFeather" xml:space="preserve">
-    <value>Blendet das Ergebnis am Maskenrand über so viele Pixel in das Original über, alles außerhalb der Maske behält seine Originalpixel</value>
+    <value>Wie weich das Ergebnis rund um die Maske in das Original übergeht, alles weiter außen behält seine Originalpixel</value>
   </data>
   <data name="ToolTip_OutpaintFit" xml:space="preserve">
     <value>Passt das Bild in die Leinwand ein</value>
@@ -629,5 +629,8 @@
   </data>
   <data name="ToolTip_OutpaintAspect" xml:space="preserve">
     <value>Wechselt zur Auflösung des Modells, die dieser Form am nächsten kommt</value>
+  </data>
+  <data name="ToolTip_MaskedArea" xml:space="preserve">
+    <value>„Ersetzen“ malt etwas Neues, beschreiben Sie, was dort sein soll, oder lassen Sie den Prompt leer, um zu entfernen, was dort ist. „Bearbeiten“ zeigt dem Modell, was unter der Maske liegt, geben Sie an, was geändert werden soll</value>
   </data>
 </root>

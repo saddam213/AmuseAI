@@ -110,11 +110,10 @@ namespace Amuse.App.Views
                 Statistics.Start();
 
                 var inputImage = ImageEditControl.GetImage();
-                var inputMask = MaskBlend.Grow(ImageEditControl.GetImageMask(), Options.MaskGrow);
+                var inputMask = ImageEditControl.GetImageMask();
                 var options = Options with { };
                 options.InputImages = [inputImage, inputMask];
                 var resultTensor = await ExecuteImageDiffusionAsync(options);
-                resultTensor = MaskBlend.Composite(inputImage, resultTensor, inputMask, options.MaskFeather);
                 resultTensor = await ExecuteImageUpscaleAsync(resultTensor);
 
                 Statistics.Stop();
@@ -165,7 +164,7 @@ namespace Amuse.App.Views
                 AutomationProgress.Indeterminate(AppDefault.AutomationStarted);
                 var cancellationToken = CancellationTokenSource.Token;
                 var inputImage = ImageEditControl.GetImage();
-                var inputMask = MaskBlend.Grow(ImageEditControl.GetImageMask(), Options.MaskGrow);
+                var inputMask = ImageEditControl.GetImageMask();
                 await foreach (var automationJob in AutomationManager.CreateJobsAsync(AutomationOptions, Options, MediaType.Image, MediaType.Image))
                 {
                     PreviewImage = default;
@@ -176,7 +175,6 @@ namespace Amuse.App.Views
                         InputImages = [inputImage, inputMask]
                     };
                     var resultTensor = await ExecuteImageDiffusionAsync(options);
-                    resultTensor = MaskBlend.Composite(inputImage, resultTensor, inputMask, options.MaskFeather);
                     resultTensor = await ExecuteImageUpscaleAsync(resultTensor);
 
                     ResultImage = await resultTensor.ToImageInputAsync();

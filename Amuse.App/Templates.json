@@ -2458,7 +2458,7 @@
       "Pipeline": "FluxPipeline",
       "ModelType": "Base",
       "MediaType": "Image",
-      "ProcessTypes": [ "ImageEdit" ],
+      "ProcessTypes": [ "ImageEdit", "ImageInpaint" ],
       "Checkpoints": [
         {
           "MemorySize": 20,
@@ -3630,7 +3630,7 @@
       "Pipeline": "IdeogramPipeline",
       "ModelType": "Base",
       "MediaType": "Image",
-      "ProcessTypes": [ "TextToImage" ],
+      "ProcessTypes": [ "TextToImage", "ImageInpaint" ],
       "Checkpoints": [
         {
           "MemorySize": 26,
@@ -3852,7 +3852,7 @@
       "Pipeline": "IdeogramPipeline",
       "ModelType": "Distilled",
       "MediaType": "Image",
-      "ProcessTypes": [ "TextToImage", "ImageEdit" ],
+      "ProcessTypes": [ "TextToImage", "ImageEdit", "ImageInpaint" ],
       "Checkpoints": [
         {
           "MemorySize": 22,
@@ -6136,7 +6136,7 @@
       "Pipeline": "MiniMaxImagePipeline",
       "ModelType": "Base",
       "MediaType": "Image",
-      "ProcessTypes": [ "TextToImage", "ImageEdit" ],
+      "ProcessTypes": [ "TextToImage", "ImageEdit", "ImageInpaint" ],
       "Checkpoints": [
         {
           "MemorySize": 36,
@@ -6161,6 +6161,7 @@
         "Width": 1024,
         "Height": 1024,
         "GuidanceScale": 1,
+        "InputImageMaxCount": 16,
         "Sampler": "Euler",
         "Samplers": [
           {
@@ -6635,7 +6636,7 @@
       "Pipeline": "QwenImagePipeline",
       "ModelType": "Base",
       "MediaType": "Image",
-      "ProcessTypes": [ "ImageEdit" ],
+      "ProcessTypes": [ "ImageEdit", "ImageInpaint" ],
       "Checkpoints": [
         {
           "MemorySize": 32,
@@ -10994,7 +10995,7 @@
       "Pipeline": "ChromaPipeline",
       "ModelType": "Base",
       "MediaType": "Image",
-      "ProcessTypes": [ "TextToImage", "ImageToImage" ],
+      "ProcessTypes": [ "TextToImage", "ImageToImage", "ImageInpaint" ],
       "Checkpoints": [
         {
           "MemorySize": 20,
@@ -11693,7 +11694,7 @@
       "Pipeline": "BooguImagePipeline",
       "ModelType": "Base",
       "MediaType": "Image",
-      "ProcessTypes": [ "ImageEdit" ],
+      "ProcessTypes": [ "ImageEdit", "ImageInpaint" ],
       "Checkpoints": [
         {
           "MemorySize": 25,
@@ -11926,7 +11927,7 @@
       "Pipeline": "BooguImagePipeline",
       "ModelType": "Base",
       "MediaType": "Image",
-      "ProcessTypes": [ "ImageEdit" ],
+      "ProcessTypes": [ "ImageEdit", "ImageInpaint" ],
       "Checkpoints": [
         {
           "MemorySize": 25,
@@ -13344,7 +13345,7 @@
       "Pipeline": "LongCatImagePipeline",
       "ModelType": "Edit",
       "MediaType": "Image",
-      "ProcessTypes": [ "ImageEdit" ],
+      "ProcessTypes": [ "ImageEdit", "ImageInpaint" ],
       "Checkpoints": [
         {
           "MemorySize": 18,
@@ -13577,7 +13578,7 @@
       "Pipeline": "LongCatImagePipeline",
       "ModelType": "Turbo",
       "MediaType": "Image",
-      "ProcessTypes": [ "ImageEdit" ],
+      "ProcessTypes": [ "ImageEdit", "ImageInpaint" ],
       "Checkpoints": [
         {
           "MemorySize": 18,
@@ -13810,7 +13811,7 @@
       "Pipeline": "QwenImagePipeline",
       "ModelType": "Base",
       "MediaType": "Image",
-      "ProcessTypes": [ "TextToImage", "ImageEdit" ],
+      "ProcessTypes": [ "TextToImage", "ImageEdit", "ImageInpaint" ],
       "Checkpoints": [
         {
           "MemorySize": 26,
@@ -13840,6 +13841,7 @@
         "Width": 1024,
         "Height": 1024,
         "GuidanceScale": 6,
+        "InputImageMaxCount": 10,
         "Sampler": "Euler",
         "Samplers": [
           {
@@ -14092,7 +14094,7 @@
       "Pipeline": "LladaImagePipeline",
       "ModelType": "Base",
       "MediaType": "Image",
-      "ProcessTypes": [ "TextToImage", "ImageEdit" ],
+      "ProcessTypes": [ "TextToImage", "ImageEdit", "ImageInpaint" ],
       "Checkpoints": [
         {
           "MemorySize": 26,
@@ -14127,6 +14129,7 @@
         "Width": 1024,
         "Height": 1024,
         "GuidanceScale": 5,
+        "InputImageMaxCount": 1,
         "Sampler": "Euler",
         "Samplers": [
           {
@@ -14335,7 +14338,7 @@
       "Pipeline": "LladaImagePipeline",
       "ModelType": "Turbo",
       "MediaType": "Image",
-      "ProcessTypes": [ "TextToImage", "ImageEdit" ],
+      "ProcessTypes": [ "TextToImage", "ImageEdit", "ImageInpaint" ],
       "Checkpoints": [
         {
           "MemorySize": 26,
@@ -14370,6 +14373,7 @@
         "Width": 1024,
         "Height": 1024,
         "GuidanceScale": 0,
+        "InputImageMaxCount": 1,
         "Sampler": "Euler",
         "Samplers": [
           {
@@ -14578,7 +14582,8 @@
       "Pipeline": "SenseNovaPipeline",
       "ModelType": "Base",
       "MediaType": "Image",
-      "ProcessTypes": [ "TextToImage" ],
+      "ProcessTypes": [ "TextToImage", "ImageInpaint" ],
+      "ViewFilter": [ "TextToImage", "ImageInpaint" ],
       "Checkpoints": [
         {
           "MemorySize": 26,
@@ -15054,6 +15059,7 @@
         "Width": 1024,
         "Height": 1024,
         "GuidanceScale": 0,
+        "InputImageMaxCount": 10,
         "Sampler": "Euler",
         "Samplers": [
           {
@@ -15287,6 +15293,7 @@
         "Width": 1024,
         "Height": 1024,
         "GuidanceScale": 3.5,
+        "InputImageMaxCount": 10,
         "Sampler": "Euler",
         "Samplers": [
           {
@@ -16895,6 +16902,7 @@
         "Height": 1024,
         "GuidanceScale": 0,
         "GuidanceScale2": 4,
+        "InputImageMaxCount": 6,
         "Sampler": "EulerAncestral",
         "Samplers": [
           {
@@ -17103,7 +17111,7 @@
       "Pipeline": "NucleusImagePipeline",
       "ModelType": "Base",
       "MediaType": "Image",
-      "ProcessTypes": [ "TextToImage" ],
+      "ProcessTypes": [ "TextToImage", "ImageInpaint" ],
       "Checkpoints": [
         {
           "MemorySize": 28,
@@ -18023,7 +18031,7 @@
       "Pipeline": "MageFlowPipeline",
       "ModelType": "Edit",
       "MediaType": "Image",
-      "ProcessTypes": [ "ImageEdit" ],
+      "ProcessTypes": [ "ImageEdit", "ImageInpaint" ],
       "Checkpoints": [
         {
           "MemorySize": 18,
@@ -18495,7 +18503,7 @@
       "Pipeline": "PH3ImagePipeline",
       "ModelType": "Distilled",
       "MediaType": "Image",
-      "ProcessTypes": [ "TextToImage", "ImageEdit" ],
+      "ProcessTypes": [ "TextToImage", "ImageEdit", "ImageInpaint" ],
       "Checkpoints": [
         {
           "MemorySize": 16,
@@ -19442,7 +19450,7 @@
       "Pipeline": "ChromaPipeline",
       "ModelType": "Radiance",
       "MediaType": "Image",
-      "ProcessTypes": [ "TextToImage", "ImageToImage" ],
+      "ProcessTypes": [ "TextToImage", "ImageToImage", "ImageInpaint" ],
       "Checkpoints": [
         {
           "MemorySize": 20,

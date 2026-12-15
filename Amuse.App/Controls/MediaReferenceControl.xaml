@@ -9,53 +9,52 @@
     <DockPanel DataContext="{Binding RelativeSource={RelativeSource AncestorType={x:Type local:MediaReferenceControl}}}">
 
         <!--Add/Capture/Clear, each add button is followed by its capture button-->
-        <Grid Height="35" DockPanel.Dock="Bottom">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="32" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="32" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="32" />
-                <ColumnDefinition Width="32" />
-            </Grid.ColumnDefinitions>
-            <Button Grid.Column="0" Command="{Binding AddImageCommand}" ToolTip="{CommonControls:Localize ReferenceAddImage}" ToolTipService.ShowOnDisabled="True">
-                <StackPanel Orientation="Horizontal">
-                    <CommonControls:FontAwesome Icon="f03e"/>
-                    <TextBlock FontSize="11" Opacity=".8" Margin="4,0,0,0" VerticalAlignment="Center">
-                        <Run Text="{Binding ImageCount, Mode=OneWay}"/>/<Run Text="{Binding ImageMaxCount, Mode=OneWay}"/>
-                    </TextBlock>
-                </StackPanel>
-            </Button>
-            <Button Grid.Column="1" Command="{Binding CaptureImageCommand}" ToolTip="{CommonControls:Localize Tooltip_CaptureImage}" ToolTipService.InitialShowDelay="200" ToolTipService.ShowOnDisabled="True">
-                <CommonControls:FontAwesome Icon="f030"/>
-            </Button>
-            <Button Grid.Column="2" Command="{Binding AddVideoCommand}" ToolTip="{CommonControls:Localize ReferenceAddVideo}" ToolTipService.ShowOnDisabled="True">
-                <StackPanel Orientation="Horizontal">
-                    <CommonControls:FontAwesome Icon="f008"/>
-                    <TextBlock FontSize="11" Opacity=".8" Margin="4,0,0,0" VerticalAlignment="Center">
-                        <Run Text="{Binding VideoCount, Mode=OneWay}"/>/<Run Text="{Binding VideoMaxCount, Mode=OneWay}"/>
-                    </TextBlock>
-                </StackPanel>
-            </Button>
-            <Button Grid.Column="3" Command="{Binding CaptureVideoCommand}" ToolTip="{CommonControls:Localize Tooltip_CaptureVideo}" ToolTipService.InitialShowDelay="200" ToolTipService.ShowOnDisabled="True">
-                <CommonControls:FontAwesome Icon="f03d"/>
-            </Button>
-            <Button Grid.Column="4" Command="{Binding AddAudioCommand}" ToolTip="{CommonControls:Localize ReferenceAddAudio}" ToolTipService.ShowOnDisabled="True">
-                <StackPanel Orientation="Horizontal">
-                    <CommonControls:FontAwesome Icon="f001"/>
-                    <TextBlock FontSize="11" Opacity=".8" Margin="4,0,0,0" VerticalAlignment="Center">
-                        <Run Text="{Binding AudioCount, Mode=OneWay}"/>/<Run Text="{Binding AudioMaxCount, Mode=OneWay}"/>
-                    </TextBlock>
-                </StackPanel>
-            </Button>
-            <Button Grid.Column="5" Command="{Binding CaptureAudioCommand}" ToolTip="{CommonControls:Localize Tooltip_CaptureAudio}" ToolTipService.InitialShowDelay="200" ToolTipService.ShowOnDisabled="True">
-                <CommonControls:FontAwesome Icon="f130"/>
-            </Button>
-            <Button Grid.Column="6" Command="{Binding ClearCommand}" >
+        <DockPanel Height="35" DockPanel.Dock="Bottom">
+            <Button DockPanel.Dock="Right" Width="32" Command="{Binding ClearCommand}" >
                 <CommonControls:FontAwesome Icon="f00d" Color="{StaticResource DangerColour}"/>
             </Button>
-        </Grid>
+            <UniformGrid Rows="1">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Width="32" Command="{Binding CaptureImageCommand}" ToolTip="{CommonControls:Localize Tooltip_CaptureImage}" ToolTipService.InitialShowDelay="200" ToolTipService.ShowOnDisabled="True">
+                        <CommonControls:FontAwesome Icon="f030"/>
+                    </Button>
+                    <Button Command="{Binding AddImageCommand}" ToolTip="{CommonControls:Localize ReferenceAddImage}" ToolTipService.ShowOnDisabled="True">
+                        <StackPanel Orientation="Horizontal">
+                            <CommonControls:FontAwesome Icon="f03e"/>
+                            <TextBlock FontSize="11" Opacity=".8" Margin="4,0,0,0" VerticalAlignment="Center">
+                                <Run Text="{Binding ImageCount, Mode=OneWay}"/>/<Run Text="{Binding ImageMaxCount, Mode=OneWay}"/>
+                            </TextBlock>
+                        </StackPanel>
+                    </Button>
+                </DockPanel>
+                <DockPanel Visibility="{Binding IsImageOnly, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
+                    <Button DockPanel.Dock="Right" Width="32" Command="{Binding CaptureVideoCommand}" ToolTip="{CommonControls:Localize Tooltip_CaptureVideo}" ToolTipService.InitialShowDelay="200" ToolTipService.ShowOnDisabled="True">
+                        <CommonControls:FontAwesome Icon="f03d"/>
+                    </Button>
+                    <Button Command="{Binding AddVideoCommand}" ToolTip="{CommonControls:Localize ReferenceAddVideo}" ToolTipService.ShowOnDisabled="True">
+                        <StackPanel Orientation="Horizontal">
+                            <CommonControls:FontAwesome Icon="f008"/>
+                            <TextBlock FontSize="11" Opacity=".8" Margin="4,0,0,0" VerticalAlignment="Center">
+                                <Run Text="{Binding VideoCount, Mode=OneWay}"/>/<Run Text="{Binding VideoMaxCount, Mode=OneWay}"/>
+                            </TextBlock>
+                        </StackPanel>
+                    </Button>
+                </DockPanel>
+                <DockPanel Visibility="{Binding IsImageOnly, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
+                    <Button DockPanel.Dock="Right" Width="32" Command="{Binding CaptureAudioCommand}" ToolTip="{CommonControls:Localize Tooltip_CaptureAudio}" ToolTipService.InitialShowDelay="200" ToolTipService.ShowOnDisabled="True">
+                        <CommonControls:FontAwesome Icon="f130"/>
+                    </Button>
+                    <Button Command="{Binding AddAudioCommand}" ToolTip="{CommonControls:Localize ReferenceAddAudio}" ToolTipService.ShowOnDisabled="True">
+                        <StackPanel Orientation="Horizontal">
+                            <CommonControls:FontAwesome Icon="f001"/>
+                            <TextBlock FontSize="11" Opacity=".8" Margin="4,0,0,0" VerticalAlignment="Center">
+                                <Run Text="{Binding AudioCount, Mode=OneWay}"/>/<Run Text="{Binding AudioMaxCount, Mode=OneWay}"/>
+                            </TextBlock>
+                        </StackPanel>
+                    </Button>
+                </DockPanel>
+            </UniformGrid>
+        </DockPanel>
 
         <Grid Margin="0,0,0,6">
             <Grid.Resources>
@@ -102,7 +101,12 @@
                                 </Button>
                             </Grid>
 
-                            <!--Crop, a video or audio is cut to the clip the model uses-->
+                            <!--Crop, a video or audio is cut to the clip the model uses, an image to its size-->
+                            <Grid DockPanel.Dock="Right" VerticalAlignment="Center" Margin="0,0,4,0" Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Image}">
+                                <Button Command="{Binding CropCommand, RelativeSource={RelativeSource AncestorType={x:Type local:MediaReferenceControl}}}" CommandParameter="{Binding}" ToolTip="{CommonControls:Localize CropImage}" ToolTipService.InitialShowDelay="200">
+                                    <CommonControls:FontAwesome Icon="f125" Size="13" Margin="2"/>
+                                </Button>
+                            </Grid>
                             <Grid DockPanel.Dock="Right" VerticalAlignment="Center" Margin="0,0,4,0" Visibility="{Binding MediaType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Video}">
                                 <Button Command="{Binding CropCommand, RelativeSource={RelativeSource AncestorType={x:Type local:MediaReferenceControl}}}" CommandParameter="{Binding}" ToolTip="{CommonControls:Localize Tooltip_CropVideo}" ToolTipService.InitialShowDelay="200">
                                     <CommonControls:FontAwesome Icon="f125" Size="13" Margin="2"/>
@@ -147,8 +151,10 @@
                     </Style>
                 </Border.Style>
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="{Binding ReferenceCollection.Count, Converter={StaticResource LessThanToVisibilityConverter}, ConverterParameter=1}" Opacity=".6" Margin="0,-40,0,0">
-                    <TextBlock Text="{CommonControls:Localize ReferenceEmpty}" TextAlignment="Center"/>
-                    <TextBlock Text="{CommonControls:Localize ReferenceEmptyMessage}" TextAlignment="Center" TextWrapping="Wrap" FontStyle="Italic"/>
+                    <TextBlock Text="{CommonControls:Localize ReferenceEmpty}" TextAlignment="Center" Visibility="{Binding IsImageOnly, Converter={StaticResource InverseBooleanToVisibilityConverter}}"/>
+                    <TextBlock Text="{CommonControls:Localize ReferenceEmptyMessage}" TextAlignment="Center" TextWrapping="Wrap" FontStyle="Italic" Visibility="{Binding IsImageOnly, Converter={StaticResource InverseBooleanToVisibilityConverter}}"/>
+                    <TextBlock Text="{CommonControls:Localize ReferenceAddImage}" TextAlignment="Center" Visibility="{Binding IsImageOnly, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                    <TextBlock Text="{CommonControls:Localize ReferenceEmptyImageMessage}" TextAlignment="Center" TextWrapping="Wrap" FontStyle="Italic" Visibility="{Binding IsImageOnly, Converter={StaticResource BooleanToVisibilityConverter}}"/>
                 </StackPanel>
             </Border>
         </Grid>

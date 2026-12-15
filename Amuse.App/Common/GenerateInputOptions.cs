@@ -38,6 +38,7 @@ namespace Amuse.App.Common
         private bool _isSource2Enabled;
         private bool _isSource3Enabled;
         private bool _isSource4Enabled;
+        private bool _isSourceListEnabled;
         private int _bpm;
         private string _instruction;
         private string _keyscale;
@@ -85,8 +86,9 @@ namespace Amuse.App.Common
         private float _moeBoundary;
         private bool _isCircularXEnabled;
         private bool _isCircularYEnabled;
-        private int _maskGrow = 8;
-        private int _maskFeather = 8;
+        private int _maskGrow = 28;
+        private int _maskFeather = 16;
+        private bool _isMaskEditEnabled;
         private bool _isToolCallsEnabled = true;
         private List<string> _selectedTools;
 
@@ -275,6 +277,16 @@ namespace Amuse.App.Common
         {
             get { return _isSource4Enabled; }
             set { SetProperty(ref _isSource4Enabled, value); }
+        }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the source images are the images of a list, for more images than there are sources.
+        /// </summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public bool IsSourceListEnabled
+        {
+            get { return _isSourceListEnabled; }
+            set { SetProperty(ref _isSourceListEnabled, value); }
         }
 
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
@@ -588,6 +600,13 @@ namespace Amuse.App.Common
             set { SetProperty(ref _maskFeather, value); }
         }
 
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public bool IsMaskEditEnabled
+        {
+            get { return _isMaskEditEnabled; }
+            set { SetProperty(ref _isMaskEditEnabled, value); }
+        }
+
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public ObservableCollection<ConversationModel> Conversation
         {
@@ -622,6 +641,18 @@ namespace Amuse.App.Common
             set { SetProperty(ref _selectedTools, value); }
         }
 
+
+        [JsonIgnore]
+        public int PosX { get; set; }
+
+        [JsonIgnore]
+        public int PosY { get; set; }
+
+        [JsonIgnore]
+        public int ImageWidth { get; set; }
+
+        [JsonIgnore]
+        public int ImageHeight { get; set; }
 
         [JsonIgnore]
         public List<ImageTensor> InputImages { get; set; } = [];

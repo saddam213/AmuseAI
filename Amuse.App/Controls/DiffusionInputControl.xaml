@@ -156,17 +156,19 @@
                             <Controls:SourceSelectControl 
                                 Height="22"
                                 FontSize="12"
-                                SourceCount="4"
+                                SourceCount="{Binding ImageSourceCount}"
                                 IsMultiSelect="True" 
                                 TextHorizontalAlignment="Center"
                                 SourceText1="{CommonControls:Localize Image1}"
                                 SourceText2="{CommonControls:Localize Image2}"
                                 SourceText3="{CommonControls:Localize Image3}"
                                 SourceText4="{CommonControls:Localize Image4}"
+                                SourceText5="{CommonControls:Localize ImageList}"
                                 IsSource1Selected="{Binding Options.IsSource1Enabled, Mode=TwoWay}"
                                 IsSource2Selected="{Binding Options.IsSource2Enabled, Mode=TwoWay}"
                                 IsSource3Selected="{Binding Options.IsSource3Enabled, Mode=TwoWay}"
-                                IsSource4Selected="{Binding Options.IsSource4Enabled, Mode=TwoWay}"/>
+                                IsSource4Selected="{Binding Options.IsSource4Enabled, Mode=TwoWay}"
+                                IsSource5Selected="{Binding Options.IsSourceListEnabled, Mode=TwoWay}"/>
                         </StackPanel>
 
 
@@ -285,6 +287,18 @@
 
                         <!--ImageInpaint-->
                         <StackPanel Visibility="{Binding ProcessType, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=ImageInpaint}">
+                            <StackPanel Visibility="{Binding IsMaskEditSupported, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}" ToolTip="{CommonControls:Localize ToolTip_MaskedArea}" ToolTipService.InitialShowDelay="200">
+                                <TextBlock Text="{CommonControls:Localize MaskedArea}" Style="{StaticResource FieldTextBlockStyle}" />
+                                <Controls:SourceSelectControl
+                                    Height="22"
+                                    FontSize="12"
+                                    SourceCount="2"
+                                    TextHorizontalAlignment="Center"
+                                    SourceText1="{CommonControls:Localize Replace}"
+                                    SourceText2="{CommonControls:Localize Edit}"
+                                    IsSource1Selected="{Binding Options.IsMaskEditEnabled, Mode=TwoWay, Converter={StaticResource InverseBoolConverter}}"
+                                    IsSource2Selected="{Binding Options.IsMaskEditEnabled, Mode=TwoWay}"/>
+                            </StackPanel>
                             <CommonControls:SliderControl Text="{CommonControls:Localize Strength}" Value="{Binding Options.Strength}"  IsPercent="True"  Minimum="0.01" Maximum="1" TickFrequency="0.01"/>
                             <UniformGrid Columns="2">
                                 <CommonControls:SliderControl Text="{CommonControls:Localize MaskGrow}" Value="{Binding Options.MaskGrow}" Minimum="0" Maximum="64" TickFrequency="1" ValuePostFix="px" Margin="0,0,3,0" ToolTip="{CommonControls:Localize ToolTip_MaskGrow}" ToolTipService.InitialShowDelay="200"/>

@@ -2924,4 +2924,16 @@ Load Pipeline replaces the loaded models with the models of the item. Just Setti
   <data name="FirstRunQuickInstallSubMessage" xml:space="preserve">
     <value>Choose your first time settings, then click Install to use the recommended setup for your PC, or open Custom to choose for yourself.</value>
   </data>
+  <data name="MaskedArea" xml:space="preserve">
+    <value>Masked Area</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>Replace</value>
+  </data>
+  <data name="ImageList" xml:space="preserve">
+    <value>5+</value>
+  </data>
+  <data name="ReferenceEmptyImageMessage" xml:space="preserve">
+    <value>Images to edit or to guide the edit</value>
+  </data>
 </root>

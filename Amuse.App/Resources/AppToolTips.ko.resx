@@ -616,7 +616,7 @@
     <value>생성 전에 마스크를 이 픽셀 수만큼 넓혀 선택 영역의 가장자리와 번짐도 다시 그립니다</value>
   </data>
   <data name="ToolTip_MaskFeather" xml:space="preserve">
-    <value>마스크 가장자리에서 이 픽셀 수만큼 결과를 원본에 자연스럽게 섞습니다. 마스크 밖은 원본 픽셀이 유지됩니다</value>
+    <value>마스크 주변에서 결과를 원본에 얼마나 부드럽게 섞을지 정합니다. 그보다 바깥은 원본 픽셀이 유지됩니다</value>
   </data>
   <data name="ToolTip_OutpaintFit" xml:space="preserve">
     <value>이미지를 캔버스에 맞춥니다</value>
@@ -629,5 +629,8 @@
   </data>
   <data name="ToolTip_OutpaintAspect" xml:space="preserve">
     <value>이 비율에 가장 가까운 모델 해상도로 바꿉니다</value>
+  </data>
+  <data name="ToolTip_MaskedArea" xml:space="preserve">
+    <value>‘바꾸기’는 새로운 것을 그립니다. 그 자리에 무엇이 있어야 하는지 설명하거나, 프롬프트를 비워 두면 그 자리에 있는 것을 지웁니다. ‘편집’은 마스크 아래의 내용을 모델에 보여 줍니다. 무엇을 바꿀지 알려 주세요</value>
   </data>
 </root>

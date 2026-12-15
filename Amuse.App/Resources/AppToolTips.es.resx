@@ -616,7 +616,7 @@
     <value>Amplía la máscara esta cantidad de píxeles antes de generar, para repintar también los bordes y halos de una selección</value>
   </data>
   <data name="ToolTip_MaskFeather" xml:space="preserve">
-    <value>Funde el resultado con el original a lo largo de esta cantidad de píxeles en el borde de la máscara; fuera de la máscara se conservan los píxeles originales</value>
+    <value>Con qué suavidad se funde el resultado con el original alrededor de la máscara; más allá se conservan los píxeles originales</value>
   </data>
   <data name="ToolTip_OutpaintFit" xml:space="preserve">
     <value>Ajusta la imagen al lienzo</value>
@@ -629,5 +629,8 @@
   </data>
   <data name="ToolTip_OutpaintAspect" xml:space="preserve">
     <value>Cambia a la resolución del modelo más cercana a esta forma</value>
+  </data>
+  <data name="ToolTip_MaskedArea" xml:space="preserve">
+    <value>«Reemplazar» pinta algo nuevo, describa lo que debe haber ahí o deje el prompt vacío para quitar lo que hay. «Editar» muestra al modelo lo que hay bajo la máscara, dígale qué cambiar</value>
   </data>
 </root>

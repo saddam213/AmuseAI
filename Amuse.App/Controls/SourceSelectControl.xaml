@@ -176,6 +176,36 @@
                 </ToggleButton.Style>
             </ToggleButton>
 
+            <!--Source5-->
+            <ToggleButton x:Name="SourceToggle5" 
+                Content="{Binding SourceText5, Mode=OneWay}" 
+                IsChecked="{Binding IsSource5Selected, Mode=TwoWay}" 
+                VerticalContentAlignment="{Binding TextVerticalAlignment}" 
+                HorizontalContentAlignment="{Binding TextHorizontalAlignment}" 
+                Checked="Source5_CheckedChanged" 
+                Unchecked="Source5_CheckedChanged">
+                <ToggleButton.Style>
+                    <Style TargetType="{x:Type ToggleButton}" BasedOn="{StaticResource SourceSelectToggleButton}">
+                        <Setter Property="IsEnabled" Value="True" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding SourceCount, Converter={StaticResource LessThanToBooleanConverter}, ConverterParameter=5}" Value="True">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                            </DataTrigger>
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding IsMultiSelect}" Value="False"/>
+                                    <Condition Binding="{Binding IsSourceRequired}" Value="True"/>
+                                    <Condition Binding="{Binding IsSource5Selected}" Value="True"/>
+                                </MultiDataTrigger.Conditions>
+                                <MultiDataTrigger.Setters>
+                                    <Setter Property="IsHitTestVisible" Value="False" />
+                                </MultiDataTrigger.Setters>
+                            </MultiDataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </ToggleButton.Style>
+            </ToggleButton>
+
         </UniformGrid>
     </Grid>
 </CommonControls:BaseControl>

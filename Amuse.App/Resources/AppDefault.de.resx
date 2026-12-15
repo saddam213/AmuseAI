@@ -2924,4 +2924,16 @@ Geladen: {1}
   <data name="FirstRunQuickInstallSubMessage" xml:space="preserve">
     <value>Wählen Sie Ihre Ersteinstellungen und klicken Sie dann auf „Installieren“, um die empfohlene Einrichtung für Ihren PC zu verwenden, oder öffnen Sie „Benutzerdefiniert“, um selbst auszuwählen.</value>
   </data>
+  <data name="MaskedArea" xml:space="preserve">
+    <value>Maskierter Bereich</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>Ersetzen</value>
+  </data>
+  <data name="ImageList" xml:space="preserve">
+    <value>5+</value>
+  </data>
+  <data name="ReferenceEmptyImageMessage" xml:space="preserve">
+    <value>Bilder zum Bearbeiten oder zur Steuerung der Bearbeitung</value>
+  </data>
 </root>

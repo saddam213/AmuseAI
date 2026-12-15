@@ -49,6 +49,7 @@ namespace Amuse.App.Controls
         public static readonly DependencyProperty ImageMaxCountProperty = DependencyProperty.Register(nameof(ImageMaxCount), typeof(int), typeof(MediaReferenceControl), new PropertyMetadata<MediaReferenceControl>((c) => c.OnMaxCountChanged()));
         public static readonly DependencyProperty VideoMaxCountProperty = DependencyProperty.Register(nameof(VideoMaxCount), typeof(int), typeof(MediaReferenceControl), new PropertyMetadata<MediaReferenceControl>((c) => c.OnMaxCountChanged()));
         public static readonly DependencyProperty AudioMaxCountProperty = DependencyProperty.Register(nameof(AudioMaxCount), typeof(int), typeof(MediaReferenceControl), new PropertyMetadata<MediaReferenceControl>((c) => c.OnMaxCountChanged()));
+        public static readonly DependencyProperty IsImageOnlyProperty = DependencyProperty.Register(nameof(IsImageOnly), typeof(bool), typeof(MediaReferenceControl));
         public static readonly DependencyProperty CaptureWidthProperty = DependencyProperty.Register(nameof(CaptureWidth), typeof(int), typeof(MediaReferenceControl));
         public static readonly DependencyProperty CaptureHeightProperty = DependencyProperty.Register(nameof(CaptureHeight), typeof(int), typeof(MediaReferenceControl));
         public static readonly DependencyProperty CaptureFrameRateProperty = DependencyProperty.Register(nameof(CaptureFrameRate), typeof(float), typeof(MediaReferenceControl));
@@ -94,6 +95,15 @@ namespace Amuse.App.Controls
         {
             get { return (int)GetValue(AudioMaxCountProperty); }
             set { SetValue(AudioMaxCountProperty, value); }
+        }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the list is for images, without the buttons for video and audio.
+        /// </summary>
+        public bool IsImageOnly
+        {
+            get { return (bool)GetValue(IsImageOnlyProperty); }
+            set { SetValue(IsImageOnlyProperty, value); }
         }
 
         /// <summary>
@@ -194,6 +204,27 @@ namespace Amuse.App.Controls
                 }
             }
             UpdateReferenceItems();
+            CommandManager.InvalidateRequerySuggested();
+        }
+
+
+        /// <summary>
+        /// Puts the images in front of the references, in place of as many references as the count.
+        /// </summary>
+        /// <param name="images">The images, in order.</param>
+        /// <param name="count">The number of references the images take the place of.</param>
+        public void SetLeadingImages(List<ImageInput> images, int count)
+        {
+            var references = ReferenceCollection.ToList();
+            ReferenceCollection.Clear();
+            foreach (var image in images)
+            {
+                AddReference(references.Take(count).FirstOrDefault(x => ReferenceEquals(x.Image, image)) ?? new ReferenceItemModel { Filename = image.SourceFile, MediaType = MediaType.Image, Image = image });
+            }
+            foreach (var reference in references.Skip(count))
+            {
+                AddReference(reference);
+            }
             CommandManager.InvalidateRequerySuggested();
         }
 
@@ -440,8 +471,8 @@ namespace Amuse.App.Controls
 
 
         /// <summary>
-        /// Crops a video or audio reference to a clip in the format the model uses, the section of it is chosen in the crop dialog.
-        /// The clip is a new creation, it is kept in the history folder, reported as a media import and takes the place of the reference.
+        /// Crops an image reference to the capture size, or a video or audio reference to a clip in the format the model uses, in the crop dialog.
+        /// The crop is a new creation, it is kept in the history folder, reported as a media import and takes the place of the reference.
         /// </summary>
         /// <param name="model">The model.</param>
         private async Task CropAsync(ReferenceItemModel model)
@@ -451,6 +482,8 @@ namespace Amuse.App.Controls
                 reference = await CropVideoAsync(model);
             else if (model?.Audio != null)
                 reference = await CropAudioAsync(model);
+            else if (model?.Image != null)
+                reference = await CropImageAsync(model);
 
             var index = ReferenceCollection.IndexOf(model);
             if (reference == null || index < 0)
@@ -459,6 +492,34 @@ namespace Amuse.App.Controls
             // The reference keeps its place
             ReferenceCollection[index] = reference;
             UpdateReferenceItems();
+        }
+
+
+        /// <summary>
+        /// Crops an image reference to the capture size, the area of the image is chosen in the crop dialog.
+        /// </summary>
+        /// <param name="model">The model.</param>
+        /// <returns>The reference of the crop, null if the dialog was cancelled.</returns>
+        private async Task<ReferenceItemModel> CropImageAsync(ReferenceItemModel model)
+        {
+            var image = model.SourceImage ?? model.Image;
+            var cropImageDialog = DialogService.GetDialog<CropImageDialog>();
+            if (!await cropImageDialog.ShowDialogAsync(image.Image, new CropImageOptions { Width = CaptureWidth, Height = CaptureHeight }))
+                return null;
+
+            var filename = await cropImageDialog.SaveImageResultAsync();
+            var cropImage = new ImageInput(cropImageDialog.GetImageResult(), filename);
+            if (!string.IsNullOrEmpty(filename))
+                OnMediaImport?.Invoke(this, new MediaImportEventArgs(filename, cropImage));
+
+            return new ReferenceItemModel
+            {
+                Id = model.Id,
+                Filename = filename,
+                MediaType = MediaType.Image,
+                Image = cropImage,
+                SourceImage = image
+            };
         }
 
 
@@ -680,6 +741,7 @@ namespace Amuse.App.Controls
         public MediaType MediaType { get; set; }
         public string Filename { get; set; }
         public ImageInput Image { get; set; }
+        public ImageInput SourceImage { get; set; }
         public AudioInputStream Audio { get; set; }
         public VideoInputStream Video { get; set; }
 

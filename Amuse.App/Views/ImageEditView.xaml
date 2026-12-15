@@ -117,191 +117,206 @@
 
                             <!--Inputs-->
                             <Grid Margin="10,10,10,2" >
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="1*" />
-                                    <ColumnDefinition Width="1*" />
-                                </Grid.ColumnDefinitions>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="1*" />
-                                    <RowDefinition Height="1*" />
-                                </Grid.RowDefinitions>
 
-                                <!--SourceImage1-->
-                                <Grid >
-                                    <CommonControls:ImageEditElement 
-                                        x:Name="ImageEditControl"
-                                        IsMaskEnabled="False"
-                                        IsResizeEnabled="True"
-                                        IsSelectEnabled="True"
-                                        SelectedEditMode="None"
-                                        CanvasColor="Lime"
-                                        MaskColor="#FF272727"
-                                        IsLoadEnabled="True" 
-                                        IsSaveEnabled="False"
-                                        IsLoadMaskEnabled="False"
-                                        CropWidth="{Binding Options.Width}"
-                                        CropHeight="{Binding Options.Height}"
-                                        Source="{Binding SourceImage1, Mode=TwoWay}" 
-                                        CanvasWidth="{Binding Options.Width, Mode=OneWay}"
-                                        CanvasHeight="{Binding Options.Height, Mode=OneWay}" 
-                                        IsInputEnabled="{Binding IsPipelineLoaded}"
+                                <!--Grid-->
+                                <Grid Visibility="{Binding Options.IsSourceListEnabled, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1*" />
+                                        <ColumnDefinition Width="1*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="1*" />
+                                        <RowDefinition Height="1*" />
+                                    </Grid.RowDefinitions>
+
+                                    <!--SourceImage1-->
+                                    <Grid >
+                                        <CommonControls:ImageElement 
+                                            SplitterVisibility="Auto"
+                                            SplitterPosition="Source"
+                                            SplitterDirection="LeftToRight"
+                                            IsLoadEnabled="True" 
+                                            IsSaveEnabled="False"
+                                            IsLoadOverlayEnabled="False" 
+                                            IsCropOptional="True"
+                                            CropWidth="{Binding Options.Width}"
+                                            CropHeight="{Binding Options.Height}"
+                                            Source="{Binding SourceImage1, Mode=TwoWay}" 
+                                            IsInputEnabled="{Binding IsPipelineLoaded}"
+                                            OnMediaImport="OnMediaImport"
+                                            Title="{CommonControls:Localize Image1}"/>
+                                        <Grid.Style>
+                                            <Style TargetType="{x:Type Grid}">
+                                                <Setter Property="Grid.Row" Value="0"/>
+                                                <Setter Property="Grid.Column" Value="0"/>
+                                                <Setter Property="Grid.RowSpan" Value="2"/>
+                                                <Setter Property="Grid.ColumnSpan" Value="2"/>
+                                                <Setter Property="Margin" Value="0,0,0,0"/>
+                                                <Setter Property="Visibility" Value="Visible"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Options.IsSource1Enabled}" Value="True">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                        <Setter Property="Margin" Value="0,0,0,0"/>
+                                                        <Setter Property="Grid.RowSpan" Value="2"/>
+                                                        <Setter Property="Grid.ColumnSpan" Value="2"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Options.IsSource2Enabled}" Value="True">
+                                                        <Setter Property="Margin" Value="0,0,0,4"/>
+                                                        <Setter Property="Grid.RowSpan" Value="1"/>
+                                                        <Setter Property="Grid.ColumnSpan" Value="2"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Options.IsSource3Enabled}" Value="True">
+                                                        <Setter Property="Margin" Value="0,0,0,4"/>
+                                                        <Setter Property="Grid.RowSpan" Value="1"/>
+                                                        <Setter Property="Grid.ColumnSpan" Value="2"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Options.IsSource4Enabled}" Value="True">
+                                                        <Setter Property="Margin" Value="0,0,4,4"/>
+                                                        <Setter Property="Grid.RowSpan" Value="1"/>
+                                                        <Setter Property="Grid.ColumnSpan" Value="1"/>
+                                                    </DataTrigger>
+                                                    <MultiDataTrigger>
+                                                        <MultiDataTrigger.Conditions>
+                                                            <Condition Binding="{Binding SelectedOption, Mode=OneWay, ElementName=InputControl, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=Automation}" Value="True"/>
+                                                            <Condition Binding="{Binding AutomationOptions.Type, Mode=OneWay, ElementName=InputControl, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=InputFiles}" Value="True"/>
+                                                        </MultiDataTrigger.Conditions>
+                                                        <MultiDataTrigger.Setters>
+                                                            <Setter Property="IsEnabled" Value="False" />
+                                                        </MultiDataTrigger.Setters>
+                                                    </MultiDataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Grid.Style>
+                                    </Grid>
+
+                                    <!--SourceImage2-->
+                                    <Grid >
+                                        <CommonControls:ImageElement 
+                                            SplitterVisibility="Auto"
+                                            SplitterPosition="Source"
+                                            SplitterDirection="LeftToRight"
+                                            IsLoadEnabled="True" 
+                                            IsSaveEnabled="False"
+                                            IsLoadOverlayEnabled="False" 
+                                            IsCropOptional="True"
+                                            CropWidth="{Binding Options.Width}"
+                                            CropHeight="{Binding Options.Height}"
+                                            Source="{Binding SourceImage2, Mode=TwoWay}" 
+                                            IsInputEnabled="{Binding IsPipelineLoaded}"
+                                            OnMediaImport="OnMediaImport"
+                                            Title="{CommonControls:Localize Image2}"/>
+                                        <Grid.Style>
+                                            <Style TargetType="{x:Type Grid}">
+                                                <Setter Property="Grid.Row" Value="0"/>
+                                                <Setter Property="Grid.Column" Value="1"/>
+                                                <Setter Property="Grid.ColumnSpan" Value="1"/>
+                                                <Setter Property="Margin" Value="0,0,0,0"/>
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Options.IsSource2Enabled}" Value="True">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                        <Setter Property="Margin" Value="0,4,0,0"/>
+                                                        <Setter Property="Grid.Row" Value="1"/>
+                                                        <Setter Property="Grid.Column" Value="0"/>
+                                                        <Setter Property="Grid.ColumnSpan" Value="2"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Options.IsSource3Enabled}" Value="True">
+                                                        <Setter Property="Margin" Value="0,4,4,0"/>
+                                                        <Setter Property="Grid.Row" Value="1"/>
+                                                        <Setter Property="Grid.Column" Value="0"/>
+                                                        <Setter Property="Grid.ColumnSpan" Value="1"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Options.IsSource4Enabled}" Value="True">
+                                                        <Setter Property="Margin" Value="4,0,0,4"/>
+                                                        <Setter Property="Grid.Row" Value="0"/>
+                                                        <Setter Property="Grid.Column" Value="1"/>
+                                                        <Setter Property="Grid.ColumnSpan" Value="1"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Grid.Style>
+                                    </Grid>
+
+                                    <!--SourceImage3-->
+                                    <Grid >
+                                        <CommonControls:ImageElement 
+                                            SplitterVisibility="Auto"
+                                            SplitterPosition="Source"
+                                            SplitterDirection="LeftToRight" 
+                                            IsLoadEnabled="True" 
+                                            IsSaveEnabled="False"
+                                            IsLoadOverlayEnabled="False"
+                                            IsCropOptional="True"
+                                            CropWidth="{Binding Options.Width}"
+                                            CropHeight="{Binding Options.Height}"
+                                            Source="{Binding SourceImage3, Mode=TwoWay}" 
+                                            IsInputEnabled="{Binding IsPipelineLoaded}"
+                                            OnMediaImport="OnMediaImport"
+                                            Title="{CommonControls:Localize Image3}"/>
+                                        <Grid.Style>
+                                            <Style TargetType="{x:Type Grid}">
+                                                <Setter Property="Margin" Value="0,0,0,0"/>
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Options.IsSource3Enabled}" Value="True">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                        <Setter Property="Margin" Value="4,4,0,0"/>
+                                                        <Setter Property="Grid.Row" Value="1"/>
+                                                        <Setter Property="Grid.Column" Value="1"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding Options.IsSource4Enabled}" Value="True">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                        <Setter Property="Margin" Value="0,4,4,0"/>
+                                                        <Setter Property="Grid.Row" Value="1"/>
+                                                        <Setter Property="Grid.Column" Value="0"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Grid.Style>
+                                    </Grid>
+
+                                    <!--SourceImage4-->
+                                    <Grid >
+                                        <CommonControls:ImageElement 
+                                            SplitterVisibility="Auto"
+                                            SplitterPosition="Source"
+                                            SplitterDirection="LeftToRight" 
+                                            IsLoadEnabled="True" 
+                                            IsSaveEnabled="False"
+                                            IsLoadOverlayEnabled="False"
+                                            IsCropOptional="True"
+                                            CropWidth="{Binding Options.Width}"
+                                            CropHeight="{Binding Options.Height}"
+                                            Source="{Binding SourceImage4, Mode=TwoWay}" 
+                                            IsInputEnabled="{Binding IsPipelineLoaded}"
+                                            OnMediaImport="OnMediaImport"
+                                            Title="{CommonControls:Localize Image4}"/>
+                                        <Grid.Style>
+                                            <Style TargetType="{x:Type Grid}">
+                                                <Setter Property="Grid.Row" Value="1"/>
+                                                <Setter Property="Grid.Column" Value="1"/>
+                                                <Setter Property="Margin" Value="4,4,0,0"/>
+                                                <Setter Property="Visibility" Value="Collapsed"></Setter>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Options.IsSource4Enabled}" Value="True">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Grid.Style>
+                                    </Grid>
+
+                                </Grid>
+
+                                <!--List-->
+                                <Grid Visibility="{Binding Options.IsSourceListEnabled, Converter={StaticResource BooleanToVisibilityConverter}, FallbackValue=Collapsed}" IsEnabled="{Binding IsPipelineLoaded}">
+                                    <Controls:MediaReferenceControl 
+                                        x:Name="ReferenceControl"
+                                        IsImageOnly="True"
+                                        ImageMaxCount="{Binding CurrentPipeline.DiffusionModel.DefaultOptions.InputImageMaxCount, Mode=OneWay, FallbackValue=0}"
+                                        CaptureWidth="{Binding Options.Width, Mode=OneWay}"
+                                        CaptureHeight="{Binding Options.Height, Mode=OneWay}"
                                         OnMediaImport="OnMediaImport"/>
-                                    <Grid.Style>
-                                        <Style TargetType="{x:Type Grid}">
-                                            <Setter Property="Grid.Row" Value="0"/>
-                                            <Setter Property="Grid.Column" Value="0"/>
-                                            <Setter Property="Grid.RowSpan" Value="2"/>
-                                            <Setter Property="Grid.ColumnSpan" Value="2"/>
-                                            <Setter Property="Margin" Value="0,0,0,0"/>
-                                            <Setter Property="Visibility" Value="Visible"/>
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding Options.IsSource1Enabled}" Value="True">
-                                                    <Setter Property="Visibility" Value="Visible"/>
-                                                    <Setter Property="Margin" Value="0,0,0,0"/>
-                                                    <Setter Property="Grid.RowSpan" Value="2"/>
-                                                    <Setter Property="Grid.ColumnSpan" Value="2"/>
-                                                </DataTrigger>
-                                                <DataTrigger Binding="{Binding Options.IsSource2Enabled}" Value="True">
-                                                    <Setter Property="Margin" Value="0,0,0,4"/>
-                                                    <Setter Property="Grid.RowSpan" Value="1"/>
-                                                    <Setter Property="Grid.ColumnSpan" Value="2"/>
-                                                </DataTrigger>
-                                                <DataTrigger Binding="{Binding Options.IsSource3Enabled}" Value="True">
-                                                    <Setter Property="Margin" Value="0,0,0,4"/>
-                                                    <Setter Property="Grid.RowSpan" Value="1"/>
-                                                    <Setter Property="Grid.ColumnSpan" Value="2"/>
-                                                </DataTrigger>
-                                                <DataTrigger Binding="{Binding Options.IsSource4Enabled}" Value="True">
-                                                    <Setter Property="Margin" Value="0,0,4,4"/>
-                                                    <Setter Property="Grid.RowSpan" Value="1"/>
-                                                    <Setter Property="Grid.ColumnSpan" Value="1"/>
-                                                </DataTrigger>
-                                                <MultiDataTrigger>
-                                                    <MultiDataTrigger.Conditions>
-                                                        <Condition Binding="{Binding SelectedOption, Mode=OneWay, ElementName=InputControl, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=Automation}" Value="True"/>
-                                                        <Condition Binding="{Binding AutomationOptions.Type, Mode=OneWay, ElementName=InputControl, Converter={StaticResource EnumToBooleanConverter}, ConverterParameter=InputFiles}" Value="True"/>
-                                                    </MultiDataTrigger.Conditions>
-                                                    <MultiDataTrigger.Setters>
-                                                        <Setter Property="IsEnabled" Value="False" />
-                                                    </MultiDataTrigger.Setters>
-                                                </MultiDataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </Grid.Style>
-                                </Grid>
-
-                                <!--SourceImage2-->
-                                <Grid >
-                                    <CommonControls:ImageElement 
-                                        SplitterVisibility="Auto"
-                                        SplitterPosition="Source"
-                                        SplitterDirection="LeftToRight"
-                                        IsLoadEnabled="True" 
-                                        IsSaveEnabled="False"
-                                        IsLoadOverlayEnabled="False" 
-                                        CropWidth="{Binding Options.Width}"
-                                        CropHeight="{Binding Options.Height}"
-                                        Source="{Binding SourceImage2, Mode=TwoWay}" 
-                                        IsInputEnabled="{Binding IsPipelineLoaded}"
-                                        OnMediaImport="OnMediaImport"
-                                        Title="{CommonControls:Localize Image2}"/>
-                                    <Grid.Style>
-                                        <Style TargetType="{x:Type Grid}">
-                                            <Setter Property="Grid.Row" Value="0"/>
-                                            <Setter Property="Grid.Column" Value="1"/>
-                                            <Setter Property="Grid.ColumnSpan" Value="1"/>
-                                            <Setter Property="Margin" Value="0,0,0,0"/>
-                                            <Setter Property="Visibility" Value="Collapsed"/>
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding Options.IsSource2Enabled}" Value="True">
-                                                    <Setter Property="Visibility" Value="Visible"/>
-                                                    <Setter Property="Margin" Value="0,4,0,0"/>
-                                                    <Setter Property="Grid.Row" Value="1"/>
-                                                    <Setter Property="Grid.Column" Value="0"/>
-                                                    <Setter Property="Grid.ColumnSpan" Value="2"/>
-                                                </DataTrigger>
-                                                <DataTrigger Binding="{Binding Options.IsSource3Enabled}" Value="True">
-                                                    <Setter Property="Margin" Value="0,4,4,0"/>
-                                                    <Setter Property="Grid.Row" Value="1"/>
-                                                    <Setter Property="Grid.Column" Value="0"/>
-                                                    <Setter Property="Grid.ColumnSpan" Value="1"/>
-                                                </DataTrigger>
-                                                <DataTrigger Binding="{Binding Options.IsSource4Enabled}" Value="True">
-                                                    <Setter Property="Margin" Value="4,0,0,4"/>
-                                                    <Setter Property="Grid.Row" Value="0"/>
-                                                    <Setter Property="Grid.Column" Value="1"/>
-                                                    <Setter Property="Grid.ColumnSpan" Value="1"/>
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </Grid.Style>
-                                </Grid>
-
-                                <!--SourceImage3-->
-                                <Grid >
-                                    <CommonControls:ImageElement 
-                                        SplitterVisibility="Auto"
-                                        SplitterPosition="Source"
-                                        SplitterDirection="LeftToRight" 
-                                        IsLoadEnabled="True" 
-                                        IsSaveEnabled="False"
-                                        IsLoadOverlayEnabled="False"
-                                        CropWidth="{Binding Options.Width}"
-                                        CropHeight="{Binding Options.Height}"
-                                        Source="{Binding SourceImage3, Mode=TwoWay}" 
-                                        IsInputEnabled="{Binding IsPipelineLoaded}"
-                                        OnMediaImport="OnMediaImport"
-                                        Title="{CommonControls:Localize Image3}"/>
-                                    <Grid.Style>
-                                        <Style TargetType="{x:Type Grid}">
-                                            <Setter Property="Margin" Value="0,0,0,0"/>
-                                            <Setter Property="Visibility" Value="Collapsed"/>
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding Options.IsSource3Enabled}" Value="True">
-                                                    <Setter Property="Visibility" Value="Visible"/>
-                                                    <Setter Property="Margin" Value="4,4,0,0"/>
-                                                    <Setter Property="Grid.Row" Value="1"/>
-                                                    <Setter Property="Grid.Column" Value="1"/>
-                                                </DataTrigger>
-                                                <DataTrigger Binding="{Binding Options.IsSource4Enabled}" Value="True">
-                                                    <Setter Property="Visibility" Value="Visible"/>
-                                                    <Setter Property="Margin" Value="0,4,4,0"/>
-                                                    <Setter Property="Grid.Row" Value="1"/>
-                                                    <Setter Property="Grid.Column" Value="0"/>
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </Grid.Style>
-                                </Grid>
-
-                                <!--SourceImage4-->
-                                <Grid >
-                                    <CommonControls:ImageElement 
-                                        SplitterVisibility="Auto"
-                                        SplitterPosition="Source"
-                                        SplitterDirection="LeftToRight" 
-                                        IsLoadEnabled="True" 
-                                        IsSaveEnabled="False"
-                                        IsLoadOverlayEnabled="False"
-                                        CropWidth="{Binding Options.Width}"
-                                        CropHeight="{Binding Options.Height}"
-                                        Source="{Binding SourceImage4, Mode=TwoWay}" 
-                                        IsInputEnabled="{Binding IsPipelineLoaded}"
-                                        OnMediaImport="OnMediaImport"
-                                        Title="{CommonControls:Localize Image4}"/>
-                                    <Grid.Style>
-                                        <Style TargetType="{x:Type Grid}">
-                                            <Setter Property="Grid.Row" Value="1"/>
-                                            <Setter Property="Grid.Column" Value="1"/>
-                                            <Setter Property="Margin" Value="4,4,0,0"/>
-                                            <Setter Property="Visibility" Value="Collapsed"></Setter>
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding Options.IsSource4Enabled}" Value="True">
-                                                    <Setter Property="Visibility" Value="Visible"/>
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </Grid.Style>
                                 </Grid>
 
                             </Grid>

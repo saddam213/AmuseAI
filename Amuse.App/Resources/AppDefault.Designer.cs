@@ -844,6 +844,15 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 5+.
+        /// </summary>
+        public static string ImageList {
+            get {
+                return ResourceManager.GetString("ImageList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Initial Context Size.
         /// </summary>
         public static string InitialContextSize {
@@ -1150,6 +1159,15 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Masked Area.
+        /// </summary>
+        public static string MaskedArea {
+            get {
+                return ResourceManager.GetString("MaskedArea", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Quick Install.
         /// </summary>
         public static string QuickInstall {
@@ -1173,6 +1191,24 @@ namespace Amuse.App.Resources {
         public static string QuickInstallSubMessage {
             get {
                 return ResourceManager.GetString("QuickInstallSubMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Images to edit or to guide the edit.
+        /// </summary>
+        public static string ReferenceEmptyImageMessage {
+            get {
+                return ResourceManager.GetString("ReferenceEmptyImageMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Replace.
+        /// </summary>
+        public static string Replace {
+            get {
+                return ResourceManager.GetString("Replace", resourceCulture);
             }
         }
         

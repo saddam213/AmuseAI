@@ -216,6 +216,9 @@ namespace Amuse.App.Controls
                 IsThinkingEnabled = ViewType != View.ImageToText && (previousOptions?.IsThinkingEnabled ?? newOptions?.IsThinkingEnabled ?? false),
                 IsToolCallsEnabled = ViewType != View.ImageToText,
                 SelectedTools = previousOptions?.SelectedTools,
+                IsSource2Enabled = previousOptions?.IsSource2Enabled ?? false,
+                IsSource3Enabled = previousOptions?.IsSource3Enabled ?? false,
+                IsSource4Enabled = previousOptions?.IsSource4Enabled ?? false,
 
                 MaxLength = maxLength,
                 IsSamplingEnabled = newOptions.IsSamplingEnabled,
@@ -450,7 +453,7 @@ namespace Amuse.App.Controls
 
 
         /// <summary>
-        /// Applies a preset to the options. The prompts, the seed and the model are not changed.
+        /// Applies a preset to the options. The prompts, the seed and the model are not changed, and Last Used leaves the inputs of the view as they are.
         /// </summary>
         /// <param name="preset">The preset.</param>
         public void ApplyPreset(PresetModel preset)
@@ -458,7 +461,7 @@ namespace Amuse.App.Controls
             if (preset is null)
                 return;
 
-            ApplyOptions(preset.Options, false);
+            ApplyOptions(preset.Options, false, !preset.IsLastUsed);
         }
 
 
@@ -472,7 +475,7 @@ namespace Amuse.App.Controls
                 return;
 
             SelectedPreset = null;
-            ApplyOptions(history.Options, true);
+            ApplyOptions(history.Options, true, true);
             RefreshPresets();
         }
 
@@ -494,7 +497,8 @@ namespace Amuse.App.Controls
         /// </summary>
         /// <param name="source">The saved options.</param>
         /// <param name="includePrompt">if set to <c>true</c> the prompts and the seed are applied too.</param>
-        public void ApplyOptions(GenerateInputOptions source, bool includePrompt)
+        /// <param name="includeInputs">if set to <c>true</c> the inputs that were selected are applied too.</param>
+        public void ApplyOptions(GenerateInputOptions source, bool includePrompt, bool includeInputs)
         {
             var model = Pipeline?.LanguageModel;
             var current = Options;
@@ -509,6 +513,14 @@ namespace Amuse.App.Controls
                 options.Prompt = current.Prompt;
                 options.Prompt2 = current.Prompt2;
                 options.Seed = current.Seed;
+            }
+
+            if (!includeInputs)
+            {
+                options.IsSource1Enabled = current.IsSource1Enabled;
+                options.IsSource2Enabled = current.IsSource2Enabled;
+                options.IsSource3Enabled = current.IsSource3Enabled;
+                options.IsSource4Enabled = current.IsSource4Enabled;
             }
 
             if (ViewType == View.ImageToText)

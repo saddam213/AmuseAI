@@ -34,6 +34,14 @@ namespace Amuse.Common
         public int ClipSkip { get; set; }
         public bool EnableCircularX { get; set; }
         public bool EnableCircularY { get; set; }
+        public int MaskGrow { get; set; } = 28;
+        public int MaskFeather { get; set; } = 16;
+        public bool EnableMaskEdit { get; set; }
+        public bool EnableReference { get; set; }
+        public int PosX { get; set; }
+        public int PosY { get; set; }
+        public int ImageWidth { get; set; }
+        public int ImageHeight { get; set; }
         public SamplerOptions SamplerOptions { get; set; }
         public DiffusionCacheOptions CacheOptions { get; set; }
         public List<LoraOptions> LoraOptions { get; set; }

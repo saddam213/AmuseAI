@@ -26,10 +26,12 @@ namespace Amuse.App.Controls
         public static readonly DependencyProperty IsSource2SelectedProperty = DependencyProperty.Register(nameof(IsSource2Selected), typeof(bool), typeof(SourceSelectControl));
         public static readonly DependencyProperty IsSource3SelectedProperty = DependencyProperty.Register(nameof(IsSource3Selected), typeof(bool), typeof(SourceSelectControl));
         public static readonly DependencyProperty IsSource4SelectedProperty = DependencyProperty.Register(nameof(IsSource4Selected), typeof(bool), typeof(SourceSelectControl));
+        public static readonly DependencyProperty IsSource5SelectedProperty = DependencyProperty.Register(nameof(IsSource5Selected), typeof(bool), typeof(SourceSelectControl));
         public static readonly DependencyProperty SourceText1Property = DependencyProperty.Register(nameof(SourceText1), typeof(string), typeof(SourceSelectControl), new PropertyMetadata("Source 1"));
         public static readonly DependencyProperty SourceText2Property = DependencyProperty.Register(nameof(SourceText2), typeof(string), typeof(SourceSelectControl), new PropertyMetadata("Source 2"));
         public static readonly DependencyProperty SourceText3Property = DependencyProperty.Register(nameof(SourceText3), typeof(string), typeof(SourceSelectControl), new PropertyMetadata("Source 3"));
         public static readonly DependencyProperty SourceText4Property = DependencyProperty.Register(nameof(SourceText4), typeof(string), typeof(SourceSelectControl), new PropertyMetadata("Source 4"));
+        public static readonly DependencyProperty SourceText5Property = DependencyProperty.Register(nameof(SourceText5), typeof(string), typeof(SourceSelectControl), new PropertyMetadata("Source 5"));
 
         public bool IsMultiSelect
         {
@@ -73,6 +75,12 @@ namespace Amuse.App.Controls
             set { SetValue(IsSource4SelectedProperty, value); }
         }
 
+        public bool IsSource5Selected
+        {
+            get { return (bool)GetValue(IsSource5SelectedProperty); }
+            set { SetValue(IsSource5SelectedProperty, value); }
+        }
+
         public string SourceText1
         {
             get { return (string)GetValue(SourceText1Property); }
@@ -97,6 +105,12 @@ namespace Amuse.App.Controls
             set { SetValue(SourceText4Property, value); }
         }
 
+        public string SourceText5
+        {
+            get { return (string)GetValue(SourceText5Property); }
+            set { SetValue(SourceText5Property, value); }
+        }
+
         public VerticalAlignment TextVerticalAlignment
         {
             get { return _textVerticalAlignment; }
@@ -112,91 +126,76 @@ namespace Amuse.App.Controls
 
         private void Source1_CheckedChanged(object sender, RoutedEventArgs e)
         {
-            if (IsMultiSelect)
-            {
-                IsSource2Selected = IsSource2Selected && IsSource1Selected;
-                IsSource3Selected = IsSource3Selected && IsSource1Selected;
-                IsSource4Selected = IsSource4Selected && IsSource1Selected;
-            }
-            else
-            {
-                if (IsSource1Selected)
-                {
-                    IsSource2Selected = false;
-                    IsSource3Selected = false;
-                    IsSource4Selected = false;
-                }
-            }
-
+            UpdateSelection(1, SourceToggle1.IsChecked == true);
         }
 
 
         private void Source2_CheckedChanged(object sender, RoutedEventArgs e)
         {
-            if (IsMultiSelect)
-            {
-                IsSource3Selected = IsSource3Selected && IsSource2Selected;
-                IsSource4Selected = IsSource4Selected && IsSource2Selected;
-                if (IsSource2Selected)
-                {
-                    IsSource1Selected = true;
-                }
-            }
-            else
-            {
-                if (IsSource2Selected)
-                {
-                    IsSource1Selected = false;
-                    IsSource3Selected = false;
-                    IsSource4Selected = false;
-                }
-            }
+            UpdateSelection(2, SourceToggle2.IsChecked == true);
         }
 
 
         private void Source3_CheckedChanged(object sender, RoutedEventArgs e)
         {
-            if (IsMultiSelect)
-            {
-                IsSource4Selected = IsSource4Selected && IsSource3Selected;
-                if (IsSource3Selected)
-                {
-                    IsSource1Selected = true;
-                    IsSource2Selected = true;
-                }
-            }
-            else
-            {
-                if (IsSource3Selected)
-                {
-                    IsSource1Selected = false;
-                    IsSource2Selected = false;
-                    IsSource4Selected = false;
-                }
-            }
+            UpdateSelection(3, SourceToggle3.IsChecked == true);
         }
 
 
         private void Source4_CheckedChanged(object sender, RoutedEventArgs e)
         {
-            if (IsMultiSelect)
+            UpdateSelection(4, SourceToggle4.IsChecked == true);
+        }
+
+
+        private void Source5_CheckedChanged(object sender, RoutedEventArgs e)
+        {
+            UpdateSelection(5, SourceToggle5.IsChecked == true);
+        }
+
+
+        /// <summary>
+        /// Updates the other sources for a source that changed: with multi select the sources before a selected one are selected too
+        /// and the ones after an unselected one are not, otherwise only one is selected.
+        /// </summary>
+        /// <param name="source">The number of the source.</param>
+        /// <param name="isSelected">if set to <c>true</c> the source is selected.</param>
+        private void UpdateSelection(int source, bool isSelected)
+        {
+            if (IsMultiSelect && isSelected)
             {
-                if (IsSource4Selected)
-                {
-                    IsSource1Selected = true;
-                    IsSource2Selected = true;
-                    IsSource3Selected = true;
-                }
+                SetSelection(1, source - 1, true);
             }
-            else
+            else if (IsMultiSelect)
             {
-                if (IsSource4Selected)
-                {
-                    IsSource1Selected = false;
-                    IsSource2Selected = false;
-                    IsSource3Selected = false;
-                }
+                SetSelection(source + 1, 5, false);
             }
+            else if (isSelected)
+            {
+                SetSelection(1, source - 1, false);
+                SetSelection(source + 1, 5, false);
+            }
+        }
+
+
+        /// <summary>
+        /// Selects or unselects a range of sources.
+        /// </summary>
+        /// <param name="first">The number of the first source.</param>
+        /// <param name="last">The number of the last source.</param>
+        /// <param name="isSelected">if set to <c>true</c> the sources are selected.</param>
+        private void SetSelection(int first, int last, bool isSelected)
+        {
+            if (first <= 1 && last >= 1)
+                IsSource1Selected = isSelected;
+            if (first <= 2 && last >= 2)
+                IsSource2Selected = isSelected;
+            if (first <= 3 && last >= 3)
+                IsSource3Selected = isSelected;
+            if (first <= 4 && last >= 4)
+                IsSource4Selected = isSelected;
+            if (first <= 5 && last >= 5)
+                IsSource5Selected = isSelected;
         }
     }
 }

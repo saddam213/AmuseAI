@@ -34,6 +34,8 @@ namespace Amuse.App.Controls
         private SamplerInputOptions[] _samplers;
         private bool _isImageControlNetSupported;
         private bool _isImageToImageControlNetSupported;
+        private bool _isMaskEditSupported;
+        private int _imageSourceCount = 4;
         private InputTabOption _selectedOption;
         private readonly PresetModel _lastUsedPreset = new PresetModel { Name = AppDefault.PresetLastUsed, IsLastUsed = true };
         private PresetModel _selectedPreset;
@@ -80,9 +82,9 @@ namespace Amuse.App.Controls
         public List<int> LatentTileSizes { get; }
 
         /// <summary>
-        /// Gets a value indicating whether the Prompt Studio is offered, in the image and video views that generate from a prompt.
+        /// Gets a value indicating whether the Prompt Studio is offered, in the views whose prompt describes the whole image or video, or an edit of it.
         /// </summary>
-        public bool IsPromptStudioEnabled => ProcessType is ProcessType.TextToImage or ProcessType.ImageToImage or ProcessType.ImageEdit or ProcessType.ImageInpaint or ProcessType.TextToVideo or ProcessType.ImageToVideo or ProcessType.MediaToVideo;
+        public bool IsPromptStudioEnabled => ProcessType is ProcessType.TextToImage or ProcessType.ImageToImage or ProcessType.ImageEdit or ProcessType.TextToVideo or ProcessType.ImageToVideo or ProcessType.MediaToVideo;
 
         public PipelineModel Pipeline
         {
@@ -207,6 +209,24 @@ namespace Amuse.App.Controls
             set { SetProperty(ref _isImageToImageControlNetSupported, value); }
         }
 
+        /// <summary>
+        /// Gets or sets a value indicating whether the model can edit what is under the mask.
+        /// </summary>
+        public bool IsMaskEditSupported
+        {
+            get { return _isMaskEditSupported; }
+            set { SetProperty(ref _isMaskEditSupported, value); }
+        }
+
+        /// <summary>
+        /// Gets or sets the number of image sources to choose from, the fifth is the list of a model that takes more than four images.
+        /// </summary>
+        public int ImageSourceCount
+        {
+            get { return _imageSourceCount; }
+            set { SetProperty(ref _imageSourceCount, value); }
+        }
+
         public InputTabOption SelectedOption
         {
             get { return _selectedOption; }
@@ -290,6 +310,8 @@ namespace Amuse.App.Controls
             IsModelOptionsVisible = newPipeline.UpscaleModel is not null || newPipeline.ExtractModel is not null;
             IsImageControlNetSupported = newPipeline.DiffusionModel.ProcessTypes.Contains(ProcessType.ImageControlNet);
             IsImageToImageControlNetSupported = newPipeline.DiffusionModel.ProcessTypes.Contains(ProcessType.ImageToImageControlNet);
+            IsMaskEditSupported = ViewType == View.ImageInpaint && newPipeline.IsReferenceSupported;
+            ImageSourceCount = ViewType == View.ImageEdit && newOptions.InputImageMaxCount > 0 ? Math.Min(newOptions.InputImageMaxCount, 5) : 4;
 
             var previousOptions = Options;
             Options = new GenerateInputOptions
@@ -299,12 +321,16 @@ namespace Amuse.App.Controls
                 NegativePrompt = previousOptions?.NegativePrompt,
                 Seed = previousOptions?.Seed ?? 0,
                 LoraOptions = CreateLoraOptions(newPipeline, previousOptions?.LoraOptions),
-                Strength = ProcessType == ProcessType.ImageToImage && !IsImageControlNetSupported ? (previousOptions?.Strength ?? 0.7f) : 1f,
+                Strength = GetDefaultStrength(newPipeline, previousOptions),
                 ControlNetStrength = IsImageControlNetSupported ? (previousOptions?.ControlNetStrength ?? 0.7f) : 1f,
                 ControlType = newPipeline.ControlNetModel?.ControlType ?? ControlNetType.None,
-                IsSource2Enabled = ProcessType == ProcessType.ImageToVideo ? (previousOptions?.IsSource2Enabled ?? false) && newOptions.IsFirstFrameLastFrameEnabled : (previousOptions?.IsSource2Enabled ?? false),
-                MaskGrow = previousOptions?.MaskGrow ?? 8,
-                MaskFeather = previousOptions?.MaskFeather ?? 8,
+                IsSource2Enabled = ProcessType == ProcessType.ImageToVideo ? (previousOptions?.IsSource2Enabled ?? false) && newOptions.IsFirstFrameLastFrameEnabled : ImageSourceCount > 1 && (previousOptions?.IsSource2Enabled ?? false),
+                IsSource3Enabled = ImageSourceCount > 2 && (previousOptions?.IsSource3Enabled ?? false),
+                IsSource4Enabled = ImageSourceCount > 3 && (previousOptions?.IsSource4Enabled ?? false),
+                IsSourceListEnabled = ImageSourceCount > 4 && (previousOptions?.IsSourceListEnabled ?? false),
+                MaskGrow = previousOptions?.MaskGrow ?? (ViewType == View.ImageInpaint ? 28 : 8),
+                MaskFeather = previousOptions?.MaskFeather ?? 16,
+                IsMaskEditEnabled = previousOptions?.IsMaskEditEnabled ?? false,
 
                 // Update
                 Steps = newOptions.Steps,
@@ -348,6 +374,23 @@ namespace Amuse.App.Controls
             RefreshPresets();
             ApplyPreset(GetActivePreset());
             return Task.CompletedTask;
+        }
+
+
+        /// <summary>
+        /// Gets the strength the options start with, lower for an outpaint without a reference.
+        /// </summary>
+        /// <param name="pipeline">The pipeline.</param>
+        /// <param name="previousOptions">The previous options.</param>
+        private float GetDefaultStrength(PipelineModel pipeline, GenerateInputOptions previousOptions)
+        {
+            if (ProcessType == ProcessType.ImageToImage && !IsImageControlNetSupported)
+                return previousOptions?.Strength ?? 0.7f;
+
+            if (ViewType == View.ImageOutpaint && !pipeline.IsReferenceSupported)
+                return 0.8f;
+
+            return 1f;
         }
 
 
@@ -544,7 +587,7 @@ namespace Amuse.App.Controls
 
         /// <summary>
         /// Applies a preset to the options: the generate options, and the upscale and extract options when the pipeline has a model they were saved for.
-        /// The prompts, the seed and the models are not changed.
+        /// The prompts, the seed and the models are not changed, and Last Used leaves the inputs of the view as they are.
         /// </summary>
         /// <param name="preset">The preset.</param>
         public void ApplyPreset(PresetModel preset)
@@ -552,7 +595,7 @@ namespace Amuse.App.Controls
             if (preset is null)
                 return;
 
-            ApplyOptions(preset.Options, preset.View, false);
+            ApplyOptions(preset.Options, preset.View, false, !preset.IsLastUsed);
             ApplyModelOptions(preset);
         }
 
@@ -568,7 +611,7 @@ namespace Amuse.App.Controls
                 return;
 
             SelectedPreset = null;
-            ApplyOptions(history.Options, history.Source, true);
+            ApplyOptions(history.Options, history.Source, true, true);
             RefreshPresets();
             Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () =>
             {
@@ -599,7 +642,8 @@ namespace Amuse.App.Controls
         /// <param name="source">The saved options.</param>
         /// <param name="sourceView">The view the options were saved in, values that belong to a view are only applied in that view.</param>
         /// <param name="includePrompt">if set to <c>true</c> the prompts and the seed are applied too.</param>
-        public void ApplyOptions(GenerateInputOptions source, View sourceView, bool includePrompt)
+        /// <param name="includeInputs">if set to <c>true</c> the inputs that were selected are applied too.</param>
+        public void ApplyOptions(GenerateInputOptions source, View sourceView, bool includePrompt, bool includeInputs)
         {
             var model = Pipeline?.DiffusionModel;
             var current = Options;
@@ -623,11 +667,24 @@ namespace Amuse.App.Controls
             {
                 options.Strength = current.Strength;
                 options.ControlNetStrength = current.ControlNetStrength;
+                options.MaskGrow = current.MaskGrow;
+                options.MaskFeather = current.MaskFeather;
+                options.IsMaskEditEnabled = current.IsMaskEditEnabled;
+            }
+
+            if (sourceView != ViewType || !includeInputs)
+            {
                 options.IsSource1Enabled = current.IsSource1Enabled;
                 options.IsSource2Enabled = current.IsSource2Enabled;
                 options.IsSource3Enabled = current.IsSource3Enabled;
                 options.IsSource4Enabled = current.IsSource4Enabled;
+                options.IsSourceListEnabled = current.IsSourceListEnabled;
             }
+
+            options.IsSource2Enabled = options.IsSource2Enabled && ImageSourceCount > 1;
+            options.IsSource3Enabled = options.IsSource3Enabled && ImageSourceCount > 2;
+            options.IsSource4Enabled = options.IsSource4Enabled && ImageSourceCount > 3;
+            options.IsSourceListEnabled = options.IsSourceListEnabled && ImageSourceCount > 4;
 
             if (!IsSteps2Enabled)
                 options.Steps2 = defaults.Steps2;

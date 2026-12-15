@@ -2924,4 +2924,16 @@ Carregado: {1}
   <data name="FirstRunQuickInstallSubMessage" xml:space="preserve">
     <value>Escolha as configurações iniciais e clique em Instalar para usar a configuração recomendada para o seu PC ou abra Personalizada para escolher por conta própria.</value>
   </data>
+  <data name="MaskedArea" xml:space="preserve">
+    <value>Área mascarada</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>Substituir</value>
+  </data>
+  <data name="ImageList" xml:space="preserve">
+    <value>5+</value>
+  </data>
+  <data name="ReferenceEmptyImageMessage" xml:space="preserve">
+    <value>Imagens para editar ou para guiar a edição</value>
+  </data>
 </root>

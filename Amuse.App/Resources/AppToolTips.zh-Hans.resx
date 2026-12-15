@@ -616,7 +616,7 @@
     <value>生成前将蒙版扩展这么多像素，以便同时重绘选区边缘和光晕</value>
   </data>
   <data name="ToolTip_MaskFeather" xml:space="preserve">
-    <value>在蒙版边缘按这么多像素将结果与原图融合，蒙版外的像素保持原样</value>
+    <value>结果在蒙版周围与原图融合的柔和程度，更外侧的像素保持原样</value>
   </data>
   <data name="ToolTip_OutpaintFit" xml:space="preserve">
     <value>使图像适应画布</value>
@@ -629,5 +629,8 @@
   </data>
   <data name="ToolTip_OutpaintAspect" xml:space="preserve">
     <value>切换到模型中最接近此比例的分辨率</value>
+  </data>
+  <data name="ToolTip_MaskedArea" xml:space="preserve">
+    <value>“替换”会画出新内容，请描述那里应该有什么，或将提示词留空以移除那里的内容。“编辑”会让模型看到蒙版下的内容，请说明要改什么</value>
   </data>
 </root>

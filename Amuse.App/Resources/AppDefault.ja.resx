@@ -2924,4 +2924,16 @@ npx で起動するサーバーには Node.js が、uvx で起動するサーバ
   <data name="FirstRunQuickInstallSubMessage" xml:space="preserve">
     <value>初回設定を選択し、「インストール」をクリックするとお使いのPCに推奨される構成でセットアップします。自分で選ぶ場合は「カスタム」を開いてください。</value>
   </data>
+  <data name="MaskedArea" xml:space="preserve">
+    <value>マスク範囲</value>
+  </data>
+  <data name="Replace" xml:space="preserve">
+    <value>置き換え</value>
+  </data>
+  <data name="ImageList" xml:space="preserve">
+    <value>5+</value>
+  </data>
+  <data name="ReferenceEmptyImageMessage" xml:space="preserve">
+    <value>編集する画像、または編集のガイドとなる画像</value>
+  </data>
 </root>
