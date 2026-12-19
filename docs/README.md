@@ -36,7 +36,7 @@ This documentation covers every part of Amuse v4. Each guide has step-by-step in
 | [Installing Amuse](getting-started/installation.md) | System requirements, downloading and installing Amuse |
 | [First run](getting-started/first-run.md) | The disclaimer, the setup window (model folder, language, UI scale, Quick Install and Custom) and a tour of the Home page |
 | [Your first image](getting-started/your-first-image.md) | Download a model from the Models page and generate your first image |
-| [Running on a Ryzen AI NPU](getting-started/ryzen-ai-npu.md) | Chat and transcribe speech on the NPU of an AMD Ryzen AI PC: what you need, setup and models |
+| [Running on a Ryzen AI NPU](getting-started/ryzen-ai-npu.md) | Chat, transcribe speech and make images, music and video on the NPU of an AMD Ryzen AI PC: what you need, setup and models |
 
 ## Models
 | Guide | What you'll learn |

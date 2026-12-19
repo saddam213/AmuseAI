@@ -66,7 +66,7 @@
 
 ### App
 - Runs entirely on your PC with native backends, no Python environment to install
-- Chat and transcription on the NPU of AMD Ryzen AI PCs
+- Chat, transcription, images, music and video on the NPU of AMD Ryzen AI PCs
 - Dark and light themes, adjustable UI scale
 - English, Japanese, Chinese, Korean, German, French, Spanish, Portuguese and Russian
 
@@ -118,7 +118,9 @@ Models are downloaded from the **Models** page inside Amuse. You can also instal
 | Nemotron | Nemotron 3.5 Lightning 30B A3B · Nemotron 3.5 Bolt 74B A9B, with vision |
 
 ### On the NPU (AMD Ryzen AI)
-18 language models, including Qwen 3.0, 3.5, 3.6, 3.8 and 4, Gemma 4, Nemotron 3.5 Bolt E4B, GPT-OSS 20B and Inkling 2 Mini, and two speech to text models, Whisper V3 Turbo and Confucius4 R2T2. See [Running on a Ryzen AI NPU](docs/getting-started/ryzen-ai-npu.md).
+18 language models, including Qwen 3.0, 3.5, 3.6, 3.8 and 4, Gemma 4, Nemotron 3.5 Bolt E4B, GPT-OSS 20B and Inkling 2 Mini, and two speech to text models, Whisper V3 Turbo and Confucius4 R2T2.
+
+17 image models (FLUX.2 Klein 4B, FLUX.3 Klein 6B, Z-Image, Qwen Image 2.1, Krea2, Ideogram 4.6, Anima, MOSS and MiniMax H3 Image), four ACE-Step v1.5 music models, and two video models, LTX-2.5 and MiniMax H3 Video. See [Running on a Ryzen AI NPU](docs/getting-started/ryzen-ai-npu.md).
 
 ### Upscale and extract
 More than 40 upscalers, including SeedVR2, RelayVSR and Kandinsky ImageSR, plus depth, edge, pose and background removal extractors.
@@ -145,7 +147,7 @@ Amuse runs models on your graphics card or NPU through backends. You don't insta
 | Audio.cpp | Music, Speech and Transcription | CUDA or Vulkan | Vulkan | Vulkan |
 | Llama.cpp | Language models | CUDA or Vulkan | ROCm or Vulkan | Vulkan |
 | Vision.cpp | Extractors, Object selection and Interpolation | Vulkan | Vulkan | Vulkan |
-| FastFlowLM | Language models and Transcription on the NPU | – | Ryzen AI NPU | – |
+| FastFlowLM | Language models, Transcription, Images, Music and Video on the NPU | – | Ryzen AI NPU | – |
 
 - **CUDA** is the fastest option on NVIDIA RTX cards. CUDA 13 needs driver version `580.65` or later; choose CUDA 12 for older cards or drivers.
 - **ROCm** is the fastest option on newer AMD Radeon cards.

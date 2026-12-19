@@ -25,15 +25,9 @@ Drag an image from your **history** along the bottom of the window onto the inpu
 
 ![An image dragged into Image Edit](../images/image/image-edit-input.png)
 
-If the image isn't the same size as the **Resolution** setting, the **Crop Image** dialog opens so you can choose which part to use.
+The picture loads at its own size. To use only part of it, click the **crop** button on the picture. The result has the size set in **Resolution**.
 
-The tools under the input pane:
-
-| Tool | What it does |
-|---|---|
-| **Mouse Mode** | Normal pointer. |
-| **Move/Resize Mode** | Move and scale the image inside the canvas. Any area left uncovered is filled with bright green, which the model can then fill in. To extend an image, [Image Outpaint](inpaint-and-outpaint.md#outpaint) is easier and blends better. |
-| **Select Mode** | Draw a red box to point the model at one area. The box is part of the image the model sees, so mention it in your instruction, for example "replace the object in the red box with a vase of flowers". **Tool Size** sets the line thickness. |
+To change only one area, or to extend a picture, use [Inpaint and Outpaint](inpaint-and-outpaint.md).
 
 ## 3. Describe the change
 
@@ -44,7 +38,9 @@ Make it a snowy winter night outside the window, with snow on the window sill.
 Keep the cat, books and lanterns the same.
 ```
 
-**Inputs** (**Image 1** to **Image 4**) lets supported models use up to four reference images at once, for example "put the jacket from Image 2 on the person in Image 1". Each input you switch on gets its own pane.
+**Inputs** (**Image 1** to **Image 4**) lets supported models use several reference images at once, for example "put the jacket from Image 2 on the person in Image 1". Each input you switch on gets its own pane. You only see as many as the model can use.
+
+Models that take more than four also have a **5+** button, which shows the pictures in a list instead. FLUX.3 Klein and Qwen Image 2.1 take up to 10, and MiniMax H3 Image up to 16. On a Ryzen AI NPU the limits are lower (see [Running on a Ryzen AI NPU](../getting-started/ryzen-ai-npu.md#image-models)).
 
 ## 4. Generate and compare
 

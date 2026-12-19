@@ -63,7 +63,7 @@ Open **Custom** to choose for yourself, for example to use **ROCm** on an AMD ca
 | **Audio.cpp** | Music, speech and speech recognition |
 | **Llama.cpp** | Language models: chat, instructions and describing images |
 | **Vision.cpp** | Extractors, object selection and video interpolation |
-| **FastFlowLM** | Chat and transcription on a Ryzen AI NPU. Only shown if your PC has one (see [Running on a Ryzen AI NPU](ryzen-ai-npu.md)). |
+| **FastFlowLM** | Chat, transcription, images, music and video on a Ryzen AI NPU. Only shown if your PC has one (see [Running on a Ryzen AI NPU](ryzen-ai-npu.md)). |
 
 For each backend and graphics card you'll see the available versions with their download size:
 

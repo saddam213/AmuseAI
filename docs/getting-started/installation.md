@@ -13,7 +13,7 @@
 | **Operating system** | Windows 10 (version 1809 or later), 64-bit | Windows 11, 64-bit |
 | **Graphics card** | Any GPU with Vulkan support | NVIDIA RTX, or a recent AMD Radeon card |
 | **Video memory (VRAM)** | 8 GB for smaller image models | 16 GB or more for video and larger models |
-| **NPU** (optional) | | AMD Ryzen AI with an XDNA 2 NPU, for chat and transcription (see [Running on a Ryzen AI NPU](ryzen-ai-npu.md)) |
+| **NPU** (optional) | | AMD Ryzen AI with an XDNA 2 NPU, for chat, transcription, images, music and video (see [Running on a Ryzen AI NPU](ryzen-ai-npu.md)) |
 | **Disk space** | 20 GB free for a few models | 100 GB or more on a fast SSD |
 
 Amuse runs models on your graphics card through **backends**:
@@ -24,7 +24,7 @@ Amuse runs models on your graphics card through **backends**:
 | Audio.cpp | Music, speech and transcription | CUDA or Vulkan | Vulkan | Vulkan |
 | Llama.cpp | Language models (chat, instruct, image to text) | CUDA or Vulkan | ROCm or Vulkan | Vulkan |
 | Vision.cpp | Extractors, object selection and video interpolation | Vulkan | Vulkan | Vulkan |
-| FastFlowLM | Language models and transcription on an NPU | – | Ryzen AI NPU | – |
+| FastFlowLM | Language models, transcription, images, music and video on an NPU | – | Ryzen AI NPU | – |
 
 You don't need to install any of these yourself. Amuse downloads the right one for your hardware the first time it starts (see [First run](first-run.md)).
 
