@@ -89,6 +89,7 @@ namespace Amuse.App
         public bool IsServerDebugEnabled { get; set; } = false;
         public bool IsHistoryRecentItemsEnabled { get; set; } = true;
         public bool IsHistoryAutoSortEnabled { get; set; } = true;
+        public bool IsHistoryDeleteAcknowledged { get; set; }
         public bool IsExternalLinksEnabled { get; set; }
         public bool IsExternalLinksAcknowledged { get; set; }
         public bool IsExternalToolsEnabled { get; set; }
@@ -308,6 +309,21 @@ namespace Amuse.App
                 return true;
 
             return Devices?.Any(x => IsBackendSupported(backend, x)) == true;
+        }
+
+
+        /// <summary>
+        /// Determines whether the component can be used on this system, one that only belongs to models of unavailable backends can't.
+        /// </summary>
+        /// <param name="component">The component.</param>
+        public bool IsComponentAvailable(ComponentModel component)
+        {
+            var models = DiffusionModels
+                .Cast<IGenerateModel>()
+                .Concat(LanguageModels)
+                .Where(x => x.GetCheckpoints().SelectMany(c => c.GetComponents()).Any(c => c.Type == CheckpointType.Component && c.Path == component.Key))
+                .ToList();
+            return models.Count == 0 || models.Any(x => IsBackendAvailable(x.Backend));
         }
 
 

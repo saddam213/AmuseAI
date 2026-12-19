@@ -1,4 +1,5 @@
 ﻿using Amuse.App.Common;
+using Amuse.App.Resources;
 using Amuse.App.Views;
 using Microsoft.Extensions.Logging;
 using System;
@@ -13,7 +14,9 @@ using TensorStack.Common.Common;
 using TensorStack.Media.Audio;
 using TensorStack.Media.Video;
 using TensorStack.WPF.Controls;
+using TensorStack.WPF.Dialogs;
 using TensorStack.WPF.Image;
+using TensorStack.WPF.Services;
 
 namespace Amuse.App.Services
 {
@@ -76,6 +79,27 @@ namespace Amuse.App.Services
                 _historyCollection.Add(historyItem);
             }
             _logger.LogInformation("[HistoryService] [Initialize] Loading history complete, Items: {Count}, Elapsed: {Elapsed:c}", historyItems.Length, Stopwatch.GetElapsedTime(timestamp));
+        }
+
+
+        /// <summary>
+        /// Asks the user to confirm deleting a history item, unless they chose not to be asked again.
+        /// </summary>
+        public async Task<bool> ConfirmDeleteAsync()
+        {
+            if (_settings.IsHistoryDeleteAcknowledged)
+                return true;
+
+            var dialogResult = await DialogService.ShowMessageAsync(AppDefault.DeleteItem, AppDefault.DeleteItemMessage, MessageDialogType.YesNo, MessageBoxIconType.Warning, MessageBoxStyleType.Danger, true);
+            if (!dialogResult)
+                return false;
+
+            if (dialogResult.DontAskAgain)
+            {
+                _settings.IsHistoryDeleteAcknowledged = true;
+                await _settings.SaveAsync();
+            }
+            return true;
         }
 
 
@@ -715,6 +739,7 @@ namespace Amuse.App.Services
         ObservableCollection<IHistoryItem> HistoryCollection { get; }
 
         Task InitializeAsync();
+        Task<bool> ConfirmDeleteAsync();
         Task DeleteAsync(IHistoryItem historyItem);
 
         Task AddAsync(MediaImportEventArgs mediaImport);

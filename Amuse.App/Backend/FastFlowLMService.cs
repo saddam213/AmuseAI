@@ -11,7 +11,7 @@ using TensorStack.Common;
 namespace Amuse.App.Runtime
 {
     /// <summary>
-    /// Runs the FastFlowLM hosts, language and speech recognition models on the NPU
+    /// Runs the FastFlowLM hosts, language, speech recognition, image, music and video models on the NPU
     /// </summary>
     public sealed class FastFlowLMService : IFastFlowLMService
     {
@@ -21,16 +21,21 @@ namespace Amuse.App.Runtime
         /// <param name="settings">The settings.</param>
         /// <param name="environmentService">The environment service.</param>
         /// <param name="mediaService">The media service.</param>
+        /// <param name="previewService">The preview service.</param>
         /// <param name="logger">The logger.</param>
-        public FastFlowLMService(Settings settings, IEnvironmentService environmentService, IMediaService mediaService, ILogger<FastFlowLMService> logger)
+        public FastFlowLMService(Settings settings, IEnvironmentService environmentService, IMediaService mediaService, IPreviewService previewService, ILogger<FastFlowLMService> logger)
         {
             Generate = new BackendHost(ModelOwnerType.Language, BackendType.FastFlowLM, ServerType.FastFlowLM, settings, environmentService, mediaService, null, logger);
             Transcribe = new BackendHost(ModelOwnerType.Transcribe, BackendType.FastFlowLM, ServerType.FastFlowLM, settings, environmentService, mediaService, null, logger);
-            Hosts = [Generate, Transcribe];
+            Image = new BackendHost(ModelOwnerType.Diffusion, BackendType.FastFlowLM, ServerType.FastFlowLM, settings, environmentService, mediaService, previewService, logger);
+            Audio = new BackendHost(ModelOwnerType.Audio, BackendType.FastFlowLM, ServerType.FastFlowLM, settings, environmentService, mediaService, null, logger);
+            Hosts = [Generate, Transcribe, Image, Audio];
         }
 
         public BackendHost Generate { get; }
         public BackendHost Transcribe { get; }
+        public BackendHost Image { get; }
+        public BackendHost Audio { get; }
         public IReadOnlyList<BackendHost> Hosts { get; }
         public BackendType Backend => BackendType.FastFlowLM;
 
@@ -44,6 +49,8 @@ namespace Amuse.App.Runtime
             return view switch
             {
                 View.AudioToText => Transcribe,
+                View.TextToImage or View.ImageToImage or View.ImageEdit or View.ImageInpaint or View.PaintToImage or View.ImageOutpaint or View.TextToVideo => Image,
+                View.TextToMusic => Audio,
                 _ => Generate
             };
         }
@@ -63,5 +70,7 @@ namespace Amuse.App.Runtime
     {
         BackendHost Generate { get; }
         BackendHost Transcribe { get; }
+        BackendHost Image { get; }
+        BackendHost Audio { get; }
     }
 }

@@ -3196,6 +3196,292 @@
           "https://huggingface.co/unsloth/LTX-2.5-GGUF/resolve/main/latent_upscale_models/ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors"
         ]
       }
+    },
+    {
+      "Id": 700,
+      "Name": "FLUX.2 Klein NPU TextEncoder",
+      "Key": "TE_Flux2_Klein_NPU",
+      "Link": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+      "Tags": [ "NPU" ],
+      "Metadata": {
+        "Publisher": "black-forest-labs",
+        "License": "Apache 2.0",
+        "LicenseLink": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+        "SourceLink": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B"
+      },
+      "Checkpoint": {
+        "Name": "Component",
+        "Type": "OnlineFolder",
+        "Folder": "text_encoders",
+        "Path": "FLUX.2-klein-TextEncoder-NPU2",
+        "MainFile": "text_encoder.bin",
+        "DownloadFiles": [
+          "https://huggingface.co/saddam213/FLUX.2-klein-4B-NPU2/resolve/main/text_encoder.bin"
+        ]
+      }
+    },
+    {
+      "Id": 701,
+      "Name": "Qwen3 4B NPU Embeddings",
+      "Key": "TE_Qwen3_4B_Embeddings_NPU",
+      "Link": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+      "Tags": [ "NPU" ],
+      "Metadata": {
+        "Publisher": "black-forest-labs",
+        "License": "Apache 2.0",
+        "LicenseLink": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+        "SourceLink": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B"
+      },
+      "Checkpoint": {
+        "Name": "Component",
+        "Type": "OnlineFolder",
+        "Folder": "text_encoders",
+        "Path": "Qwen3-4B-Embeddings-NPU2",
+        "MainFile": "text_embeddings.bin",
+        "DownloadFiles": [
+          "https://huggingface.co/saddam213/FLUX.2-klein-4B-NPU2/resolve/main/text_embeddings.bin",
+          "https://huggingface.co/saddam213/FLUX.2-klein-4B-NPU2/resolve/main/tokenizer.json"
+        ]
+      }
+    },
+    {
+      "Id": 702,
+      "Name": "Z-Image NPU TextEncoder",
+      "Key": "TE_ZImage_NPU",
+      "Link": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+      "Tags": [ "NPU" ],
+      "Metadata": {
+        "Publisher": "Tongyi-MAI",
+        "License": "Apache 2.0",
+        "LicenseLink": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+        "SourceLink": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo"
+      },
+      "Checkpoint": {
+        "Name": "Component",
+        "Type": "OnlineFolder",
+        "Folder": "text_encoders",
+        "Path": "Z-Image-TextEncoder-NPU2",
+        "MainFile": "text_encoder.bin",
+        "DownloadFiles": [
+          "https://huggingface.co/saddam213/Z-Image-Turbo-NPU2/resolve/main/text_encoder.bin"
+        ]
+      }
+    },
+    {
+      "Id": 703,
+      "Name": "Krea 2 / FLUX.3 NPU TextEncoder",
+      "Key": "TE_Krea2_NPU",
+      "Link": "https://huggingface.co/krea/Krea-2-Turbo",
+      "Tags": [ "NPU" ],
+      "Metadata": {
+        "Publisher": "Krea",
+        "License": "Krea 2 Community License",
+        "LicenseLink": "https://huggingface.co/krea/Krea-2-Turbo",
+        "SourceLink": "https://huggingface.co/krea/Krea-2-Turbo"
+      },
+      "Checkpoint": {
+        "Name": "Component",
+        "Type": "OnlineFolder",
+        "Folder": "text_encoders",
+        "Path": "Krea-2-TextEncoder-NPU2",
+        "MainFile": "text_encoder.bin",
+        "DownloadFiles": [
+          "https://huggingface.co/saddam213/Krea-2-Turbo-NPU2/resolve/main/text_encoder.bin",
+          "https://huggingface.co/saddam213/Krea-2-Turbo-NPU2/resolve/main/text_embeddings.bin"
+        ]
+      }
+    },
+    {
+      "Id": 704,
+      "Name": "MOSS-Image NPU TextEncoder",
+      "Key": "TE_MOSS_NPU",
+      "Link": "https://huggingface.co/akhaliq/MOSS-Image-SFT-4-steps",
+      "Tags": [ "NPU" ],
+      "Metadata": {
+        "Publisher": "OpenMOSS-Team",
+        "License": "Apache-2.0",
+        "LicenseLink": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT",
+        "SourceLink": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT"
+      },
+      "Checkpoint": {
+        "Name": "Component",
+        "Type": "OnlineFolder",
+        "Folder": "text_encoders",
+        "Path": "MOSS-Image-TextEncoder-NPU2",
+        "MainFile": "text_encoder.bin",
+        "DownloadFiles": [
+          "https://huggingface.co/saddam213/MOSS-Image-Turbo-NPU2/resolve/main/text_encoder.bin",
+          "https://huggingface.co/saddam213/MOSS-Image-Turbo-NPU2/resolve/main/tokenizer.json"
+        ]
+      }
+    },
+    {
+      "Id": 705,
+      "Name": "Qwen Image 2.1 NPU TextEncoder",
+      "Key": "TE_QwenImage21_NPU",
+      "Link": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo",
+      "Tags": [ "NPU" ],
+      "Metadata": {
+        "Publisher": "Qwen",
+        "License": "Qwen Research License",
+        "LicenseLink": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo/blob/main/LICENSE",
+        "SourceLink": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo"
+      },
+      "Checkpoint": {
+        "Name": "Component",
+        "Type": "OnlineFolder",
+        "Folder": "text_encoders",
+        "Path": "Qwen-Image-2.1-TextEncoder-NPU2",
+        "MainFile": "text_encoder.bin",
+        "DownloadFiles": [
+          "https://huggingface.co/saddam213/Qwen-Image-2.1-Turbo-NPU2/resolve/main/text_encoder.bin",
+          "https://huggingface.co/saddam213/Qwen-Image-2.1-Turbo-NPU2/resolve/main/text_embeddings.bin"
+        ]
+      }
+    },
+    {
+      "Id": 706,
+      "Name": "Ideogram 4.6 NPU TextEncoder",
+      "Key": "TE_Ideogram46_NPU",
+      "Link": "https://huggingface.co/akhaliq/Ideogram-4.6-dev-TurboTime",
+      "Tags": [ "NPU" ],
+      "Metadata": {
+        "Publisher": "ideogram-ai",
+        "License": "Ideogram Non-Commercial",
+        "LicenseLink": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev/blob/main/model_licenses/LICENSE-IDEOGRAM-4-6-NON-COMMERCIAL",
+        "SourceLink": "https://huggingface.co/akhaliq/Ideogram-4.6-dev-TurboTime"
+      },
+      "Checkpoint": {
+        "Name": "Component",
+        "Type": "OnlineFolder",
+        "Folder": "text_encoders",
+        "Path": "Ideogram-4.6-TextEncoder-NPU2",
+        "MainFile": "text_encoder.bin",
+        "DownloadFiles": [
+          "https://huggingface.co/saddam213/Ideogram-4.6-TurboTime-NPU2/resolve/main/text_encoder.bin",
+          "https://huggingface.co/saddam213/Ideogram-4.6-TurboTime-NPU2/resolve/main/tokenizer.json"
+        ]
+      }
+    },
+    {
+      "Id": 707,
+      "Name": "MiniMax H3 NPU TextEncoder",
+      "Key": "TE_MMH3_NPU",
+      "Link": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image",
+      "Tags": [ "NPU" ],
+      "Metadata": {
+        "Publisher": "MiniMaxAI",
+        "License": "MiniMax H3 Image Community",
+        "LicenseLink": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/main/LICENSE",
+        "SourceLink": "https://huggingface.co/WaveCut/MiniMax-H3-Image-Pruned"
+      },
+      "Checkpoint": {
+        "Name": "Component",
+        "Type": "OnlineFolder",
+        "Folder": "text_encoders",
+        "Path": "MiniMax-H3-TextEncoder-NPU2",
+        "MainFile": "text_encoder.bin",
+        "DownloadFiles": [
+          "https://huggingface.co/saddam213/MiniMax-H3-Image-NPU2/resolve/main/text_encoder.bin",
+          "https://huggingface.co/saddam213/MiniMax-H3-Image-NPU2/resolve/main/text_projection.bin",
+          "https://huggingface.co/saddam213/MiniMax-H3-Image-NPU2/resolve/main/tokenizer.json"
+        ]
+      }
+    },
+    {
+      "Id": 708,
+      "Name": "ACE-Step 1.5 NPU TextEncoder",
+      "Key": "TE_AceStep15_NPU",
+      "Link": "https://huggingface.co/ACE-Step/Ace-Step1.5",
+      "Tags": [ "NPU" ],
+      "Metadata": {
+        "Publisher": "ACE-Step",
+        "License": "MIT",
+        "LicenseLink": "https://opensource.org/license/mit",
+        "SourceLink": "https://huggingface.co/ACE-Step/Ace-Step1.5"
+      },
+      "Checkpoint": {
+        "Name": "Component",
+        "Type": "OnlineFolder",
+        "Folder": "text_encoders",
+        "Path": "ACE-Step-1.5-TextEncoder-NPU2",
+        "MainFile": "text_encoder.bin",
+        "DownloadFiles": [
+          "https://huggingface.co/saddam213/ACE-Step-1.5-Turbo-NPU2/resolve/main/text_encoder.bin",
+          "https://huggingface.co/saddam213/ACE-Step-1.5-Turbo-NPU2/resolve/main/tokenizer.json"
+        ]
+      }
+    },
+    {
+      "Id": 709,
+      "Name": "ACE-Step 1.5 XL NPU TextEncoder",
+      "Key": "TE_AceStep15XL_NPU",
+      "Link": "https://huggingface.co/ACE-Step/acestep-v15-xl-turbo",
+      "Tags": [ "NPU" ],
+      "Metadata": {
+        "Publisher": "ACE-Step",
+        "License": "MIT",
+        "LicenseLink": "https://opensource.org/license/mit",
+        "SourceLink": "https://huggingface.co/ACE-Step/acestep-v15-xl-turbo"
+      },
+      "Checkpoint": {
+        "Name": "Component",
+        "Type": "OnlineFolder",
+        "Folder": "text_encoders",
+        "Path": "ACE-Step-1.5-XL-TextEncoder-NPU2",
+        "MainFile": "text_encoder.bin",
+        "DownloadFiles": [
+          "https://huggingface.co/saddam213/ACE-Step-1.5-XL-Turbo-NPU2/resolve/main/text_encoder.bin",
+          "https://huggingface.co/saddam213/ACE-Step-1.5-XL-Turbo-NPU2/resolve/main/tokenizer.json"
+        ]
+      }
+    },
+    {
+      "Id": 710,
+      "Name": "Qwen Image 2.1 NPU VAE",
+      "Key": "VAE_QwenImage21_NPU",
+      "Link": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo",
+      "Tags": [ "NPU" ],
+      "Metadata": {
+        "Publisher": "Qwen",
+        "License": "Qwen Research License",
+        "LicenseLink": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo/blob/main/LICENSE",
+        "SourceLink": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo"
+      },
+      "Checkpoint": {
+        "Name": "Component",
+        "Type": "OnlineFolder",
+        "Folder": "vae",
+        "Path": "Qwen-Image-2.1-VAE-NPU2",
+        "MainFile": "vae_decoder_npu.bin",
+        "DownloadFiles": [
+          "https://huggingface.co/saddam213/Qwen-Image-2.1-Turbo-NPU2/resolve/main/vae_decoder_npu.bin",
+          "https://huggingface.co/saddam213/Qwen-Image-2.1-Turbo-NPU2/resolve/main/vae_encoder.bin"
+        ]
+      }
+    },
+    {
+      "Id": 711,
+      "Name": "ACE-Step 1.5 NPU VAE",
+      "Key": "VAE_AceStep15_NPU",
+      "Link": "https://huggingface.co/ACE-Step/Ace-Step1.5",
+      "Tags": [ "NPU" ],
+      "Metadata": {
+        "Publisher": "ACE-Step",
+        "License": "MIT",
+        "LicenseLink": "https://opensource.org/license/mit",
+        "SourceLink": "https://huggingface.co/ACE-Step/Ace-Step1.5"
+      },
+      "Checkpoint": {
+        "Name": "Component",
+        "Type": "OnlineFolder",
+        "Folder": "vae",
+        "Path": "ACE-Step-1.5-VAE-NPU2",
+        "MainFile": "vae_decoder.bin",
+        "DownloadFiles": [
+          "https://huggingface.co/saddam213/ACE-Step-1.5-Turbo-NPU2/resolve/main/vae_decoder.bin"
+        ]
+      }
     }
   ],
   "DiffusionModels": [
@@ -33590,6 +33876,3747 @@
         "License": "Apache 2.0",
         "LicenseLink": "https://www.apache.org/licenses/LICENSE-2.0",
         "SourceLink": "https://huggingface.co/audio-cpp/audio.cpp-gguf/tree/main/Voxtral-Mini-4B-Realtime-2602-GGUF"
+      }
+    },
+    {
+      "Id": 901,
+      "Backend": "FastFlowLM",
+      "Name": "FLUX.2 Klein 4B",
+      "Tags": [ "NPU" ],
+      "Template": "Flux2_Klein_4B",
+      "Pipeline": "Flux2KleinPipeline",
+      "ModelType": "Distilled",
+      "MediaType": "Image",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToImage", "ImageToImage", "ImageEdit", "ImageInpaint" ],
+      "Checkpoints": [
+        {
+          "Type": "BFloat16",
+          "MemorySize": 14,
+          "TextEncoder": {
+            "Name": "TextEncoder",
+            "Type": "Component",
+            "Path": "TE_Flux2_Klein_NPU"
+          },
+          "TextEncoder2": {
+            "Name": "TextEncoder2",
+            "Type": "Component",
+            "Path": "TE_Qwen3_4B_Embeddings_NPU"
+          },
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFolder",
+            "Folder": "FLUX.2-klein-4B-NPU2",
+            "MainFile": "model.config",
+            "DownloadFiles": [
+              "https://huggingface.co/saddam213/FLUX.2-klein-4B-NPU2/resolve/main/model.config",
+              "https://huggingface.co/saddam213/FLUX.2-klein-4B-NPU2/resolve/main/LICENSE.md",
+              "https://huggingface.co/saddam213/FLUX.2-klein-4B-NPU2/resolve/main/transformer.bin",
+              "https://huggingface.co/saddam213/FLUX.2-klein-4B-NPU2/resolve/main/vae_decoder_npu.bin",
+              "https://huggingface.co/saddam213/FLUX.2-klein-4B-NPU2/resolve/main/vae_encoder.bin",
+              "https://huggingface.co/saddam213/FLUX.2-klein-4B-NPU2/resolve/main/vae_encoder_npu.bin"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "Steps": 4,
+        "Width": 1024,
+        "Height": 1024,
+        "GuidanceScale": 0,
+        "Sampler": "Euler",
+        "Samplers": [
+          {
+            "Sampler": "Euler",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Heun",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPM2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2SAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2M",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2Mv2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDMV",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "LCM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "TCD",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ResidualMultistep",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Residual2S",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ERSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerGE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDEBT",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          }
+        ],
+        "Schedulers": [ "Default", "Discrete", "SGMUniform", "Simple", "Smoothstep", "KLOptimal", "LCM", "BongTangent", "Beta" ],
+        "InputImageMaxCount": 7
+      },
+      "Resolutions": [
+        {
+          "Width": 512,
+          "Height": 512
+        },
+        {
+          "Width": 640,
+          "Height": 1536
+        },
+        {
+          "Width": 768,
+          "Height": 1344
+        },
+        {
+          "Width": 832,
+          "Height": 1280
+        },
+        {
+          "Width": 896,
+          "Height": 1152
+        },
+        {
+          "Width": 768,
+          "Height": 768
+        },
+        {
+          "Width": 1024,
+          "Height": 1024,
+          "IsDefault": true
+        },
+        {
+          "Width": 1152,
+          "Height": 896
+        },
+        {
+          "Width": 1280,
+          "Height": 832
+        },
+        {
+          "Width": 1344,
+          "Height": 768
+        },
+        {
+          "Width": 1536,
+          "Height": 640
+        }
+      ],
+      "Link": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+      "Metadata": {
+        "Publisher": "black-forest-labs",
+        "License": "Apache 2.0",
+        "LicenseLink": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B",
+        "SourceLink": "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B"
+      }
+    },
+    {
+      "Id": 902,
+      "Backend": "FastFlowLM",
+      "Name": "Z-Image Turbo",
+      "Tags": [ "NPU" ],
+      "Template": "ZImage",
+      "Pipeline": "ZImagePipeline",
+      "ModelType": "Turbo",
+      "MediaType": "Image",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToImage", "ImageToImage", "ImageInpaint" ],
+      "Checkpoints": [
+        {
+          "Type": "BFloat16",
+          "MemorySize": 16,
+          "TextEncoder": {
+            "Name": "TextEncoder",
+            "Type": "Component",
+            "Path": "TE_ZImage_NPU"
+          },
+          "TextEncoder2": {
+            "Name": "TextEncoder2",
+            "Type": "Component",
+            "Path": "TE_Qwen3_4B_Embeddings_NPU"
+          },
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFolder",
+            "Folder": "Z-Image-Turbo-NPU2",
+            "MainFile": "model.config",
+            "DownloadFiles": [
+              "https://huggingface.co/saddam213/Z-Image-Turbo-NPU2/resolve/main/model.config",
+              "https://huggingface.co/saddam213/Z-Image-Turbo-NPU2/resolve/main/LICENSE",
+              "https://huggingface.co/saddam213/Z-Image-Turbo-NPU2/resolve/main/transformer.bin",
+              "https://huggingface.co/saddam213/Z-Image-Turbo-NPU2/resolve/main/transformer_host.bin",
+              "https://huggingface.co/saddam213/Z-Image-Turbo-NPU2/resolve/main/vae_decoder_npu.bin",
+              "https://huggingface.co/saddam213/Z-Image-Turbo-NPU2/resolve/main/vae_encoder.bin"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "Steps": 8,
+        "Width": 1024,
+        "Height": 1024,
+        "GuidanceScale": 0,
+        "Sampler": "Euler",
+        "Samplers": [
+          {
+            "Sampler": "Euler",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Heun",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPM2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2SAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2M",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2Mv2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDMV",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "LCM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "TCD",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ResidualMultistep",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Residual2S",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ERSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerGE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDEBT",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          }
+        ],
+        "Schedulers": [ "Default", "Discrete", "SGMUniform", "Simple", "Smoothstep", "KLOptimal", "LCM", "BongTangent", "Beta" ]
+      },
+      "Resolutions": [
+        {
+          "Width": 512,
+          "Height": 512
+        },
+        {
+          "Width": 640,
+          "Height": 1536
+        },
+        {
+          "Width": 768,
+          "Height": 1344
+        },
+        {
+          "Width": 832,
+          "Height": 1216
+        },
+        {
+          "Width": 896,
+          "Height": 1152
+        },
+        {
+          "Width": 768,
+          "Height": 768
+        },
+        {
+          "Width": 1024,
+          "Height": 1024,
+          "IsDefault": true
+        },
+        {
+          "Width": 1152,
+          "Height": 896
+        },
+        {
+          "Width": 1216,
+          "Height": 832
+        },
+        {
+          "Width": 1344,
+          "Height": 768
+        },
+        {
+          "Width": 1536,
+          "Height": 640
+        }
+      ],
+      "Link": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+      "Metadata": {
+        "Publisher": "Tongyi-MAI",
+        "License": "Apache 2.0",
+        "LicenseLink": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+        "SourceLink": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo"
+      }
+    },
+    {
+      "Id": 903,
+      "Backend": "FastFlowLM",
+      "Name": "Anima Turbo",
+      "Tags": [ "NPU" ],
+      "Template": "Anima",
+      "Pipeline": "AnimaPipeline",
+      "ModelType": "Base",
+      "MediaType": "Image",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToImage", "ImageToImage", "ImageInpaint" ],
+      "Checkpoints": [
+        {
+          "Type": "BFloat16",
+          "MemorySize": 8,
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFolder",
+            "Folder": "Anima-Turbo-NPU2",
+            "MainFile": "model.config",
+            "DownloadFiles": [
+              "https://huggingface.co/saddam213/Anima-Turbo-NPU2/resolve/main/model.config",
+              "https://huggingface.co/saddam213/Anima-Turbo-NPU2/resolve/main/LICENSE.md",
+              "https://huggingface.co/saddam213/Anima-Turbo-NPU2/resolve/main/text_encoder.bin",
+              "https://huggingface.co/saddam213/Anima-Turbo-NPU2/resolve/main/tokenizer.json",
+              "https://huggingface.co/saddam213/Anima-Turbo-NPU2/resolve/main/tokenizer_t5.json",
+              "https://huggingface.co/saddam213/Anima-Turbo-NPU2/resolve/main/transformer.bin",
+              "https://huggingface.co/saddam213/Anima-Turbo-NPU2/resolve/main/transformer_host.bin",
+              "https://huggingface.co/saddam213/Anima-Turbo-NPU2/resolve/main/vae_decoder_npu.bin",
+              "https://huggingface.co/saddam213/Anima-Turbo-NPU2/resolve/main/vae_encoder.bin"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "Steps": 8,
+        "Width": 1024,
+        "Height": 1024,
+        "GuidanceScale": 0,
+        "Sampler": "Euler",
+        "Samplers": [
+          {
+            "Sampler": "Euler",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Heun",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPM2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2SAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2M",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2Mv2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDMV",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "LCM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "TCD",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ResidualMultistep",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Residual2S",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ERSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerGE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDEBT",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          }
+        ],
+        "Schedulers": [ "Default", "Discrete", "SGMUniform", "Simple", "Smoothstep", "KLOptimal", "LCM", "BongTangent", "Beta" ]
+      },
+      "Resolutions": [
+        {
+          "Width": 512,
+          "Height": 512
+        },
+        {
+          "Width": 640,
+          "Height": 1536
+        },
+        {
+          "Width": 768,
+          "Height": 1344
+        },
+        {
+          "Width": 832,
+          "Height": 1216
+        },
+        {
+          "Width": 896,
+          "Height": 1152
+        },
+        {
+          "Width": 768,
+          "Height": 768
+        },
+        {
+          "Width": 1024,
+          "Height": 1024,
+          "IsDefault": true
+        },
+        {
+          "Width": 1152,
+          "Height": 896
+        },
+        {
+          "Width": 1216,
+          "Height": 832
+        },
+        {
+          "Width": 1344,
+          "Height": 768
+        },
+        {
+          "Width": 1536,
+          "Height": 640
+        }
+      ],
+      "Link": "https://huggingface.co/circlestone-labs/Anima",
+      "Metadata": {
+        "Publisher": "CircleStone Labs",
+        "License": "CircleStone Labs Non-Commercial",
+        "LicenseLink": "https://huggingface.co/circlestone-labs/Anima/blob/main/LICENSE.md",
+        "SourceLink": "https://huggingface.co/circlestone-labs/Anima"
+      }
+    },
+    {
+      "Id": 904,
+      "Backend": "FastFlowLM",
+      "Name": "FLUX.3 Klein 6B",
+      "Tags": [ "NPU" ],
+      "Template": "Flux3_Klein_6B",
+      "Pipeline": "Flux3KleinPipeline",
+      "ModelType": "Distilled",
+      "MediaType": "Image",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToImage", "ImageToImage", "ImageEdit", "ImageInpaint" ],
+      "Checkpoints": [
+        {
+          "Type": "BFloat16",
+          "MemorySize": 12,
+          "TextEncoder": {
+            "Name": "TextEncoder",
+            "Type": "Component",
+            "Path": "TE_Krea2_NPU"
+          },
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFolder",
+            "Folder": "FLUX.3-image-klein-NPU2",
+            "MainFile": "model.config",
+            "DownloadFiles": [
+              "https://huggingface.co/saddam213/FLUX.3-image-klein-NPU2/resolve/main/model.config",
+              "https://huggingface.co/saddam213/FLUX.3-image-klein-NPU2/resolve/main/LICENSE.md",
+              "https://huggingface.co/saddam213/FLUX.3-image-klein-NPU2/resolve/main/tokenizer.json",
+              "https://huggingface.co/saddam213/FLUX.3-image-klein-NPU2/resolve/main/transformer.bin",
+              "https://huggingface.co/saddam213/FLUX.3-image-klein-NPU2/resolve/main/transformer_edit.bin",
+              "https://huggingface.co/saddam213/FLUX.3-image-klein-NPU2/resolve/main/transformer_edit_host.bin",
+              "https://huggingface.co/saddam213/FLUX.3-image-klein-NPU2/resolve/main/transformer_host.bin",
+              "https://huggingface.co/saddam213/FLUX.3-image-klein-NPU2/resolve/main/vae_decoder_npu.bin",
+              "https://huggingface.co/saddam213/FLUX.3-image-klein-NPU2/resolve/main/vae_encoder.bin"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "Steps": 16,
+        "Width": 1024,
+        "Height": 1024,
+        "GuidanceScale": 0,
+        "Sampler": "Euler",
+        "Samplers": [
+          {
+            "Sampler": "Euler",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Heun",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPM2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2SAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2M",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2Mv2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDMV",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "LCM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "TCD",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ResidualMultistep",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Residual2S",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ERSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerGE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDEBT",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          }
+        ],
+        "Schedulers": [ "Default", "Discrete", "SGMUniform", "Simple", "Smoothstep", "KLOptimal", "LCM", "BongTangent", "Beta" ]
+      },
+      "Resolutions": [
+        {
+          "Width": 512,
+          "Height": 512
+        },
+        {
+          "Width": 640,
+          "Height": 1536
+        },
+        {
+          "Width": 768,
+          "Height": 1344
+        },
+        {
+          "Width": 832,
+          "Height": 1216
+        },
+        {
+          "Width": 896,
+          "Height": 1152
+        },
+        {
+          "Width": 768,
+          "Height": 768
+        },
+        {
+          "Width": 1024,
+          "Height": 1024,
+          "IsDefault": true
+        },
+        {
+          "Width": 1152,
+          "Height": 896
+        },
+        {
+          "Width": 1216,
+          "Height": 832
+        },
+        {
+          "Width": 1344,
+          "Height": 768
+        },
+        {
+          "Width": 1536,
+          "Height": 640
+        }
+      ],
+      "Link": "https://huggingface.co/black-forest-labs/flux-3-image-klein",
+      "Metadata": {
+        "Publisher": "black-forest-labs",
+        "License": "FLUX Non-Commercial",
+        "LicenseLink": "https://huggingface.co/black-forest-labs/flux-3-image-klein",
+        "SourceLink": "https://huggingface.co/black-forest-labs/flux-3-image-klein"
+      }
+    },
+    {
+      "Id": 905,
+      "Backend": "FastFlowLM",
+      "Name": "Krea2 Turbo",
+      "Tags": [ "NPU" ],
+      "Template": "Krea2_Turbo",
+      "Pipeline": "Krea2Pipeline",
+      "ModelType": "Turbo",
+      "MediaType": "Image",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToImage", "ImageToImage", "ImageInpaint" ],
+      "Checkpoints": [
+        {
+          "Type": "BFloat16",
+          "MemorySize": 22,
+          "TextEncoder": {
+            "Name": "TextEncoder",
+            "Type": "Component",
+            "Path": "TE_Krea2_NPU"
+          },
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFolder",
+            "Folder": "Krea-2-Turbo-NPU2",
+            "MainFile": "model.config",
+            "DownloadFiles": [
+              "https://huggingface.co/saddam213/Krea-2-Turbo-NPU2/resolve/main/model.config",
+              "https://huggingface.co/saddam213/Krea-2-Turbo-NPU2/resolve/main/LICENSE.pdf",
+              "https://huggingface.co/saddam213/Krea-2-Turbo-NPU2/resolve/main/tokenizer.json",
+              "https://huggingface.co/saddam213/Krea-2-Turbo-NPU2/resolve/main/transformer.bin",
+              "https://huggingface.co/saddam213/Krea-2-Turbo-NPU2/resolve/main/transformer_host.bin",
+              "https://huggingface.co/saddam213/Krea-2-Turbo-NPU2/resolve/main/vae_decoder_npu.bin",
+              "https://huggingface.co/saddam213/Krea-2-Turbo-NPU2/resolve/main/vae_encoder.bin"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "Steps": 8,
+        "Width": 1024,
+        "Height": 1024,
+        "GuidanceScale": 0,
+        "Sampler": "Euler",
+        "Samplers": [
+          {
+            "Sampler": "Euler",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Heun",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPM2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2SAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2M",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2Mv2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDMV",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "LCM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "TCD",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ResidualMultistep",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Residual2S",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ERSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerGE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDEBT",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          }
+        ],
+        "Schedulers": [ "Default", "Discrete", "SGMUniform", "Simple", "Smoothstep", "KLOptimal", "LCM", "BongTangent", "Beta" ]
+      },
+      "Resolutions": [
+        {
+          "Width": 512,
+          "Height": 512
+        },
+        {
+          "Width": 640,
+          "Height": 1536
+        },
+        {
+          "Width": 768,
+          "Height": 1344
+        },
+        {
+          "Width": 832,
+          "Height": 1216
+        },
+        {
+          "Width": 896,
+          "Height": 1152
+        },
+        {
+          "Width": 768,
+          "Height": 768
+        },
+        {
+          "Width": 1024,
+          "Height": 1024,
+          "IsDefault": true
+        },
+        {
+          "Width": 1152,
+          "Height": 896
+        },
+        {
+          "Width": 1216,
+          "Height": 832
+        },
+        {
+          "Width": 1344,
+          "Height": 768
+        },
+        {
+          "Width": 1536,
+          "Height": 640
+        }
+      ],
+      "Link": "https://huggingface.co/krea/Krea-2-Turbo",
+      "Metadata": {
+        "Publisher": "Krea",
+        "License": "Krea 2 Community License",
+        "LicenseLink": "https://huggingface.co/krea/Krea-2-Turbo",
+        "SourceLink": "https://huggingface.co/krea/Krea-2-Turbo"
+      }
+    },
+    {
+      "Id": 906,
+      "Backend": "FastFlowLM",
+      "Name": "MOSS Turbo",
+      "Tags": [ "NPU" ],
+      "Template": "MossImage_SFT",
+      "Pipeline": "MossImagePipeline",
+      "ModelType": "Turbo",
+      "MediaType": "Image",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToImage", "ImageToImage", "ImageInpaint" ],
+      "Checkpoints": [
+        {
+          "Type": "BFloat16",
+          "MemorySize": 22,
+          "TextEncoder": {
+            "Name": "TextEncoder",
+            "Type": "Component",
+            "Path": "TE_MOSS_NPU"
+          },
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFolder",
+            "Folder": "MOSS-Image-Turbo-NPU2",
+            "MainFile": "model.config",
+            "DownloadFiles": [
+              "https://huggingface.co/saddam213/MOSS-Image-Turbo-NPU2/resolve/main/model.config",
+              "https://huggingface.co/saddam213/MOSS-Image-Turbo-NPU2/resolve/main/LICENSE",
+              "https://huggingface.co/saddam213/MOSS-Image-Turbo-NPU2/resolve/main/transformer.bin",
+              "https://huggingface.co/saddam213/MOSS-Image-Turbo-NPU2/resolve/main/transformer_host.bin",
+              "https://huggingface.co/saddam213/MOSS-Image-Turbo-NPU2/resolve/main/vae_decoder_npu.bin",
+              "https://huggingface.co/saddam213/MOSS-Image-Turbo-NPU2/resolve/main/vae_encoder.bin"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "Steps": 4,
+        "Width": 1024,
+        "Height": 1024,
+        "GuidanceScale": 0,
+        "Sampler": "Euler",
+        "Samplers": [
+          {
+            "Sampler": "Euler",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Heun",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPM2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2SAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2M",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2Mv2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDMV",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "LCM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "TCD",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ResidualMultistep",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Residual2S",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ERSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerGE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDEBT",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          }
+        ],
+        "Schedulers": [ "Default", "Discrete", "SGMUniform", "Simple", "Smoothstep", "KLOptimal", "LCM", "BongTangent", "Beta" ]
+      },
+      "Resolutions": [
+        {
+          "Width": 512,
+          "Height": 512
+        },
+        {
+          "Width": 640,
+          "Height": 1536
+        },
+        {
+          "Width": 768,
+          "Height": 1344
+        },
+        {
+          "Width": 832,
+          "Height": 1216
+        },
+        {
+          "Width": 896,
+          "Height": 1152
+        },
+        {
+          "Width": 768,
+          "Height": 768
+        },
+        {
+          "Width": 1024,
+          "Height": 1024,
+          "IsDefault": true
+        },
+        {
+          "Width": 1152,
+          "Height": 896
+        },
+        {
+          "Width": 1216,
+          "Height": 832
+        },
+        {
+          "Width": 1344,
+          "Height": 768
+        },
+        {
+          "Width": 1536,
+          "Height": 640
+        }
+      ],
+      "Link": "https://huggingface.co/akhaliq/MOSS-Image-SFT-4-steps",
+      "Metadata": {
+        "Publisher": "OpenMOSS-Team",
+        "License": "Apache-2.0",
+        "LicenseLink": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT",
+        "SourceLink": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT"
+      }
+    },
+    {
+      "Id": 907,
+      "Backend": "FastFlowLM",
+      "Name": "Qwen Image 2.1 Turbo",
+      "Tags": [ "NPU" ],
+      "Template": "QwenImage",
+      "Pipeline": "QwenImagePipeline",
+      "ModelType": "Turbo",
+      "MediaType": "Image",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToImage", "ImageToImage", "ImageInpaint" ],
+      "Checkpoints": [
+        {
+          "Type": "BFloat16",
+          "MemorySize": 20,
+          "TextEncoder": {
+            "Name": "TextEncoder",
+            "Type": "Component",
+            "Path": "TE_QwenImage21_NPU"
+          },
+          "Vae": {
+            "Name": "Vae",
+            "Type": "Component",
+            "Path": "VAE_QwenImage21_NPU"
+          },
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFolder",
+            "Folder": "Qwen-Image-2.1-Turbo-NPU2",
+            "MainFile": "model.config",
+            "DownloadFiles": [
+              "https://huggingface.co/saddam213/Qwen-Image-2.1-Turbo-NPU2/resolve/main/model.config",
+              "https://huggingface.co/saddam213/Qwen-Image-2.1-Turbo-NPU2/resolve/main/LICENSE",
+              "https://huggingface.co/saddam213/Qwen-Image-2.1-Turbo-NPU2/resolve/main/tokenizer.json",
+              "https://huggingface.co/saddam213/Qwen-Image-2.1-Turbo-NPU2/resolve/main/transformer.bin",
+              "https://huggingface.co/saddam213/Qwen-Image-2.1-Turbo-NPU2/resolve/main/transformer_host.bin"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "Steps": 8,
+        "Width": 1024,
+        "Height": 1024,
+        "GuidanceScale": 0,
+        "Sampler": "Euler",
+        "Samplers": [
+          {
+            "Sampler": "Euler",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Heun",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPM2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2SAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2M",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2Mv2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDMV",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "LCM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "TCD",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ResidualMultistep",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Residual2S",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ERSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerGE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDEBT",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          }
+        ],
+        "Schedulers": [ "Default", "Discrete", "SGMUniform", "Simple", "Smoothstep", "KLOptimal", "LCM", "BongTangent", "Beta" ]
+      },
+      "Resolutions": [
+        {
+          "Width": 512,
+          "Height": 512
+        },
+        {
+          "Width": 640,
+          "Height": 1536
+        },
+        {
+          "Width": 768,
+          "Height": 1344
+        },
+        {
+          "Width": 832,
+          "Height": 1216
+        },
+        {
+          "Width": 896,
+          "Height": 1152
+        },
+        {
+          "Width": 768,
+          "Height": 768
+        },
+        {
+          "Width": 1024,
+          "Height": 1024,
+          "IsDefault": true
+        },
+        {
+          "Width": 1152,
+          "Height": 896
+        },
+        {
+          "Width": 1216,
+          "Height": 832
+        },
+        {
+          "Width": 1344,
+          "Height": 768
+        },
+        {
+          "Width": 1536,
+          "Height": 640
+        }
+      ],
+      "Link": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo",
+      "Metadata": {
+        "Publisher": "Qwen",
+        "License": "Qwen Research License",
+        "LicenseLink": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo/blob/main/LICENSE",
+        "SourceLink": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo"
+      }
+    },
+    {
+      "Id": 908,
+      "Backend": "FastFlowLM",
+      "Name": "Ideogram 4.6 Turbo",
+      "Tags": [ "NPU" ],
+      "Template": "Ideogram",
+      "Pipeline": "IdeogramPipeline",
+      "ModelType": "Turbo",
+      "MediaType": "Image",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToImage", "ImageToImage", "ImageEdit", "ImageInpaint" ],
+      "Checkpoints": [
+        {
+          "Type": "BFloat16",
+          "MemorySize": 28,
+          "TextEncoder": {
+            "Name": "TextEncoder",
+            "Type": "Component",
+            "Path": "TE_Ideogram46_NPU"
+          },
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFolder",
+            "Folder": "Ideogram-4.6-TurboTime-NPU2",
+            "MainFile": "model.config",
+            "DownloadFiles": [
+              "https://huggingface.co/saddam213/Ideogram-4.6-TurboTime-NPU2/resolve/main/model.config",
+              "https://huggingface.co/saddam213/Ideogram-4.6-TurboTime-NPU2/resolve/main/LICENSE",
+              "https://huggingface.co/saddam213/Ideogram-4.6-TurboTime-NPU2/resolve/main/NOTICE.txt",
+              "https://huggingface.co/saddam213/Ideogram-4.6-TurboTime-NPU2/resolve/main/transformer.bin",
+              "https://huggingface.co/saddam213/Ideogram-4.6-TurboTime-NPU2/resolve/main/transformer_edit_host.bin",
+              "https://huggingface.co/saddam213/Ideogram-4.6-TurboTime-NPU2/resolve/main/transformer_host.bin",
+              "https://huggingface.co/saddam213/Ideogram-4.6-TurboTime-NPU2/resolve/main/vae_decoder_npu.bin",
+              "https://huggingface.co/saddam213/Ideogram-4.6-TurboTime-NPU2/resolve/main/vae_encoder.bin"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "Steps": 4,
+        "Width": 1024,
+        "Height": 1024,
+        "GuidanceScale": 0,
+        "Sampler": "Euler",
+        "Samplers": [
+          {
+            "Sampler": "Euler",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Heun",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPM2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2SAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2M",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2Mv2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDMV",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "LCM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "TCD",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ResidualMultistep",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Residual2S",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ERSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerGE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDEBT",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          }
+        ],
+        "Schedulers": [ "Default", "Discrete", "SGMUniform", "Simple", "Smoothstep", "KLOptimal", "LCM", "BongTangent", "Beta" ],
+        "InputImageMaxCount": 1
+      },
+      "Resolutions": [
+        {
+          "Width": 512,
+          "Height": 512
+        },
+        {
+          "Width": 640,
+          "Height": 1536
+        },
+        {
+          "Width": 768,
+          "Height": 1344
+        },
+        {
+          "Width": 832,
+          "Height": 1216
+        },
+        {
+          "Width": 896,
+          "Height": 1152
+        },
+        {
+          "Width": 768,
+          "Height": 768
+        },
+        {
+          "Width": 1024,
+          "Height": 1024,
+          "IsDefault": true
+        },
+        {
+          "Width": 1152,
+          "Height": 896
+        },
+        {
+          "Width": 1216,
+          "Height": 832
+        },
+        {
+          "Width": 1344,
+          "Height": 768
+        },
+        {
+          "Width": 1536,
+          "Height": 640
+        }
+      ],
+      "Link": "https://huggingface.co/akhaliq/Ideogram-4.6-dev-TurboTime",
+      "Metadata": {
+        "Publisher": "ideogram-ai",
+        "License": "Ideogram Non-Commercial",
+        "LicenseLink": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev/blob/main/model_licenses/LICENSE-IDEOGRAM-4-6-NON-COMMERCIAL",
+        "SourceLink": "https://huggingface.co/akhaliq/Ideogram-4.6-dev-TurboTime"
+      }
+    },
+    {
+      "Id": 909,
+      "Backend": "FastFlowLM",
+      "Name": "ACE-Step v1.5 Turbo",
+      "Tags": [ "NPU" ],
+      "Template": "AudioCpp_AceStep_Turbo",
+      "Pipeline": "AceStepPipeline",
+      "ModelType": "Turbo",
+      "MediaType": "Audio",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToAudio" ],
+      "ViewFilter": [ "TextToMusic" ],
+      "Checkpoints": [
+        {
+          "Type": "BFloat16",
+          "MemorySize": 6,
+          "TextEncoder": {
+            "Name": "TextEncoder",
+            "Type": "Component",
+            "Path": "TE_AceStep15_NPU"
+          },
+          "Vae": {
+            "Name": "Vae",
+            "Type": "Component",
+            "Path": "VAE_AceStep15_NPU"
+          },
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFolder",
+            "Folder": "ACE-Step-1.5-Turbo-NPU2",
+            "MainFile": "model.config",
+            "DownloadFiles": [
+              "https://huggingface.co/saddam213/ACE-Step-1.5-Turbo-NPU2/resolve/main/model.config",
+              "https://huggingface.co/saddam213/ACE-Step-1.5-Turbo-NPU2/resolve/main/LICENSE",
+              "https://huggingface.co/saddam213/ACE-Step-1.5-Turbo-NPU2/resolve/main/transformer.bin",
+              "https://huggingface.co/saddam213/ACE-Step-1.5-Turbo-NPU2/resolve/main/transformer_host.bin"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "Steps": 8,
+        "GuidanceScale": 0,
+        "SampleRate": 48000,
+        "Channels": 2,
+        "Strength": 1,
+        "BPM": 80,
+        "Lyrics": "[Intro]\n\n[Verse]\n\n[Chorus]\n\n[Verse]\n\n[Chorus]\n\n[Bridge]\n\n[Chorus]\n\n[Outro]\n",
+        "Duration": 0,
+        "MaxLength": 512,
+        "MaxLength2": 4096,
+        "Task": "text2music",
+        "Tasks": [ "text2music" ]
+      },
+      "Link": "https://huggingface.co/ACE-Step/Ace-Step1.5",
+      "Metadata": {
+        "Publisher": "ACE-Step",
+        "License": "MIT",
+        "LicenseLink": "https://opensource.org/license/mit",
+        "SourceLink": "https://huggingface.co/ACE-Step/Ace-Step1.5"
+      }
+    },
+    {
+      "Id": 910,
+      "Backend": "FastFlowLM",
+      "Name": "ACE-Step v1.5 XL Turbo",
+      "Tags": [ "NPU" ],
+      "Template": "AudioCpp_AceStep_Turbo",
+      "Pipeline": "AceStepPipeline",
+      "ModelType": "Turbo",
+      "MediaType": "Audio",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToAudio" ],
+      "ViewFilter": [ "TextToMusic" ],
+      "Checkpoints": [
+        {
+          "Type": "BFloat16",
+          "MemorySize": 11,
+          "TextEncoder": {
+            "Name": "TextEncoder",
+            "Type": "Component",
+            "Path": "TE_AceStep15XL_NPU"
+          },
+          "Vae": {
+            "Name": "Vae",
+            "Type": "Component",
+            "Path": "VAE_AceStep15_NPU"
+          },
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFolder",
+            "Folder": "ACE-Step-1.5-XL-Turbo-NPU2",
+            "MainFile": "model.config",
+            "DownloadFiles": [
+              "https://huggingface.co/saddam213/ACE-Step-1.5-XL-Turbo-NPU2/resolve/main/model.config",
+              "https://huggingface.co/saddam213/ACE-Step-1.5-XL-Turbo-NPU2/resolve/main/LICENSE",
+              "https://huggingface.co/saddam213/ACE-Step-1.5-XL-Turbo-NPU2/resolve/main/transformer.bin",
+              "https://huggingface.co/saddam213/ACE-Step-1.5-XL-Turbo-NPU2/resolve/main/transformer_host.bin"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "Steps": 8,
+        "GuidanceScale": 0,
+        "SampleRate": 48000,
+        "Channels": 2,
+        "Strength": 1,
+        "BPM": 80,
+        "Lyrics": "[Intro]\n\n[Verse]\n\n[Chorus]\n\n[Verse]\n\n[Chorus]\n\n[Bridge]\n\n[Chorus]\n\n[Outro]\n",
+        "Duration": 0,
+        "MaxLength": 512,
+        "MaxLength2": 4096,
+        "Task": "text2music",
+        "Tasks": [ "text2music" ]
+      },
+      "Link": "https://huggingface.co/ACE-Step/acestep-v15-xl-turbo",
+      "Metadata": {
+        "Publisher": "ACE-Step",
+        "License": "MIT",
+        "LicenseLink": "https://opensource.org/license/mit",
+        "SourceLink": "https://huggingface.co/ACE-Step/acestep-v15-xl-turbo"
+      }
+    },
+    {
+      "Id": 911,
+      "Backend": "FastFlowLM",
+      "Name": "MiniMax H3 Image ClipProj 4B",
+      "Tags": [ "NPU" ],
+      "Template": "MiniMax_H3_Image",
+      "Pipeline": "MiniMaxImagePipeline",
+      "ModelType": "Turbo",
+      "MediaType": "Image",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToImage", "ImageToImage", "ImageInpaint" ],
+      "Checkpoints": [
+        {
+          "Type": "BFloat16",
+          "MemorySize": 34,
+          "TextEncoder": {
+            "Name": "TextEncoder",
+            "Type": "Component",
+            "Path": "TE_MMH3_NPU"
+          },
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFolder",
+            "Folder": "MiniMax-H3-Image-NPU2",
+            "MainFile": "model.config",
+            "DownloadFiles": [
+              "https://huggingface.co/saddam213/MiniMax-H3-Image-NPU2/resolve/main/model.config",
+              "https://huggingface.co/saddam213/MiniMax-H3-Image-NPU2/resolve/main/LICENSE",
+              "https://huggingface.co/saddam213/MiniMax-H3-Image-NPU2/resolve/main/transformer.bin",
+              "https://huggingface.co/saddam213/MiniMax-H3-Image-NPU2/resolve/main/vae_decoder.bin",
+              "https://huggingface.co/saddam213/MiniMax-H3-Image-NPU2/resolve/main/vae_encoder.bin"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "Steps": 6,
+        "Width": 1024,
+        "Height": 1024,
+        "GuidanceScale": 0,
+        "Sampler": "Euler",
+        "Samplers": [
+          {
+            "Sampler": "Euler",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2M",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2Mv2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDMV",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "LCM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "TCD",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ResidualMultistep",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ERSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerGE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDEBT",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          }
+        ],
+        "Schedulers": [ "Default" ]
+      },
+      "Resolutions": [
+        {
+          "Width": 768,
+          "Height": 1344
+        },
+        {
+          "Width": 832,
+          "Height": 1216
+        },
+        {
+          "Width": 896,
+          "Height": 1152
+        },
+        {
+          "Width": 1024,
+          "Height": 1024,
+          "IsDefault": true
+        },
+        {
+          "Width": 1152,
+          "Height": 896
+        },
+        {
+          "Width": 1216,
+          "Height": 832
+        },
+        {
+          "Width": 1344,
+          "Height": 768
+        },
+        {
+          "Width": 1536,
+          "Height": 1536
+        },
+        {
+          "Width": 1536,
+          "Height": 2688
+        },
+        {
+          "Width": 1792,
+          "Height": 2304
+        },
+        {
+          "Width": 2048,
+          "Height": 2048
+        },
+        {
+          "Width": 2304,
+          "Height": 1792
+        },
+        {
+          "Width": 2688,
+          "Height": 1536
+        }
+      ],
+      "Link": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image",
+      "Metadata": {
+        "Publisher": "MiniMaxAI",
+        "License": "MiniMax H3 Image Community",
+        "LicenseLink": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/main/LICENSE",
+        "SourceLink": "https://huggingface.co/WaveCut/MiniMax-H3-Image-Pruned"
+      }
+    },
+    {
+      "Id": 912,
+      "Backend": "FastFlowLM",
+      "Name": "LTX-2.5 Distilled",
+      "Tags": [ "NPU" ],
+      "Template": "LTX_25",
+      "Pipeline": "LTX20Pipeline",
+      "ModelType": "Distilled",
+      "MediaType": "Video",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToVideo" ],
+      "Checkpoints": [
+        {
+          "Type": "BFloat16",
+          "MemorySize": 26,
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFolder",
+            "Folder": "LTX-2.5-Distilled-NPU2",
+            "MainFile": "model.config",
+            "DownloadFiles": [
+              "https://huggingface.co/saddam213/LTX-2.5-Distilled-NPU2/resolve/main/model.config",
+              "https://huggingface.co/saddam213/LTX-2.5-Distilled-NPU2/resolve/main/LICENSE",
+              "https://huggingface.co/saddam213/LTX-2.5-Distilled-NPU2/resolve/main/text_encoder.bin",
+              "https://huggingface.co/saddam213/LTX-2.5-Distilled-NPU2/resolve/main/tokenizer.json",
+              "https://huggingface.co/saddam213/LTX-2.5-Distilled-NPU2/resolve/main/transformer.bin",
+              "https://huggingface.co/saddam213/LTX-2.5-Distilled-NPU2/resolve/main/vae_decoder.bin"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "Steps": 8,
+        "Width": 768,
+        "Height": 512,
+        "Frames": 121,
+        "FrameRate": 24,
+        "GuidanceScale": 0,
+        "MaxFrames": 241,
+        "Sampler": "Euler",
+        "Samplers": [
+          {
+            "Sampler": "Euler",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2M",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2Mv2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDMV",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "LCM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "TCD",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ResidualMultistep",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ERSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerGE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDEBT",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          }
+        ],
+        "Schedulers": [ "Default" ]
+      },
+      "Resolutions": [
+        {
+          "Width": 512,
+          "Height": 768
+        },
+        {
+          "Width": 288,
+          "Height": 512
+        },
+        {
+          "Width": 640,
+          "Height": 640
+        },
+        {
+          "Width": 512,
+          "Height": 288
+        },
+        {
+          "Width": 768,
+          "Height": 512,
+          "IsDefault": true
+        },
+        {
+          "Width": 960,
+          "Height": 544
+        },
+        {
+          "Width": 1024,
+          "Height": 576
+        },
+        {
+          "Width": 1280,
+          "Height": 704
+        },
+        {
+          "Width": 704,
+          "Height": 1280
+        }
+      ],
+      "Link": "https://huggingface.co/Lightricks/LTX-2.5",
+      "Metadata": {
+        "Publisher": "Lightricks",
+        "License": "LTX-2 Community",
+        "LicenseLink": "https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x",
+        "SourceLink": "https://huggingface.co/unsloth/LTX-2.5-FP8"
+      }
+    },
+    {
+      "Id": 913,
+      "Backend": "FastFlowLM",
+      "Name": "MiniMax H3 Video ClipProj 4B",
+      "Tags": [ "NPU" ],
+      "Template": "MiniMax_H3",
+      "Pipeline": "MiniMaxVideoPipeline",
+      "ModelType": "Turbo",
+      "MediaType": "Video",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToVideo" ],
+      "Checkpoints": [
+        {
+          "Type": "BFloat16",
+          "MemorySize": 44,
+          "TextEncoder": {
+            "Name": "TextEncoder",
+            "Type": "Component",
+            "Path": "TE_MMH3_NPU"
+          },
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFolder",
+            "Folder": "MiniMax-H3-Video-NPU2",
+            "MainFile": "model.config",
+            "DownloadFiles": [
+              "https://huggingface.co/saddam213/MiniMax-H3-Video-NPU2/resolve/main/model.config",
+              "https://huggingface.co/saddam213/MiniMax-H3-Video-NPU2/resolve/main/LICENSE",
+              "https://huggingface.co/saddam213/MiniMax-H3-Video-NPU2/resolve/main/NOTICE",
+              "https://huggingface.co/saddam213/MiniMax-H3-Video-NPU2/resolve/main/text_refiner.bin",
+              "https://huggingface.co/saddam213/MiniMax-H3-Video-NPU2/resolve/main/transformer.bin",
+              "https://huggingface.co/saddam213/MiniMax-H3-Video-NPU2/resolve/main/vae_decoder.bin",
+              "https://huggingface.co/saddam213/MiniMax-H3-Video-NPU2/resolve/main/vae_decoder_npu.bin"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "Steps": 4,
+        "Width": 512,
+        "Height": 288,
+        "Frames": 124,
+        "FrameRate": 24,
+        "GuidanceScale": 0,
+        "MaxFrames": 294,
+        "Sampler": "Euler",
+        "Samplers": [
+          {
+            "Sampler": "Euler",
+            "Scheduler": "Default",
+            "FlowShift": 12
+          },
+          {
+            "Sampler": "EulerAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 12
+          },
+          {
+            "Sampler": "DPMPlusPlus2M",
+            "Scheduler": "Default",
+            "FlowShift": 12
+          },
+          {
+            "Sampler": "DPMPlusPlus2Mv2",
+            "Scheduler": "Default",
+            "FlowShift": 12
+          },
+          {
+            "Sampler": "IPNDM",
+            "Scheduler": "Default",
+            "FlowShift": 12
+          },
+          {
+            "Sampler": "IPNDMV",
+            "Scheduler": "Default",
+            "FlowShift": 12
+          },
+          {
+            "Sampler": "LCM",
+            "Scheduler": "Default",
+            "FlowShift": 12
+          },
+          {
+            "Sampler": "TCD",
+            "Scheduler": "Default",
+            "FlowShift": 12
+          },
+          {
+            "Sampler": "ResidualMultistep",
+            "Scheduler": "Default",
+            "FlowShift": 12
+          },
+          {
+            "Sampler": "ERSDE",
+            "Scheduler": "Default",
+            "FlowShift": 12
+          },
+          {
+            "Sampler": "EulerGE",
+            "Scheduler": "Default",
+            "FlowShift": 12
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDE",
+            "Scheduler": "Default",
+            "FlowShift": 12
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDEBT",
+            "Scheduler": "Default",
+            "FlowShift": 12
+          }
+        ],
+        "Schedulers": [ "Default" ]
+      },
+      "Resolutions": [
+        {
+          "Width": 288,
+          "Height": 512
+        },
+        {
+          "Width": 512,
+          "Height": 288,
+          "IsDefault": true
+        },
+        {
+          "Width": 640,
+          "Height": 352
+        },
+        {
+          "Width": 352,
+          "Height": 640
+        },
+        {
+          "Width": 768,
+          "Height": 448
+        },
+        {
+          "Width": 448,
+          "Height": 768
+        }
+      ],
+      "Link": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
+      "Metadata": {
+        "Publisher": "MiniMaxAI",
+        "License": "MiniMax H3 Community",
+        "LicenseLink": "https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE",
+        "SourceLink": "https://huggingface.co/multimodalart/MiniMax-H3-Pruned"
+      }
+    },
+    {
+      "Id": 921,
+      "Backend": "FastFlowLM",
+      "Name": "Z-Image",
+      "Tags": [ "NPU" ],
+      "Template": "ZImage",
+      "Pipeline": "ZImagePipeline",
+      "ModelType": "Base",
+      "MediaType": "Image",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToImage", "ImageToImage", "ImageInpaint" ],
+      "Checkpoints": [
+        {
+          "Type": "BFloat16",
+          "MemorySize": 16,
+          "TextEncoder": {
+            "Name": "TextEncoder",
+            "Type": "Component",
+            "Path": "TE_ZImage_NPU"
+          },
+          "TextEncoder2": {
+            "Name": "TextEncoder2",
+            "Type": "Component",
+            "Path": "TE_Qwen3_4B_Embeddings_NPU"
+          },
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFolder",
+            "Folder": "Z-Image-NPU2",
+            "MainFile": "model.config",
+            "DownloadFiles": [
+              "https://huggingface.co/saddam213/Z-Image-NPU2/resolve/main/model.config",
+              "https://huggingface.co/saddam213/Z-Image-NPU2/resolve/main/LICENSE",
+              "https://huggingface.co/saddam213/Z-Image-NPU2/resolve/main/transformer.bin",
+              "https://huggingface.co/saddam213/Z-Image-NPU2/resolve/main/transformer_host.bin",
+              "https://huggingface.co/saddam213/Z-Image-NPU2/resolve/main/vae_decoder_npu.bin",
+              "https://huggingface.co/saddam213/Z-Image-NPU2/resolve/main/vae_encoder.bin"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "Steps": 28,
+        "Width": 1024,
+        "Height": 1024,
+        "GuidanceScale": 5,
+        "Sampler": "Euler",
+        "Samplers": [
+          {
+            "Sampler": "Euler",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Heun",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPM2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2SAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2M",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2Mv2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDMV",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "LCM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "TCD",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ResidualMultistep",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Residual2S",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ERSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerGE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDEBT",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          }
+        ],
+        "Schedulers": [ "Default", "Discrete", "SGMUniform", "Simple", "Smoothstep", "KLOptimal", "LCM", "BongTangent", "Beta" ]
+      },
+      "Resolutions": [
+        {
+          "Width": 512,
+          "Height": 512
+        },
+        {
+          "Width": 640,
+          "Height": 1536
+        },
+        {
+          "Width": 768,
+          "Height": 1344
+        },
+        {
+          "Width": 832,
+          "Height": 1216
+        },
+        {
+          "Width": 896,
+          "Height": 1152
+        },
+        {
+          "Width": 768,
+          "Height": 768
+        },
+        {
+          "Width": 1024,
+          "Height": 1024,
+          "IsDefault": true
+        },
+        {
+          "Width": 1152,
+          "Height": 896
+        },
+        {
+          "Width": 1216,
+          "Height": 832
+        },
+        {
+          "Width": 1344,
+          "Height": 768
+        },
+        {
+          "Width": 1536,
+          "Height": 640
+        }
+      ],
+      "Link": "https://huggingface.co/Tongyi-MAI/Z-Image",
+      "Metadata": {
+        "Publisher": "Tongyi-MAI",
+        "License": "Apache 2.0",
+        "LicenseLink": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
+        "SourceLink": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo"
+      }
+    },
+    {
+      "Id": 922,
+      "Backend": "FastFlowLM",
+      "Name": "Anima",
+      "Tags": [ "NPU" ],
+      "Template": "Anima",
+      "Pipeline": "AnimaPipeline",
+      "ModelType": "Base",
+      "MediaType": "Image",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToImage", "ImageToImage", "ImageInpaint" ],
+      "Checkpoints": [
+        {
+          "Type": "BFloat16",
+          "MemorySize": 8,
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFolder",
+            "Folder": "Anima-NPU2",
+            "MainFile": "model.config",
+            "DownloadFiles": [
+              "https://huggingface.co/saddam213/Anima-NPU2/resolve/main/model.config",
+              "https://huggingface.co/saddam213/Anima-NPU2/resolve/main/LICENSE.md",
+              "https://huggingface.co/saddam213/Anima-NPU2/resolve/main/text_encoder.bin",
+              "https://huggingface.co/saddam213/Anima-NPU2/resolve/main/tokenizer.json",
+              "https://huggingface.co/saddam213/Anima-NPU2/resolve/main/tokenizer_t5.json",
+              "https://huggingface.co/saddam213/Anima-NPU2/resolve/main/transformer.bin",
+              "https://huggingface.co/saddam213/Anima-NPU2/resolve/main/transformer_host.bin",
+              "https://huggingface.co/saddam213/Anima-NPU2/resolve/main/vae_decoder_npu.bin",
+              "https://huggingface.co/saddam213/Anima-NPU2/resolve/main/vae_encoder.bin"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "Steps": 30,
+        "Width": 1024,
+        "Height": 1024,
+        "GuidanceScale": 4,
+        "Sampler": "Euler",
+        "Samplers": [
+          {
+            "Sampler": "Euler",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Heun",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPM2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2SAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2M",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2Mv2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDMV",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "LCM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "TCD",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ResidualMultistep",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Residual2S",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ERSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerGE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDEBT",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          }
+        ],
+        "Schedulers": [ "Default", "Discrete", "SGMUniform", "Simple", "Smoothstep", "KLOptimal", "LCM", "BongTangent", "Beta" ]
+      },
+      "Resolutions": [
+        {
+          "Width": 512,
+          "Height": 512
+        },
+        {
+          "Width": 640,
+          "Height": 1536
+        },
+        {
+          "Width": 768,
+          "Height": 1344
+        },
+        {
+          "Width": 832,
+          "Height": 1216
+        },
+        {
+          "Width": 896,
+          "Height": 1152
+        },
+        {
+          "Width": 768,
+          "Height": 768
+        },
+        {
+          "Width": 1024,
+          "Height": 1024,
+          "IsDefault": true
+        },
+        {
+          "Width": 1152,
+          "Height": 896
+        },
+        {
+          "Width": 1216,
+          "Height": 832
+        },
+        {
+          "Width": 1344,
+          "Height": 768
+        },
+        {
+          "Width": 1536,
+          "Height": 640
+        }
+      ],
+      "Link": "https://huggingface.co/circlestone-labs/Anima",
+      "Metadata": {
+        "Publisher": "CircleStone Labs",
+        "License": "CircleStone Labs Non-Commercial",
+        "LicenseLink": "https://huggingface.co/circlestone-labs/Anima/blob/main/LICENSE.md",
+        "SourceLink": "https://huggingface.co/circlestone-labs/Anima"
+      }
+    },
+    {
+      "Id": 923,
+      "Backend": "FastFlowLM",
+      "Name": "FLUX.2 Klein 4B Base",
+      "Tags": [ "NPU" ],
+      "Template": "Flux2_Klein_4B_Base",
+      "Pipeline": "Flux2KleinPipeline",
+      "ModelType": "Base",
+      "MediaType": "Image",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToImage", "ImageToImage", "ImageEdit", "ImageInpaint" ],
+      "Checkpoints": [
+        {
+          "Type": "BFloat16",
+          "MemorySize": 14,
+          "TextEncoder": {
+            "Name": "TextEncoder",
+            "Type": "Component",
+            "Path": "TE_Flux2_Klein_NPU"
+          },
+          "TextEncoder2": {
+            "Name": "TextEncoder2",
+            "Type": "Component",
+            "Path": "TE_Qwen3_4B_Embeddings_NPU"
+          },
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFolder",
+            "Folder": "FLUX.2-klein-base-4B-NPU2",
+            "MainFile": "model.config",
+            "DownloadFiles": [
+              "https://huggingface.co/saddam213/FLUX.2-klein-base-4B-NPU2/resolve/main/model.config",
+              "https://huggingface.co/saddam213/FLUX.2-klein-base-4B-NPU2/resolve/main/LICENSE.md",
+              "https://huggingface.co/saddam213/FLUX.2-klein-base-4B-NPU2/resolve/main/transformer.bin",
+              "https://huggingface.co/saddam213/FLUX.2-klein-base-4B-NPU2/resolve/main/vae_decoder_npu.bin",
+              "https://huggingface.co/saddam213/FLUX.2-klein-base-4B-NPU2/resolve/main/vae_encoder.bin",
+              "https://huggingface.co/saddam213/FLUX.2-klein-base-4B-NPU2/resolve/main/vae_encoder_npu.bin"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "Steps": 28,
+        "Width": 1024,
+        "Height": 1024,
+        "GuidanceScale": 4,
+        "Sampler": "Euler",
+        "Samplers": [
+          {
+            "Sampler": "Euler",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Heun",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPM2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2SAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2M",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2Mv2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDMV",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "LCM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "TCD",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ResidualMultistep",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Residual2S",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ERSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerGE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDEBT",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          }
+        ],
+        "Schedulers": [ "Default", "Discrete", "SGMUniform", "Simple", "Smoothstep", "KLOptimal", "LCM", "BongTangent", "Beta" ],
+        "InputImageMaxCount": 7
+      },
+      "Resolutions": [
+        {
+          "Width": 512,
+          "Height": 512
+        },
+        {
+          "Width": 640,
+          "Height": 1536
+        },
+        {
+          "Width": 768,
+          "Height": 1344
+        },
+        {
+          "Width": 832,
+          "Height": 1280
+        },
+        {
+          "Width": 896,
+          "Height": 1152
+        },
+        {
+          "Width": 768,
+          "Height": 768
+        },
+        {
+          "Width": 1024,
+          "Height": 1024,
+          "IsDefault": true
+        },
+        {
+          "Width": 1152,
+          "Height": 896
+        },
+        {
+          "Width": 1280,
+          "Height": 832
+        },
+        {
+          "Width": 1344,
+          "Height": 768
+        },
+        {
+          "Width": 1536,
+          "Height": 640
+        }
+      ],
+      "Link": "https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B",
+      "Metadata": {
+        "Publisher": "black-forest-labs",
+        "License": "Apache 2.0",
+        "LicenseLink": "https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B",
+        "SourceLink": "https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B"
+      }
+    },
+    {
+      "Id": 924,
+      "Backend": "FastFlowLM",
+      "Name": "Qwen Image 2.1",
+      "Tags": [ "NPU" ],
+      "Template": "QwenImage",
+      "Pipeline": "QwenImagePipeline",
+      "ModelType": "Base",
+      "MediaType": "Image",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToImage", "ImageToImage", "ImageInpaint" ],
+      "Checkpoints": [
+        {
+          "Type": "BFloat16",
+          "MemorySize": 20,
+          "TextEncoder": {
+            "Name": "TextEncoder",
+            "Type": "Component",
+            "Path": "TE_QwenImage21_NPU"
+          },
+          "Vae": {
+            "Name": "Vae",
+            "Type": "Component",
+            "Path": "VAE_QwenImage21_NPU"
+          },
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFolder",
+            "Folder": "Qwen-Image-2.1-NPU2",
+            "MainFile": "model.config",
+            "DownloadFiles": [
+              "https://huggingface.co/saddam213/Qwen-Image-2.1-NPU2/resolve/main/model.config",
+              "https://huggingface.co/saddam213/Qwen-Image-2.1-NPU2/resolve/main/LICENSE",
+              "https://huggingface.co/saddam213/Qwen-Image-2.1-NPU2/resolve/main/tokenizer.json",
+              "https://huggingface.co/saddam213/Qwen-Image-2.1-NPU2/resolve/main/transformer.bin",
+              "https://huggingface.co/saddam213/Qwen-Image-2.1-NPU2/resolve/main/transformer_host.bin"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "Steps": 30,
+        "Width": 1024,
+        "Height": 1024,
+        "GuidanceScale": 3,
+        "Sampler": "Euler",
+        "Samplers": [
+          {
+            "Sampler": "Euler",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Heun",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPM2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2SAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2M",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2Mv2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDMV",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "LCM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "TCD",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ResidualMultistep",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Residual2S",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ERSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerGE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDEBT",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          }
+        ],
+        "Schedulers": [ "Default", "Discrete", "SGMUniform", "Simple", "Smoothstep", "KLOptimal", "LCM", "BongTangent", "Beta" ]
+      },
+      "Resolutions": [
+        {
+          "Width": 512,
+          "Height": 512
+        },
+        {
+          "Width": 640,
+          "Height": 1536
+        },
+        {
+          "Width": 768,
+          "Height": 1344
+        },
+        {
+          "Width": 832,
+          "Height": 1216
+        },
+        {
+          "Width": 896,
+          "Height": 1152
+        },
+        {
+          "Width": 768,
+          "Height": 768
+        },
+        {
+          "Width": 1024,
+          "Height": 1024,
+          "IsDefault": true
+        },
+        {
+          "Width": 1152,
+          "Height": 896
+        },
+        {
+          "Width": 1216,
+          "Height": 832
+        },
+        {
+          "Width": 1344,
+          "Height": 768
+        },
+        {
+          "Width": 1536,
+          "Height": 640
+        }
+      ],
+      "Link": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+      "Metadata": {
+        "Publisher": "Qwen",
+        "License": "Qwen Research License",
+        "LicenseLink": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo/blob/main/LICENSE",
+        "SourceLink": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo"
+      }
+    },
+    {
+      "Id": 925,
+      "Backend": "FastFlowLM",
+      "Name": "MOSS SFT",
+      "Tags": [ "NPU" ],
+      "Template": "MossImage_SFT",
+      "Pipeline": "MossImagePipeline",
+      "ModelType": "Base",
+      "MediaType": "Image",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToImage", "ImageToImage", "ImageInpaint" ],
+      "Checkpoints": [
+        {
+          "Type": "BFloat16",
+          "MemorySize": 22,
+          "TextEncoder": {
+            "Name": "TextEncoder",
+            "Type": "Component",
+            "Path": "TE_MOSS_NPU"
+          },
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFolder",
+            "Folder": "MOSS-Image-SFT-NPU2",
+            "MainFile": "model.config",
+            "DownloadFiles": [
+              "https://huggingface.co/saddam213/MOSS-Image-SFT-NPU2/resolve/main/model.config",
+              "https://huggingface.co/saddam213/MOSS-Image-SFT-NPU2/resolve/main/LICENSE",
+              "https://huggingface.co/saddam213/MOSS-Image-SFT-NPU2/resolve/main/transformer.bin",
+              "https://huggingface.co/saddam213/MOSS-Image-SFT-NPU2/resolve/main/transformer_host.bin",
+              "https://huggingface.co/saddam213/MOSS-Image-SFT-NPU2/resolve/main/vae_decoder_npu.bin",
+              "https://huggingface.co/saddam213/MOSS-Image-SFT-NPU2/resolve/main/vae_encoder.bin"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "Steps": 30,
+        "Width": 1024,
+        "Height": 1024,
+        "GuidanceScale": 3,
+        "Sampler": "Euler",
+        "Samplers": [
+          {
+            "Sampler": "Euler",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Heun",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPM2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2SAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2M",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2Mv2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDMV",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "LCM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "TCD",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ResidualMultistep",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Residual2S",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ERSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerGE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDEBT",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          }
+        ],
+        "Schedulers": [ "Default", "Discrete", "SGMUniform", "Simple", "Smoothstep", "KLOptimal", "LCM", "BongTangent", "Beta" ]
+      },
+      "Resolutions": [
+        {
+          "Width": 512,
+          "Height": 512
+        },
+        {
+          "Width": 640,
+          "Height": 1536
+        },
+        {
+          "Width": 768,
+          "Height": 1344
+        },
+        {
+          "Width": 832,
+          "Height": 1216
+        },
+        {
+          "Width": 896,
+          "Height": 1152
+        },
+        {
+          "Width": 768,
+          "Height": 768
+        },
+        {
+          "Width": 1024,
+          "Height": 1024,
+          "IsDefault": true
+        },
+        {
+          "Width": 1152,
+          "Height": 896
+        },
+        {
+          "Width": 1216,
+          "Height": 832
+        },
+        {
+          "Width": 1344,
+          "Height": 768
+        },
+        {
+          "Width": 1536,
+          "Height": 640
+        }
+      ],
+      "Link": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT",
+      "Metadata": {
+        "Publisher": "OpenMOSS-Team",
+        "License": "Apache-2.0",
+        "LicenseLink": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT",
+        "SourceLink": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT"
+      }
+    },
+    {
+      "Id": 926,
+      "Backend": "FastFlowLM",
+      "Name": "FLUX.3 Klein Base 6B",
+      "Tags": [ "NPU" ],
+      "Template": "Flux3_Klein_6B_Base",
+      "Pipeline": "Flux3KleinPipeline",
+      "ModelType": "Base",
+      "MediaType": "Image",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToImage", "ImageToImage", "ImageInpaint" ],
+      "Checkpoints": [
+        {
+          "Type": "BFloat16",
+          "MemorySize": 12,
+          "TextEncoder": {
+            "Name": "TextEncoder",
+            "Type": "Component",
+            "Path": "TE_Krea2_NPU"
+          },
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFolder",
+            "Folder": "FLUX.3-image-klein-base-NPU2",
+            "MainFile": "model.config",
+            "DownloadFiles": [
+              "https://huggingface.co/saddam213/FLUX.3-image-klein-base-NPU2/resolve/main/model.config",
+              "https://huggingface.co/saddam213/FLUX.3-image-klein-base-NPU2/resolve/main/LICENSE.md",
+              "https://huggingface.co/saddam213/FLUX.3-image-klein-base-NPU2/resolve/main/tokenizer.json",
+              "https://huggingface.co/saddam213/FLUX.3-image-klein-base-NPU2/resolve/main/transformer.bin",
+              "https://huggingface.co/saddam213/FLUX.3-image-klein-base-NPU2/resolve/main/transformer_host.bin",
+              "https://huggingface.co/saddam213/FLUX.3-image-klein-base-NPU2/resolve/main/vae_decoder_npu.bin",
+              "https://huggingface.co/saddam213/FLUX.3-image-klein-base-NPU2/resolve/main/vae_encoder.bin"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "Steps": 28,
+        "Width": 1024,
+        "Height": 1024,
+        "GuidanceScale": 3.5,
+        "Sampler": "Euler",
+        "Samplers": [
+          {
+            "Sampler": "Euler",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Heun",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPM2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2SAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2M",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2Mv2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDMV",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "LCM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "TCD",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ResidualMultistep",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Residual2S",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ERSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerGE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDEBT",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          }
+        ],
+        "Schedulers": [ "Default", "Discrete", "SGMUniform", "Simple", "Smoothstep", "KLOptimal", "LCM", "BongTangent", "Beta" ]
+      },
+      "Resolutions": [
+        {
+          "Width": 512,
+          "Height": 512
+        },
+        {
+          "Width": 640,
+          "Height": 1536
+        },
+        {
+          "Width": 768,
+          "Height": 1344
+        },
+        {
+          "Width": 832,
+          "Height": 1216
+        },
+        {
+          "Width": 896,
+          "Height": 1152
+        },
+        {
+          "Width": 768,
+          "Height": 768
+        },
+        {
+          "Width": 1024,
+          "Height": 1024,
+          "IsDefault": true
+        },
+        {
+          "Width": 1152,
+          "Height": 896
+        },
+        {
+          "Width": 1216,
+          "Height": 832
+        },
+        {
+          "Width": 1344,
+          "Height": 768
+        },
+        {
+          "Width": 1536,
+          "Height": 640
+        }
+      ],
+      "Link": "https://huggingface.co/black-forest-labs/flux-3-image-klein-base",
+      "Metadata": {
+        "Publisher": "black-forest-labs",
+        "License": "FLUX Non-Commercial",
+        "LicenseLink": "https://huggingface.co/black-forest-labs/flux-3-image-klein",
+        "SourceLink": "https://huggingface.co/black-forest-labs/flux-3-image-klein"
+      }
+    },
+    {
+      "Id": 927,
+      "Backend": "FastFlowLM",
+      "Name": "ACE-Step v1.5 SFT",
+      "Tags": [ "NPU" ],
+      "Template": "AudioCpp_AceStep_Base",
+      "Pipeline": "AceStepPipeline",
+      "ModelType": "Base",
+      "MediaType": "Audio",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToAudio" ],
+      "ViewFilter": [ "TextToMusic" ],
+      "Checkpoints": [
+        {
+          "Type": "BFloat16",
+          "MemorySize": 6,
+          "TextEncoder": {
+            "Name": "TextEncoder",
+            "Type": "Component",
+            "Path": "TE_AceStep15_NPU"
+          },
+          "Vae": {
+            "Name": "Vae",
+            "Type": "Component",
+            "Path": "VAE_AceStep15_NPU"
+          },
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFolder",
+            "Folder": "ACE-Step-1.5-SFT-NPU2",
+            "MainFile": "model.config",
+            "DownloadFiles": [
+              "https://huggingface.co/saddam213/ACE-Step-1.5-SFT-NPU2/resolve/main/model.config",
+              "https://huggingface.co/saddam213/ACE-Step-1.5-SFT-NPU2/resolve/main/LICENSE",
+              "https://huggingface.co/saddam213/ACE-Step-1.5-SFT-NPU2/resolve/main/transformer.bin",
+              "https://huggingface.co/saddam213/ACE-Step-1.5-SFT-NPU2/resolve/main/transformer_host.bin"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "Steps": 50,
+        "GuidanceScale": 7,
+        "SampleRate": 48000,
+        "Channels": 2,
+        "Strength": 1,
+        "BPM": 80,
+        "Lyrics": "[Intro]\n\n[Verse]\n\n[Chorus]\n\n[Verse]\n\n[Chorus]\n\n[Bridge]\n\n[Chorus]\n\n[Outro]\n",
+        "Duration": 0,
+        "MaxLength": 512,
+        "MaxLength2": 4096,
+        "Task": "text2music",
+        "Tasks": [ "text2music" ]
+      },
+      "Link": "https://huggingface.co/ACE-Step/Ace-Step1.5",
+      "Metadata": {
+        "Publisher": "ACE-Step",
+        "License": "MIT",
+        "LicenseLink": "https://opensource.org/license/mit",
+        "SourceLink": "https://huggingface.co/ACE-Step/Ace-Step1.5"
+      }
+    },
+    {
+      "Id": 928,
+      "Backend": "FastFlowLM",
+      "Name": "ACE-Step v1.5 XL SFT",
+      "Tags": [ "NPU" ],
+      "Template": "AudioCpp_AceStep_Base",
+      "Pipeline": "AceStepPipeline",
+      "ModelType": "Base",
+      "MediaType": "Audio",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToAudio" ],
+      "ViewFilter": [ "TextToMusic" ],
+      "Checkpoints": [
+        {
+          "Type": "BFloat16",
+          "MemorySize": 11,
+          "TextEncoder": {
+            "Name": "TextEncoder",
+            "Type": "Component",
+            "Path": "TE_AceStep15XL_NPU"
+          },
+          "Vae": {
+            "Name": "Vae",
+            "Type": "Component",
+            "Path": "VAE_AceStep15_NPU"
+          },
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFolder",
+            "Folder": "ACE-Step-1.5-XL-SFT-NPU2",
+            "MainFile": "model.config",
+            "DownloadFiles": [
+              "https://huggingface.co/saddam213/ACE-Step-1.5-XL-SFT-NPU2/resolve/main/model.config",
+              "https://huggingface.co/saddam213/ACE-Step-1.5-XL-SFT-NPU2/resolve/main/LICENSE",
+              "https://huggingface.co/saddam213/ACE-Step-1.5-XL-SFT-NPU2/resolve/main/transformer.bin",
+              "https://huggingface.co/saddam213/ACE-Step-1.5-XL-SFT-NPU2/resolve/main/transformer_host.bin"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "Steps": 50,
+        "GuidanceScale": 7,
+        "SampleRate": 48000,
+        "Channels": 2,
+        "Strength": 1,
+        "BPM": 80,
+        "Lyrics": "[Intro]\n\n[Verse]\n\n[Chorus]\n\n[Verse]\n\n[Chorus]\n\n[Bridge]\n\n[Chorus]\n\n[Outro]\n",
+        "Duration": 0,
+        "MaxLength": 512,
+        "MaxLength2": 4096,
+        "Task": "text2music",
+        "Tasks": [ "text2music" ]
+      },
+      "Link": "https://huggingface.co/ACE-Step/acestep-v15-xl-sft",
+      "Metadata": {
+        "Publisher": "ACE-Step",
+        "License": "MIT",
+        "LicenseLink": "https://opensource.org/license/mit",
+        "SourceLink": "https://huggingface.co/ACE-Step/acestep-v15-xl-sft"
+      }
+    },
+    {
+      "Id": 929,
+      "Backend": "FastFlowLM",
+      "Name": "Ideogram 4.6 Dev",
+      "Tags": [ "NPU" ],
+      "Template": "Ideogram",
+      "Pipeline": "IdeogramPipeline",
+      "ModelType": "Base",
+      "MediaType": "Image",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToImage", "ImageToImage", "ImageEdit", "ImageInpaint" ],
+      "Checkpoints": [
+        {
+          "Type": "BFloat16",
+          "MemorySize": 28,
+          "TextEncoder": {
+            "Name": "TextEncoder",
+            "Type": "Component",
+            "Path": "TE_Ideogram46_NPU"
+          },
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFolder",
+            "Folder": "Ideogram-4.6-dev-NPU2",
+            "MainFile": "model.config",
+            "DownloadFiles": [
+              "https://huggingface.co/saddam213/Ideogram-4.6-dev-NPU2/resolve/main/model.config",
+              "https://huggingface.co/saddam213/Ideogram-4.6-dev-NPU2/resolve/main/LICENSE",
+              "https://huggingface.co/saddam213/Ideogram-4.6-dev-NPU2/resolve/main/NOTICE.txt",
+              "https://huggingface.co/saddam213/Ideogram-4.6-dev-NPU2/resolve/main/transformer.bin",
+              "https://huggingface.co/saddam213/Ideogram-4.6-dev-NPU2/resolve/main/transformer_edit_host.bin",
+              "https://huggingface.co/saddam213/Ideogram-4.6-dev-NPU2/resolve/main/transformer_host.bin",
+              "https://huggingface.co/saddam213/Ideogram-4.6-dev-NPU2/resolve/main/vae_decoder_npu.bin",
+              "https://huggingface.co/saddam213/Ideogram-4.6-dev-NPU2/resolve/main/vae_encoder.bin"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "Steps": 12,
+        "Width": 1024,
+        "Height": 1024,
+        "GuidanceScale": 1,
+        "Sampler": "Euler",
+        "Samplers": [
+          {
+            "Sampler": "Euler",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Heun",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPM2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2SAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2M",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2Mv2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDMV",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "LCM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "TCD",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ResidualMultistep",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Residual2S",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ERSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerGE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDEBT",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          }
+        ],
+        "Schedulers": [ "Default", "Discrete", "SGMUniform", "Simple", "Smoothstep", "KLOptimal", "LCM", "BongTangent", "Beta" ],
+        "InputImageMaxCount": 1
+      },
+      "Resolutions": [
+        {
+          "Width": 512,
+          "Height": 512
+        },
+        {
+          "Width": 640,
+          "Height": 1536
+        },
+        {
+          "Width": 768,
+          "Height": 1344
+        },
+        {
+          "Width": 832,
+          "Height": 1216
+        },
+        {
+          "Width": 896,
+          "Height": 1152
+        },
+        {
+          "Width": 768,
+          "Height": 768
+        },
+        {
+          "Width": 1024,
+          "Height": 1024,
+          "IsDefault": true
+        },
+        {
+          "Width": 1152,
+          "Height": 896
+        },
+        {
+          "Width": 1216,
+          "Height": 832
+        },
+        {
+          "Width": 1344,
+          "Height": 768
+        },
+        {
+          "Width": 1536,
+          "Height": 640
+        }
+      ],
+      "Link": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev",
+      "Metadata": {
+        "Publisher": "ideogram-ai",
+        "License": "Ideogram Non-Commercial",
+        "LicenseLink": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev/blob/main/model_licenses/LICENSE-IDEOGRAM-4-6-NON-COMMERCIAL",
+        "SourceLink": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev"
+      }
+    },
+    {
+      "Id": 930,
+      "Backend": "FastFlowLM",
+      "Name": "Krea2 Raw",
+      "Tags": [ "NPU" ],
+      "Template": "Krea2",
+      "Pipeline": "Krea2Pipeline",
+      "ModelType": "Base",
+      "MediaType": "Image",
+      "Vendor": [ "AMD" ],
+      "ProcessTypes": [ "TextToImage", "ImageToImage", "ImageInpaint" ],
+      "Checkpoints": [
+        {
+          "Type": "BFloat16",
+          "MemorySize": 22,
+          "TextEncoder": {
+            "Name": "TextEncoder",
+            "Type": "Component",
+            "Path": "TE_Krea2_NPU"
+          },
+          "Transformer": {
+            "Name": "Model",
+            "Type": "OnlineFolder",
+            "Folder": "Krea-2-Raw-NPU2",
+            "MainFile": "model.config",
+            "DownloadFiles": [
+              "https://huggingface.co/saddam213/Krea-2-Raw-NPU2/resolve/main/model.config",
+              "https://huggingface.co/saddam213/Krea-2-Raw-NPU2/resolve/main/LICENSE.pdf",
+              "https://huggingface.co/saddam213/Krea-2-Raw-NPU2/resolve/main/tokenizer.json",
+              "https://huggingface.co/saddam213/Krea-2-Raw-NPU2/resolve/main/transformer.bin",
+              "https://huggingface.co/saddam213/Krea-2-Raw-NPU2/resolve/main/transformer_host.bin",
+              "https://huggingface.co/saddam213/Krea-2-Raw-NPU2/resolve/main/vae_decoder_npu.bin",
+              "https://huggingface.co/saddam213/Krea-2-Raw-NPU2/resolve/main/vae_encoder.bin"
+            ]
+          }
+        }
+      ],
+      "DefaultOptions": {
+        "Steps": 28,
+        "Width": 1024,
+        "Height": 1024,
+        "GuidanceScale": 4.5,
+        "Sampler": "Euler",
+        "Samplers": [
+          {
+            "Sampler": "Euler",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Heun",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPM2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2SAncestral",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2M",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2Mv2",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "IPNDMV",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "LCM",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "TCD",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ResidualMultistep",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "Residual2S",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "ERSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "EulerGE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDE",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          },
+          {
+            "Sampler": "DPMPlusPlus2MSDEBT",
+            "Scheduler": "Default",
+            "FlowShift": 1
+          }
+        ],
+        "Schedulers": [ "Default", "Discrete", "SGMUniform", "Simple", "Smoothstep", "KLOptimal", "LCM", "BongTangent", "Beta" ]
+      },
+      "Resolutions": [
+        {
+          "Width": 512,
+          "Height": 512
+        },
+        {
+          "Width": 640,
+          "Height": 1536
+        },
+        {
+          "Width": 768,
+          "Height": 1344
+        },
+        {
+          "Width": 832,
+          "Height": 1216
+        },
+        {
+          "Width": 896,
+          "Height": 1152
+        },
+        {
+          "Width": 768,
+          "Height": 768
+        },
+        {
+          "Width": 1024,
+          "Height": 1024,
+          "IsDefault": true
+        },
+        {
+          "Width": 1152,
+          "Height": 896
+        },
+        {
+          "Width": 1216,
+          "Height": 832
+        },
+        {
+          "Width": 1344,
+          "Height": 768
+        },
+        {
+          "Width": 1536,
+          "Height": 640
+        }
+      ],
+      "Link": "https://huggingface.co/krea/Krea-2-Raw",
+      "Metadata": {
+        "Publisher": "Krea",
+        "License": "Krea 2 Community License",
+        "LicenseLink": "https://huggingface.co/krea/Krea-2-Raw",
+        "SourceLink": "https://huggingface.co/krea/Krea-2-Raw"
       }
     },
     {

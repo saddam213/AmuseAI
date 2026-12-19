@@ -18,7 +18,7 @@
                 <!--Scheduler-->
                 <StackPanel Margin="0,4,0,0">
                     <TextBlock Text="{CommonControls:Localize Scheduler}" Style="{StaticResource FieldTextBlockStyle}" />
-                    <ComboBox SelectedItem="{Binding SelectedOptions.Scheduler}" ItemsSource="{Binding Source={StaticResource SchedulerType}}" Style="{StaticResource EnumComboBox}"/>
+                    <ComboBox SelectedItem="{Binding SelectedOptions.Scheduler}" ItemsSource="{Binding Schedulers}" Style="{StaticResource EnumComboBox}"/>
                 </StackPanel>
 
                 <!--FlowShift/Eta-->

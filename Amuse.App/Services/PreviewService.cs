@@ -30,7 +30,7 @@ namespace Amuse.App.Services
 
 
         /// <summary>
-        /// Starts previews for a pipeline, only a StableDiffusion.cpp diffusion pipeline reports step images.
+        /// Starts previews for a pipeline, the StableDiffusion.cpp and FastFlowLM diffusion pipelines report step images.
         /// </summary>
         /// <param name="pipeline">The pipeline.</param>
         /// <param name="cancellationToken">The cancellation token.</param>
@@ -58,7 +58,7 @@ namespace Amuse.App.Services
         /// <param name="cancellationToken">The cancellation token.</param>
         public async Task<ImageInput> GenerateAsync(Tensor<float> inputTensor, CancellationToken cancellationToken = default)
         {
-            if (_backendType != BackendType.StableDiffusionCpp)
+            if (_backendType != BackendType.StableDiffusionCpp && _backendType != BackendType.FastFlowLM)
                 return default;
 
             if (!await _asyncLock.WaitAsync(0, cancellationToken))

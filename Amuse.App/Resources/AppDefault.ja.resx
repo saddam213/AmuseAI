@@ -1143,6 +1143,9 @@
   <data name="RenderingVideo" xml:space="preserve">
     <value>動画をレンダリング中</value>
   </data>
+  <data name="DeleteItemMessage" xml:space="preserve">
+    <value>この項目を削除してもよろしいですか？この操作は元に戻せません。</value>
+  </data>
   <data name="DeleteGalleryItems" xml:space="preserve">
     <value>ギャラリーの項目を全{0}件削除してもよろしいですか？</value>
   </data>
@@ -1639,7 +1642,7 @@
     <value>抽出とビデオフレーム補間</value>
   </data>
   <data name="BackendDescriptionFastFlowLM" xml:space="preserve">
-    <value>NPUでのチャットと文字起こし</value>
+    <value>NPUでのチャット、文字起こし、画像生成</value>
   </data>
   <data name="Apply" xml:space="preserve">
     <value>適用</value>

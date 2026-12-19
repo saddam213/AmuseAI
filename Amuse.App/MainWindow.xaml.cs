@@ -283,6 +283,9 @@ namespace Amuse.App
 
         private async Task RemoveHistoryItemAsync(IHistoryItem item)
         {
+            if (!await HistoryService.ConfirmDeleteAsync())
+                return;
+
             await HistoryService.DeleteAsync(item);
         }
 

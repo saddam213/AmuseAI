@@ -177,6 +177,7 @@ namespace Amuse.App.Views
             Settings.IsDangerousToolsAcknowledged = false;
             Settings.IsExecuteToolsAcknowledged = false;
             Settings.IsAppSetupAcknowledged = false;
+            Settings.IsHistoryDeleteAcknowledged = false;
             await SaveAsync();
         }
 

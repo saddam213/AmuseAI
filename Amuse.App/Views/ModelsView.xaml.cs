@@ -71,7 +71,7 @@ namespace Amuse.App.Views
             composite.AddRange(Settings.ControlNetModels.OrderBy(x => x.Name));
             composite.AddRange(Settings.UpscaleModels.OrderByDescending(x => x.Backend).ThenBy(x => x.Name));
             composite.AddRange(Settings.ExtractModels.OrderByDescending(x => x.Backend).ThenBy(x => x.Name));
-            composite.AddRange(Settings.Components.OrderBy(x => x.Name));
+            composite.AddRange(Settings.Components.Where(Settings.IsComponentAvailable).OrderBy(x => x.Name));
             ModelCollection = new ListCollectionView(composite) { Filter = CollectionFilter() };
             Populate();
             Backends = [.. backendServices.Select(x => x.Backend).Where(Settings.IsBackendAvailable)];

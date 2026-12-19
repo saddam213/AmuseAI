@@ -96,7 +96,7 @@
                     <!--Component-->
                     <Grid Visibility="{Binding Checkpoint.Type, Converter={StaticResource EnumToVisibilityConverter}, ConverterParameter=Component}">
                         <Grid.Resources>
-                            <CollectionViewSource x:Key="SortedComponents" Source="{Binding Settings.Components, RelativeSource={RelativeSource AncestorType={x:Type local:CheckpointControl}}}">
+                            <CollectionViewSource x:Key="SortedComponents" Source="{Binding Settings.Components, RelativeSource={RelativeSource AncestorType={x:Type local:CheckpointControl}}}" Filter="SortedComponents_Filter">
                                 <CollectionViewSource.SortDescriptions>
                                     <scm:SortDescription PropertyName="Name" />
                                 </CollectionViewSource.SortDescriptions>

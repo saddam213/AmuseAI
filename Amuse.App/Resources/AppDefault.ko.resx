@@ -1125,6 +1125,9 @@
   <data name="RenderingVideo" xml:space="preserve">
     <value>비디오 렌더링 중</value>
   </data>
+  <data name="DeleteItemMessage" xml:space="preserve">
+    <value>이 항목을 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.</value>
+  </data>
   <data name="DeleteGalleryItems" xml:space="preserve">
     <value>갤러리 항목 {0}개를 모두 삭제하시겠습니까?</value>
   </data>
@@ -2649,7 +2652,7 @@ npx로 시작하는 서버에는 Node.js가, uvx로 시작하는 서버에는 uv
     <value>추출기 및 비디오 프레임 보간</value>
   </data>
   <data name="BackendDescriptionFastFlowLM" xml:space="preserve">
-    <value>NPU를 사용한 대화 및 받아쓰기</value>
+    <value>NPU를 사용한 대화, 받아쓰기 및 이미지 생성</value>
   </data>
   <data name="ModelLoadedNeeds" xml:space="preserve">
     <value>필요 용량 약</value>

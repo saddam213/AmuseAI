@@ -1125,6 +1125,9 @@
   <data name="RenderingVideo" xml:space="preserve">
     <value>Рендеринг видео</value>
   </data>
+  <data name="DeleteItemMessage" xml:space="preserve">
+    <value>Вы действительно хотите удалить этот элемент? Это действие нельзя отменить.</value>
+  </data>
   <data name="DeleteGalleryItems" xml:space="preserve">
     <value>Вы действительно хотите удалить все элементы галереи ({0})?</value>
   </data>
@@ -2649,7 +2652,7 @@
     <value>Экстракторы и интерполяция кадров видео</value>
   </data>
   <data name="BackendDescriptionFastFlowLM" xml:space="preserve">
-    <value>Чат и расшифровка речи на NPU</value>
+    <value>Чат, расшифровка речи и изображения на NPU</value>
   </data>
   <data name="ModelLoadedNeeds" xml:space="preserve">
     <value>Нужно около</value>

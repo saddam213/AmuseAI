@@ -45,7 +45,6 @@ namespace Amuse.Host.FastFlowLM
         /// <summary>
         /// Start the server
         /// </summary>
-        /// <param name="options">The options.</param>
         /// <returns>A Task representing the asynchronous operation.</returns>
         private static async Task StartAsync()
         {

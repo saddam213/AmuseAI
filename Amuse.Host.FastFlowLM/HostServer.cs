@@ -128,6 +128,7 @@ namespace Amuse.Host.FastFlowLM
             {
                 await SendLoadingProgress("Components");
                 _pipelineOptions.ProcessType = request.ReloadOptions.ProcessType;
+                _pipelineOptions.LoraAdapters = request.ReloadOptions.LoraAdapters;
                 await SendResponse(cancellationToken);
             }
             catch (Exception ex)
@@ -167,19 +168,61 @@ namespace Amuse.Host.FastFlowLM
         {
             try
             {
-                await SendLoadingProgress("Transformer");
+                await SendLoadingProgress(request.RunOptions.ImageOptions != null ? "Components" : "Transformer");
                 using (PipelineCancellation = new CancellationTokenSource())
                 {
                     ReadTensorRequest(request);
 
-                    if (request.RunOptions.TextOptions == null)
-                        throw new NotSupportedException("FastFlowLM only supports text requests.");
+                    if (request.RunOptions.ImageOptions != null)
+                    {
+                        // Image
+                        ThrowIfNotImagePipeline();
+                        var options = request.RunOptions.ImageOptions;
+                        var imageOptions = options.CreateImageOptions(_pipelineOptions, Logger);
+                        if (_pipelineOptions.ProcessType == ProcessType.ImageInpaint)
+                        {
+                            // Inpaint and outpaint
+                            var generator = new ImageEditGenerator(_pipeline, Logger);
+                            var editOptions = new ImageEditOptions(_pipelineOptions.Pipeline != PipelineType.IdeogramPipeline, options.EnableMaskEdit, options.MaskGrow, options.MaskFeather, options.PosX, options.PosY, options.ImageWidth, options.ImageHeight);
+                            var editResult = await generator.GenerateAsync(imageOptions, editOptions, PipelineCancellation.Token);
+                            await SendTensorResponse(cancellationToken, editResult);
+                        }
+                        else
+                        {
+                            var imageResult = await _pipeline.GenerateImageAsync(imageOptions, PipelineCancellation.Token);
+                            await SendTensorResponse(cancellationToken, imageResult);
+                        }
+                    }
+                    else if (request.RunOptions.AudioOptions != null)
+                    {
+                        // Audio
+                        if (!_pipeline.IsAudioModel)
+                            throw new NotSupportedException("The loaded FastFlowLM model does not make audio.");
 
-                    // Text
-                    var textResult = _pipeline.IsTranscriptionModel
-                        ? await _pipeline.TranscribeAsync(request.RunOptions.TextOptions.CreateTranscribeOptions(true), PipelineCancellation.Token)
-                        : await _pipeline.GenerateTextAsync(request.RunOptions.TextOptions.CreateTextOptions(), PipelineCancellation.Token);
-                    await SendTensorResponse(cancellationToken, textResult);
+                        var audioResult = await _pipeline.GenerateAudioAsync(request.RunOptions.AudioOptions.CreateAudioOptions(_pipelineOptions), PipelineCancellation.Token);
+                        await SendTensorResponse(cancellationToken, audioResult);
+                    }
+                    else if (request.RunOptions.VideoOptions != null)
+                    {
+                        // Video
+                        if (!_pipeline.IsVideoModel)
+                            throw new NotSupportedException("The loaded FastFlowLM model does not make video.");
+
+                        var videoResult = await _pipeline.GenerateVideoAsync(request.RunOptions.VideoOptions.CreateVideoOptions(_pipelineOptions, Logger), PipelineCancellation.Token);
+                        await SendTensorResponse(cancellationToken, videoResult);
+                    }
+                    else if (request.RunOptions.TextOptions != null)
+                    {
+                        // Text
+                        var textResult = _pipeline.IsTranscriptionModel
+                            ? await _pipeline.TranscribeAsync(request.RunOptions.TextOptions.CreateTranscribeOptions(true), PipelineCancellation.Token)
+                            : await _pipeline.GenerateTextAsync(request.RunOptions.TextOptions.CreateTextOptions(), PipelineCancellation.Token);
+                        await SendTensorResponse(cancellationToken, textResult);
+                    }
+                    else
+                    {
+                        throw new NotSupportedException("FastFlowLM only supports text, image, audio and video requests.");
+                    }
                 }
             }
             catch (OperationCanceledException ex)
@@ -229,6 +272,16 @@ namespace Amuse.Host.FastFlowLM
                 yield return new PipelineStreamItem { Index = index++, Text = text };
             }
             Logger.LogInformation("[AmuseHost] [PipelineServer] [RunStream] Text stream complete, Results: {Results}, Elapsed: {Elapsed:c}", index, Stopwatch.GetElapsedTime(timestamp));
+        }
+
+
+        /// <summary>
+        /// Throws if the loaded model is not an image model.
+        /// </summary>
+        private void ThrowIfNotImagePipeline()
+        {
+            if (_pipeline == null || !_pipeline.IsImageModel)
+                throw new Exception("Generate image requires an image model to be loaded.");
         }
 
 

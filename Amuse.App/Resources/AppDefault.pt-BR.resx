@@ -1125,6 +1125,9 @@
   <data name="RenderingVideo" xml:space="preserve">
     <value>Renderizando vídeo</value>
   </data>
+  <data name="DeleteItemMessage" xml:space="preserve">
+    <value>Tem certeza de que deseja excluir este item? Esta ação não pode ser desfeita.</value>
+  </data>
   <data name="DeleteGalleryItems" xml:space="preserve">
     <value>Tem certeza de que deseja excluir todos os {0} itens da galeria?</value>
   </data>
@@ -2649,7 +2652,7 @@ Carregado: {1}
     <value>Extratores e interpolação de quadros de vídeo</value>
   </data>
   <data name="BackendDescriptionFastFlowLM" xml:space="preserve">
-    <value>Chat e transcrição na NPU</value>
+    <value>Chat, transcrição e imagens na NPU</value>
   </data>
   <data name="ModelLoadedNeeds" xml:space="preserve">
     <value>Precisa de cerca de</value>

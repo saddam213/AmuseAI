@@ -12,6 +12,8 @@ namespace Amuse.App.Common
 {
     public sealed record GenerateInputOptions : BaseRecord, IJsonOnDeserializing
     {
+        public const int DefaultMaskGrow = 28;
+        public const int DefaultMaskFeather = 16;
         private int _width;
         private int _height;
         private int _seed;
@@ -86,8 +88,8 @@ namespace Amuse.App.Common
         private float _moeBoundary;
         private bool _isCircularXEnabled;
         private bool _isCircularYEnabled;
-        private int _maskGrow = 28;
-        private int _maskFeather = 16;
+        private int _maskGrow = DefaultMaskGrow;
+        private int _maskFeather = DefaultMaskFeather;
         private bool _isMaskEditEnabled;
         private bool _isToolCallsEnabled = true;
         private List<string> _selectedTools;

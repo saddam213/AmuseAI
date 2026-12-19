@@ -135,7 +135,6 @@
                                     CropHeight="{Binding Options.Height}"
                                     Source="{Binding SourceImage, Mode=TwoWay}"
                                     SourceMask="{Binding SourceImageMask, Mode=TwoWay}"
-                                    Progress="{Binding Progress, Mode=OneWay}"
                                     CanvasWidth="{Binding Options.Width, Mode=OneWay}"
                                     CanvasHeight="{Binding Options.Height, Mode=OneWay}"
                                     IsInputEnabled="{Binding IsPipelineLoaded}"

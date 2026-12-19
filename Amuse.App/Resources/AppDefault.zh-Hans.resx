@@ -1125,6 +1125,9 @@
   <data name="RenderingVideo" xml:space="preserve">
     <value>正在渲染视频</value>
   </data>
+  <data name="DeleteItemMessage" xml:space="preserve">
+    <value>确定要删除此项目吗？此操作无法撤销。</value>
+  </data>
   <data name="DeleteGalleryItems" xml:space="preserve">
     <value>确定要删除全部 {0} 个图库项目吗？</value>
   </data>
@@ -2649,7 +2652,7 @@
     <value>提取模型和视频帧插值</value>
   </data>
   <data name="BackendDescriptionFastFlowLM" xml:space="preserve">
-    <value>在 NPU 上聊天和转录语音</value>
+    <value>在 NPU 上聊天、转录语音和生成图像</value>
   </data>
   <data name="ModelLoadedNeeds" xml:space="preserve">
     <value>需要约</value>

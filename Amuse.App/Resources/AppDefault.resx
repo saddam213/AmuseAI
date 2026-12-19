@@ -1143,6 +1143,9 @@
   <data name="RenderingVideo" xml:space="preserve">
     <value>Rendering Video</value>
   </data>
+  <data name="DeleteItemMessage" xml:space="preserve">
+    <value>Are you sure you want to delete this item? This cannot be undone.</value>
+  </data>
   <data name="DeleteGalleryItems" xml:space="preserve">
     <value>Are you sure you want to delete all {0} gallery items?</value>
   </data>
@@ -1639,7 +1642,7 @@ Do you want to continue?</value>
     <value>Extractors and video frame interpolation</value>
   </data>
   <data name="BackendDescriptionFastFlowLM" xml:space="preserve">
-    <value>Chat and transcription on the NPU</value>
+    <value>Chat, transcription and images on the NPU</value>
   </data>
   <data name="Apply" xml:space="preserve">
     <value>Apply</value>

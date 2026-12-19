@@ -516,7 +516,7 @@ namespace Amuse.App.Controls
                 if (_selectedModel is null)
                     return false;
 
-                if (_selectedModel.Pipeline != viewModel.Pipeline)
+                if (_selectedModel.Pipeline != viewModel.Pipeline || !_selectedModel.Backend.IsLoraSupported())
                     return false;
 
                 if (!viewModel.ViewFilter.IsNullOrEmpty() && !viewModel.ViewFilter.Contains(ViewType))
@@ -693,7 +693,7 @@ namespace Amuse.App.Controls
             if (_selectedModel is null)
                 return;
 
-            IsLoraSupported = IsLoraAvailable;
+            IsLoraSupported = IsLoraAvailable && _selectedModel.Backend.IsLoraSupported();
             SelectedMemoryMode = _selectedModel.UserMemoryMode is null
                 ? MemoryModes.FirstOrDefault(x => x.MemoryMode == MemoryMode.Auto)
                 : MemoryModes.FirstOrDefault(x => x.MemoryMode == _selectedModel.UserMemoryMode.Value);

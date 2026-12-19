@@ -97,6 +97,9 @@ namespace Amuse.App.Views
                 if (model.Id <= Utils.FixedIdRange && model.Status != ModelStatusType.Installed && model.Status != ModelStatusType.Unknown)
                     return false;
 
+                if (!Settings.IsComponentAvailable(model))
+                    return false;
+
                 var isvalid = true;
                 if (!string.IsNullOrEmpty(_filterStatus?.Value))
                 {

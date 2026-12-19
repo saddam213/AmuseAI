@@ -58,6 +58,12 @@ namespace Amuse.App.Common
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public SamplerInputOptions[] Samplers { get; set; }
 
+        /// <summary>
+        /// The schedulers the model takes, null for every scheduler.
+        /// </summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public SchedulerType[] Schedulers { get; set; }
+
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
         public int Channels { get; set; }
 
@@ -206,6 +212,7 @@ namespace Amuse.App.Common
                 MoeBoundary = MoeBoundary,
                 Sampler = Sampler,
                 Samplers = Samplers.Copy(),
+                Schedulers = Schedulers?.ToArray(),
                 Strength = Strength,
                 IsVaeSlicingEnabled = IsVaeSlicingEnabled,
                 IsVaeTilingEnabled = IsVaeTilingEnabled,

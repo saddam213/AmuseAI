@@ -1,4 +1,5 @@
 ﻿using Amuse.App.Common;
+using Amuse.App.Views;
 using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
@@ -30,12 +31,14 @@ namespace Amuse.App.Services
         private const int LegacyContextSize = 16384;
 
         private readonly Settings _settings;
+        private readonly UserSettings _userSettings;
         private readonly ILogger<MigrationService> _logger;
 
-        public MigrationService(Settings settings, ILogger<MigrationService> logger)
+        public MigrationService(Settings settings, UserSettings userSettings, ILogger<MigrationService> logger)
         {
             _logger = logger;
             _settings = settings;
+            _userSettings = userSettings;
         }
 
 
@@ -79,6 +82,8 @@ namespace Amuse.App.Services
             var languageModelFolders = GetLanguageModelFolders();
             await Task.Run(() => MigrateModelFolders(modelDirectory, languageModelFolders));
             MigrateContextSize();
+            if (isStartup)
+                await MigrateMaskOptionsAsync();
 
             _settings.ScanModels();
             _settings.RunMigrations = false;
@@ -98,6 +103,23 @@ namespace Amuse.App.Services
                 model.UserExecutionOptions.ContextSize = ExecutionOptionsModel.DefaultContextSize;
             }
             _logger.LogInformation("[MigrationService] [ContextSize] Context size reset, Models: {Count}", models.Count);
+        }
+
+
+        /// <summary>
+        /// Sets the mask options in the Last Used setups of Inpaint and Outpaint to the current defaults.
+        /// </summary>
+        private async Task MigrateMaskOptionsAsync()
+        {
+            var presets = _userSettings.Presets.Where(x => x.IsLastUsed && (x.View == View.ImageInpaint || x.View == View.ImageOutpaint)).ToList();
+            foreach (var preset in presets)
+            {
+                preset.Options.MaskGrow = preset.View == View.ImageInpaint ? GenerateInputOptions.DefaultMaskGrow : 8;
+                preset.Options.MaskFeather = GenerateInputOptions.DefaultMaskFeather;
+            }
+
+            await _userSettings.SaveAsync();
+            _logger.LogInformation("[MigrationService] [MaskOptions] Mask options updated, Presets: {Count}", presets.Count);
         }
 
 

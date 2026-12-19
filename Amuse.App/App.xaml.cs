@@ -115,7 +115,7 @@ namespace Amuse.App
             builder.Services.AddSingleton<IModelAccessService, ModelAccessService>();
             builder.Services.AddSingleton<IMigrationService, MigrationService>();
             builder.Services.AddSingleton<IHttpService, HttpService>();
-            builder.Services.AddSingleton<IPreviewService, PreviewService>();
+            builder.Services.AddTransient<IPreviewService, PreviewService>(); // one per backend service, each tracks its own pipeline
             builder.Services.AddSingleton<IMcpService, McpService>();
             builder.Services.AddSingleton<IToolService, ToolService>();
             builder.Services.AddSingleton(UserSettings.Load(_directoryData));

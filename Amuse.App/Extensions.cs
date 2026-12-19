@@ -139,6 +139,16 @@ namespace Amuse.App
 
 
         /// <summary>
+        /// Determines whether the backend can apply LoRA adapters to its models, FastFlowLM merges them into its weights.
+        /// </summary>
+        /// <param name="backend">The backend.</param>
+        public static bool IsLoraSupported(this BackendType backend)
+        {
+            return true;
+        }
+
+
+        /// <summary>
         /// Gets the types the backend can store its key/value cache in, empty if it has none.
         /// </summary>
         /// <param name="backend">The backend.</param>

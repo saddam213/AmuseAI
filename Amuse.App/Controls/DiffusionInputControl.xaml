@@ -415,7 +415,7 @@
 
                     <!--SamplerOptions-->
                     <GroupBox Header="{CommonControls:Localize SamplerOptions}" Margin="0,0,0,10" Padding="0,4">
-                        <Controls:SamplerControl Options="{Binding Samplers}" SelectedOptions="{Binding Options.SamplerOptions, Mode=TwoWay}" IsSelectorOnly="False"/>
+                        <Controls:SamplerControl Options="{Binding Samplers}" Schedulers="{Binding Schedulers}" SelectedOptions="{Binding Options.SamplerOptions, Mode=TwoWay}" IsSelectorOnly="False"/>
                     </GroupBox>
 
                     <!--LatentUpscale-->

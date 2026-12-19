@@ -7,6 +7,7 @@ using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Windows;
+using System.Windows.Data;
 using TensorStack.WPF.Controls;
 
 namespace Amuse.App.Controls
@@ -151,6 +152,17 @@ namespace Amuse.App.Controls
                 mainFile = mainFiles.FirstOrDefault(x => DownloadLink.IsSupportedFile(x, _modelExtensions)) ?? mainFiles.FirstOrDefault();
 
             checkpoint.MainFile = mainFile;
+        }
+
+
+        /// <summary>
+        /// Hides the components that can't be used on this system.
+        /// </summary>
+        /// <param name="sender">The sender.</param>
+        /// <param name="e">The <see cref="FilterEventArgs"/> instance containing the event data.</param>
+        private void SortedComponents_Filter(object sender, FilterEventArgs e)
+        {
+            e.Accepted = Settings is null || e.Item is not ComponentModel component || Settings.IsComponentAvailable(component);
         }
 
 

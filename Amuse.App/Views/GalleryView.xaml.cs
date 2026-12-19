@@ -223,6 +223,9 @@ namespace Amuse.App.Views
 
         private async Task RemoveItemAsync(IHistoryItem historyItem)
         {
+            if (!await HistoryService.ConfirmDeleteAsync())
+                return;
+
             if (!HistoryCollection.MoveCurrentToNext())
                 HistoryCollection.MoveCurrentToPrevious();
 

@@ -412,7 +412,7 @@ namespace Amuse.App.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Chat and transcription on the NPU.
+        ///   Looks up a localized string similar to Chat, transcription and images on the NPU.
         /// </summary>
         public static string BackendDescriptionFastFlowLM {
             get {
@@ -1083,6 +1083,15 @@ namespace Amuse.App.Resources {
         public static string DeleteItem {
             get {
                 return ResourceManager.GetString("DeleteItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Are you sure you want to delete this item? This cannot be undone..
+        /// </summary>
+        public static string DeleteItemMessage {
+            get {
+                return ResourceManager.GetString("DeleteItemMessage", resourceCulture);
             }
         }
         

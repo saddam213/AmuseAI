@@ -32,6 +32,7 @@ namespace Amuse.App.Controls
         private bool _isSteps2Enabled;
         private bool _isGuidance2Enabled;
         private SamplerInputOptions[] _samplers;
+        private SchedulerType[] _schedulers;
         private bool _isImageControlNetSupported;
         private bool _isImageToImageControlNetSupported;
         private bool _isMaskEditSupported;
@@ -197,6 +198,12 @@ namespace Amuse.App.Controls
             set { SetProperty(ref _samplers, value); }
         }
 
+        public SchedulerType[] Schedulers
+        {
+            get { return _schedulers; }
+            set { SetProperty(ref _schedulers, value); }
+        }
+
         public bool IsImageControlNetSupported
         {
             get { return _isImageControlNetSupported; }
@@ -328,8 +335,8 @@ namespace Amuse.App.Controls
                 IsSource3Enabled = ImageSourceCount > 2 && (previousOptions?.IsSource3Enabled ?? false),
                 IsSource4Enabled = ImageSourceCount > 3 && (previousOptions?.IsSource4Enabled ?? false),
                 IsSourceListEnabled = ImageSourceCount > 4 && (previousOptions?.IsSourceListEnabled ?? false),
-                MaskGrow = previousOptions?.MaskGrow ?? (ViewType == View.ImageInpaint ? 28 : 8),
-                MaskFeather = previousOptions?.MaskFeather ?? 16,
+                MaskGrow = previousOptions?.MaskGrow ?? GetDefaultMaskGrow(),
+                MaskFeather = previousOptions?.MaskFeather ?? GenerateInputOptions.DefaultMaskFeather,
                 IsMaskEditEnabled = previousOptions?.IsMaskEditEnabled ?? false,
 
                 // Update
@@ -359,6 +366,7 @@ namespace Amuse.App.Controls
 
             //Samplers
             Samplers = newOptions.Samplers.Copy();
+            Schedulers = newOptions.Schedulers ?? Enum.GetValues<SchedulerType>();
             Options.SamplerOptions = Samplers.FirstOrDefault(x => x.Sampler == newOptions.Sampler);
 
             // Automation
@@ -391,6 +399,15 @@ namespace Amuse.App.Controls
                 return 0.8f;
 
             return 1f;
+        }
+
+
+        /// <summary>
+        /// Gets the default mask grow of the view.
+        /// </summary>
+        private int GetDefaultMaskGrow()
+        {
+            return ViewType == View.ImageInpaint ? GenerateInputOptions.DefaultMaskGrow : 8;
         }
 
 
@@ -547,6 +564,8 @@ namespace Amuse.App.Controls
                     return;
 
                 await PresetService.DeleteLastUsedAsync(model.Pipeline, model.Id, ViewType);
+                Options.MaskGrow = GetDefaultMaskGrow();
+                Options.MaskFeather = GenerateInputOptions.DefaultMaskFeather;
                 await OnPipelineChanged(null, Pipeline);
                 IsResolutionEnabled = true;
             }
