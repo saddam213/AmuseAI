@@ -25,6 +25,8 @@ This documentation covers every part of Amuse v4. Each guide has step-by-step in
 | 11 | [Long videos with chunking](https://youtu.be/thEiabMAupY) | 4:24 | [Long videos: a short film with scenes and dialogue](video/long-videos.md) |
 | 12 | [Advanced tool use](https://youtu.be/Yd83RBbv8Zc) | 4:38 | [Advanced tool use: files and the web](text/advanced-tools.md) |
 | 13 | [Slideshow](https://youtu.be/_gwO_5WaKfw) | 2:57 | [Slideshow](image/slideshow.md) |
+| 14 | [Inpaint](https://youtu.be/G9RXbuE5r3Q) | 4:25 | [Inpaint](image/inpaint-and-outpaint.md#inpaint) |
+| 15 | [Outpaint](https://youtu.be/Y7H8L9nRoNo) | 3:08 | [Outpaint](image/inpaint-and-outpaint.md#outpaint) |
 
 ---
 
@@ -48,7 +50,7 @@ This documentation covers every part of Amuse v4. Each guide has step-by-step in
 |---|---|
 | [Text to Image](image/text-to-image.md) | Prompts, resolution, steps, guidance, seeds, samplers and batches |
 | [Image Edit and other image tools](image/image-edit.md) | Edit an image with an instruction; Image to Image and Paint to Image |
-| [Inpaint and Outpaint](image/inpaint-and-outpaint.md) | Select an object with one click and replace it, or extend a picture beyond its edges |
+| [Inpaint and Outpaint](image/inpaint-and-outpaint.md) | Select an object with one click to replace, edit or remove it, or extend a picture beyond its edges |
 | [LoRA and inline upscale](image/lora-and-upscale.md) | Add styles with LoRA adapters and upscale as you generate |
 | [Slideshow](image/slideshow.md) | Turn images into a video with music, transitions and text overlays |
 
